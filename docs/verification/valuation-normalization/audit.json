@@ -1,0 +1,261 @@
+{
+  "verified_at": "2026-11-23",
+  "verification_mode": "endpoint replay + source PDF visual check; live FHSC blocked HTTP503",
+  "app_valuation": {
+    "period": "2026-Q3",
+    "period_end": "2026-09-30",
+    "scope": "consolidated",
+    "published_at": "2026-10-29",
+    "input_origin": "reviewed_record",
+    "missing_inputs": [],
+    "input_diagnostics": {},
+    "statement_metadata": {
+      "flow_basis": "annual_minus_prior_ytd_plus_current_ytd",
+      "accounting_basis_id": "PVD-consolidated-VND-FY2025-audited-Q3-2026-comparatives",
+      "unit": "VND",
+      "eps_type": "estimated_parent_pat_per_end_share"
+    },
+    "backtest_eligible": true,
+    "price": {
+      "value_vnd": 16200.0,
+      "date": "2026-11-20",
+      "source": "vnstock6:fhsc",
+      "unit": "VND/share",
+      "reason": null,
+      "retrospective": false,
+      "adjusted": null,
+      "as_of_time": null,
+      "time_precision": "date",
+      "time_note": "Nguồn app chỉ có ngày phiên; chưa xác minh giờ chốt giá.",
+      "value_decimal": "16200.0",
+      "selection": "Giá đóng cửa gần nhất có sẵn trong app",
+      "publication_date": "2026-10-29",
+      "adjustment_note": "Nguồn giá chưa xác nhận trạng thái điều chỉnh."
+    },
+    "eps_ttm": {
+      "value": 975.4242317055515,
+      "kind": "estimated",
+      "label": "EPS TTM ước tính",
+      "period": "2026-Q3",
+      "window": "2025-Q4 – 2026-Q3",
+      "unit": "VND/share",
+      "source": "BCTC hợp nhất PV Drilling đã đối chiếu",
+      "reason": null,
+      "value_decimal": "975.4242317055514833215125386",
+      "formula": "LNST công ty mẹ 4 quý / cổ phiếu lưu hành cuối kỳ",
+      "profit_ttm_vnd": "904942213877",
+      "shares_end": "927742191",
+      "evidence": {
+        "symbol": "PVD",
+        "period": "2026-Q3",
+        "scope": "consolidated",
+        "reviewed": true,
+        "review_note": "Đối chiếu BCTC VND kiểm toán/lũy kế; không xác nhận đây là EPS cơ bản theo thuyết minh. Không trộn chuỗi quý công bố cũ.",
+        "profit_inputs": [
+          {
+            "period": "2025-FY",
+            "value_vnd": 1038634292340,
+            "coefficient": 1,
+            "definition": "parent_profit_after_tax",
+            "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2025/20260330%20-%20PVD%20-%20BCTC%20kiem%20toan%20-%20Hop%20nhat%202025_Signed.pdf",
+            "pdf_page": 9,
+            "line": "61 - LNST cổ đông công ty mẹ"
+          },
+          {
+            "period": "2025-9M",
+            "value_vnd": 673813308238,
+            "coefficient": -1,
+            "definition": "parent_profit_after_tax",
+            "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+            "pdf_page": 35,
+            "line": "61 - lũy kế năm trước"
+          },
+          {
+            "period": "2026-9M",
+            "value_vnd": 540121229775,
+            "coefficient": 1,
+            "definition": "parent_profit_after_tax",
+            "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+            "pdf_page": 35,
+            "line": "61 - lũy kế năm nay"
+          }
+        ],
+        "shares": {
+          "period": "2026-Q3",
+          "value": 927742191,
+          "definition": "ordinary_shares_outstanding_end",
+          "issued": 928158191,
+          "treasury": 416000,
+          "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+          "pdf_page": 55,
+          "note": "V.18(d) - Cổ phiếu; không có cổ phiếu ưu đãi"
+        },
+        "corporate_action_note": "Tăng vốn từ nguồn chủ sở hữu trong 2026; dùng cổ phiếu cuối kỳ cho phép ước tính, không thay thế bình quân gia quyền đã hồi tố.",
+        "source_label": "BCTC hợp nhất PV Drilling đã đối chiếu",
+        "published_at": "2026-10-29",
+        "equity": {
+          "period": "2026-Q3",
+          "total_equity_vnd": 17475076995110,
+          "noncontrolling_vnd": 287687462290,
+          "non_common_equity_vnd": 0,
+          "deductions_complete": true,
+          "unit": "VND",
+          "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+          "pdf_page": 34,
+          "line": "400 - Vốn chủ sở hữu; 429 - Lợi ích cổ đông không kiểm soát",
+          "note": "Không có cổ phiếu ưu đãi; cổ phiếu quỹ đã phản ánh trong vốn chủ, không trừ giá trị lần nữa.",
+          "review_correction": "2026-11-23: mã 400 PDF tr.34 = 17.475.076.995.110; sửa lỗi chép thấp hơn 40.000 đồng."
+        },
+        "flow_basis": "annual_minus_prior_ytd_plus_current_ytd",
+        "accounting_basis_id": "PVD-consolidated-VND-FY2025-audited-Q3-2026-comparatives"
+      },
+      "caveat": "Ước tính theo cổ phiếu cuối kỳ; chưa xác nhận tử số EPS cơ bản và bình quân gia quyền đã điều chỉnh."
+    },
+    "bvps": {
+      "value": 18526.04063882657,
+      "period": "2026-Q3",
+      "unit": "VND/share",
+      "reason": null,
+      "value_decimal": "18526.04063882656814515833526",
+      "source": "BCTC hợp nhất PV Drilling đã đối chiếu",
+      "equity_common_vnd": "17187389532820",
+      "shares_end": "927742191",
+      "formula": "Vốn chủ công ty mẹ sau loại lợi ích không kiểm soát và khoản không thuộc cổ đông phổ thông / cổ phiếu phổ thông lưu hành cuối kỳ",
+      "evidence": {
+        "equity": {
+          "period": "2026-Q3",
+          "total_equity_vnd": 17475076995110,
+          "noncontrolling_vnd": 287687462290,
+          "non_common_equity_vnd": 0,
+          "deductions_complete": true,
+          "unit": "VND",
+          "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+          "pdf_page": 34,
+          "line": "400 - Vốn chủ sở hữu; 429 - Lợi ích cổ đông không kiểm soát",
+          "note": "Không có cổ phiếu ưu đãi; cổ phiếu quỹ đã phản ánh trong vốn chủ, không trừ giá trị lần nữa.",
+          "review_correction": "2026-11-23: mã 400 PDF tr.34 = 17.475.076.995.110; sửa lỗi chép thấp hơn 40.000 đồng."
+        },
+        "shares": {
+          "period": "2026-Q3",
+          "value": 927742191,
+          "definition": "ordinary_shares_outstanding_end",
+          "issued": 928158191,
+          "treasury": 416000,
+          "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+          "pdf_page": 55,
+          "note": "V.18(d) - Cổ phiếu; không có cổ phiếu ưu đãi"
+        }
+      }
+    },
+    "pe": {
+      "value": 16.60815824892307,
+      "label": "P/E TTM ước tính",
+      "reason": null,
+      "value_decimal": "16.60815824892306710825796138"
+    },
+    "pb": {
+      "value": 0.8744448053324632,
+      "label": "P/B",
+      "reason": null,
+      "value_decimal": "0.8744448053324631695225478412"
+    },
+    "method": "Tự tính cho nhóm hiển thị; không dùng tỷ số quý FHSC làm giá trị thay thế."
+  },
+  "input_ledger": {
+    "symbol": "PVD",
+    "period": "2026-Q3",
+    "scope": "consolidated",
+    "reviewed": true,
+    "review_note": "Đối chiếu BCTC VND kiểm toán/lũy kế; không xác nhận đây là EPS cơ bản theo thuyết minh. Không trộn chuỗi quý công bố cũ.",
+    "profit_inputs": [
+      {
+        "period": "2025-FY",
+        "value_vnd": 1038634292340,
+        "coefficient": 1,
+        "definition": "parent_profit_after_tax",
+        "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2025/20260330%20-%20PVD%20-%20BCTC%20kiem%20toan%20-%20Hop%20nhat%202025_Signed.pdf",
+        "pdf_page": 9,
+        "line": "61 - LNST cổ đông công ty mẹ"
+      },
+      {
+        "period": "2025-9M",
+        "value_vnd": 673813308238,
+        "coefficient": -1,
+        "definition": "parent_profit_after_tax",
+        "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+        "pdf_page": 35,
+        "line": "61 - lũy kế năm trước"
+      },
+      {
+        "period": "2026-9M",
+        "value_vnd": 540121229775,
+        "coefficient": 1,
+        "definition": "parent_profit_after_tax",
+        "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+        "pdf_page": 35,
+        "line": "61 - lũy kế năm nay"
+      }
+    ],
+    "shares": {
+      "period": "2026-Q3",
+      "value": 927742191,
+      "definition": "ordinary_shares_outstanding_end",
+      "issued": 928158191,
+      "treasury": 416000,
+      "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+      "pdf_page": 55,
+      "note": "V.18(d) - Cổ phiếu; không có cổ phiếu ưu đãi"
+    },
+    "corporate_action_note": "Tăng vốn từ nguồn chủ sở hữu trong 2026; dùng cổ phiếu cuối kỳ cho phép ước tính, không thay thế bình quân gia quyền đã hồi tố.",
+    "source_label": "BCTC hợp nhất PV Drilling đã đối chiếu",
+    "published_at": "2026-10-29",
+    "equity": {
+      "period": "2026-Q3",
+      "total_equity_vnd": 17475076995110,
+      "noncontrolling_vnd": 287687462290,
+      "non_common_equity_vnd": 0,
+      "deductions_complete": true,
+      "unit": "VND",
+      "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+      "pdf_page": 34,
+      "line": "400 - Vốn chủ sở hữu; 429 - Lợi ích cổ đông không kiểm soát",
+      "note": "Không có cổ phiếu ưu đãi; cổ phiếu quỹ đã phản ánh trong vốn chủ, không trừ giá trị lần nữa.",
+      "review_correction": "2026-11-23: mã 400 PDF tr.34 = 17.475.076.995.110; sửa lỗi chép thấp hơn 40.000 đồng."
+    },
+    "flow_basis": "annual_minus_prior_ytd_plus_current_ytd",
+    "accounting_basis_id": "PVD-consolidated-VND-FY2025-audited-Q3-2026-comparatives"
+  },
+  "fireant_observed": {
+    "observed_at": "2026-11-22T21:31:24.662050+07:00",
+    "finance_url": "https://fireant.vn/symbols/PVD/financials",
+    "history_url": "https://fireant.vn/symbols/PVD/historical",
+    "price_date_observed": "2026-11-20",
+    "price_vnd": 16200,
+    "header_update_time_displayed": "15:29:19 GMT+7",
+    "closing_time_confirmed": false,
+    "report_period_displayed": "2026-Q3",
+    "ttm_window_displayed": "2025-Q4 – 2026-Q3",
+    "eps_label": "EPS pha loãng (VNĐ)",
+    "eps_displayed": 971.34,
+    "eps_summary_displayed": 971,
+    "pe_displayed": 16.68,
+    "pb_displayed": 0.87,
+    "method_verified_for_PVD": false
+  },
+  "source_pdf_hashes": {
+    "q3.pdf": "87e280af41c9a4777f65f6ce7e30d1a1f59030133d9f0f90a5818914c6fa9536",
+    "fy25.pdf": "6ee20a554891c449a8ee72fffe6358bc9b32145d066a7e52d8492d88f305139c"
+  },
+  "correction": {
+    "field": "equity.total_equity_vnd",
+    "previous": 17475076955110,
+    "verified": 17475076995110,
+    "pdf_page": 34,
+    "line_code": 400
+  },
+  "tests": {
+    "unittest_passed": 103,
+    "browser": "PVD quarter/year, HPG incomplete-source replay, symbol/period switch, independent missing inputs",
+    "live": "PVD and HPG profile endpoint HTTP503"
+  }
+}

@@ -1,0 +1,775 @@
+{
+  "mode": "Actual Flask + saved PVD snapshot; real Ollama service stopped",
+  "dialogs": [
+    {
+      "question": "RSI mã này bao nhiêu?",
+      "response": {
+        "answer": "Theo bản phân tích phiên 2026-12-01 của PVD (khung 1D): RSI(14): 50,74 — vùng trung tính.",
+        "context": {
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "mode": "quarter",
+          "period": "2026-Q3",
+          "price_date": "2026-12-01",
+          "symbol": "PVD",
+          "timeframe": "1D"
+        },
+        "context_id": "aa3aebc84e2a9154e272a3872cdb4c65d236219862c359c52b8fa50ad206e205",
+        "evidence": {
+          "analysis_date": "2026-12-01",
+          "indicators": {
+            "rsi": {
+              "date": "2026-12-01",
+              "field": "technical.indicators.rsi",
+              "period": 14,
+              "timeframe": "1D",
+              "value": 50.74
+            }
+          },
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "symbol": "PVD",
+          "timeframe": "1D"
+        },
+        "explanation_unavailable": false,
+        "method": "lookup",
+        "model": null,
+        "retryable": false,
+        "sources": [
+          {
+            "label": "Phân tích kỹ thuật",
+            "tab": "technical"
+          }
+        ],
+        "success": true
+      },
+      "status": 200
+    },
+    {
+      "question": "Giá mã này thế nào?",
+      "response": {
+        "answer": "Theo bản phân tích phiên 2026-12-01 của PVD (khung 1D): Giá đóng cửa 16,95 nghìn đồng/cp, phiên 2026-12-01; so với đóng cửa phiên 2026-11-30 (17,20 nghìn đồng/cp): -250 đồng/cp (-1,45%); mốc là giá đóng cửa, không phải giá tham chiếu.",
+        "context": {
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "mode": "quarter",
+          "period": "2026-Q3",
+          "price_date": "2026-12-01",
+          "symbol": "PVD",
+          "timeframe": "1D"
+        },
+        "context_id": "aa3aebc84e2a9154e272a3872cdb4c65d236219862c359c52b8fa50ad206e205",
+        "evidence": {
+          "analysis_date": "2026-12-01",
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "price": {
+            "change": {
+              "available": true,
+              "bar_final": null,
+              "basis": "previous_session_close",
+              "close": 16.95,
+              "date": "2026-12-01",
+              "delta": -0.25,
+              "delta_pct": -1.4534883720930232,
+              "delta_vnd": -250.0,
+              "direction": "down",
+              "previous_close": 17.2,
+              "previous_date": "2026-11-30",
+              "price_unit": "thousand_vnd",
+              "reason": null,
+              "source": "vnstock6:fhsc",
+              "symbol": "PVD",
+              "timezone": "Asia/Ho_Chi_Minh"
+            },
+            "date": "2026-12-01",
+            "field": "technical.last_price / technical.session_change",
+            "last_price": 16.95,
+            "price_unit": "thousand_vnd"
+          },
+          "symbol": "PVD",
+          "timeframe": "1D"
+        },
+        "explanation_unavailable": false,
+        "method": "lookup",
+        "model": null,
+        "retryable": false,
+        "sources": [
+          {
+            "label": "Giá và biến động phiên",
+            "tab": "technical"
+          }
+        ],
+        "success": true
+      },
+      "status": 200
+    },
+    {
+      "question": "Trong 5 phiên, mã này mạnh hơn hay yếu hơn VNINDEX và VN30?",
+      "response": {
+        "answer": "Theo bản phân tích phiên 2026-12-01 của PVD (khung 1D): Trong 5 phiên (2026-11-23 → 2026-12-01), PVD có lợi suất +3,99%; VNINDEX -1,24%, PVD vượt VNINDEX 5,23 điểm phần trăm; VN30 -0,32%, PVD vượt VN30 4,31 điểm phần trăm.",
+        "context": {
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "mode": "quarter",
+          "period": "2026-Q3",
+          "price_date": "2026-12-01",
+          "symbol": "PVD",
+          "timeframe": "1D"
+        },
+        "context_id": "aa3aebc84e2a9154e272a3872cdb4c65d236219862c359c52b8fa50ad206e205",
+        "evidence": {
+          "analysis_date": "2026-12-01",
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "relative": {
+            "definition": "stock_return_minus_benchmark_return; percentage_points",
+            "end_date": "2026-12-01",
+            "field": "monitor",
+            "relative_strength_vn30": 4.3059666954110565,
+            "relative_strength_vnindex": 5.229230467916047,
+            "required_sessions": 5,
+            "return_5d": 3.9877300613496924,
+            "start_date": "2026-11-23",
+            "vn30_return_5d": -0.31823663406136404,
+            "vnindex_return_5d": -1.2415004065663537
+          },
+          "symbol": "PVD",
+          "timeframe": "1D"
+        },
+        "explanation_unavailable": false,
+        "method": "lookup",
+        "model": null,
+        "retryable": false,
+        "sources": [
+          {
+            "label": "Theo dõi 5 phiên — mốc đối chiếu",
+            "tab": "monitor"
+          }
+        ],
+        "success": true
+      },
+      "status": 200
+    },
+    {
+      "question": "RSI tăng hay giảm so với phiên trước?",
+      "response": {
+        "answer": "Theo bản phân tích phiên 2026-12-01 của PVD (khung 1D): RSI(14): 50,74 — vùng trung tính; phiên 2026-11-30 là 53,42, giảm 2,68 điểm RSI.",
+        "context": {
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "mode": "quarter",
+          "period": "2026-Q3",
+          "price_date": "2026-12-01",
+          "symbol": "PVD",
+          "timeframe": "1D"
+        },
+        "context_id": "aa3aebc84e2a9154e272a3872cdb4c65d236219862c359c52b8fa50ad206e205",
+        "evidence": {
+          "analysis_date": "2026-12-01",
+          "indicators": {
+            "rsi": {
+              "change": -2.675961030829015,
+              "date": "2026-12-01",
+              "field": "technical.indicators.rsi",
+              "period": 14,
+              "previous_date": "2026-11-30",
+              "previous_field": "lookup_data.chart.rsi",
+              "previous_value": 53.416179760438695,
+              "timeframe": "1D",
+              "value": 50.74
+            }
+          },
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "symbol": "PVD",
+          "timeframe": "1D"
+        },
+        "explanation_unavailable": false,
+        "method": "lookup",
+        "model": null,
+        "retryable": false,
+        "sources": [
+          {
+            "label": "Phân tích kỹ thuật",
+            "tab": "technical"
+          }
+        ],
+        "success": true
+      },
+      "status": 200
+    },
+    {
+      "question": "So với thứ Sáu tuần trước thì sao?",
+      "response": {
+        "answer": "Theo bản phân tích phiên 2026-12-01 của PVD (khung 1D): Giá đóng cửa 16,95 nghìn đồng/cp, phiên 2026-12-01; so với đóng cửa phiên 2026-11-27 (16,55 nghìn đồng/cp): +400 đồng/cp (+2,42%); mốc là giá đóng cửa, không phải giá tham chiếu.",
+        "context": {
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "mode": "quarter",
+          "period": "2026-Q3",
+          "price_date": "2026-12-01",
+          "symbol": "PVD",
+          "timeframe": "1D"
+        },
+        "context_id": "aa3aebc84e2a9154e272a3872cdb4c65d236219862c359c52b8fa50ad206e205",
+        "evidence": {
+          "analysis_date": "2026-12-01",
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "price": {
+            "change": {
+              "available": true,
+              "bar_final": null,
+              "basis": "previous_session_close",
+              "close": 16.95,
+              "date": "2026-12-01",
+              "delta": 0.4,
+              "delta_pct": 2.416918429003021,
+              "delta_vnd": 400.0,
+              "direction": "up",
+              "previous_close": 16.55,
+              "previous_date": "2026-11-27",
+              "price_unit": "thousand_vnd",
+              "reason": null,
+              "requested_date": "2026-11-27",
+              "source": "vnstock6:fhsc",
+              "symbol": "PVD",
+              "timezone": "Asia/Ho_Chi_Minh"
+            },
+            "date": "2026-12-01",
+            "field": "lookup_data.chart via session_price_change",
+            "last_price": 16.95,
+            "price_unit": "thousand_vnd"
+          },
+          "symbol": "PVD",
+          "timeframe": "1D"
+        },
+        "explanation_unavailable": false,
+        "method": "lookup",
+        "model": null,
+        "retryable": false,
+        "sources": [
+          {
+            "label": "Giá và biến động phiên",
+            "tab": "technical"
+          }
+        ],
+        "success": true
+      },
+      "status": 200
+    },
+    {
+      "question": "RSI của PVD bao nhiêu và năm phiên qua có vượt VN30 không?",
+      "response": {
+        "answer": "Theo bản phân tích phiên 2026-12-01 của PVD (khung 1D): RSI(14): 50,74 — vùng trung tính. Trong 5 phiên (2026-11-23 → 2026-12-01), PVD có lợi suất +3,99%; VN30 -0,32%, PVD vượt VN30 4,31 điểm phần trăm.",
+        "context": {
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "mode": "quarter",
+          "period": "2026-Q3",
+          "price_date": "2026-12-01",
+          "symbol": "PVD",
+          "timeframe": "1D"
+        },
+        "context_id": "aa3aebc84e2a9154e272a3872cdb4c65d236219862c359c52b8fa50ad206e205",
+        "evidence": {
+          "analysis_date": "2026-12-01",
+          "indicators": {
+            "rsi": {
+              "date": "2026-12-01",
+              "field": "technical.indicators.rsi",
+              "period": 14,
+              "timeframe": "1D",
+              "value": 50.74
+            }
+          },
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "relative": {
+            "definition": "stock_return_minus_benchmark_return; percentage_points",
+            "end_date": "2026-12-01",
+            "field": "monitor",
+            "relative_strength_vn30": 4.3059666954110565,
+            "relative_strength_vnindex": 5.229230467916047,
+            "required_sessions": 5,
+            "return_5d": 3.9877300613496924,
+            "start_date": "2026-11-23",
+            "vn30_return_5d": -0.31823663406136404,
+            "vnindex_return_5d": -1.2415004065663537
+          },
+          "symbol": "PVD",
+          "timeframe": "1D"
+        },
+        "explanation_unavailable": false,
+        "method": "lookup",
+        "model": null,
+        "retryable": false,
+        "sources": [
+          {
+            "label": "Phân tích kỹ thuật",
+            "tab": "technical"
+          },
+          {
+            "label": "Theo dõi 5 phiên — mốc đối chiếu",
+            "tab": "monitor"
+          }
+        ],
+        "success": true
+      },
+      "status": 200
+    },
+    {
+      "question": "So với VNINDEX trong 2 phiên?",
+      "response": {
+        "answer": "Theo bản phân tích phiên 2026-12-01 của PVD (khung 1D): Trong 2 phiên (2026-11-27 → 2026-12-01), PVD có lợi suất +2,42%; VNINDEX +1,34%, PVD vượt VNINDEX 1,08 điểm phần trăm.",
+        "context": {
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "mode": "quarter",
+          "period": "2026-Q3",
+          "price_date": "2026-12-01",
+          "symbol": "PVD",
+          "timeframe": "1D"
+        },
+        "context_id": "aa3aebc84e2a9154e272a3872cdb4c65d236219862c359c52b8fa50ad206e205",
+        "evidence": {
+          "analysis_date": "2026-12-01",
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "relative": {
+            "definition": "stock_return_minus_benchmark_return; percentage_points",
+            "end_date": "2026-12-01",
+            "field": "price_window(frozen_monitor_prices,frozen_benchmarks)",
+            "relative_strength_vn30": 0.5983011256206927,
+            "relative_strength_vnindex": 1.0764504442397405,
+            "required_sessions": 2,
+            "return_5d": 2.4169184290030232,
+            "start_date": "2026-11-27",
+            "vn30_return_5d": 1.8186173033823305,
+            "vnindex_return_5d": 1.3404679847632828
+          },
+          "symbol": "PVD",
+          "timeframe": "1D"
+        },
+        "explanation_unavailable": false,
+        "method": "lookup",
+        "model": null,
+        "retryable": false,
+        "sources": [
+          {
+            "label": "Lịch sử giá lưu — kỳ hỏi riêng; tab mặc định 5 phiên",
+            "tab": "monitor"
+          }
+        ],
+        "success": true
+      },
+      "status": 200
+    },
+    {
+      "question": "Còn so với VN30 thì sao?",
+      "response": {
+        "answer": "Theo bản phân tích phiên 2026-12-01 của PVD (khung 1D): Trong 2 phiên (2026-11-27 → 2026-12-01), PVD có lợi suất +2,42%; VN30 +1,82%, PVD vượt VN30 0,60 điểm phần trăm.",
+        "context": {
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "mode": "quarter",
+          "period": "2026-Q3",
+          "price_date": "2026-12-01",
+          "symbol": "PVD",
+          "timeframe": "1D"
+        },
+        "context_id": "aa3aebc84e2a9154e272a3872cdb4c65d236219862c359c52b8fa50ad206e205",
+        "evidence": {
+          "analysis_date": "2026-12-01",
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "relative": {
+            "definition": "stock_return_minus_benchmark_return; percentage_points",
+            "end_date": "2026-12-01",
+            "field": "price_window(frozen_monitor_prices,frozen_benchmarks)",
+            "relative_strength_vn30": 0.5983011256206927,
+            "relative_strength_vnindex": 1.0764504442397405,
+            "required_sessions": 2,
+            "return_5d": 2.4169184290030232,
+            "start_date": "2026-11-27",
+            "vn30_return_5d": 1.8186173033823305,
+            "vnindex_return_5d": 1.3404679847632828
+          },
+          "symbol": "PVD",
+          "timeframe": "1D"
+        },
+        "explanation_unavailable": false,
+        "method": "lookup",
+        "model": null,
+        "retryable": false,
+        "sources": [
+          {
+            "label": "Lịch sử giá lưu — kỳ hỏi riêng; tab mặc định 5 phiên",
+            "tab": "monitor"
+          }
+        ],
+        "success": true
+      },
+      "status": 200
+    },
+    {
+      "question": "RSI của PVD bao nhiêu?",
+      "response": {
+        "answer": "Theo bản phân tích phiên 2026-12-02 của ACB (khung 1D): câu hỏi nhắc PVD, khác mã đang xem. Hãy mở đúng bản phân tích PVD; tôi chưa dùng số của ACB để trả lời cho PVD.",
+        "context": {
+          "job_id": "e839169f2229422d83dbd1a8baaa6f4a",
+          "mode": "quarter",
+          "period": "2026-Q3",
+          "price_date": "2026-12-02",
+          "symbol": "ACB",
+          "timeframe": "1D"
+        },
+        "context_id": "83557ad8b21fb5d7530b3f54b5ccdde0c399eb4d04cfb1e800a2c2d80d4c3deb",
+        "evidence": {
+          "job_id": "e839169f2229422d83dbd1a8baaa6f4a",
+          "requested_symbol": "PVD",
+          "symbol": "ACB"
+        },
+        "explanation_unavailable": false,
+        "method": "lookup",
+        "model": null,
+        "retryable": false,
+        "sources": [
+          {
+            "label": "Mở bản PVD đã lưu",
+            "tab": "technical",
+            "url": "/analysis/PVD?job=6102659202a041488b018a4a984c1783#technical"
+          }
+        ],
+        "success": true
+      },
+      "status": 200
+    },
+    {
+      "question": "RSI hiện tại hôm nay bao nhiêu?",
+      "response": {
+        "answer": "Theo bản phân tích phiên 2026-12-01 của PVD (khung 1D): RSI(14): 50,74 — vùng trung tính.",
+        "context": {
+          "job_id": "38910290cde648b8a4681e4000252a1a",
+          "mode": "quarter",
+          "period": "2026-Q3",
+          "price_date": "2026-12-01",
+          "symbol": "PVD",
+          "timeframe": "1D"
+        },
+        "context_id": "77c70d2691223bce45d3d1f6876250ecdf82d6f3fe17b56947f252b760c780f1",
+        "evidence": {
+          "analysis_date": "2026-12-01",
+          "indicators": {
+            "rsi": {
+              "date": "2026-12-01",
+              "field": "technical.indicators.rsi",
+              "period": 14,
+              "timeframe": "1D",
+              "value": 50.74
+            }
+          },
+          "job_id": "38910290cde648b8a4681e4000252a1a",
+          "symbol": "PVD",
+          "timeframe": "1D"
+        },
+        "explanation_unavailable": false,
+        "method": "lookup",
+        "model": null,
+        "retryable": false,
+        "sources": [
+          {
+            "label": "Phân tích kỹ thuật",
+            "tab": "technical"
+          }
+        ],
+        "success": true
+      },
+      "status": 200
+    }
+  ],
+  "network": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/analysis/PVD?job=6102659202a041488b018a4a984c1783"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/app.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/chatbot.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/components.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/intelligence.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/workspace.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/research_workspace.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/cyan_workspace.css?v=20261122-2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/usability.css?v=20261130-1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/common.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/ui_components.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/chatbot.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/shell.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/news_components.js?v=usability-1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/article_chat.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/analysis_page.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/manual_sentiment.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/api/agent/status"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/api/analysis-jobs/recent?limit=6"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/api/analysis-jobs/6102659202a041488b018a4a984c1783"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/api/analysis-jobs/recent?limit=6"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5000/api/chat"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5000/api/chat"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5000/api/chat"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5000/api/chat"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5000/api/chat"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5000/api/chat"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5000/api/chat"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5000/api/chat"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/analysis/ACB?job=e839169f2229422d83dbd1a8baaa6f4a"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/app.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/chatbot.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/components.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/intelligence.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/workspace.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/research_workspace.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/cyan_workspace.css?v=20261122-2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/usability.css?v=20261130-1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/common.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/ui_components.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/chatbot.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/shell.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/news_components.js?v=usability-1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/article_chat.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/analysis_page.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/manual_sentiment.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/api/agent/status"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/api/analysis-jobs/recent?limit=6"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/api/analysis-jobs/e839169f2229422d83dbd1a8baaa6f4a"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/api/analysis-jobs/recent?limit=6"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5000/api/chat"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/analysis/PVD?job=38910290cde648b8a4681e4000252a1a"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/app.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/chatbot.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/components.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/intelligence.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/workspace.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/research_workspace.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/cyan_workspace.css?v=20261122-2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/usability.css?v=20261130-1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/common.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/ui_components.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/chatbot.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/shell.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/news_components.js?v=usability-1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/article_chat.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/analysis_page.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/manual_sentiment.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/api/agent/status"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/api/analysis-jobs/recent?limit=6"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/api/analysis-jobs/38910290cde648b8a4681e4000252a1a"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/api/analysis-jobs/recent?limit=6"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5000/api/chat"
+    }
+  ],
+  "js_errors": [],
+  "technical_ui": "Phân tích kỹ thuật\nXu hướng kỹ thuật: Giảm\nPVD · Nến ngày và khối lượng\nFHSC · Giá: nghìn đồng · Khối lượng: cổ phiếu\n14,36\n15,94\n17,53\n19,11\n20,69\nKhối lượng · tối đa 12.989.700\n2026-07-23\n2026-12-01\nGiá gần nhất\n16,95\nNgày dữ liệu\n2026-12-01\nRSI (14)\n50,74\nVùng trung tính\nMACD\n-0,350\nĐường tín hiệu MACD\n-0,480\nĐộ lệch MACD\n0,130\nXu hướng & đường trung bình\nEMA20\t16,69\nEMA50\t17,37\nEMA200\t17,95\nVolume MA20\t4.115.645\nBollinger Bands\nUpper Band\t17,80\nMiddle Band\t16,56\nLower Band\t15,32\nVị trí giá\tTrong dải\nTín hiệu kích hoạt hiện tại\nPRICE ABOVE EMA20\n16,95\n\nGiá đóng cửa nằm trên EMA20, xu hướng ngắn hạn đang nghiêng về tích cực.",
+  "monitor_ui": "Theo dõi 5 phiên giao dịch\n\nGiá phiên 2026-12-01 · 2026-11-23 → 2026-12-01 · 60 giá đang có\n\nGiá đóng cửa TB 5 phiên\n16,42\nBiến động 5 phiên (6 giá đóng cửa)\n3,99%\nVolatility 5 phiên\n3,80%\nMax Drawdown\n-4,91%\nRS / VNINDEX (điểm %)\n5,23 điểm %\nRS / VN30 (điểm %)\n4,31 điểm %\nThay đổi điểm kỹ thuật sau 5 phiên\n26,0 điểm\n2026-11-23: 24,0 → 2026-12-01: 50,0 · Mốc đầu tính lại từ OHLCV · Mốc cuối từ snapshot\nTổng điểm của phiên\n63,4\nPhiên 1/12/2026\nTín hiệu của phiên\nTheo dõi\nPhiên 1/12/2026\nXem lịch sử phân tích",
+  "mismatch_ui": "RSI của PVD bao nhiêu?\nTheo bản phân tích phiên 2026-12-02 của ACB (khung 1D): câu hỏi nhắc PVD, khác mã đang xem. Hãy mở đúng bản phân tích PVD; tôi chưa dùng số của ACB để trả lời cho PVD.\nTra cứu dữ liệu · ACB · Phiên 2/12/2026 · Chế độ Quý · 2026-Q3 · 1D\nNguồn: Mở bản PVD đã lưu",
+  "old_job_restored": true
+}

@@ -1,0 +1,4 @@
+{
+  "FHSC_HTTP_lines_in_original_qwen_browser_run_log": 0,
+  "note": "Chat regression reads stored analysis; article reading only accesses configured publisher; no FHSC fetch observed in this process log"
+}

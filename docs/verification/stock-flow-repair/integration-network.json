@@ -1,0 +1,361 @@
+{
+  "mode": "real Flask + provider replay; actual new PhoBERT and explicit sentiment failure",
+  "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+  "sentiment_prediction": {
+    "label": "neutral",
+    "negative_prob": 0.00017428821593057364,
+    "neutral_prob": 0.9991803765296936,
+    "positive_prob": 0.0006453365203924477,
+    "confidence": 0.9991803765296936,
+    "sentiment_score": 0.00047104830446187407
+  },
+  "network": [
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/screener/latest",
+      "at": 1795971701.6006534
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/screener/latest",
+      "at": 1795971701.6483154,
+      "status": 200,
+      "data_status": null,
+      "error": null
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/screener/run",
+      "at": 1795971702.2160745
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/screener/run",
+      "at": 1795971703.7352362,
+      "status": 200,
+      "data_status": "partial",
+      "error": null
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/screener/latest",
+      "at": 1795971703.7566922
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/screener/latest",
+      "at": 1795971703.7826326,
+      "status": 200,
+      "data_status": "partial",
+      "error": null
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "at": 1795971704.7736473
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "at": 1795971704.7940366,
+      "status": 200,
+      "data_status": null,
+      "error": null
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/analysis-data/HPG?chart_days=90",
+      "at": 1795971704.7940366
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/analysis-data/HPG?chart_days=90",
+      "at": 1795971705.2608817,
+      "status": 200,
+      "data_status": null,
+      "error": null
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/analysis-data/PVD?chart_days=90&scope=technical",
+      "at": 1795971706.476563
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/analysis-data/PVD?chart_days=90&scope=technical",
+      "at": 1795971706.4928968,
+      "status": 200,
+      "data_status": null,
+      "error": null
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/analysis-data/PVD?chart_days=90",
+      "at": 1795971706.4992874
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/analysis-data/PVD?chart_days=90",
+      "at": 1795971706.9833825,
+      "status": 200,
+      "data_status": null,
+      "error": null
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/screener/latest",
+      "at": 1795971707.5462098
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/screener/latest",
+      "at": 1795971707.5572212,
+      "status": 200,
+      "data_status": "partial",
+      "error": null
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/screener/run",
+      "at": 1795971708.117617
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/screener/run",
+      "at": 1795971709.637967,
+      "status": 200,
+      "data_status": "partial",
+      "error": null
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/screener/latest",
+      "at": 1795971709.6592653
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/screener/latest",
+      "at": 1795971709.6822622,
+      "status": 200,
+      "data_status": "partial",
+      "error": null
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "at": 1795971710.653544
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "at": 1795971710.6702144,
+      "status": 200,
+      "data_status": null,
+      "error": null
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/analysis-data/HPG?chart_days=90",
+      "at": 1795971710.680121
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/analysis-data/HPG?chart_days=90",
+      "at": 1795971711.14449,
+      "status": 200,
+      "data_status": null,
+      "error": null
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "at": 1795971711.692497
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "at": 1795971711.70793,
+      "status": 200,
+      "data_status": null,
+      "error": null
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/analysis-data/HPG?chart_days=90",
+      "at": 1795971711.7149596
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/analysis-data/HPG?chart_days=90",
+      "at": 1795971712.1730921,
+      "status": 500,
+      "data_status": null,
+      "error": "RuntimeError: Simulated FHSC503"
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/analysis-data/HPG?chart_days=90",
+      "at": 1795971712.738662
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/analysis-data/HPG?chart_days=90",
+      "at": 1795971713.206742,
+      "status": 200,
+      "data_status": null,
+      "error": null
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "at": 1795971713.6156352
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "at": 1795971713.6265342,
+      "status": 502,
+      "data_status": null,
+      "error": "Nguồn giá giới hạn lượt gọi."
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/analysis-data/HPG?chart_days=90",
+      "at": 1795971713.6313999
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/analysis-data/HPG?chart_days=90",
+      "at": 1795971714.0948298,
+      "status": 200,
+      "data_status": null,
+      "error": null
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "at": 1795971714.6929538
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "at": 1795971714.7117097,
+      "status": 200,
+      "data_status": null,
+      "error": null
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/analysis-data/HPG?chart_days=90",
+      "at": 1795971714.714067
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/analysis-data/PVD?chart_days=90&scope=technical",
+      "at": 1795971714.8109636
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/analysis-data/PVD?chart_days=90&scope=technical",
+      "at": 1795971714.8292625,
+      "status": 200,
+      "data_status": null,
+      "error": null
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/analysis-data/PVD?chart_days=90",
+      "at": 1795971714.8325143
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/analysis-data/PVD?chart_days=90",
+      "at": 1795971715.3149226,
+      "status": 200,
+      "data_status": null,
+      "error": null
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/screener/latest",
+      "at": 1795971717.159705
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/screener/latest",
+      "at": 1795971717.1700413,
+      "status": 200,
+      "data_status": "partial",
+      "error": null
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/screener/run",
+      "at": 1795971717.7214558
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/screener/run",
+      "at": 1795971717.737128,
+      "status": 200,
+      "data_status": "unavailable",
+      "error": null
+    },
+    {
+      "kind": "request",
+      "url": "http://127.0.0.1:53585/api/screener/latest",
+      "at": 1795971717.7592688
+    },
+    {
+      "kind": "response",
+      "url": "http://127.0.0.1:53585/api/screener/latest",
+      "at": 1795971717.7635598,
+      "status": 200,
+      "data_status": "partial",
+      "error": null
+    }
+  ],
+  "backend_events": [
+    {
+      "step": "financial-start",
+      "symbol": "HPG",
+      "at": 1795971704.7976294
+    },
+    {
+      "step": "financial-start",
+      "symbol": "PVD",
+      "at": 1795971706.503273
+    },
+    {
+      "step": "financial-start",
+      "symbol": "HPG",
+      "at": 1795971710.6841187
+    },
+    {
+      "step": "financial-start",
+      "symbol": "HPG",
+      "at": 1795971711.718974
+    },
+    {
+      "step": "financial-start",
+      "symbol": "HPG",
+      "at": 1795971712.7437983
+    },
+    {
+      "step": "financial-start",
+      "symbol": "HPG",
+      "at": 1795971713.6363993
+    },
+    {
+      "step": "financial-start",
+      "symbol": "HPG",
+      "at": 1795971714.7219148
+    },
+    {
+      "step": "financial-start",
+      "symbol": "PVD",
+      "at": 1795971714.836528
+    }
+  ],
+  "js_errors": []
+}

@@ -1,0 +1,11 @@
+{
+  "ai/sentiment/predictor.py": true,
+  "ai/sentiment/preprocessing.py": true,
+  "ai/sentiment/phobert_metadata.json": true,
+  "ai/sentiment/models/phobert_finetuned/added_tokens.json": true,
+  "ai/sentiment/models/phobert_finetuned/bpe.codes": true,
+  "ai/sentiment/models/phobert_finetuned/config.json": true,
+  "ai/sentiment/models/phobert_finetuned/special_tokens_map.json": true,
+  "ai/sentiment/models/phobert_finetuned/tokenizer_config.json": true,
+  "ai/sentiment/models/phobert_finetuned/vocab.txt": true
+}

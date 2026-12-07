@@ -1,0 +1,1246 @@
+{
+  "captured_at": "2026-12-06T21:23:20.522578+07:00",
+  "images": [
+    {
+      "file": "desktop/01-dashboard.png",
+      "page": "Tổng quan thị trường",
+      "note": "Dữ liệu thật đã lưu; không cập nhật thủ công.",
+      "url": "http://127.0.0.1:5000/",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "body_width": 1432,
+      "qa_chat": false
+    },
+    {
+      "file": "desktop/02-screener.png",
+      "page": "Bộ lọc cổ phiếu",
+      "note": "Kết quả gần nhất đã lưu; không bấm Chạy bộ lọc.",
+      "url": "http://127.0.0.1:5000/screener",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "body_width": 1440,
+      "qa_chat": false
+    },
+    {
+      "file": "desktop/03-analysis-overview.png",
+      "page": "Phân tích PVD · Tổng quan",
+      "note": "Bản đã lưu 6102659202a041488b018a4a984c1783; giá phiên 01/12/2026.",
+      "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#overview",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "body_width": 1432,
+      "qa_chat": false
+    },
+    {
+      "file": "desktop/04-watchlist.png",
+      "page": "Danh sách theo dõi",
+      "note": "Giá phiên 04/12/2026; ngày tín hiệu hiển thị riêng.",
+      "url": "http://127.0.0.1:5000/watchlist",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "body_width": 1432,
+      "qa_chat": false
+    },
+    {
+      "file": "desktop/05-portfolio.png",
+      "page": "Danh mục đầu tư",
+      "note": "Vị thế thực hiện có; không chỉnh vị thế.",
+      "url": "http://127.0.0.1:5000/portfolio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "body_width": 1432,
+      "qa_chat": false
+    },
+    {
+      "file": "desktop/06-reports.png",
+      "page": "Báo cáo & tín hiệu",
+      "note": "Bản ghi đã lưu; không sinh tín hiệu mới.",
+      "url": "http://127.0.0.1:5000/ai-reports",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "body_width": 1432,
+      "qa_chat": false
+    },
+    {
+      "file": "desktop/07-news.png",
+      "page": "Tin tức & cảm xúc",
+      "note": "Tin đã lưu; không bấm cập nhật RSS.",
+      "url": "http://127.0.0.1:5000/news",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "body_width": 1432,
+      "qa_chat": false
+    },
+    {
+      "file": "desktop/08-settings.png",
+      "page": "Cài đặt",
+      "note": "Không có khóa/token/tài khoản riêng hiển thị trong các panel này.",
+      "url": "http://127.0.0.1:5000/settings",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "body_width": 1440,
+      "qa_chat": false
+    },
+    {
+      "file": "desktop/09-analysis-technical.png",
+      "page": "PVD · Phân tích kỹ thuật",
+      "note": "Biểu đồ giá/khối lượng, trục, chú giải; dữ liệu đã lưu.",
+      "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#technical",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 546
+      },
+      "body_width": 1432,
+      "qa_chat": false
+    },
+    {
+      "file": "desktop/10a-analysis-fundamental-quarter.png",
+      "page": "PVD · Cơ bản · Quý",
+      "note": "Q3/2026, EPS TTM ước tính; giá phiên 01/12/2026.",
+      "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 666
+      },
+      "body_width": 1432,
+      "qa_chat": false
+    },
+    {
+      "file": "desktop/10b-analysis-fundamental-year.png",
+      "page": "PVD · Cơ bản · Năm",
+      "note": "FY2025; tỷ số FHSC, ngày giá nguồn chưa xác minh.",
+      "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 666
+      },
+      "body_width": 1432,
+      "qa_chat": false
+    },
+    {
+      "file": "desktop/11-analysis-five-sessions.png",
+      "page": "PVD · Theo dõi 5 phiên",
+      "note": "T=01/12/2026; T−5=23/11/2026; chênh điểm, tổng điểm, tín hiệu.",
+      "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#monitor",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 458
+      },
+      "body_width": 1432,
+      "qa_chat": false
+    },
+    {
+      "file": "desktop/12a-chat-open.png",
+      "page": "PVD · Chat vừa mở",
+      "note": "Chat dùng bản sao SQLite riêng trên 5012; bản phân tích thật sao từ DB chính, không dữ liệu giả.",
+      "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "body_width": 1432,
+      "qa_chat": true
+    },
+    {
+      "file": "desktop/12b-chat-answer.png",
+      "page": "PVD · Chat đã trả lời",
+      "note": "Bấm gợi ý thật trong UI; kết quả đọc bản phân tích đã lưu, ghi hội thoại vào SQLite sao riêng.",
+      "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "body_width": 1432,
+      "qa_chat": true
+    },
+    {
+      "file": "mobile/01-dashboard.png",
+      "page": "Tổng quan thị trường",
+      "note": "Dữ liệu thật đã lưu; không cập nhật thủ công.",
+      "url": "http://127.0.0.1:5000/",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/01a-dashboard-portfolio.png",
+      "page": "Tổng quan · danh mục",
+      "note": "Cuộn riêng để đọc giá trị và phân bổ.",
+      "url": "http://127.0.0.1:5000/",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 652
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/02-screener.png",
+      "page": "Bộ lọc cổ phiếu",
+      "note": "Kết quả gần nhất đã lưu; không bấm Chạy bộ lọc.",
+      "url": "http://127.0.0.1:5000/screener",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/02a-screener-results.png",
+      "page": "Bộ lọc · bảng kết quả",
+      "note": "Cuộn tới bảng kết quả đã lưu.",
+      "url": "http://127.0.0.1:5000/screener",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 68
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/03-analysis-overview.png",
+      "page": "Phân tích PVD · Tổng quan",
+      "note": "Bản đã lưu 6102659202a041488b018a4a984c1783; giá phiên 01/12/2026.",
+      "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#overview",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/03a-analysis-overview-details.png",
+      "page": "PVD · điểm và tổng quan",
+      "note": "Cùng bản đã lưu, cuộn dưới cụm giá.",
+      "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#overview",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 575
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/04-watchlist.png",
+      "page": "Danh sách theo dõi",
+      "note": "Giá phiên 04/12/2026; ngày tín hiệu hiển thị riêng.",
+      "url": "http://127.0.0.1:5000/watchlist",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/14a-watchlist-first-columns.png",
+      "page": "Theo dõi · cột đầu",
+      "note": "Giữ nguyên scrollY cho cặp ảnh cuộn ngang.",
+      "url": "http://127.0.0.1:5000/watchlist",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 348
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/14b-watchlist-last-columns.png",
+      "page": "Theo dõi · cột cuối",
+      "note": "Cùng scrollY=348; chỉ cuộn ngang vùng bảng.",
+      "url": "http://127.0.0.1:5000/watchlist",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 348
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/05-portfolio.png",
+      "page": "Danh mục đầu tư",
+      "note": "Vị thế thực hiện có; không chỉnh vị thế.",
+      "url": "http://127.0.0.1:5000/portfolio",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/06-reports.png",
+      "page": "Báo cáo & tín hiệu",
+      "note": "Bản ghi đã lưu; không sinh tín hiệu mới.",
+      "url": "http://127.0.0.1:5000/ai-reports",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/07-news.png",
+      "page": "Tin tức & cảm xúc",
+      "note": "Tin đã lưu; không bấm cập nhật RSS.",
+      "url": "http://127.0.0.1:5000/news",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/07a-news-articles.png",
+      "page": "Tin tức · bài đã lưu",
+      "note": "Cuộn tới nội dung tin danh mục.",
+      "url": "http://127.0.0.1:5000/news",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 304
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/08-settings.png",
+      "page": "Cài đặt",
+      "note": "Không có khóa/token/tài khoản riêng hiển thị trong các panel này.",
+      "url": "http://127.0.0.1:5000/settings",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/08a-settings-lower.png",
+      "page": "Cài đặt · phần dưới",
+      "note": "Cuộn tới mục cuối.",
+      "url": "http://127.0.0.1:5000/settings",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 434
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/09-analysis-technical.png",
+      "page": "PVD · Phân tích kỹ thuật",
+      "note": "Biểu đồ giá/khối lượng, trục, chú giải; dữ liệu đã lưu.",
+      "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#technical",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 906
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/10a-analysis-fundamental-quarter.png",
+      "page": "PVD · Cơ bản · Quý",
+      "note": "Q3/2026, EPS TTM ước tính; giá phiên 01/12/2026.",
+      "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 1027
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/10a2-analysis-quarter-values.png",
+      "page": "PVD · Quý · giá trị định giá",
+      "note": "Cuộn riêng để đọc đủ P/E, P/B, EPS và đơn vị.",
+      "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 1229
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/10b-analysis-fundamental-year.png",
+      "page": "PVD · Cơ bản · Năm",
+      "note": "FY2025; tỷ số FHSC, ngày giá nguồn chưa xác minh.",
+      "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 1027
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/10b2-analysis-year-values.png",
+      "page": "PVD · Năm · giá trị định giá",
+      "note": "Cùng mã, số năm nguồn FHSC.",
+      "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 1192
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/11-analysis-five-sessions.png",
+      "page": "PVD · Theo dõi 5 phiên",
+      "note": "T=01/12/2026; T−5=23/11/2026; chênh điểm, tổng điểm, tín hiệu.",
+      "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#monitor",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 1212
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/12a-chat-open.png",
+      "page": "PVD · Chat vừa mở",
+      "note": "Chat dùng bản sao SQLite riêng trên 5012; bản phân tích thật sao từ DB chính, không dữ liệu giả.",
+      "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "body_width": 390,
+      "qa_chat": true
+    },
+    {
+      "file": "mobile/12b-chat-answer.png",
+      "page": "PVD · Chat đã trả lời",
+      "note": "Bấm gợi ý thật trong UI; kết quả đọc bản phân tích đã lưu, ghi hội thoại vào SQLite sao riêng.",
+      "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "body_width": 390,
+      "qa_chat": true
+    },
+    {
+      "file": "mobile/13-navigation-open.png",
+      "page": "PVD · Menu điều hướng mobile",
+      "note": "Menu mở bằng nút điều hướng hiện có.",
+      "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "body_width": 382,
+      "qa_chat": false
+    },
+    {
+      "file": "desktop/15a-return-watchlist-before.png",
+      "page": "Luồng quay lại · danh sách trước",
+      "note": "Không lọc mã; sắp xếp Mã A–Z; cuộn thực xuống gần cuối bảng để thấy PVD.",
+      "url": "http://127.0.0.1:5000/watchlist",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 147
+      },
+      "qa_chat": false
+    },
+    {
+      "file": "desktop/15b-return-analysis.png",
+      "page": "Luồng quay lại · mở PVD",
+      "note": "Bấm mã PVD từ danh sách; không chạy lại phân tích.",
+      "url": "http://127.0.0.1:5000/analysis/PVD?from=watchlist&chart_days=90&job=6102659202a041488b018a4a984c1783",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "qa_chat": false
+    },
+    {
+      "file": "desktop/15c-return-watchlist-after.png",
+      "page": "Luồng quay lại · danh sách sau",
+      "note": "Không cuộn hoặc đặt lại bộ lọc sau khi quay lại.",
+      "url": "http://127.0.0.1:5000/watchlist",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 147
+      },
+      "qa_chat": false
+    },
+    {
+      "file": "mobile/09a-analysis-technical-last.png",
+      "page": "PVD · Kỹ thuật · cuối biểu đồ",
+      "note": "Cùng vị trí dọc với ảnh 09; kéo ngang tới phiên cuối trong khung biểu đồ.",
+      "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#technical",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": {
+        "x": 0,
+        "y": 906
+      },
+      "qa_chat": false
+    }
+  ],
+  "events": [
+    {
+      "event": "chat-click",
+      "size": "desktop",
+      "prompt": "RSI của PVD thay đổi thế nào so với phiên trước?"
+    },
+    {
+      "event": "chat-answer",
+      "size": "desktop",
+      "text": "RSI của PVD thay đổi thế nào so với phiên trước?\nMình tìm thấy RSI(14) của PVD ở phiên 01/12/2026: 50,74, thuộc vùng trung tính; giảm 2,68 so với 53,42 ở phiên 30/11/2026.\nPVD · 5 phiên\nXem PVD phiên 2026-12-01"
+    },
+    {
+      "event": "return-flow",
+      "before": {
+        "query": "PVD",
+        "sort": "symbol",
+        "scroll": 0
+      },
+      "after": {
+        "query": "PVD",
+        "sort": "symbol",
+        "scroll": 0
+      }
+    },
+    {
+      "event": "completed",
+      "size": "desktop"
+    },
+    {
+      "event": "chat-click",
+      "size": "mobile",
+      "prompt": "RSI của PVD thay đổi thế nào so với phiên trước?"
+    },
+    {
+      "event": "chat-answer",
+      "size": "mobile",
+      "text": "RSI của PVD thay đổi thế nào so với phiên trước?\nMình tìm thấy RSI(14) của PVD ở phiên 01/12/2026: 50,74, thuộc vùng trung tính; giảm 2,68 so với 53,42 ở phiên 30/11/2026.\nPVD · 5 phiên\nXem PVD phiên 2026-12-01"
+    },
+    {
+      "event": "return-flow-final",
+      "before": {
+        "query": "",
+        "sort": "symbol",
+        "scroll": 147
+      },
+      "after": {
+        "query": "",
+        "sort": "symbol",
+        "scroll": 147
+      }
+    },
+    {
+      "event": "completed",
+      "size": "mobile",
+      "note": "Tất cả ảnh đã chụp; timeout trước đó chỉ ở thao tác đóng menu sau ảnh cuối, không làm thiếu ảnh."
+    }
+  ],
+  "errors": [
+    {
+      "size": "mobile",
+      "type": "capture",
+      "message": "Locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#navToggle\")\n    - locator resolved to <button id=\"navToggle\" aria-expanded=\"true\" aria-controls=\"sidebar\" class=\"button secondary\" aria-label=\"Thu gọn điều hướng\">☰</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <span class=\"brand-mark\" aria-hidden=\"true\">…</span> from <aside id=\"sidebar\" class=\"sidebar is-open\" aria-label=\"Điều hướng chính\">…</aside> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <span class=\"brand-mark\" aria-hidden=\"true\">…</span> from <aside id=\"sidebar\" class=\"sidebar is-open\" aria-label=\"Điều hướng chính\">…</aside> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    29 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <span class=\"brand-mark\" aria-hidden=\"true\">…</span> from <aside id=\"sidebar\" class=\"sidebar is-open\" aria-label=\"Điều hướng chính\">…</aside> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\Graduate project\\Graduate project\\outputs\\ui-ux-review\\_capture\\capture.py\", line 102, in <module>\n    page.evaluate('window.scrollTo(0,0)');page.locator('#navToggle').click();snap('13-navigation-open.png','PVD · Menu điều hướng mobile','Menu mở bằng nút điều hướng hiện có.');page.locator('#navToggle').click()\n                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-browser-qa\\playwright\\sync_api\\_generated.py\", line 11045, in click\n    self._sync(\n  File \"C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-browser-qa\\playwright\\_impl\\_sync_base.py\", line 124, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-browser-qa\\playwright\\_impl\\locator.py\", line 222, in click\n    return await self._frame.click(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-browser-qa\\playwright\\_impl\\frame.py\", line 587, in click\n    return await self._channel.click(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-browser-qa\\playwright\\_impl\\channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-browser-qa\\playwright\\_impl\\channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-browser-qa\\playwright\\_impl\\utils\\zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.TimeoutError: Locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"#navToggle\")\n    - locator resolved to <button id=\"navToggle\" aria-expanded=\"true\" aria-controls=\"sidebar\" class=\"button secondary\" aria-label=\"Thu gọn điều hướng\">☰</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <span class=\"brand-mark\" aria-hidden=\"true\">…</span> from <aside id=\"sidebar\" class=\"sidebar is-open\" aria-label=\"Điều hướng chính\">…</aside> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <span class=\"brand-mark\" aria-hidden=\"true\">…</span> from <aside id=\"sidebar\" class=\"sidebar is-open\" aria-label=\"Điều hướng chính\">…</aside> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    29 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <span class=\"brand-mark\" aria-hidden=\"true\">…</span> from <aside id=\"sidebar\" class=\"sidebar is-open\" aria-label=\"Điều hướng chính\">…</aside> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n\n"
+    }
+  ],
+  "network": [
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "GET",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "GET",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "GET",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "GET",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "GET",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "GET",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "GET",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "GET",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "GET",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "GET",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "GET",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "GET",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "GET",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/turns",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "GET",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "GET",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "GET",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "GET",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "desktop",
+      "method": "POST",
+      "path": "/api/chat/conversations/18e3264beaa840d4b90ed355aba64aa4/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "GET",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "GET",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "GET",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "GET",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "GET",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "GET",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "GET",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "GET",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "GET",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "GET",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "GET",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "GET",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689/prompts",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "GET",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689/turns",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "GET",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689",
+      "backend": "chat SQLite copy 5012"
+    },
+    {
+      "size": "mobile",
+      "method": "POST",
+      "path": "/api/chat/conversations/fdacc623f5a24307835879489f988689/prompts",
+      "backend": "chat SQLite copy 5012"
+    }
+  ],
+  "browser": "Microsoft Edge 158.0.4370.61",
+  "settings_credential_input_count": 0
+}

@@ -1,0 +1,11 @@
+import json,time
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+ROOT=Path.cwd();OUT=ROOT/'docs/verification/watch-analysis-ux-20261206';watch=json.loads((OUT/'api/watch-live.json').read_text(encoding='utf-8'));result=[]
+with sync_playwright() as pw:
+ b=pw.chromium.launch(channel='msedge',headless=True,ignore_default_args=['--hide-scrollbars']);ctx=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,device_scale_factor=1);p=ctx.new_page();p.route('**/api/watchlist',lambda r:r.fulfill(json=watch));p.goto('http://127.0.0.1:5012/watchlist');p.locator('#watchBody a.ticker-link').first.wait_for();wrap=p.locator('.table-wrap');p.wait_for_timeout(350);p.evaluate('scrollTo(0,document.body.scrollHeight)');p.wait_for_timeout(150);box=wrap.bounding_box();session=ctx.new_cdp_session(p);y=max(120,min(700,box['y']+90));session.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':310,'y':y}]})
+ for x in [270,230,190,150,110]:session.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x,'y':y}]})
+ session.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});p.wait_for_timeout(100);session.send('Input.synthesizeScrollGesture',{'x':280,'y':y,'xDistance':-220,'yDistance':0,'gestureSourceType':'touch'});p.wait_for_timeout(200);touch=wrap.evaluate('(e)=>e.scrollLeft');print('touch',touch,'box',box,'hit',p.evaluate('(y)=>document.elementFromPoint(280,y)?.outerHTML.slice(0,200)',y),flush=True);assert touch>0,touch
+ p.mouse.move(box['x']+250,y);p.mouse.wheel(1000,0);p.wait_for_timeout(200);end=wrap.evaluate('(e)=>e.scrollLeft');assert end>500;assert p.locator('tr[data-symbol="HPG"] .watch-more').evaluate('(e)=>e.getBoundingClientRect().right')<390;assert p.locator('tr[data-symbol="HPG"] .ticker-link').evaluate('(e)=>e.getBoundingClientRect().left')>=16;assert p.evaluate('document.documentElement.scrollWidth<=innerWidth');result.append({'case':'Native touch pan and horizontal wheel on 390px','touch_scroll_x':touch,'wheel_scroll_x':end,'last_action_visible':True,'sticky_symbol_visible':True,'source':'Real Chromium input with frozen actual watchlist; mobile emulation, not a physical phone'})
+ ctx.close();b.close()
+(OUT/'api/native-scroll.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8');print(result,flush=True)

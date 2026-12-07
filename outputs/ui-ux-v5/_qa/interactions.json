@@ -1,0 +1,2295 @@
+{
+  "checks": [
+    {
+      "name": "Watchlist return: sort/filter/nonzero scroll",
+      "pass": true,
+      "detail": {
+        "before": {
+          "sort": "symbol",
+          "filter": "",
+          "y": 132
+        },
+        "after": {
+          "sort": "symbol",
+          "filter": "",
+          "y": 132
+        }
+      }
+    },
+    {
+      "name": "Chat suggestion on saved PVD: no source fetch",
+      "pass": true,
+      "detail": {
+        "text": "RSI của PVD thay đổi thế nào so với phiên trước?\nMình tìm thấy RSI(14) của PVD ở phiên 01/12/2026: 50,74, thuộc vùng trung tính; giảm 2,68 so với 53,42 ở phiên 30/11/2026.\nPVD · 5 phiên\nXem PVD phiên 2026-12-01",
+        "externalDelta": 0
+      }
+    },
+    {
+      "name": "Screener run, sort, advanced disclosure retains state and partial result",
+      "pass": true,
+      "detail": "Saved HPG/PVD replay; SSI source failure simulated"
+    },
+    {
+      "name": "Background analysis: leave during finance, restore same job and F5",
+      "pass": true,
+      "detail": {
+        "job": "2b1913b4b0a7428a9ed32384bdfa1576",
+        "events": [
+          {
+            "step": "profile",
+            "symbol": "PVD"
+          },
+          {
+            "step": "price",
+            "symbol": "PVD"
+          },
+          {
+            "step": "finance",
+            "symbol": "PVD"
+          },
+          {
+            "step": "price",
+            "symbol": "PVD"
+          },
+          {
+            "step": "price",
+            "symbol": "HPG"
+          },
+          {
+            "step": "price",
+            "symbol": "SSI"
+          },
+          {
+            "step": "price",
+            "symbol": "ACB"
+          },
+          {
+            "step": "price",
+            "symbol": "PVD"
+          },
+          {
+            "step": "price",
+            "symbol": "FRT"
+          },
+          {
+            "step": "price",
+            "symbol": "FRT"
+          },
+          {
+            "step": "price",
+            "symbol": "MWG"
+          },
+          {
+            "step": "price",
+            "symbol": "MWG"
+          },
+          {
+            "step": "price",
+            "symbol": "DGW"
+          },
+          {
+            "step": "price",
+            "symbol": "DGW"
+          },
+          {
+            "step": "price",
+            "symbol": "HPG"
+          },
+          {
+            "step": "price",
+            "symbol": "PVD"
+          },
+          {
+            "step": "price",
+            "symbol": "SSI"
+          },
+          {
+            "step": "price",
+            "symbol": "ACB"
+          },
+          {
+            "step": "price",
+            "symbol": "PVD"
+          },
+          {
+            "step": "price",
+            "symbol": "PVD"
+          },
+          {
+            "step": "price",
+            "symbol": "PVD"
+          },
+          {
+            "step": "price",
+            "symbol": "FRT"
+          },
+          {
+            "step": "price",
+            "symbol": "FRT"
+          },
+          {
+            "step": "price",
+            "symbol": "PVD"
+          },
+          {
+            "step": "price",
+            "symbol": "MWG"
+          },
+          {
+            "step": "price",
+            "symbol": "MWG"
+          },
+          {
+            "step": "price",
+            "symbol": "PVD"
+          },
+          {
+            "step": "price",
+            "symbol": "DGW"
+          },
+          {
+            "step": "price",
+            "symbol": "DGW"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Finance failure keeps price/chart; isolated retry",
+      "pass": true,
+      "detail": "Controlled finance failure recovered; previous saved finance retained"
+    },
+    {
+      "name": "PVD pending response does not overwrite ACB",
+      "pass": true,
+      "detail": {
+        "code": "ACB",
+        "price": "19,85"
+      }
+    },
+    {
+      "name": "Desktop compact sidebar and keyboard focus",
+      "pass": true,
+      "detail": {
+        "compactContentX": 104,
+        "tableKeyboard": true
+      }
+    },
+    {
+      "name": "Mobile menu, table ends, chat keyboard access",
+      "pass": true,
+      "detail": {
+        "code": 17,
+        "wrap": 17,
+        "end": 365
+      }
+    },
+    {
+      "name": "Reduced motion and forced colors",
+      "pass": true,
+      "detail": {
+        "forced": true,
+        "reduced": true,
+        "transition": "0s"
+      }
+    }
+  ],
+  "errors": [],
+  "source": {
+    "events": [
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "profile",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "finance",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "profile",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "finance",
+        "symbol": "PVD"
+      },
+      {
+        "step": "profile",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "finance",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "profile",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "finance",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "profile",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "finance",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "profile",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "finance",
+        "symbol": "PVD"
+      },
+      {
+        "step": "profile",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "finance",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "profile",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "finance",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      }
+    ],
+    "external": [],
+    "state": {
+      "delay": 3,
+      "error": false
+    }
+  }
+}

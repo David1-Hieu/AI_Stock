@@ -1,0 +1,77 @@
+{
+  "workbook": "outputs\\rss-holdout-20261206\\AI_Stock_RSS_gan_nhan.xlsx",
+  "expected": "Helvetica Neue",
+  "pass": true,
+  "checked": {
+    "titleRanges": 3,
+    "theme": 2,
+    "normal": 1,
+    "worksheets": 3,
+    "cells": 1574
+  },
+  "titleRanges": {
+    "G\u00e1n nh\u00e3n!B2:H2": {
+      "expectedColumns": 7,
+      "missing": [],
+      "extendsTo": []
+    },
+    "H\u01b0\u1edbng d\u1eabn!B2:D2": {
+      "expectedColumns": 3,
+      "missing": [],
+      "extendsTo": []
+    },
+    "R\u00e0 tr\u00f9ng!B2:H2": {
+      "expectedColumns": 7,
+      "missing": [],
+      "extendsTo": []
+    }
+  },
+  "gutters": {
+    "G\u00e1n nh\u00e3n": {
+      "A": {
+        "storedWidth": "2.83203125",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    },
+    "H\u01b0\u1edbng d\u1eabn": {
+      "A": {
+        "storedWidth": "2.83203125",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    },
+    "R\u00e0 tr\u00f9ng": {
+      "A": {
+        "storedWidth": "2.83203125",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    }
+  },
+  "resultBodies": {},
+  "periodHeaders": {},
+  "supportingLabels": {},
+  "neutralHeaders": [],
+  "centerValues": {},
+  "authoredProse": {},
+  "stackedText": {},
+  "decisionFontSizes": {
+    "H\u01b0\u1edbng d\u1eabn": {
+      "bodySizePt": 10,
+      "checkedCells": 0
+    },
+    "R\u00e0 tr\u00f9ng": {
+      "bodySizePt": 10,
+      "checkedCells": 0
+    }
+  },
+  "violations": {},
+  "examples": {},
+  "coverGeometry": {},
+  "scope": "Saved Latin typography on worksheet cells and standard charts. Title spans are caller-specified; immediate neighbors are checked. Rendering, installed fonts, external templates and non-Latin fallback are outside this check.",
+  "printLayout": {
+    "pass": true,
+    "mismatchedParts": []
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "mode": "real FHSC through two run.ps1 workers, shared QA SQLite; left browser page during work",
+  "runtime": [
+    {
+      "cwd": "D:\\Graduate project\\Graduate project",
+      "imported_vnstock": {
+        "file": "C:\\Users\\ASUS-PRO\\.venv\\Lib\\site-packages\\vnstock\\__init__.py",
+        "version": "6.0.1"
+      },
+      "parent_pid": 38124,
+      "pid": 28564,
+      "prefix": "C:\\Users\\ASUS-PRO\\.venv",
+      "python": "C:\\Users\\ASUS-PRO\\.venv\\Scripts\\python.exe",
+      "repo": "D:\\Graduate project\\Graduate project",
+      "request_id": "ec5ab16338dd",
+      "versions": {
+        "vnstock": "6.0.1",
+        "vnstock-oapi": "0.1.2"
+      }
+    },
+    {
+      "cwd": "D:\\Graduate project\\Graduate project",
+      "imported_vnstock": {
+        "file": null,
+        "version": null
+      },
+      "parent_pid": 23364,
+      "pid": 38856,
+      "prefix": "C:\\Users\\ASUS-PRO\\.venv",
+      "python": "C:\\Users\\ASUS-PRO\\.venv\\Scripts\\python.exe",
+      "repo": "D:\\Graduate project\\Graduate project",
+      "request_id": "6ca162d20093",
+      "versions": {
+        "vnstock": "6.0.1",
+        "vnstock-oapi": "0.1.2"
+      }
+    }
+  ],
+  "manual_statuses": [
+    202,
+    202
+  ],
+  "before": {
+    "calendar": {
+      "holidays": [
+        "2026-01-01",
+        "2026-01-02",
+        "2026-02-16",
+        "2026-02-17",
+        "2026-02-18",
+        "2026-02-19",
+        "2026-02-20",
+        "2026-04-27",
+        "2026-04-30",
+        "2026-05-01",
+        "2026-08-31",
+        "2026-09-01",
+        "2026-09-02",
+        "2026-11-24"
+      ],
+      "note": "Weekend make-up working days are not trading sessions. Out-of-coverage years stay calendar_unknown.",
+      "source": "HOSE/HNX official notices, verified 2026-12-02",
+      "sources": [
+        "https://www.hsx.vn/vi/tin-tuc/hose-thong-bao-lich-nghi-giao-dich-nam-2026/2437411",
+        "https://www.gov.hnx.vn/vi-vn/chi-tiet-lich-nghi-gd-60021971.html?_page=1",
+        "https://www.gov.hnx.vn/vi-vn/chi-tiet-lich-nghi-gd-60022084.html?_page=1",
+        "https://knowledge.hnx.vn/vi-vn/chi-tiet-lich-nghi-gd-60023839.html?_page=1"
+      ],
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31"
+    },
+    "data": {
+      "HPG": {
+        "attempted_at": "2026-12-02T15:52:45.315277+07:00",
+        "attempts": 3,
+        "data_date": "2026-12-01",
+        "exchange": null,
+        "message": "Có nến đúng ngày nhưng nguồn chưa xác nhận hoàn tất",
+        "next_at": "2026-12-02T15:57:58.861379+07:00",
+        "phase": "initial",
+        "session_date": "2026-12-02",
+        "state": "unconfirmed",
+        "symbol": "HPG"
+      }
+    },
+    "enabled": true,
+    "market_day": true,
+    "schedule": {
+      "HNX": "15:00",
+      "HOSE": "14:45",
+      "UPCOM": "15:00"
+    },
+    "success": true
+  },
+  "after": {
+    "calendar": {
+      "holidays": [
+        "2026-01-01",
+        "2026-01-02",
+        "2026-02-16",
+        "2026-02-17",
+        "2026-02-18",
+        "2026-02-19",
+        "2026-02-20",
+        "2026-04-27",
+        "2026-04-30",
+        "2026-05-01",
+        "2026-08-31",
+        "2026-09-01",
+        "2026-09-02",
+        "2026-11-24"
+      ],
+      "note": "Weekend make-up working days are not trading sessions. Out-of-coverage years stay calendar_unknown.",
+      "source": "HOSE/HNX official notices, verified 2026-12-02",
+      "sources": [
+        "https://www.hsx.vn/vi/tin-tuc/hose-thong-bao-lich-nghi-giao-dich-nam-2026/2437411",
+        "https://www.gov.hnx.vn/vi-vn/chi-tiet-lich-nghi-gd-60021971.html?_page=1",
+        "https://www.gov.hnx.vn/vi-vn/chi-tiet-lich-nghi-gd-60022084.html?_page=1",
+        "https://knowledge.hnx.vn/vi-vn/chi-tiet-lich-nghi-gd-60023839.html?_page=1"
+      ],
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31"
+    },
+    "data": {
+      "HPG": {
+        "attempted_at": "2026-12-02T15:52:45.315277+07:00",
+        "attempts": 3,
+        "data_date": "2026-12-01",
+        "exchange": null,
+        "message": "Có nến đúng ngày nhưng nguồn chưa xác nhận hoàn tất",
+        "metrics_json": "{\"price_date\": \"2026-12-01\", \"technical_status\": \"not_calculated\", \"signal_status\": \"not_run\"}",
+        "next_at": "2026-12-02T15:57:58.861379+07:00",
+        "phase": "initial",
+        "session_date": "2026-12-02",
+        "state": "unconfirmed",
+        "symbol": "HPG"
+      }
+    },
+    "enabled": true,
+    "market_day": true,
+    "schedule": {
+      "HNX": "15:00",
+      "HOSE": "14:45",
+      "UPCOM": "15:00"
+    },
+    "success": true
+  },
+  "ui_text": "Có nến đúng ngày nhưng nguồn chưa xác nhận hoàn tất · Thử lúc 15:52:45 2/12/2026",
+  "js_errors": [],
+  "source_counts": [
+    4,
+    0
+  ],
+  "leader_lines": [
+    "2026-12-02 15:52:45,314 | INFO | services.exchange_eod_scheduler | EOD leader pid=28564 db=D:\\Graduate project\\Graduate project\\docs\\verification\\exchange-eod\\qa-runps1.sqlite"
+  ],
+  "fetch_lines": [
+    "2026-12-02 15:52:45,346 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=28564 symbol=HPG session=2026-12-02 attempt=3",
+    "2026-12-02 15:53:28,942 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=28564 symbol=HPG session=2026-12-01 attempt=1"
+  ]
+}

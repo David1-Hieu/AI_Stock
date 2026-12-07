@@ -1,0 +1,11 @@
+templates\dashboard.html
+  FAIL 19 :5 dash "—" in copy | fix: A comma, a colon, a full stop or parentheses; never a dash
+  FAIL 26a :1 no :focus-visible styling anywhere | fix: A focus ring at 3:1 or better, instant
+  FAIL 34 :1 no overflow-x: clip on html and body | fix: overflow-x: clip on both html and body
+  REFLEX 26b :1 no :active styling anywhere | fix: All eight states; guard: not a form control, no aria-disabled anywhere
+  REFLEX 26b :1 no :disabled styling anywhere
+static\css\dashboard_overview.css
+  FAIL 39a :77 disabled via opacity alone on body[data-page="dashboard"] button:disabled | fix: Three disabled channels: fill, ink and cursor, plus the disabled attribute
+  WARN F7 :10 same container recipe on 6 selectors (body[data-page="dashboard"] .market-strip, body…...) | fix: Vary weight, radius, or fill by role; not every box is the same box
+sloplint: 4 FAIL, 2 REFLEX, 1 WARN across 2 file(s) and 1 URL(s).
+render tier not run: no puppeteer-core found locally, globally or via HALLMARK_PUPPETEER

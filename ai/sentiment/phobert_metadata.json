@@ -1,0 +1,40 @@
+{
+  "architecture": "AutoModelForSequenceClassification",
+  "num_labels": 3,
+  "base_checkpoint": "vinai/phobert-base",
+  "tokenizer": "vinai/phobert-base",
+  "local_assets": "ai/sentiment/models/phobert_finetuned",
+  "label_mapping": {
+    "0": "negative",
+    "1": "neutral",
+    "2": "positive"
+  },
+  "max_length": 256,
+  "preprocessing": "clean_text_v1",
+  "input_field": "title",
+  "state_dict_key": null,
+  "evidence": {
+    "training_notebook": "D:/2_0_model_prototyping_ipynb (1).ipynb",
+    "preprocessing_notebook": "D:\\Sentiment VietNam\\outputs_text_eda\\text_preprocessing_eda.ipynb",
+    "clean_cell": 8,
+    "train_tokenizer_cell": 13,
+    "train_labels_cell": 14,
+    "segmentation_status": "Enabled by controlled deployment configuration selection on reconstructed labeled validation (not independent test). Supplied notebook contains segmentation before tokenizer; exact training-run linkage and historical Underthesea version remain unverified.",
+    "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+    "previous_training_notebook": "D:\\Sentiment VietNam\\2_0_model_prototyping_ipynb.ipynb",
+    "training_run_checkpoint_link_verified": false
+  },
+  "word_segmentation": true,
+  "deployment_selection": {
+    "date": "2026-12-06",
+    "method": "reconstructed_stratified_validation_seed42_not_independent_test",
+    "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+    "dataset_sha256": "24fdb2fb04b4a7552bbdd0f5ba317137c0c2e14b278fd1866568b30f6b6e4fdf",
+    "validation_samples": 1981,
+    "underthesea_version_reproduced": "8.3.0",
+    "historical_underthesea_version_verified": false,
+    "macro_f1_segmentation_off": 0.8712300530169729,
+    "macro_f1_segmentation_on": 0.9795857259137568,
+    "report": "docs/verification/system-audit/config-selection-20261206/report.md"
+  }
+}

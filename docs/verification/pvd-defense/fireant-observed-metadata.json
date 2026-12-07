@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-11-22T21:31:24.662050+07:00",
+  "finance_url": "https://fireant.vn/symbols/PVD/financials",
+  "history_url": "https://fireant.vn/symbols/PVD/historical",
+  "price_date_observed": "2026-11-20",
+  "price_vnd": 16200,
+  "header_update_time_displayed": "15:29:19 GMT+7",
+  "closing_time_confirmed": false,
+  "report_period_displayed": "2026-Q3",
+  "ttm_window_displayed": "2025-Q4 – 2026-Q3",
+  "eps_label": "EPS pha loãng (VNĐ)",
+  "eps_displayed": 971.34,
+  "eps_summary_displayed": 971,
+  "pe_displayed": 16.68,
+  "pb_displayed": 0.87,
+  "method_verified_for_PVD": false
+}

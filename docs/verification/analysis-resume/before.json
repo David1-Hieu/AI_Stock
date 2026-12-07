@@ -1,0 +1,137 @@
+{
+  "mode": "real FHSC on run.ps1 QA5004 before changes",
+  "network": [
+    {
+      "case": "backend_already_running",
+      "event": "request",
+      "url": "http://127.0.0.1:5004/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "at": 1796069175.8320217
+    },
+    {
+      "case": "backend_already_running",
+      "event": "response",
+      "url": "http://127.0.0.1:5004/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "status": 200,
+      "request_id": "215ba76290c2",
+      "at": 1796069179.113693
+    },
+    {
+      "case": "backend_already_running",
+      "event": "request",
+      "url": "http://127.0.0.1:5004/api/analysis-data/HPG?chart_days=90",
+      "at": 1796069179.1407897
+    },
+    {
+      "case": "leave_before_finance_callback",
+      "event": "request",
+      "url": "http://127.0.0.1:5004/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "at": 1796069267.820521
+    },
+    {
+      "case": "leave_before_finance_callback",
+      "event": "response",
+      "url": "http://127.0.0.1:5004/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "status": 200,
+      "request_id": "02dd977cca88",
+      "at": 1796069268.7120414
+    },
+    {
+      "case": "backend_already_running",
+      "event": "request",
+      "url": "http://127.0.0.1:5004/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "at": 1796069275.9608066
+    },
+    {
+      "case": "backend_already_running",
+      "event": "response",
+      "url": "http://127.0.0.1:5004/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "status": 200,
+      "request_id": "e20e94b751d0",
+      "at": 1796069276.6781538
+    },
+    {
+      "case": "backend_already_running",
+      "event": "request",
+      "url": "http://127.0.0.1:5004/api/analysis-data/HPG?chart_days=90",
+      "at": 1796069276.688153
+    }
+  ],
+  "request_failures": [
+    {
+      "case": "backend_already_running",
+      "url": "http://127.0.0.1:5004/api/analysis-data/HPG?chart_days=90",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "case": "leave_before_finance_callback",
+      "url": "http://127.0.0.1:5004/api/agent/status",
+      "failure": "net::ERR_ABORTED"
+    }
+  ],
+  "chart_seconds": 3.489042400033213,
+  "backend_finished_while_away": true,
+  "flask_requests": [
+    [
+      "215ba76290c2",
+      "200",
+      "3.276"
+    ],
+    [
+      "0b050c163c32",
+      "200",
+      "87.889"
+    ]
+  ],
+  "waited_seconds": 91.7160862000892,
+  "saved_scoring_rows": 1,
+  "tables": [
+    "watchlist",
+    "sqlite_sequence",
+    "holdings",
+    "daily_snapshots",
+    "recommendations",
+    "chat_history",
+    "instruments",
+    "daily_prices",
+    "technical_snapshots",
+    "scoring_snapshots",
+    "price_refresh_state",
+    "analysis_revisions",
+    "news_feed_state",
+    "news_collection_runs",
+    "news_collection_lock",
+    "news_scheduler_state",
+    "news_url_aliases",
+    "news_rss_catalog",
+    "news_refresh_state",
+    "news_articles",
+    "news_sentiments",
+    "news_alerts"
+  ],
+  "sidebar_symbol_after_return": "",
+  "early_full_request_count": 0,
+  "return_started_new_requests": [
+    {
+      "case": "backend_already_running",
+      "event": "request",
+      "url": "http://127.0.0.1:5004/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "at": 1796069275.9608066
+    },
+    {
+      "case": "backend_already_running",
+      "event": "response",
+      "url": "http://127.0.0.1:5004/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "status": 200,
+      "request_id": "e20e94b751d0",
+      "at": 1796069276.6781538
+    },
+    {
+      "case": "backend_already_running",
+      "event": "request",
+      "url": "http://127.0.0.1:5004/api/analysis-data/HPG?chart_days=90",
+      "at": 1796069276.688153
+    }
+  ],
+  "first_pass_fhsc_requests": 55,
+  "repeat_stopped_by_qa_after_duplicate_proven": true
+}

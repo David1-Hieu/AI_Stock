@@ -1,0 +1,114 @@
+[
+  {
+    "url": "http://127.0.0.1:5000/api/raw-analysis/HPG?type=technical",
+    "http_status": 502,
+    "seconds": 0.561,
+    "request_id": "7e455f02cc9d",
+    "body": {
+      "error": "Không kết nối được nguồn giá FHSC. Vui lòng thử lại sau.",
+      "reason": "market_source_unavailable",
+      "success": false,
+      "upstream_status": 503
+    }
+  },
+  {
+    "url": "http://127.0.0.1:5000/api/raw-analysis/HPG?type=fundamental",
+    "http_status": 502,
+    "seconds": 6.246,
+    "request_id": "fbed71b8b25a",
+    "body": {
+      "data": {
+        "balance": {
+          "cash": null,
+          "cash_formatted": "Không có dữ liệu",
+          "current_assets": null,
+          "current_assets_formatted": "Không có dữ liệu",
+          "current_liabilities": null,
+          "current_liabilities_formatted": "Không có dữ liệu",
+          "equity": null,
+          "equity_formatted": "Không có dữ liệu",
+          "total_assets": null,
+          "total_assets_formatted": "Không có dữ liệu",
+          "total_debt": null,
+          "total_debt_formatted": "Không có dữ liệu",
+          "year": null
+        },
+        "cash_flow": [],
+        "cfo_net_income": null,
+        "current_ratio": null,
+        "debt_equity": null,
+        "derived_metrics": {
+          "cfo_net_income": null,
+          "current_ratio": null,
+          "debt_equity": null,
+          "fcf_margin": null,
+          "free_cash_flow": null,
+          "gross_margin": null,
+          "net_margin": null,
+          "profit_qoq": null,
+          "profit_yoy": null,
+          "revenue_qoq": null,
+          "revenue_yoy": null
+        },
+        "fcf_margin": null,
+        "free_cash_flow": null,
+        "generated_at": "2026-11-26T01:25:20+07:00",
+        "gross_margin": null,
+        "growth_period": null,
+        "income": [],
+        "net_margin": null,
+        "profit_qoq": null,
+        "profit_yoy": null,
+        "ratios": [],
+        "revenue_qoq": null,
+        "revenue_yoy": null,
+        "score": {
+          "available": false,
+          "breakdown": {},
+          "grade": null,
+          "score": null,
+          "summary_vi": "Chưa đủ dữ liệu tài chính để chấm điểm hoặc xếp hạng HPG."
+        },
+        "symbol": "HPG"
+      },
+      "errors": [
+        {
+          "code": "VNSTOCK_SOURCE_UNAVAILABLE",
+          "http_status": 503,
+          "period": "year",
+          "reason": "SourceError",
+          "symbol": "HPG",
+          "table": "ratio"
+        },
+        {
+          "code": "VNSTOCK_SOURCE_UNAVAILABLE",
+          "http_status": 503,
+          "period": "quarter",
+          "reason": "SourceError",
+          "symbol": "HPG",
+          "table": "income"
+        },
+        {
+          "code": "VNSTOCK_SOURCE_UNAVAILABLE",
+          "http_status": 503,
+          "period": "year",
+          "reason": "SourceError",
+          "symbol": "HPG",
+          "table": "balance"
+        },
+        {
+          "code": "VNSTOCK_SOURCE_UNAVAILABLE",
+          "http_status": 503,
+          "period": "quarter",
+          "reason": "SourceError",
+          "symbol": "HPG",
+          "table": "cash_flow"
+        }
+      ],
+      "reason": "financial_source_unavailable",
+      "success": false,
+      "symbol": "HPG",
+      "type": "fundamental"
+    }
+  }
+]

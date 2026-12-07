@@ -1,0 +1,9 @@
+Chạy trong PowerShell tại D:\Graduate project\Graduate project, sau khi gán nhãn xong.
+
+& "$env:USERPROFILE\.venv\Scripts\python.exe" .\scripts\evaluate_phobert_rss.py --input ".\outputs\rss-holdout-20261206\AI_Stock_RSS_gan_nhan.xlsx"
+
+Nếu đổi tên bản đã gán nhãn, thay đường dẫn --input tương ứng.
+Mọi ID phải giữ nguyên, nhãn chọn Tiêu cực/Trung tính/Tích cực; giải quyết ghi chú RÀ LẠI trước khi chạy.
+Nhãn trống/sai, ID thiếu/trùng/lạ hoặc tiêu đề bị sửa sẽ dừng trước khi nạp mô hình.
+Kết quả lưu tại outputs/rss-holdout-20261206/evaluation gồm metrics.json, confusion_matrix.csv, errors.csv và predictions.csv.
+Lượt hiện tại chưa chạy đánh giá RSS vì chưa có nhãn người gán. Macro-F1 0,97959 chỉ là validation dùng chọn cấu hình.

@@ -1,0 +1,34 @@
+diff --git a/requirements.txt b/requirements.txt
+index 765b102..8baebbe 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -3,12 +3,14 @@ flask==3.0.3
+ requests>=2.31.0
+ 
+ # Vietnam stock data
+-vnstock>=4.0.0
++vnstock==6.0.1
++vnstock-oapi==0.1.2
++vnstock_quant==1.0.0
+ 
+ # Data processing
+ pandas>=2.0.0
+ numpy>=1.24.0
+-pandas-ta>=0.3.14b
++pandas-ta==0.4.71b0
+ 
+ # Report rendering
+ jinja2>=3.1.0
+@@ -18,7 +20,8 @@ weasyprint>=60.0
+ # Logging
+ concurrent-log-handler>=0.9.25
+ APScheduler>=3.10,<4
+-
+ python-dotenv>=1.0.0
+-dnse-sdk-openapi>=1.4.6
+-vnstock_data
+\ No newline at end of file
++torch>=2.6
++transformers>=4.45,<5
++feedparser>=6.0.14,<7
++underthesea>=6.8,<9

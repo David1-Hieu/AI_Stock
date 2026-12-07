@@ -1,0 +1,300 @@
+{
+  "git_head": "cd0f683ce7074e1d4b2401729d39cb8a8996c772",
+  "dirty": true,
+  "changed_files_sha256": {
+    "static/js/common.js": "b7db96cad4d89eb268fe42bacd332b0297361b62fdb9787167c824f30d484e71",
+    "static/js/dashboard_page.js": "70891f0650d9970464e605951f30f02651eb24a9a8e401555a49f6ad07f9b587",
+    "static/js/reports_page.js": "8a414e8aef717703745f6fe0b1fbaa08d5d8dd9bbc44ddc570a618d6e006015c",
+    "static/js/analysis_page.js": "526e7c331e1e74ca28cf48220992a541bfb4c3ff1a2078672aa70097a10cc5e9",
+    "tests/test_display_result_consistency.py": "37da69a099b1eb96fec73abae0cfb277168e715d349ba05f28e3e59ff94ee1b8"
+  },
+  "display_fix_fingerprint": "babb8e6ae47682a1012582a25c9ad513f697284457468a79a0d241ce92d533f6",
+  "personal_rows_unchanged": true,
+  "recommendation_source_rows_unchanged": true,
+  "selected_job_metadata_unchanged": true,
+  "paired_viewports_and_scroll_identical": true,
+  "images": [
+    {
+      "file": "00-chatbot-sau-tong-quan.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "325bf8ede6ee2afe89f6c5370f876eaa9bf8744c817a9975165510015afd0bc0"
+    },
+    {
+      "file": "00-chatbot-truoc-tong-quan.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "61bca9dabe200bca3068e7f526f8b6df730f70f63374e3f585fa35731c2cf38e"
+    },
+    {
+      "file": "01-tong-quan-desktop.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "23e7167c8ac69c2107346b15b1df426c4daebb1b856c63016117f307efd77194"
+    },
+    {
+      "file": "02-bo-loc-desktop.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "27564e9167616eb438a2b798577a42aa08bb0d29551c389e43149ed3a6ddd268"
+    },
+    {
+      "file": "02b-bo-loc-tung-phan-qa.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "a82857795733124f9879d46f25973c7b2c97d8c80b33c84817a153d92e39b829"
+    },
+    {
+      "file": "03-ky-thuat-hpg-gia-truoc.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "d426995242aa2f115dec65cdc83709793ff4523aca2c8efee878a8d79ded7754"
+    },
+    {
+      "file": "04-bctc-hpg-live.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "b7247f391e72bea8b9c04880b846331aeecd305b6bc780ea288c0f4e30389927"
+    },
+    {
+      "file": "05-bctc-pvd-quy.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "d52e2a2eb5be743fac269f6c1b95deece9c1accbb676609154dbaa9215ca5e3b"
+    },
+    {
+      "file": "05b-bctc-pvd-nam.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "0574a3bce17a5cc417c5edf21f3d3659a4daf9296330c848e8845f8188d36adb"
+    },
+    {
+      "file": "05c-bctc-acb-ngan-hang.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "031cc755fda4215b97fba7b9fab8b0b41f295fc212a2996da85f3f0cc8bb7b85"
+    },
+    {
+      "file": "06-theo-doi-5-phien-hpg.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "afec92235276a412303cfb874801c0b383b26ab44d3f5ca32cb260b9683aee8c"
+    },
+    {
+      "file": "07-danh-sach-theo-doi.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "72bc7d519ef08e5e36b65fade4d8225e2a23ff666978cee4ee2687c407bc0d64"
+    },
+    {
+      "file": "08-danh-muc.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "4c2dcf21ff62f62f4eba25a4b14bcef8423d580ecb36e2edf1f2b90088eaaead"
+    },
+    {
+      "file": "08b-danh-muc-sua-vi-the-qa.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "472b79377674d654b1c29b19b5ecdbfc7edd537becb0cd50145bdb0b8ec5d807"
+    },
+    {
+      "file": "09-bao-cao-tin-hieu.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "48b7ed489174111d064c71a125d67932da9c4dfe5a7c3e5d308df26d64a6b398"
+    },
+    {
+      "file": "10-rss-phobert.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "3dad3674bb505677709cf0408f6ec5b7459498215d722df5a0ba0eba1b0a3df1"
+    },
+    {
+      "file": "10b-phobert-suy-luan-that.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "de2fd72f54cbae78409d6aa5a97ba74e14f1a6e779f9b979bd517b0f6d8b1d8b"
+    },
+    {
+      "file": "11-chatbot-goi-y-pvd.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "0eda68fc13a39763a33008602bcebd7e3c4f8902bd2e9d7ddbca1106197e6ec7"
+    },
+    {
+      "file": "12-chatbot-bam-goi-y.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "bed9257245f513ff0f53c4f7006aa5075c60936b3fdfaebb45679b1f3243faf2"
+    },
+    {
+      "file": "13-chatbot-mobile.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "sha256": "84621f010bd1933c207846878fd63766b93fae20949079d3d613cd875f33373d"
+    },
+    {
+      "file": "14-chatbot-bai-bao-goi-y.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "3854474d2eb5363244e8cf14f9f7e052771393e39f4658a4ff43d224004b72f4"
+    },
+    {
+      "file": "15-chatbot-qwen-phan-hoi-dung-luot.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "2795ca7313899db18c070e88d0b967c4601685e45a540a98599f23f8f699702d"
+    },
+    {
+      "file": "16-tong-quan-thieu-vn30.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "d08b72e5807ffe5a2c4252bdeebee8c750ac45bf012815d476cfd628c71b02f8"
+    },
+    {
+      "file": "17-chatbot-ai-tam-dung.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "5669ef64f5191cb219016ec590df4361053c4b8e844a87f6de164d2f7e3892a8"
+    },
+    {
+      "file": "17b-chatbot-ai-loi-nhung-giu-noi-dung.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "f954679cc8d3e0936c71bdd44676d8d38919dd547499fc71e6a431b4b7540616"
+    },
+    {
+      "file": "90-loi-nhan-tin-hieu-khong-kich-hoat.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "47acde06793f306a8c4b97e6678f5e6191a628dee076319507fd78fce6ef9fe1"
+    },
+    {
+      "file": "F04-after.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "4c1ffbac7980bd302163c733be0447a9f9b84357dc75bb68340614eeda600c79"
+    },
+    {
+      "file": "F04-before.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "d577e437ac0d0771c0c670257954a4fcc87dbbe99278b2a985ab742617e33588"
+    },
+    {
+      "file": "M04-after.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "47acde06793f306a8c4b97e6678f5e6191a628dee076319507fd78fce6ef9fe1"
+    },
+    {
+      "file": "M04-before.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "665a0925bdff869d47aaf033145bfac2e1ae7fad41d76265bb2e098d90c8fc5c"
+    },
+    {
+      "file": "M04-dashboard-after.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "7c0c269715a65ebffb0f134bb25fb5bf518915f406744f1ecad67c2dc3672e19"
+    }
+  ],
+  "runtime_qa": {
+    "cwd": "D:\\Graduate project\\Graduate project",
+    "imported_vnstock": {
+      "file": "C:\\Users\\ASUS-PRO\\.venv\\Lib\\site-packages\\vnstock\\__init__.py",
+      "version": "6.0.1"
+    },
+    "parent_pid": 40104,
+    "pid": 13904,
+    "prefix": "C:\\Users\\ASUS-PRO\\.venv",
+    "python": "C:\\Users\\ASUS-PRO\\.venv\\Scripts\\python.exe",
+    "repo": "D:\\Graduate project\\Graduate project",
+    "request_id": "c25d4408d323",
+    "versions": {
+      "vnstock": "6.0.1",
+      "vnstock-oapi": "0.1.2"
+    }
+  },
+  "runtime_main": {
+    "cwd": "D:\\Graduate project\\Graduate project",
+    "imported_vnstock": {
+      "file": "C:\\Users\\ASUS-PRO\\.venv\\Lib\\site-packages\\vnstock\\__init__.py",
+      "version": "6.0.1"
+    },
+    "parent_pid": 19540,
+    "pid": 46248,
+    "prefix": "C:\\Users\\ASUS-PRO\\.venv",
+    "python": "C:\\Users\\ASUS-PRO\\.venv\\Scripts\\python.exe",
+    "repo": "D:\\Graduate project\\Graduate project",
+    "request_id": "097ede0830ea",
+    "versions": {
+      "vnstock": "6.0.1",
+      "vnstock-oapi": "0.1.2"
+    }
+  }
+}

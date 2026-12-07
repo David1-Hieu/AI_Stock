@@ -1,0 +1,88 @@
+--- before/services/analysis_service.py
++++ after/services/analysis_service.py
+@@ -110,6 +110,13 @@
+         "generated_at": datetime.now(VN_TZ).isoformat(timespec="seconds"),
+     }
+ 
++    # Display-only one-session return. Keep EMA trend and all scoring inputs intact.
++    from services.session_price_change import session_price_change
++    summary["session_change"] = session_price_change(
++        raw_df, symbol=symbol, price_unit=summary["price_unit"],
++        latest_date=summary["last_date"], source=summary["market_source"],
++    )
++
+     chart_cols = ["date", "open", "high", "low", "close", "volume", "rsi", "macd", "ema20", "ema50"]
+     chart_df = indicator_df[chart_cols].dropna(subset=["date","open","high","low","close","volume"]).tail(chart_days).copy()
+     chart_df["date"] = chart_df["date"].apply(_format_date)
+--- before/static/js/analysis_page.js
++++ after/static/js/analysis_page.js
+@@ -27,6 +27,25 @@
+     return x.includes('TĂNG') || x.includes('UP') || x.includes('BULL') ? 'good' : x.includes('GIẢM') || x.includes('DOWN') || x.includes('BEAR') ? 'bad' : 'warn';
+   };
+ 
++
++  function renderSessionChange(t){
++    const change=t.session_change||{};
++    const fields=['delta','delta_pct','previous_close','close'];
++    const units={thousand_vnd:['nghìn đồng/cp',1000],vnd:['đồng/cp',1],VND:['đồng/cp',1],point:['điểm',1]};
++    const unit=units[t.price_unit];
++    const valid=change.available===true&&change.symbol===symbol&&change.date===t.last_date&&change.price_unit===t.price_unit&&change.previous_date&&change.previous_date<change.date&&unit&&fields.every(k=>change[k]!==null&&change[k]!==undefined&&Number.isFinite(Number(change[k])));
++    if(!valid)return '<div class="session-change unavailable"><strong>Chưa đủ dữ liệu</strong><small>Chưa có cặp đóng cửa hai phiên cùng mã, đơn vị và ngày phù hợp</small></div>';
++    // One unrounded delta controls the word, arrow, sign and color.
++    const delta=Number(change.delta),up=delta>0,down=delta<0;
++    const tone=up?'good':down?'bad':'flat',arrow=up?'↑':down?'↓':'→',label=up?'TĂNG':down?'GIẢM':'ĐI NGANG',sign=up?'+':down?'-':'';
++    const amount=delta*unit[1],amountUnit=t.price_unit==='point'?'điểm':'đồng/cp';
++    return `<div class="session-change ${tone}" data-direction="${up?'up':down?'down':'flat'}" data-basis="previous_session_close"><strong><span aria-hidden="true">${arrow}</span> ${label} ${sign}${num(Math.abs(amount),t.price_unit==='point'?2:0)} ${amountUnit} (${sign}${num(Math.abs(Number(change.delta_pct)),2)}%)</strong><small>So với đóng cửa ${esc(StockApp.formatDate(change.previous_date))}: ${num(change.previous_close,2)} ${unit[0]}</small></div>`;
++  }
++  function renderQuote(t){
++    const unit={thousand_vnd:'nghìn đồng/cp',vnd:'đồng/cp',VND:'đồng/cp',point:'điểm'}[t.price_unit]||'Đơn vị chưa xác minh';
++    return `<strong class="instrument-price">${num(t.last_price,2)}</strong><div class="instrument-session"><span>${esc(unit)}</span><time datetime="${esc(t.last_date||'')}">Phiên ${esc(t.last_date?StockApp.formatDate(t.last_date):'chưa có dữ liệu')}</time></div>${renderSessionChange(t)}`;
++  }
++
+   const tabs=document.querySelectorAll('.tab');
+   if(symbol){
+     tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab==='overview'));
+@@ -98,7 +117,7 @@
+   function renderTechnical(t, chartRows){
+     const i=t.indicators||{};
+     return `
+-      <div class="analysis-section-head"><div><h2>Phân tích kỹ thuật</h2></div><div>${pill(t.trend||'SIDEWAY',trendTone(t.trend))}</div></div>
++      <div class="analysis-section-head"><div><h2>Phân tích kỹ thuật</h2></div><div>${pill('Xu hướng kỹ thuật: '+({TĂNG:'Tăng',GIẢM:'Giảm',SIDEWAY:'Đi ngang'}[t.trend]||t.trend||'Chưa đủ dữ liệu'),trendTone(t.trend))}</div></div>
+       ${renderMiniChart(chartRows,t)}
+       <div class="data-grid analysis-kpi-grid">
+         ${dataCell('Giá gần nhất', num(t.last_price,2))}
+@@ -488,7 +507,7 @@
+         ['Kỹ thuật',row.technical_score,'Xu hướng & động lượng'],
+         ['An toàn',row.risk_score,components.fundamental?.available===false?'Đánh giá một phần; thiếu dữ liệu tài chính':'Cao = an toàn hơn'],
+       ];
+-      if($('analysisQuote')) $('analysisQuote').innerHTML=`<strong class="instrument-price">${num(t.last_price,2)}</strong><div class="instrument-session"><span>nghìn đồng/cp</span><time datetime="${esc(t.last_date||'')}">Phiên ${esc(t.last_date?StockApp.formatDate(t.last_date):'chưa có dữ liệu')}</time></div>${pill(t.trend||'Chưa có xu hướng',trendTone(t.trend))}`;
++      if($('analysisQuote')) $('analysisQuote').innerHTML=renderQuote(t);
+       $('scoreStrip').hidden=false;
+       document.querySelector('.analysis-main-panel').hidden=false;
+       $('scoreStrip').innerHTML=componentScores.map(([label,value,help])=>metricCard(label,value==null?(bundle.scope==='technical'?'Đang tải':'N/A'):num(value,1),help,scoreTone(value))).join('');
+--- before/static/css/usability.css
++++ after/static/css/usability.css
+@@ -337,3 +337,12 @@
+  body[data-page="screener"] .screener-sort-direction{flex:0 0 36px;min-width:36px;max-width:36px;width:36px;min-height:36px}
+  body[data-page="screener"] .screener-results-toolbar{gap:8px}
+ }
++
++/* A price-session return is separate from the existing EMA technical trend. */
++body[data-page="analysis"] .analysis-quote{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 12px;min-width:0}
++body[data-page="analysis"] .analysis-quote .session-change{grid-column:1/-1;display:grid;gap:2px;margin-top:4px;min-width:0;line-height:1.5}
++body[data-page="analysis"] .session-change strong{font-size:14px;font-weight:600;overflow-wrap:anywhere}
++body[data-page="analysis"] .session-change small{font-size:12px;color:var(--text-secondary);line-height:1.5}
++body[data-page="analysis"] .session-change.flat,body[data-page="analysis"] .session-change.unavailable{color:var(--text-secondary)}
++body[data-page="analysis"] .analysis-identity{align-items:flex-start}
++@media(max-width:800px){body[data-page="analysis"] .analysis-quote{width:100%;gap:4px 12px}body[data-page="analysis"] .session-change strong{font-size:13px}}
+--- before/templates/stock_analysis.html
++++ after/templates/stock_analysis.html
+@@ -4,7 +4,7 @@
+ <section class="analysis-workbench-head">
+  <div class="analysis-instrument-line"><div class="analysis-identity"><h1><span class="analysis-title-label">Phân tích cổ phiếu</span>{% if symbol %}<span class="analysis-symbol-title">{{ symbol }}</span>{% endif %}</h1><div id="analysisQuote" class="analysis-quote" aria-live="polite">{% if symbol %}<span class="subtle">Đang tải giá…</span>{% else %}<span class="subtle">Nhập mã để xem giá, biểu đồ và phân tích cơ bản.</span>{% endif %}</div></div>
+  <form id="analysisSymbolForm" class="analysis-symbol-form"><label for="analysisSymbolInput">Mã cổ phiếu</label><div class="analysis-symbol-controls"><input id="analysisSymbolInput" value="{{ symbol or '' }}" placeholder="Ví dụ: ACB" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Mã cổ phiếu"><button class="button" type="submit">Phân tích</button></div></form></div>
+- {% if symbol %}<div class="analysis-utility-row"><span class="subtle">Dữ liệu cuối phiên; giá theo đơn vị nguồn</span><div class="button-row"><button id="addCurrentWatch" type="button" class="button secondary">Theo dõi</button><a class="button secondary" href="/portfolio?symbol={{ symbol|urlencode }}">Thêm vị thế</a><button id="refreshAnalysis" type="button" class="button secondary">Làm mới dữ liệu</button></div></div>{% endif %}
++ {% if symbol %}<div class="analysis-utility-row"><span class="subtle">Dữ liệu nến ngày; giá theo đơn vị nguồn</span><div class="button-row"><button id="addCurrentWatch" type="button" class="button secondary">Theo dõi</button><a class="button secondary" href="/portfolio?symbol={{ symbol|urlencode }}">Thêm vị thế</a><button id="refreshAnalysis" type="button" class="button secondary">Làm mới dữ liệu</button></div></div>{% endif %}
+ </section>
+ <div id="analysisStatus" class="analysis-status" hidden></div>
+   <div id="analysisLoading" class="analysis-loading" hidden>

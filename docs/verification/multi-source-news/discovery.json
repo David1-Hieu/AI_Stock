@@ -1,0 +1,121 @@
+[
+  {
+    "url": "https://cafef.vn/",
+    "status": 200,
+    "final_url": "https://cafef.vn/",
+    "links": [
+      "https://cafef.vn/home.rss",
+      "https://cafef.vn/static/chinh-sach-bao-mat.html"
+    ]
+  },
+  {
+    "url": "https://vietstock.vn/rss",
+    "status": 200,
+    "final_url": "https://vietstock.vn/rss",
+    "links": [
+      "https://vietstock.vn/rss",
+      "https://vietstock.vn/chung-khoan/chinh-sach.htm",
+      "https://vietstock.vn/Content/theme10042017/css/rss.css",
+      "https://vietstock.vn/830/chung-khoan/co-phieu.rss",
+      "https://vietstock.vn/739/chung-khoan/giao-dich-noi-bo.rss",
+      "https://vietstock.vn/741/chung-khoan/niem-yet.rss",
+      "https://vietstock.vn/3358/chung-khoan/etf-va-cac-quy.rss",
+      "https://vietstock.vn/4186/chung-khoan/chung-khoan-phai-sinh.rss",
+      "https://vietstock.vn/4308/chung-khoan/chung-quyen.rss",
+      "https://vietstock.vn/145/chung-khoan/y-kien-chuyen-gia.rss",
+      "https://vietstock.vn/3355/chung-khoan/cau-chuyen-dau-tu.rss",
+      "https://vietstock.vn/143/chung-khoan/chinh-sach.rss",
+      "https://vietstock.vn/785/chung-khoan/thi-truong-trai-phieu.rss",
+      "https://vietstock.vn/737/doanh-nghiep/hoat-dong-kinh-doanh.rss",
+      "https://vietstock.vn/738/doanh-nghiep/co-tuc.rss",
+      "https://vietstock.vn/764/doanh-nghiep/tang-von-m-a.rss",
+      "https://vietstock.vn/746/doanh-nghiep/ipo-co-phan-hoa.rss",
+      "https://vietstock.vn/214/doanh-nghiep/nhan-vat.rss",
+      "https://vietstock.vn/3118/doanh-nghiep/trai-phieu-doanh-nghiep.rss",
+      "https://vietstock.vn/4220//bat-dong-san/thi-truong-nha-dat.rss",
+      "https://vietstock.vn/42221/bat-dong-san/quy-hoach-ha-tang.rss",
+      "https://vietstock.vn/4222/bat-dong-san/du-an.rss",
+      "https://vietstock.vn/4266/bat-dong-san/bao-hiem-va-thue-nha-dat.rss",
+      "https://vietstock.vn/759/hang-hoa/vang-va-kim-loai-quy.rss",
+      "https://vietstock.vn/34/hang-hoa/nhien-lieu.rss",
+      "https://vietstock.vn/742/hang-hoa/kim-loai.rss",
+      "https://vietstock.vn/118/hang-hoa/nong-san-thuc-pham.rss",
+      "https://vietstock.vn/757/tai-chinh/ngan-hang.rss",
+      "https://vietstock.vn/3113/tai-chinh/bao-hiem.rss",
+      "https://vietstock.vn/758/tai-chinh/thue-va-ngan-sach.rss",
+      "https://vietstock.vn/16312/tai-chinh/tai-san-so.rss",
+      "https://vietstock.vn/761/kinh-te/vi-mo.rss",
+      "https://vietstock.vn/768/kinh-te/kinh-te-dau-tu.rss",
+      "https://vietstock.vn/773/the-gioi/chung-khoan-the-gioi.rss",
+      "https://vietstock.vn/4309/the-gioi/tien-ky-thuat-so.rss",
+      "https://vietstock.vn/772/the-gioi/tai-chinh-quoc-te.rss",
+      "https://vietstock.vn/775/the-gioi/kinh-te-nganh.rss",
+      "https://vietstock.vn/1326/dong-duong/vi-mo-dau-tu.rss",
+      "https://vietstock.vn/1327/dong-duong/tai-chinh-ngan-hang.rss",
+      "https://vietstock.vn/1328/dong-duong/thi-truong-chung-khoan.rss",
+      "https://vietstock.vn/1329/dong-duong/kinh-te-nganh.rss",
+      "https://vietstock.vn/4260/tai-chinh-ca-nhan/lam-chu-dong-tien.rss",
+      "https://vietstock.vn/4261/tai-chinh-ca-nhan/dau-tu-kinh-doanh-nho.rss",
+      "https://vietstock.vn/4262/tai-chinh-ca-nhan/doanh-nhan-va-khoi-nghiep.rss",
+      "https://vietstock.vn/4263/tai-chinh-ca-nhan/choi-sang.rss",
+      "https://vietstock.vn/4264/tai-chinh-ca-nhan/xe-cong-nghe.rss",
+      "https://vietstock.vn/4265/tai-chinh-ca-nhan/tieu-dung-va-cuoc-song.rss",
+      "https://vietstock.vn/735/tai-chinh-ca-nhan/vi-cong-dong.rss",
+      "https://vietstock.vn/1636/nhan-dinh-phan-tich/nhan-dinh-thi-truong.rss",
+      "https://vietstock.vn/582/nhan-dinh-phan-tich/phan-tich-co-ban.rss",
+      "https://vietstock.vn/585/nhan-dinh-phan-tich/phan-tich-ky-thuat.rss",
+      "https://vietstock.vn/chinh-sach-quyen-rieng-tu.htm"
+    ]
+  },
+  {
+    "url": "https://www.tinnhanhchungkhoan.vn/",
+    "status": 200,
+    "final_url": "https://www.tinnhanhchungkhoan.vn/",
+    "links": []
+  },
+  {
+    "url": "https://vneconomy.vn/",
+    "status": 200,
+    "final_url": "https://vneconomy.vn/",
+    "links": [
+      "https://vneconomy.vn/rss.html",
+      "https://vneconomy.vn/chinh-sach-bat-dong-san.htm",
+      "https://vneconomy.vn/hoan-thien-chinh-sach-phat-trien-kinh-te-bac-tao-dong-luc-tang-truong-moi.htm"
+    ]
+  },
+  {
+    "url": "https://vietnamfinance.vn/",
+    "status": 200,
+    "final_url": "https://vietnamfinance.vn/",
+    "links": []
+  },
+  {
+    "url": "https://vnexpress.net/rss",
+    "status": 200,
+    "final_url": "https://vnexpress.net/rss",
+    "links": [
+      "https://vnexpress.net/rss/the-gioi.rss",
+      "https://vnexpress.net/rss/thoi-su.rss",
+      "https://vnexpress.net/rss/kinh-doanh.rss",
+      "https://vnexpress.net/rss/giai-tri.rss",
+      "https://vnexpress.net/rss/the-thao.rss",
+      "https://vnexpress.net/rss/phap-luat.rss",
+      "https://vnexpress.net/rss/giao-duc.rss",
+      "https://vnexpress.net/rss/goc-nhin.rss",
+      "https://vnexpress.net/rss/bat-dong-san.rss",
+      "https://vnexpress.net/rss/tin-moi-nhat.rss",
+      "https://vnexpress.net/rss/tin-noi-bat.rss",
+      "https://vnexpress.net/rss/suc-khoe.rss",
+      "https://vnexpress.net/rss/gia-dinh.rss",
+      "https://vnexpress.net/rss/du-lich.rss",
+      "https://vnexpress.net/rss/khoa-hoc-cong-nghe.rss",
+      "https://vnexpress.net/rss/oto-xe-may.rss",
+      "https://vnexpress.net/rss/y-kien.rss",
+      "https://vnexpress.net/rss/tam-su.rss",
+      "https://vnexpress.net/rss/vne-go.rss",
+      "https://vnexpress.net/rss/thu-gian.rss",
+      "https://vnexpress.net/rss/spotlight.rss",
+      "https://vnexpress.net/rss/tin-xem-nhieu.rss"
+    ]
+  }
+]

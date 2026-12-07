@@ -1,0 +1,50 @@
+[
+  [
+    "Tổng quan",
+    "templates/dashboard.html",
+    "static/js/dashboard_page.js",
+    "dashboard_overview/research_workspace"
+  ],
+  [
+    "Bộ lọc",
+    "templates/screener.html",
+    "static/js/screener_page.js",
+    "screener_page/research_workspace"
+  ],
+  [
+    "Phân tích",
+    "templates/stock_analysis.html",
+    "static/js/analysis_page.js",
+    "research_workspace"
+  ],
+  [
+    "Theo dõi",
+    "templates/watchlist.html",
+    "static/js/watchlist_page.js + exchange_eod_status.js",
+    "usability"
+  ],
+  [
+    "Danh mục",
+    "templates/portfolio.html",
+    "static/js/portfolio_page.js + exchange_eod_status.js",
+    "usability"
+  ],
+  [
+    "Báo cáo",
+    "templates/ai_reports.html",
+    "static/js/reports_page.js",
+    "usability"
+  ],
+  [
+    "Tin tức",
+    "templates/news_sentiment.html + components/news_monitor.html",
+    "static/js/news_components.js",
+    "usability"
+  ],
+  [
+    "Cài đặt",
+    "templates/settings.html",
+    "static/js/settings_page.js",
+    "usability"
+  ]
+]

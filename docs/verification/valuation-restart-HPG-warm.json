@@ -1,0 +1,995 @@
+{
+  "symbol": "HPG",
+  "endpoint": "/api/analysis-data/HPG?chart_days=90",
+  "status": 200,
+  "seconds": 7.8,
+  "http_count": 5,
+  "rate_wait_seconds": 7.095,
+  "http_seconds": 0.641,
+  "conditions": {
+    "symbol_prevalidated": true,
+    "finance_cache": "warm"
+  },
+  "http": [
+    {
+      "path": "/market/quotes/stocks/HPG/history",
+      "params": {},
+      "identity": "/market/quotes/stocks/HPG/history{}",
+      "attempt": 1,
+      "seconds": 0.128,
+      "status": 429
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "cash-flow",
+        "period": "quarterly",
+        "page": "1"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"1\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"cash-flow\"}",
+      "attempt": 1,
+      "seconds": 0.129,
+      "status": 429
+    },
+    {
+      "path": "/market/company-financial/analysis",
+      "params": {
+        "symbol": "HPG",
+        "period": "quarterly"
+      },
+      "identity": "/market/company-financial/analysis{\"period\": \"quarterly\", \"symbol\": \"HPG\"}",
+      "attempt": 1,
+      "seconds": 0.131,
+      "status": 429
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "1"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"1\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"income-statement\"}",
+      "attempt": 1,
+      "seconds": 0.128,
+      "status": 429
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "balance-sheet",
+        "period": "quarterly",
+        "page": "1"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"1\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"balance-sheet\"}",
+      "attempt": 1,
+      "seconds": 0.125,
+      "status": 429
+    }
+  ],
+  "gateway": [
+    {
+      "symbol": "HPG",
+      "table": "cash_flow",
+      "period": "quarter",
+      "cache_hit": false,
+      "http_requests": 1,
+      "seconds": 1.651,
+      "shape": [
+        0,
+        0
+      ],
+      "rate_wait_seconds": 1.521
+    },
+    {
+      "symbol": "HPG",
+      "table": "ratio",
+      "period": "quarter",
+      "cache_hit": false,
+      "http_requests": 1,
+      "seconds": 1.634,
+      "shape": [
+        0,
+        0
+      ],
+      "rate_wait_seconds": 1.5
+    },
+    {
+      "symbol": "HPG",
+      "table": "income",
+      "period": "quarter",
+      "cache_hit": false,
+      "http_requests": 1,
+      "seconds": 1.672,
+      "shape": [
+        0,
+        0
+      ],
+      "rate_wait_seconds": 1.542
+    },
+    {
+      "symbol": "HPG",
+      "table": "balance",
+      "period": "quarter",
+      "cache_hit": false,
+      "http_requests": 1,
+      "seconds": 1.663,
+      "shape": [
+        0,
+        0
+      ],
+      "rate_wait_seconds": 1.537
+    }
+  ],
+  "payload": {
+    "chart": [],
+    "error_codes": {
+      "technical": "market_rate_limited"
+    },
+    "errors": {
+      "fundamental": "cash_flow (quarter): nguồn giới hạn lượt gọi",
+      "technical": "Nguồn giá giới hạn lượt gọi. Vui lòng thử lại sau."
+    },
+    "fundamental": {
+      "balance": {
+        "cash": 4602047650138.0,
+        "cash_formatted": "4.60 nghìn tỷ đ",
+        "current_assets": 103659402759724.0,
+        "current_assets_formatted": "103.66 nghìn tỷ đ",
+        "current_liabilities": 94186268324508.0,
+        "current_liabilities_formatted": "94.19 nghìn tỷ đ",
+        "equity": 131220010876575.0,
+        "equity_formatted": "131.22 nghìn tỷ đ",
+        "total_assets": 257899200817547.0,
+        "total_assets_formatted": "257.90 nghìn tỷ đ",
+        "total_debt": 126679189940972.0,
+        "total_debt_formatted": "126.68 nghìn tỷ đ",
+        "year": "2025"
+      },
+      "cash_flow": [],
+      "cfo_net_income": null,
+      "current_ratio": 1.1005787213331077,
+      "data_errors": [
+        {
+          "code": "VNSTOCK_SOURCE_RATE_LIMITED",
+          "period": "quarter",
+          "reason": "RateLimitError",
+          "symbol": "HPG",
+          "table": "cash_flow"
+        },
+        {
+          "code": "VNSTOCK_SOURCE_RATE_LIMITED",
+          "period": "quarter",
+          "reason": "RateLimitError",
+          "symbol": "HPG",
+          "table": "ratio"
+        },
+        {
+          "code": "VNSTOCK_SOURCE_RATE_LIMITED",
+          "period": "quarter",
+          "reason": "RateLimitError",
+          "symbol": "HPG",
+          "table": "income"
+        },
+        {
+          "code": "VNSTOCK_SOURCE_RATE_LIMITED",
+          "period": "quarter",
+          "reason": "RateLimitError",
+          "symbol": "HPG",
+          "table": "balance"
+        }
+      ],
+      "debt_equity": 0.9653953622982544,
+      "derived_metrics": {
+        "cfo_net_income": null,
+        "current_ratio": 1.1005787213331077,
+        "debt_equity": 0.9653953622982544,
+        "fcf_margin": null,
+        "free_cash_flow": null,
+        "gross_margin": 14.180305293503363,
+        "net_margin": 13.285491348593165,
+        "profit_qoq": 28.65582644328557,
+        "profit_yoy": 106.01,
+        "revenue_qoq": 12.7908363727818,
+        "revenue_yoy": 70.88
+      },
+      "fcf_margin": null,
+      "free_cash_flow": null,
+      "generated_at": "2026-11-23T13:07:35+07:00",
+      "gross_margin": 14.180305293503363,
+      "growth_period": "2026-Q3",
+      "income": [
+        {
+          "gross_profit": 8822161686075.0,
+          "gross_profit_formatted": "8.82 nghìn tỷ đ",
+          "net_income": 8265460462966.0,
+          "net_income_formatted": "8.27 nghìn tỷ đ",
+          "net_income_parent": 8217339610974.0,
+          "net_income_total": 8265460462966.0,
+          "period": "2026-Q3",
+          "profit_growth_yoy": 106.01,
+          "revenue": 62214187236976.0,
+          "revenue_formatted": "62.21 nghìn tỷ đ",
+          "revenue_growth_yoy": 70.88
+        },
+        {
+          "gross_profit": 7155004358406.0,
+          "gross_profit_formatted": "7.16 nghìn tỷ đ",
+          "net_income": 6424474267094.0,
+          "net_income_formatted": "6.42 nghìn tỷ đ",
+          "net_income_parent": 6371019004563.0,
+          "net_income_total": 6424474267094.0,
+          "period": "2026-Q2",
+          "profit_growth_yoy": 50.65,
+          "revenue": 55158902298901.0,
+          "revenue_formatted": "55.16 nghìn tỷ đ",
+          "revenue_growth_yoy": 53.6
+        },
+        {
+          "gross_profit": 10704033503572.0,
+          "gross_profit_formatted": "10.70 nghìn tỷ đ",
+          "net_income": 9055918200023.0,
+          "net_income_formatted": "9.06 nghìn tỷ đ",
+          "net_income_parent": 8994003244142.0,
+          "net_income_total": 9055918200023.0,
+          "period": "2026-Q1",
+          "profit_growth_yoy": 170.34,
+          "revenue": 52900847302653.0,
+          "revenue_formatted": "52.90 nghìn tỷ đ",
+          "revenue_growth_yoy": 40.61
+        },
+        {
+          "gross_profit": 4567440888267.0,
+          "gross_profit_formatted": "4.57 nghìn tỷ đ",
+          "net_income": 3888349733267.0,
+          "net_income_formatted": "3.89 nghìn tỷ đ",
+          "net_income_parent": 3864083625532.0,
+          "net_income_total": 3888349733267.0,
+          "period": "2025-Q4",
+          "profit_growth_yoy": 38.4,
+          "revenue": 46176484549771.0,
+          "revenue_formatted": "46.18 nghìn tỷ đ",
+          "revenue_growth_yoy": 33.88
+        }
+      ],
+      "net_margin": 13.285491348593165,
+      "profit_qoq": 28.65582644328557,
+      "profit_yoy": 106.01,
+      "quarterly_valuation_ratios": [
+        {
+          "display_valuation": {
+            "backtest_eligible": false,
+            "bvps": {
+              "equity_common_vnd": "148795417583205",
+              "evidence": {
+                "equity": {
+                  "deductions_complete": true,
+                  "effective_date": "2026-09-30",
+                  "non_common_equity_vnd": 0,
+                  "noncontrolling_vnd": 772935036121,
+                  "pdf_page": 5,
+                  "period": "2026-Q3",
+                  "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+                  "total_equity_vnd": 149568352619326,
+                  "unit": "VND"
+                },
+                "shares": {
+                  "definition": "ordinary_shares_outstanding_end",
+                  "effective_date": "2026-09-30",
+                  "issued": 8442964520,
+                  "pdf_page": 29,
+                  "period": "2026-Q3",
+                  "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+                  "treasury": 0,
+                  "unit": "shares",
+                  "value": 8442964520
+                }
+              },
+              "formula": "Vốn chủ công ty mẹ sau loại lợi ích không kiểm soát và khoản không thuộc cổ đông phổ thông / cổ phiếu phổ thông lưu hành cuối kỳ",
+              "period": "2026-Q3",
+              "reason": null,
+              "shares_end": "8442964520",
+              "source": "Bổ sung từ BCTC đã đối chiếu — Hòa Phát",
+              "unit": "VND/share",
+              "value": 17623.598586815453,
+              "value_decimal": "17623.59858681545187874365247"
+            },
+            "eps_ttm": {
+              "caveat": "Ước tính theo cổ phiếu cuối kỳ; chưa xác nhận tử số EPS cơ bản và bình quân gia quyền đã điều chỉnh.",
+              "evidence": {
+                "accounting_basis_id": "HPG-consolidated-VND-FY2025-audited-Q3-2026-comparatives",
+                "equity": {
+                  "deductions_complete": true,
+                  "effective_date": "2026-09-30",
+                  "non_common_equity_vnd": 0,
+                  "noncontrolling_vnd": 772935036121,
+                  "pdf_page": 5,
+                  "period": "2026-Q3",
+                  "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+                  "total_equity_vnd": 149568352619326,
+                  "unit": "VND"
+                },
+                "flow_basis": "annual_minus_prior_ytd_plus_current_ytd",
+                "input_origin": "reviewed_record",
+                "period": "2026-Q3",
+                "period_end": "2026-09-30",
+                "profit_inputs": [
+                  {
+                    "coefficient": 1,
+                    "definition": "parent_profit_after_tax",
+                    "pdf_page": 10,
+                    "period": "2025-FY",
+                    "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/03/20260327-hpg-bctc-hop-nhat-nam-2025-sau-kiem-toan.pdf",
+                    "value_vnd": 15453174006223
+                  },
+                  {
+                    "coefficient": -1,
+                    "definition": "parent_profit_after_tax",
+                    "pdf_page": 6,
+                    "period": "2025-9M",
+                    "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+                    "value_vnd": 11589090380691
+                  },
+                  {
+                    "coefficient": 1,
+                    "definition": "parent_profit_after_tax",
+                    "pdf_page": 6,
+                    "period": "2026-9M",
+                    "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+                    "value_vnd": 23582361859679
+                  }
+                ],
+                "published_at": "2026-10-29",
+                "review_note": "FY2025 LNST mẹ kiểm toán tr.10 khớp số lợi nhuận FY2025 trong bảng biến động vốn chủ tr.27 Q3/2026. 9T so sánh và hiện hành lấy cùng BCTC Q3. Không coi là EPS cơ bản; dùng cổ phiếu cuối kỳ, phát hành thêm 767.498.665 cp.",
+                "reviewed": true,
+                "scope": "consolidated",
+                "shares": {
+                  "definition": "ordinary_shares_outstanding_end",
+                  "effective_date": "2026-09-30",
+                  "issued": 8442964520,
+                  "pdf_page": 29,
+                  "period": "2026-Q3",
+                  "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+                  "treasury": 0,
+                  "unit": "shares",
+                  "value": 8442964520
+                },
+                "source_label": "Bổ sung từ BCTC đã đối chiếu — Hòa Phát",
+                "symbol": "HPG"
+              },
+              "formula": "LNST công ty mẹ 4 quý / cổ phiếu lưu hành cuối kỳ",
+              "kind": "estimated",
+              "label": "EPS TTM ước tính",
+              "period": "2026-Q3",
+              "profit_ttm_vnd": "27446445485211",
+              "reason": null,
+              "shares_end": "8442964520",
+              "source": "Bổ sung từ BCTC đã đối chiếu — Hòa Phát",
+              "unit": "VND/share",
+              "value": 3250.806682912722,
+              "value_decimal": "3250.806682912721750961473897",
+              "window": "2025-Q4 – 2026-Q3"
+            },
+            "input_diagnostics": {},
+            "input_origin": "reviewed_record",
+            "method": "Tự tính cho nhóm hiển thị; không dùng tỷ số quý FHSC làm giá trị thay thế.",
+            "missing_inputs": [],
+            "pb": {
+              "label": "P/B",
+              "reason": "Chưa xác định đơn vị giá để quy đổi về đồng/cp.",
+              "value": null
+            },
+            "pe": {
+              "label": "P/E TTM ước tính",
+              "reason": "Chưa xác định đơn vị giá để quy đổi về đồng/cp.",
+              "value": null
+            },
+            "period": "2026-Q3",
+            "period_end": "2026-09-30",
+            "price": {
+              "adjusted": null,
+              "as_of_time": null,
+              "date": null,
+              "reason": "Chưa xác định đơn vị giá để quy đổi về đồng/cp.",
+              "retrospective": null,
+              "source": null,
+              "time_note": "Nguồn app chỉ có ngày phiên; chưa xác minh giờ chốt giá.",
+              "time_precision": "date",
+              "unit": "VND/share",
+              "value_vnd": null
+            },
+            "published_at": "2026-10-29",
+            "scope": "consolidated",
+            "source_status": {
+              "balance": {
+                "error_type": "RateLimitError",
+                "http_status": null,
+                "origin": "direct_api",
+                "period": "quarter",
+                "status": "source_error",
+                "table": "balance"
+              },
+              "income": {
+                "error_type": "RateLimitError",
+                "http_status": null,
+                "origin": "direct_api",
+                "period": "quarter",
+                "status": "source_error",
+                "table": "income"
+              }
+            },
+            "statement_metadata": {
+              "accounting_basis_id": "HPG-consolidated-VND-FY2025-audited-Q3-2026-comparatives",
+              "eps_type": "estimated_parent_pat_per_end_share",
+              "flow_basis": "annual_minus_prior_ytd_plus_current_ytd",
+              "unit": "VND"
+            }
+          },
+          "eps": null,
+          "eps_ttm": {
+            "caveat": "Ước tính theo cổ phiếu cuối kỳ; chưa xác nhận tử số EPS cơ bản và bình quân gia quyền đã điều chỉnh.",
+            "evidence": {
+              "accounting_basis_id": "HPG-consolidated-VND-FY2025-audited-Q3-2026-comparatives",
+              "equity": {
+                "deductions_complete": true,
+                "effective_date": "2026-09-30",
+                "non_common_equity_vnd": 0,
+                "noncontrolling_vnd": 772935036121,
+                "pdf_page": 5,
+                "period": "2026-Q3",
+                "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+                "total_equity_vnd": 149568352619326,
+                "unit": "VND"
+              },
+              "flow_basis": "annual_minus_prior_ytd_plus_current_ytd",
+              "input_origin": "reviewed_record",
+              "period": "2026-Q3",
+              "period_end": "2026-09-30",
+              "profit_inputs": [
+                {
+                  "coefficient": 1,
+                  "definition": "parent_profit_after_tax",
+                  "pdf_page": 10,
+                  "period": "2025-FY",
+                  "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/03/20260327-hpg-bctc-hop-nhat-nam-2025-sau-kiem-toan.pdf",
+                  "value_vnd": 15453174006223
+                },
+                {
+                  "coefficient": -1,
+                  "definition": "parent_profit_after_tax",
+                  "pdf_page": 6,
+                  "period": "2025-9M",
+                  "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+                  "value_vnd": 11589090380691
+                },
+                {
+                  "coefficient": 1,
+                  "definition": "parent_profit_after_tax",
+                  "pdf_page": 6,
+                  "period": "2026-9M",
+                  "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+                  "value_vnd": 23582361859679
+                }
+              ],
+              "published_at": "2026-10-29",
+              "review_note": "FY2025 LNST mẹ kiểm toán tr.10 khớp số lợi nhuận FY2025 trong bảng biến động vốn chủ tr.27 Q3/2026. 9T so sánh và hiện hành lấy cùng BCTC Q3. Không coi là EPS cơ bản; dùng cổ phiếu cuối kỳ, phát hành thêm 767.498.665 cp.",
+              "reviewed": true,
+              "scope": "consolidated",
+              "shares": {
+                "definition": "ordinary_shares_outstanding_end",
+                "effective_date": "2026-09-30",
+                "issued": 8442964520,
+                "pdf_page": 29,
+                "period": "2026-Q3",
+                "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+                "treasury": 0,
+                "unit": "shares",
+                "value": 8442964520
+              },
+              "source_label": "Bổ sung từ BCTC đã đối chiếu — Hòa Phát",
+              "symbol": "HPG"
+            },
+            "formula": "LNST công ty mẹ 4 quý / cổ phiếu lưu hành cuối kỳ",
+            "kind": "estimated",
+            "label": "EPS TTM ước tính",
+            "period": "2026-Q3",
+            "profit_ttm_vnd": "27446445485211",
+            "reason": null,
+            "shares_end": "8442964520",
+            "source": "Bổ sung từ BCTC đã đối chiếu — Hòa Phát",
+            "unit": "VND/share",
+            "value": 3250.806682912722,
+            "value_decimal": "3250.806682912721750961473897",
+            "window": "2025-Q4 – 2026-Q3"
+          },
+          "pb": null,
+          "pe": null,
+          "period": "2026-Q3",
+          "source": "Bổ sung từ BCTC đã đối chiếu — Hòa Phát"
+        }
+      ],
+      "quarterly_valuation_status": {
+        "balance": {
+          "error_type": "RateLimitError",
+          "http_status": null,
+          "origin": "direct_api",
+          "period": "quarter",
+          "status": "source_error",
+          "table": "balance"
+        },
+        "income": {
+          "error_type": "RateLimitError",
+          "http_status": null,
+          "origin": "direct_api",
+          "period": "quarter",
+          "status": "source_error",
+          "table": "income"
+        }
+      },
+      "ratios": [
+        {
+          "debt_equity": null,
+          "eps": 2013.32,
+          "net_margin": 9.94,
+          "pb": 1.57,
+          "pe": 13.11,
+          "roa": 6.43,
+          "roe": 12.62,
+          "source": "vnstock6:fhsc",
+          "year": "2025"
+        },
+        {
+          "debt_equity": null,
+          "eps": 1879.45,
+          "net_margin": 8.66,
+          "pb": 1.49,
+          "pe": 14.18,
+          "roa": 5.83,
+          "roe": 11.05,
+          "source": "vnstock6:fhsc",
+          "year": "2024"
+        },
+        {
+          "debt_equity": null,
+          "eps": 1175.46,
+          "net_margin": 5.72,
+          "pb": 1.58,
+          "pe": 23.78,
+          "roa": 3.8,
+          "roe": 6.84,
+          "source": "vnstock6:fhsc",
+          "year": "2023"
+        },
+        {
+          "debt_equity": null,
+          "eps": 1458.95,
+          "net_margin": 5.97,
+          "pb": 1.1,
+          "pe": 12.34,
+          "roa": 4.85,
+          "roe": 9.04,
+          "source": "vnstock6:fhsc",
+          "year": "2022"
+        },
+        {
+          "debt_equity": null,
+          "eps": 7708.19,
+          "net_margin": 23.06,
+          "pb": 2.3,
+          "pe": 6.02,
+          "roa": 22.29,
+          "roe": 46.03,
+          "source": "vnstock6:fhsc",
+          "year": "2021"
+        },
+        {
+          "debt_equity": null,
+          "eps": 4059.51,
+          "net_margin": 14.99,
+          "pb": 2.33,
+          "pe": 10.21,
+          "roa": 11.58,
+          "roe": 25.24,
+          "source": "vnstock6:fhsc",
+          "year": "2020"
+        },
+        {
+          "debt_equity": null,
+          "eps": 2726.27,
+          "net_margin": 11.9,
+          "pb": 1.37,
+          "pe": 8.62,
+          "roa": 8.42,
+          "roe": 17.14,
+          "source": "vnstock6:fhsc",
+          "year": "2019"
+        },
+        {
+          "debt_equity": null,
+          "eps": 4036.44,
+          "net_margin": 15.4,
+          "pb": 1.63,
+          "pe": 7.67,
+          "roa": 13.11,
+          "roe": 23.56,
+          "source": "vnstock6:fhsc",
+          "year": "2018"
+        },
+        {
+          "debt_equity": null,
+          "eps": 5278.15,
+          "net_margin": 17.36,
+          "pb": 2.21,
+          "pe": 8.88,
+          "roa": 18.59,
+          "roe": 30.68,
+          "source": "vnstock6:fhsc",
+          "year": "2017"
+        },
+        {
+          "debt_equity": null,
+          "eps": 7832.84,
+          "net_margin": 19.85,
+          "pb": 1.86,
+          "pe": 5.51,
+          "roa": 22.5,
+          "roe": 38.5,
+          "source": "vnstock6:fhsc",
+          "year": "2016"
+        },
+        {
+          "debt_equity": null,
+          "eps": 4755.38,
+          "net_margin": 12.77,
+          "pb": 1.5,
+          "pe": 6.14,
+          "roa": 14.73,
+          "roe": 26.52,
+          "source": "vnstock6:fhsc",
+          "year": "2015"
+        },
+        {
+          "debt_equity": null,
+          "eps": 6524.59,
+          "net_margin": 12.73,
+          "pb": 2.2,
+          "pe": 8.12,
+          "roa": 14.39,
+          "roe": 30.16,
+          "source": "vnstock6:fhsc",
+          "year": "2014"
+        },
+        {
+          "debt_equity": null,
+          "eps": 4663.35,
+          "net_margin": 10.62,
+          "pb": 1.85,
+          "pe": 8.81,
+          "roa": 9.55,
+          "roe": 22.14,
+          "source": "vnstock6:fhsc",
+          "year": "2013"
+        },
+        {
+          "debt_equity": null,
+          "eps": 2372.08,
+          "net_margin": 6.12,
+          "pb": 1.11,
+          "pe": 8.85,
+          "roa": 5.64,
+          "roe": 12.46,
+          "source": "vnstock6:fhsc",
+          "year": "2012"
+        },
+        {
+          "debt_equity": null,
+          "eps": 3890.01,
+          "net_margin": 7.26,
+          "pb": 0.77,
+          "pe": 4.5,
+          "roa": 8.0,
+          "roe": 17.64,
+          "source": "vnstock6:fhsc",
+          "year": "2011"
+        },
+        {
+          "debt_equity": null,
+          "eps": 4245.13,
+          "net_margin": 9.65,
+          "pb": 1.96,
+          "pe": 9.12,
+          "roa": 10.95,
+          "roe": 23.32,
+          "source": "vnstock6:fhsc",
+          "year": "2010"
+        },
+        {
+          "debt_equity": null,
+          "eps": 6477.19,
+          "net_margin": 15.64,
+          "pb": 2.52,
+          "pe": 9.03,
+          "roa": 16.0,
+          "roe": 27.12,
+          "source": "vnstock6:fhsc",
+          "year": "2009"
+        },
+        {
+          "debt_equity": null,
+          "eps": 4350.04,
+          "net_margin": 10.27,
+          "pb": 1.63,
+          "pe": 7.24,
+          "roa": null,
+          "roe": null,
+          "source": "vnstock6:fhsc",
+          "year": "2008"
+        }
+      ],
+      "revenue_qoq": 12.7908363727818,
+      "revenue_yoy": 70.88,
+      "score": {
+        "breakdown": {
+          "debt_equity": 0,
+          "net_margin": 0,
+          "pe": 15,
+          "profit_growth_yoy": 20,
+          "revenue_growth_yoy": 20,
+          "roe": 10
+        },
+        "grade": "B",
+        "score": 65,
+        "summary_vi": "HPG đạt 65/100 điểm, xếp hạng B - nền tảng cơ bản tốt. ROE gần nhất khoảng 12.62%. P/E gần nhất khoảng 13.11 lần. Biến động doanh thu thuần YoY 2026-Q3 khoảng 70.88%. Biến động LNST toàn doanh nghiệp YoY 2026-Q3 khoảng 106.01%."
+      },
+      "symbol": "HPG"
+    },
+    "monitor": {
+      "aligned_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "alignment_mode": "exact_common_trading_dates",
+      "analysis_date": "2026-11-19",
+      "analyzer_version": "five-day-v2",
+      "average_close_5d": 20.8,
+      "avg_close_5d": 20.8,
+      "confidence": "MEDIUM",
+      "disclaimer": "Tín hiệu phục vụ nghiên cứu và hỗ trợ ra quyết định, không phải khuyến nghị đầu tư cá nhân hóa.",
+      "end_close": 20.45,
+      "end_date": "2026-11-19",
+      "evidence": {
+        "final_score": true,
+        "macd": false,
+        "max_drawdown_5d": true,
+        "relative_strength_vn30": true,
+        "relative_strength_vnindex": true,
+        "return_5d": true,
+        "rsi": false,
+        "technical_score_change": false
+      },
+      "evidence_count": 5,
+      "final_score": 64.3,
+      "grade": "C",
+      "macd_end": null,
+      "macd_signal_end": null,
+      "max_drawdown_5d": -2.8504,
+      "quality_band": "NEUTRAL",
+      "recommendation_version": "recommendation-v2",
+      "relative_strength_vn30": 0.2067,
+      "relative_strength_vnindex": -0.2387,
+      "return_5d": -2.8504,
+      "return_definition": "first_to_last_close_of_aligned_session_window",
+      "return_interval_count": 4,
+      "risks": [],
+      "rsi_end": null,
+      "rsi_start": null,
+      "rule_score": 0,
+      "scoring_as_of_safe": true,
+      "scoring_mode": "GENERIC",
+      "scoring_profile_version": "generic-v2",
+      "scoring_trade_date": "2026-09-08",
+      "signals": [],
+      "start_close": 21.05,
+      "start_date": "2026-11-13",
+      "success": true,
+      "symbol": "HPG",
+      "system_action": "WATCH",
+      "tactical_score": 0,
+      "tactical_state": "NEUTRAL",
+      "technical_end_available": true,
+      "technical_score_change": null,
+      "technical_score_end": null,
+      "technical_score_start": null,
+      "technical_start_available": true,
+      "technical_version": "technical-v1",
+      "timeframe": "1D",
+      "vn30_return_5d": -3.0571,
+      "vnindex_return_5d": -2.6116,
+      "volatility_5d": 1.1041,
+      "window_price_points": 5,
+      "window_sessions": 5
+    },
+    "scoring": {
+      "action": "INSUFFICIENT_DATA",
+      "available": false,
+      "components": {
+        "fundamental": {
+          "available": true,
+          "available_metrics": 6,
+          "breakdown": {
+            "eps": 10,
+            "net_margin": 8,
+            "profit_growth": 20,
+            "revenue_growth": 20,
+            "roa": 8,
+            "roe": 11
+          },
+          "metrics": {
+            "eps": 2013.32,
+            "net_margin": 9.94,
+            "profit_growth_yoy": 106.01,
+            "revenue_growth_yoy": 70.88,
+            "roa": 6.43,
+            "roe": 12.62
+          },
+          "reasons": [
+            "Doanh thu YoY tăng mạnh 70.9%",
+            "Lợi nhuận YoY tăng mạnh 106.0%",
+            "EPS dương"
+          ],
+          "score": 77,
+          "warnings": []
+        },
+        "risk": {
+          "available": true,
+          "available_metrics": 2,
+          "breakdown": {
+            "debt_assets": 15,
+            "leverage": 10,
+            "momentum_risk": 5,
+            "profitability": 15,
+            "trend_risk": 7,
+            "volatility_proxy": 7
+          },
+          "meaning": "Điểm càng cao = mức an toàn quan sát được càng tốt",
+          "metrics": {
+            "bb_width": null,
+            "cash": 4602047650138.0,
+            "debt_assets": 0.4912,
+            "debt_equity": null,
+            "net_income": 8265460462966.0
+          },
+          "reasons": [],
+          "score": 59,
+          "warnings": [
+            "Thiếu Debt/Equity"
+          ]
+        },
+        "technical": {
+          "available": false,
+          "available_metrics": 0,
+          "breakdown": {
+            "ema_structure": 0,
+            "macd": 0,
+            "rsi": 0,
+            "signals": 0,
+            "trend": 0,
+            "volume": 5
+          },
+          "metrics": {
+            "ema20": null,
+            "ema200": null,
+            "ema50": null,
+            "macd": null,
+            "macd_hist": null,
+            "macd_signal": null,
+            "rsi": null,
+            "trend": null
+          },
+          "reasons": [],
+          "score": null,
+          "warnings": [
+            "Thiếu dữ liệu EMA",
+            "Thiếu RSI",
+            "Thiếu MACD"
+          ]
+        },
+        "valuation": {
+          "available": true,
+          "available_metrics": 2,
+          "breakdown": {
+            "pb": 90.0,
+            "pe": 85.84
+          },
+          "industry_profile": "DEFAULT",
+          "metrics": {
+            "pb": 1.57,
+            "pe": 13.11
+          },
+          "reasons": [
+            "P/E 13.11x",
+            "P/B 1.57x"
+          ],
+          "score": 87.29,
+          "warnings": [],
+          "weights": {
+            "pb": 0.35,
+            "pe": 0.65
+          }
+        }
+      },
+      "eligible": false,
+      "explanation": {
+        "negative": [
+          "Thiếu dữ liệu EMA",
+          "Thiếu RSI",
+          "Thiếu Debt/Equity"
+        ],
+        "positive": [
+          "Doanh thu YoY tăng mạnh 70.9%",
+          "Lợi nhuận YoY tăng mạnh 106.0%",
+          "P/E 13.11x",
+          "P/B 1.57x"
+        ],
+        "summary": "Chưa đủ dữ liệu để tính tổng điểm hoặc xếp hạng. Các nhóm thiếu dữ liệu không được quy thành 0 điểm."
+      },
+      "filters": {
+        "eligible": false,
+        "reasons": [],
+        "warnings": []
+      },
+      "final_score": null,
+      "grade": null,
+      "missing_components": [
+        "technical"
+      ],
+      "scoring_mode": "GENERIC",
+      "scoring_profile_version": "generic-v2",
+      "symbol": "HPG",
+      "version": "2.0",
+      "weighted_contribution": {
+        "fundamental": 23.1,
+        "risk": 11.8,
+        "technical": null,
+        "valuation": 21.8225
+      },
+      "weights": {
+        "fundamental": 0.3,
+        "risk": 0.2,
+        "technical": 0.25,
+        "valuation": 0.25
+      }
+    },
+    "success": true,
+    "symbol": "HPG",
+    "symbol_meta": {
+      "exists": true,
+      "fundamental_mode": "generic",
+      "is_bank": false,
+      "sector_group": "NON_BANK",
+      "symbol": "HPG"
+    },
+    "technical": null
+  },
+  "statement_schema": {
+    "cash_flow:quarter": {
+      "columns": [],
+      "rows": []
+    },
+    "income:quarter": {
+      "columns": [],
+      "rows": []
+    },
+    "balance:quarter": {
+      "columns": [],
+      "rows": []
+    }
+  },
+  "raw_latest_ratios": {}
+}

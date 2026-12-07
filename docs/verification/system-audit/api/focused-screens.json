@@ -1,0 +1,22 @@
+[
+  {
+    "file": "03b-ky-thuat-hpg-bieu-do.png",
+    "route": "http://127.0.0.1:5012/analysis/HPG?chart_days=90&job=964db11145ff4396a0570912e97ce6ce",
+    "purpose": "Biểu đồ nến và khối lượng HPG trên kết quả live đã lưu"
+  },
+  {
+    "file": "04b-dinh-gia-hpg-live.png",
+    "route": "http://127.0.0.1:5012/analysis/HPG?chart_days=90&job=964db11145ff4396a0570912e97ce6ce",
+    "purpose": "Các giá trị định giá HPG từ kết quả API thật"
+  },
+  {
+    "file": "06-theo-doi-5-phien-hpg.png",
+    "route": "http://127.0.0.1:5012/analysis/HPG?chart_days=90&job=964db11145ff4396a0570912e97ce6ce",
+    "purpose": "Hai mốc và các chỉ tiêu 5 phiên HPG đầy đủ"
+  },
+  {
+    "file": "05d-pvd-yoy-quy.png",
+    "route": "http://127.0.0.1:5012/analysis/PVD?chart_days=90&job=audit-pvd-20261120",
+    "purpose": "Revenue/Profit YoY 25,0% và -70,5% Q3/2026 từ payload phát lại"
+  }
+]

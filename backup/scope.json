@@ -1,0 +1,87 @@
+{
+  "source_root": "D:\\Graduate project\\Graduate project",
+  "source_head": "cd0f683ce7074e1d4b2401729d39cb8a8996c772",
+  "target_repo": "https://github.com/David1-Hieu/AI_Stock",
+  "target_visibility": "public",
+  "snapshot_branch": "main",
+  "original_git_history_included": false,
+  "reason": "Original history contains plaintext DNSE credentials; existing repository history remains untouched. Target has no refs.",
+  "private_config_included": false,
+  "private_sqlite_included": false,
+  "user_scope": "Exclude real config and private data; include .env.example, source and reviewed artifacts.",
+  "weights": [
+    {
+      "path": "ai/sentiment/models/phobert_finetuned/model.safetensors",
+      "bytes": 540026460,
+      "sha256": "64c6567d051954a1c3a033dbe5ab29a0e430e177910928d15987df0561aa1db4"
+    },
+    {
+      "path": "ai/sentiment/models/phobert_finetuned/phobert_finetuned.pth",
+      "bytes": 540087683,
+      "sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9"
+    },
+    {
+      "path": "model_prepare/phobert_finetuned.pth",
+      "bytes": 540087683,
+      "sha256": "2d6a8fa589d4f44d982a622a297a88ae19b0def286433d1f2440962ff01e9bd3"
+    }
+  ],
+  "counts": {
+    "source_files": 2916,
+    "source_bytes": 1836484134,
+    "excluded_files": 48675
+  },
+  "sqlite_snapshot_check": {
+    "local_only": true,
+    "integrity_check": "ok"
+  },
+  "history_secret_locations": [
+    {
+      "commit": "3be760b8e3f873fc6150ec1152de50ec9fa19602",
+      "path": ".env",
+      "variable": "DNSE_API_KEY",
+      "line": 28
+    },
+    {
+      "commit": "3be760b8e3f873fc6150ec1152de50ec9fa19602",
+      "path": ".env",
+      "variable": "DNSE_API_SECRET",
+      "line": 29
+    },
+    {
+      "commit": "c34ff8b3f07a0c82d677e753a6f4fe1b3124551c",
+      "path": ".env",
+      "variable": "DNSE_API_KEY",
+      "line": 28
+    },
+    {
+      "commit": "c34ff8b3f07a0c82d677e753a6f4fe1b3124551c",
+      "path": ".env",
+      "variable": "DNSE_API_SECRET",
+      "line": 29
+    }
+  ],
+  "additional_private_audit_json_excluded": [
+    "docs/verification/analysis-resume/production-data-after.json",
+    "docs/verification/analysis-resume/production-data-before.json",
+    "docs/verification/dashboard-unslop/responses.json",
+    "docs/verification/exchange-eod/production-before.json",
+    "docs/verification/exchange-eod/user-data-after.json",
+    "docs/verification/global-chat/offline-real-results.json",
+    "docs/verification/global-chat/qa-ui-results.json",
+    "docs/verification/global-chat/ui-real-results.json",
+    "docs/verification/snapshot-history/production-browser.json",
+    "docs/verification/snapshot-history/production-final.json",
+    "docs/verification/snapshot-history/production-preservation-before.json",
+    "docs/verification/system-audit/manifest-before.json",
+    "docs/verification/system-audit/manifest-final.json",
+    "docs/verification/three-screen-design/responses.json",
+    "docs/verification/system-audit/api/P01.json",
+    "docs/verification/system-audit/api/ui-mutations.json",
+    "docs/verification/system-audit/fixes-20261203/api/P01.json",
+    "docs/verification/system-audit/fixes-20261203/api/ui-mutations.json",
+    "docs/verification/system-audit/fixes-20261203/before/manifest-final.json",
+    "docs/verification/system-audit/fixes-20261203/before/personal-rows.json",
+    "outputs/ui-ux-review/_capture/db-before.json"
+  ]
+}

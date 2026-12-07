@@ -1,0 +1,189 @@
+{
+  "checkpoint": "D:\\Graduate project\\Graduate project\\ai\\sentiment\\models\\phobert_finetuned\\phobert_finetuned.pth",
+  "sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+  "metadata": {
+    "architecture": "AutoModelForSequenceClassification",
+    "num_labels": 3,
+    "base_checkpoint": "vinai/phobert-base",
+    "tokenizer": "vinai/phobert-base",
+    "local_assets": "ai/sentiment/models/phobert_finetuned",
+    "label_mapping": {
+      "0": "negative",
+      "1": "neutral",
+      "2": "positive"
+    },
+    "max_length": 256,
+    "preprocessing": "clean_text_v1",
+    "input_field": "title",
+    "state_dict_key": null,
+    "evidence": {
+      "training_notebook": "D:\\Sentiment VietNam\\2_0_model_prototyping_ipynb.ipynb",
+      "preprocessing_notebook": "D:\\Sentiment VietNam\\outputs_text_eda\\text_preprocessing_eda.ipynb",
+      "clean_cell": 8,
+      "train_tokenizer_cell": 12,
+      "train_labels_cell": 13,
+      "segmentation_status": "Not established for checkpoint training; supplied train notebook tokenizes text directly and supplied EDA has no underthesea. Disabled by default; optional comparison only.",
+      "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9"
+    },
+    "word_segmentation": false
+  },
+  "labeled_dataset_candidates": [],
+  "notebook_evidence": [
+    {
+      "file": "model_prepare\\2_0_model_prototyping_ipynb.ipynb",
+      "sha256": "e30627bb044767827747f9b0ef1f7e555ee4e81aa35d022971e998e52f8d7c2d",
+      "cells": [
+        {
+          "cell": 1,
+          "source": "# **Import các thư viện cần thiết**\n# Note: pandas, pyarrow, and datasets should already be imported from previous cell\n# This ensures they're loaded before Synapse ML hooks interfere\n\n# Re-import to ensure they're in namespace (already loaded in previous cell)\nimport pandas as pd\nimport numpy as np\nimport pyarrow as pa\nfrom datasets import Dataset\n\n# Import other libraries\nimport torch\nimport re, nltk\nfrom nltk.corpus import stopwords\nfrom nltk.tokenize import word_tokenize\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import accuracy_score, confusion_matrix, classification_report\nimport seaborn as sns\nimport matplotlib.pyplot as plt\nfrom torch.utils.data import TensorDataset, DataLoader\nimport torch.nn as nn\nfrom transformers import (\n    AutoTokenizer,\n    AutoModelForSequenceClassification,\n    Trainer, TrainingArguments\n)\nnltk.download('punkt', quiet=True)\n# punkt_tab removed for Microsoft Fabric compatibility\nfrom tqdm import tqdm",
+          "stored_output": "[nltk_data] Downloading package punkt_tab to /root/nltk_data...\n[nltk_data]   Unzipping tokenizers/punkt_tab.zip.\n"
+        },
+        {
+          "cell": 4,
+          "source": "df = pd.read_csv(\"final_dataset.csv\")",
+          "stored_output": ""
+        },
+        {
+          "cell": 10,
+          "source": "train_df, test_df = train_test_split(df, test_size = 0.2, stratify = df[label_col], random_state = 42)",
+          "stored_output": ""
+        },
+        {
+          "cell": 16,
+          "source": "predictions_train = trainer.predict(train_dataset)\ny_pred_train = predictions_train.predictions.argmax(-1)\ny_true_train = train_dataset[\"labels\"]\n\nprint(\"Accuracy trên tập train:\", accuracy_score(y_true_train, y_pred_train))\nprint(\"\\nClassification trên tập train:\\n\", classification_report(y_true_train, y_pred_train, target_names=[\"positive\", \"neutral\", \"negative\"]))\n\ncm_train = confusion_matrix(y_true_train, y_pred_train)\nsns.heatmap(cm_train, annot=True, fmt=\"d\",\n            xticklabels=[\"positive\",\"neutral\",\"negative\"],\n            yticklabels=[\"positive\",\"neutral\",\"negative\"],\n            cmap=\"Blues\")\nplt.xlabel(\"Predicted\")\nplt.ylabel(\"True\")\nplt.title(\"Confusion Matrix trên tập train\")\nplt.show()",
+          "stored_output": "Accuracy trên tập train: 0.9924015944195317\n\nClassification trên tập train:\n               precision    recall  f1-score   support\n\n    positive       0.99      0.99      0.99      1632\n     neutral       0.99      0.99      0.99      3584\n    negative       1.00      0.99      0.99      2812\n\n    accuracy                           0.99      8028\n   macro avg       0.99      0.99      0.99      8028\nweighted avg       0.99      0.99      0.99      8028\n\n"
+        },
+        {
+          "cell": 17,
+          "source": "predictions_test = trainer.predict(test_dataset)\ny_pred_test = predictions_test.predictions.argmax(-1)\ny_true_test = test_dataset[\"labels\"]\n\nprint(\"Accuracy trên tập test:\", accuracy_score(y_true_test, y_pred_test))\nprint(\"\\nClassification trên tập test:\\n\", classification_report(y_true_test, y_pred_test, target_names=[\"positive\", \"neutral\", \"negative\"]))\n\ncm_train = confusion_matrix(y_true_test, y_pred_test)\nsns.heatmap(cm_train, annot=True, fmt=\"d\",\n            xticklabels=[\"positive\",\"neutral\",\"negative\"],\n            yticklabels=[\"positive\",\"neutral\",\"negative\"],\n            cmap=\"Blues\")\nplt.xlabel(\"Predicted\")\nplt.ylabel(\"True\")\nplt.title(\"Confusion Matrix trên tập test\")\nplt.show()",
+          "stored_output": "Accuracy trên tập test: 0.974601593625498\n\nClassification trên tập test:\n               precision    recall  f1-score   support\n\n    positive       0.98      0.96      0.97       408\n     neutral       0.97      0.98      0.97       896\n    negative       0.98      0.98      0.98       704\n\n    accuracy                           0.97      2008\n   macro avg       0.98      0.97      0.97      2008\nweighted avg       0.97      0.97      0.97      2008\n\n"
+        },
+        {
+          "cell": 18,
+          "source": "torch.save(model.state_dict(), \"/content/drive/MyDrive/Model_save/phobert_finetuned.pth\")",
+          "stored_output": ""
+        }
+      ]
+    },
+    {
+      "file": "model_prepare\\text_preprocessing_eda.ipynb",
+      "sha256": "451a9f06ec88d4c5104cc230d16c193e5376af57120ef901aa736992fb0e6a0f",
+      "cells": [
+        {
+          "cell": 4,
+          "source": "if not DATA_PATH.is_file():\n    raise FileNotFoundError(f\"Không tìm thấy {DATA_PATH}. Hãy sửa DATA_PATH hoặc đặt CSV cạnh notebook.\")\n\ntry:\n    raw = pd.read_csv(DATA_PATH, encoding=\"utf-8-sig\", dtype={\"text\": \"string\", \"label\": \"string\"}, low_memory=False)\nexcept UnicodeDecodeError as exc:\n    raise ValueError(\n        \"raw_dataset.csv không phải UTF-8. Cần bản nguồn còn nguyên dấu, lưu thành CSV UTF-8. \"\n        \"Chữ đã bị thay bằng '?' không thể khôi phục chính xác bằng đổi encoding.\"\n    ) from exc\nraw.columns = raw.columns.str.strip()\nrequired = {\"text\", \"label\"}\nif not required.issubset(raw.columns):\n    raise ValueError(f\"Thiếu cột {required - set(raw.columns)}. Cột hiện có: {list(raw.columns)}\")\n\nraw = raw[[\"text\", \"label\"]].copy()\n# Phát hiện dấu hỏi nằm giữa các chữ và ký tự thay thế Unicode.\ndamaged = raw[\"text\"].fillna(\"\").str.contains(r\"(?u)[^\\W\\d_]\\?+[^\\W\\d_]|\\ufffd\", regex=True)\nif damaged.any():\n    raise ValueError(\n        f\"Có {int(damaged.sum())} dòng có dấu hiệu mất ký tự. \"\n        \"Cần bản nguồn còn nguyên dấu trước khi làm sạch.\"\n    )\n\nraw[\"label\"] = raw[\"label\"].str.strip()\nraw.insert(0, \"source_row\", np.arange(2, len(raw) + 2))  # Dòng trong CSV (header là dòng 1).\n\nprint(f\"Số bản ghi: {len(raw):,} | Số cột dữ liệu: 2\")\nprint(\"Các nhãn tìm thấy:\", sorted(raw[\"label\"].dropna().unique().tolist()))\ndisplay(raw.head(6))",
+          "stored_output": ""
+        }
+      ]
+    }
+  ],
+  "old_records": [
+    {
+      "path": "docs/verification/phobert-new/checkpoint-preflight.json",
+      "content": "{\n  \"checkpoint_sha256\": \"1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9\",\n  \"keys_equal\": true,\n  \"all_tensors_equal\": true,\n  \"tensor_count\": 201,\n  \"config_id2label\": {\n    \"0\": \"negative\",\n    \"1\": \"neutral\",\n    \"2\": \"positive\"\n  },\n  \"logits_pth\": [\n    [\n      -3.725170612335205,\n      -2.254638671875,\n      5.820693492889404\n    ]\n  ],\n  \"logits_safetensors\": [\n    [\n      -3.725170612335205,\n      -2.254638671875,\n      5.820693492889404\n    ]\n  ],\n  \"max_logit_difference\": 0.0\n}"
+    },
+    {
+      "path": "docs/verification/manual-sentiment-parity.json",
+      "content": "[\n  {\n    \"text\": \"Doanh nghiệp bị xử phạt do vi phạm công bố thông tin\",\n    \"dataset_origin\": \"supplemental smoke input; original final_dataset.csv absent\",\n    \"ground_truth\": null,\n    \"reference_prediction\": \"negative\",\n    \"web_prediction\": \"negative\",\n    \"max_probability_delta\": 0.0,\n    \"label_vi\": \"Tiêu cực\"\n  },\n  {\n    \"text\": \"Thông báo lịch họp đại hội cổ đông\",\n    \"dataset_origin\": \"supplemental smoke input; original final_dataset.csv absent\",\n    \"ground_truth\": null,\n    \"reference_prediction\": \"neutral\",\n    \"web_prediction\": \"neutral\",\n    \"max_probability_delta\": 9.313225746154785e-10,\n    \"label_vi\": \"Trung tính\"\n  },\n  {\n    \"text\": \"Lợi nhuận doanh nghiệp tăng trưởng mạnh\",\n    \"dataset_origin\": \"supplemental smoke input; original final_dataset.csv absent\",\n    \"ground_truth\": null,\n    \"reference_prediction\": \"positive\",\n    \"web_prediction\": \"positive\",\n    \"max_probability_delta\": 0.0,\n    \"label_vi\": \"Tích cực\"\n  }\n]"
+    },
+    {
+      "path": "docs/phobert_checkpoint_audit.md",
+      "content": "# PhoBERT checkpoint audit\n\nCheckpoint: `model_prepare/phobert_finetuned.pth` (540,087,683 bytes). Static inspection found a bare state_dict with 12 RoBERTa encoder layers, embeddings [64001, 768], position embeddings [258, 768], and classifier output [3, 768]. Stored CUDA tensors are loaded on CPU with weights_only=True and strict=True.\n\n## Training evidence\n\n`model_prepare/2_0_model_prototyping_ipynb.ipynb` uses vinai/phobert-base, AutoModelForSequenceClassification(num_labels=3), AutoTokenizer, title inputs, truncation and max_length=256. It saves model.state_dict(). Training does not call the separate EDA cleaner or a word segmenter, so inference preserves title inputs.\n\nThe dataset owner explicitly confirmed: 0 = negative, 1 = neutral, 2 = positive. The notebook classification_report target_names lists the opposite outer labels; its displayed positive/negative class names must therefore be interpreted with care. Executable metadata records the owner-confirmed mapping.\n\nNo final_dataset.csv or raw_dataset.csv was found in model_prepare at audit time. Recorded notebook metrics are not an independent evaluation of this deployed checkpoint.\n\n## Runtime\n\nMetadata: ai/sentiment/phobert_metadata.json. Local config/tokenizer assets are prepared with scripts/prepare_sentiment_assets.py; no base weights are downloaded. Assets and checkpoint files are ignored by Git. Flask loads local assets only, applies softmax, and maps probabilities using the confirmed labels. News inference uses title only to match training.\n\n## Verification (2026-11-20)\n\nReal checkpoint loaded successfully with strict state_dict matching on CPU. Three Vietnamese title smoke inputs returned finite, normalized probabilities and negative/positive/neutral respectively. Flask GET /api/ai/sentiment/status returned HTTP 200, available=true, loaded=true, device=cpu. All 13 tests in tests/test_intelligence_v6.py passed; pip check reported no broken requirements. This smoke test does not measure dataset accuracy. Live news ingestion still requires an available news provider.\n"
+    },
+    {
+      "path": "ai/sentiment/models/phobert_finetuned/config.json",
+      "content": "{\n  \"architectures\": [\n    \"RobertaForSequenceClassification\"\n  ],\n  \"attention_probs_dropout_prob\": 0.1,\n  \"bos_token_id\": 0,\n  \"classifier_dropout\": null,\n  \"dtype\": \"float32\",\n  \"eos_token_id\": 2,\n  \"gradient_checkpointing\": false,\n  \"hidden_act\": \"gelu\",\n  \"hidden_dropout_prob\": 0.1,\n  \"hidden_size\": 768,\n  \"id2label\": {\n    \"0\": \"negative\",\n    \"1\": \"neutral\",\n    \"2\": \"positive\"\n  },\n  \"initializer_range\": 0.02,\n  \"intermediate_size\": 3072,\n  \"label2id\": {\n    \"negative\": 0,\n    \"neutral\": 1,\n    \"positive\": 2\n  },\n  \"layer_norm_eps\": 1e-05,\n  \"max_position_embeddings\": 258,\n  \"model_type\": \"roberta\",\n  \"num_attention_heads\": 12,\n  \"num_hidden_layers\": 12,\n  \"pad_token_id\": 1,\n  \"position_embedding_type\": \"absolute\",\n  \"problem_type\": \"single_label_classification\",\n  \"tokenizer_class\": \"PhobertTokenizer\",\n  \"transformers_version\": \"4.57.1\",\n  \"type_vocab_size\": 1,\n  \"use_cache\": true,\n  \"vocab_size\": 64001\n}\n"
+    }
+  ],
+  "independent_test_n": null,
+  "per_class_counts": null,
+  "macro_f1": null,
+  "confusion_matrix": null,
+  "status": "Chưa kiểm được",
+  "missing": [
+    "Không có manifest/ID/hash split test độc lập gắn checkpoint hiện tại; CSV bên ngoài là tập chung dùng để chia train/test",
+    "Notebook có báo cáo test đã lưu nhưng không ghi SHA checkpoint/dataset tương ứng và tên lớp positive/negative in ngược ánh xạ đã xác nhận",
+    "Chưa xác minh CSV hiện tại có phải đúng phiên bản của lần train checkpoint và các mẫu test thực sự không dùng để train/tuning"
+  ],
+  "external_training_files": [
+    {
+      "file": "D:\\Sentiment VietNam\\final_dataset.csv",
+      "sha256": "24fdb2fb04b4a7552bbdd0f5ba317137c0c2e14b278fd1866568b30f6b6e4fdf",
+      "bytes": 906663,
+      "rows": 9903,
+      "columns": [
+        "text",
+        "label"
+      ],
+      "label_counts": {
+        "label": {
+          "1": 4397,
+          "2": 3484,
+          "0": 2022
+        }
+      }
+    },
+    {
+      "file": "D:\\Sentiment VietNam\\2_0_model_prototyping_ipynb.ipynb",
+      "sha256": "7afb941f6840321d7ed3e0f4e05eeb3526b9c031d4f6d3177a8b571918724a27",
+      "bytes": 103879,
+      "relevant_cells": [
+        {
+          "cell": 2,
+          "source": "import subprocess\nimport sys\nsubprocess.check_call([\n    sys.executable, \"-m\", \"pip\", \"install\", \"-q\",\n    \"transformers==4.57.1\", \"datasets>=3,<5\", \"accelerate>=1.1,<2\",\n    \"pandas\", \"scikit-learn\", \"seaborn\", \"matplotlib\"\n])\n\nfrom pathlib import Path\nimport pandas as pd\nimport numpy as np\nimport torch\nfrom datasets import Dataset\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import accuracy_score, confusion_matrix, classification_report\nimport seaborn as sns\nimport matplotlib.pyplot as plt\nfrom transformers import (\n    AutoTokenizer, AutoModelForSequenceClassification,\n    Trainer, TrainingArguments, DataCollatorWithPadding\n)\ntry:\n    from google.colab import files\n    IN_COLAB = True\nexcept ImportError:\n    IN_COLAB = False\nprint(\"Thiết bị:\", torch.cuda.get_device_name(0) if torch.cuda.is_available() else \"CPU\")\n"
+        },
+        {
+          "cell": 5,
+          "source": "DATA_PATH = Path(\"/content/final_dataset.csv\") if IN_COLAB else Path(\"final_dataset.csv\")\nif IN_COLAB and not DATA_PATH.exists():\n    print(\"Chọn final_dataset.csv\")\n    uploaded = files.upload()\n    if \"final_dataset.csv\" not in uploaded:\n        raise FileNotFoundError(\"Cần tải lên final_dataset.csv rồi chạy lại cell này.\")\n    DATA_PATH.write_bytes(uploaded[\"final_dataset.csv\"])\n    del uploaded\n\ndf = pd.read_csv(DATA_PATH, encoding=\"utf-8-sig\")\ndf.columns = df.columns.str.strip()\nif not {\"text\", \"label\"}.issubset(df.columns):\n    raise ValueError(\"Dataset cần hai cột text và label.\")\nif df[[\"text\", \"label\"]].isna().any().any() or df[\"text\"].astype(str).str.strip().eq(\"\").any():\n    raise ValueError(\"Dataset có text hoặc label rỗng.\")\nlabels = pd.to_numeric(df[\"label\"], errors=\"raise\")\nif not labels.isin([0, 1, 2]).all():\n    raise ValueError(\"Nhãn phải là 0 = negative, 1 = neutral, 2 = positive.\")\ndf[\"label\"] = labels.astype(\"int64\")\nif df[\"label\"].value_counts().reindex([0, 1, 2], fill_value=0).min() < 2:\n    raise ValueError(\"Cần ít nhất hai mẫu mỗi nhãn để chia tập stratify.\")\nprint(f\"Đã đọc {len(df):,} mẫu.\")\n"
+        },
+        {
+          "cell": 11,
+          "source": "train_df, test_df = train_test_split(df, test_size = 0.2, stratify = df[label_col], random_state = 42)"
+        },
+        {
+          "cell": 17,
+          "source": "predictions_train = trainer.predict(train_dataset)\ny_pred_train = predictions_train.predictions.argmax(-1)\ny_true_train = train_dataset[\"labels\"].cpu().numpy()\n\nprint(\"Accuracy trên tập train:\", accuracy_score(y_true_train, y_pred_train))\nprint(\"\\nClassification trên tập train:\\n\", classification_report(y_true_train, y_pred_train, labels=[0, 1, 2], target_names=[\"negative\", \"neutral\", \"positive\"]))\n\ncm_train = confusion_matrix(y_true_train, y_pred_train, labels=[0, 1, 2])\nsns.heatmap(cm_train, annot=True, fmt=\"d\",\n            xticklabels=[\"negative\",\"neutral\",\"positive\"],\n            yticklabels=[\"negative\",\"neutral\",\"positive\"],\n            cmap=\"Blues\")\nplt.xlabel(\"Predicted\")\nplt.ylabel(\"True\")\nplt.title(\"Confusion Matrix trên tập train\")\nplt.show()"
+        },
+        {
+          "cell": 18,
+          "source": "predictions_test = trainer.predict(test_dataset)\ny_pred_test = predictions_test.predictions.argmax(-1)\ny_true_test = test_dataset[\"labels\"].cpu().numpy()\n\nprint(\"Accuracy trên tập test:\", accuracy_score(y_true_test, y_pred_test))\nprint(\"\\nClassification trên tập test:\\n\", classification_report(y_true_test, y_pred_test, labels=[0, 1, 2], target_names=[\"negative\", \"neutral\", \"positive\"]))\n\ncm_train = confusion_matrix(y_true_test, y_pred_test, labels=[0, 1, 2])\nsns.heatmap(cm_train, annot=True, fmt=\"d\",\n            xticklabels=[\"negative\",\"neutral\",\"positive\"],\n            yticklabels=[\"negative\",\"neutral\",\"positive\"],\n            cmap=\"Blues\")\nplt.xlabel(\"Predicted\")\nplt.ylabel(\"True\")\nplt.title(\"Confusion Matrix trên tập test\")\nplt.show()"
+        },
+        {
+          "cell": 19,
+          "source": "MODEL_DIR = DATA_PATH.parent / \"phobert_finetuned\"\nMODEL_DIR.mkdir(parents=True, exist_ok=True)\n# Lưu trọng số .pth và cấu hình/tokenizer để có thể nạp lại mô hình.\ntorch.save(trainer.model.state_dict(), MODEL_DIR / \"phobert_finetuned.pth\")\ntrainer.save_model(str(MODEL_DIR))\ntokenizer.save_pretrained(str(MODEL_DIR))\nprint(\"Đã lưu mô hình:\", MODEL_DIR.resolve())\nprint(\"Trong Colab, tải file từ bảng Files hoặc sao chép thư mục này vào Google Drive.\")\n"
+        }
+      ]
+    },
+    {
+      "file": "D:\\Sentiment VietNam\\phobert_finetuned.pth",
+      "sha256": "2d6a8fa589d4f44d982a622a297a88ae19b0def286433d1f2440962ff01e9bd3",
+      "bytes": 540087683,
+      "same_as_deployed_checkpoint": false
+    }
+  ],
+  "external_notebook_saved_outputs": [
+    {
+      "cell": 5,
+      "outputs": []
+    },
+    {
+      "cell": 11,
+      "outputs": []
+    },
+    {
+      "cell": 18,
+      "outputs": []
+    },
+    {
+      "cell": 19,
+      "outputs": []
+    }
+  ],
+  "other_checkpoint_paths": [
+    {
+      "path": "D:\\phobert_finetuned.pth",
+      "sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9"
+    }
+  ],
+  "candidate_split_expected_size": 1981
+}

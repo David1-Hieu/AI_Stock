@@ -1,0 +1,902 @@
+[
+  {
+    "file": "before/desktop/01-dashboard.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "f1212bdd6a9ea767b3394a218e7c4a88557b02c3a27e1e5b615933a06371ccad",
+    "bytes": 100798
+  },
+  {
+    "file": "before/desktop/02-screener.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "676c5b289a2265e6ee71b0435e91134bf6b469e899425309c47912537bece188",
+    "bytes": 68799
+  },
+  {
+    "file": "before/desktop/03-analysis-overview.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "ff3145ca8f6989da54ec704f90d38a6630d034720c021157fce7b07090ded839",
+    "bytes": 90314
+  },
+  {
+    "file": "before/desktop/04-watchlist.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "a8b6f3434c5cefced20be7c6446b87a906714f7e62694f380080b28b0171fb67",
+    "bytes": 115439
+  },
+  {
+    "file": "before/desktop/05-portfolio.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "402c7df3614d6b5cda10b0be69456539775f46462e41d00027ff76c480166287",
+    "bytes": 81919
+  },
+  {
+    "file": "before/desktop/06-reports.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "2768c76e035ede3183bfbe174cde6ad514d48eaf9a249ddc8ff5652a2f85d484",
+    "bytes": 79538
+  },
+  {
+    "file": "before/desktop/07-news.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "4e17e873c853078985e4c1b651e12de89ff119ac13e1dff3f280011edea17ff5",
+    "bytes": 104458
+  },
+  {
+    "file": "before/desktop/08-settings.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "39f461ff9b27a9d20016439ae29223a19cc2c033c86f77d6761e45c2c69136dc",
+    "bytes": 69563
+  },
+  {
+    "file": "before/desktop/09-analysis-technical.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "a9da987612db525d101fd247823906030f213e5f8aeaa9f5ad056172432bacc0",
+    "bytes": 70253
+  },
+  {
+    "file": "before/desktop/10a-analysis-fundamental-quarter.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "61ef7a647a24c5577fb327fb7744c5ef665817e0c9c5b6462c796dbf8fa513df",
+    "bytes": 71342
+  },
+  {
+    "file": "before/desktop/10b-analysis-fundamental-year.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "46be0afcc98e5dea565f6077aafcf14d47928d02b968e655ed1528569fe5ac23",
+    "bytes": 68427
+  },
+  {
+    "file": "before/desktop/11-analysis-five-sessions.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "6185de6007e527513fda8a4621b2499eed506a1592bfc6dd5f56811a676c61fd",
+    "bytes": 88763
+  },
+  {
+    "file": "before/desktop/12a-chat-open.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "a52b114aae05798f2c3702e9253a89dd15c109de573ae75c1e8da1f0c2b6cc46",
+    "bytes": 100357
+  },
+  {
+    "file": "before/desktop/12b-chat-answer.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "9d2f6f919f50f5878014d1988df876e453c90a4676e9f1554ad03caa5ce36a59",
+    "bytes": 102361
+  },
+  {
+    "file": "before/desktop/15a-return-watchlist-before.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "7593b293bdfadf017ffb4ea74e79eb5457ae62a7a4f2a59eef62dbbac83f1d03",
+    "bytes": 113889
+  },
+  {
+    "file": "before/desktop/15b-return-analysis.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "9f6eda41380bac323aa44dcfcfdb035262fa642d9ced8aeec3fef502eac81bdd",
+    "bytes": 85663
+  },
+  {
+    "file": "before/desktop/15c-return-watchlist-after.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "7593b293bdfadf017ffb4ea74e79eb5457ae62a7a4f2a59eef62dbbac83f1d03",
+    "bytes": 113889
+  },
+  {
+    "file": "before/desktop/20a-technical-same-scroll.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "a9da987612db525d101fd247823906030f213e5f8aeaa9f5ad056172432bacc0",
+    "bytes": 70253
+  },
+  {
+    "file": "before/desktop/20b-quarter-same-scroll.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "61ef7a647a24c5577fb327fb7744c5ef665817e0c9c5b6462c796dbf8fa513df",
+    "bytes": 71342
+  },
+  {
+    "file": "before/desktop/20c-year-same-scroll.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "46be0afcc98e5dea565f6077aafcf14d47928d02b968e655ed1528569fe5ac23",
+    "bytes": 68427
+  },
+  {
+    "file": "before/desktop/20d-monitor-same-scroll.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "6185de6007e527513fda8a4621b2499eed506a1592bfc6dd5f56811a676c61fd",
+    "bytes": 88763
+  },
+  {
+    "file": "before/mobile/01-dashboard.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "ead2e14308371ce9cce4ac04c1c59ff716e0e4af1ccb347bb3d77716d2e9303f",
+    "bytes": 37625
+  },
+  {
+    "file": "before/mobile/01a-dashboard-portfolio.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "8c1c8d273e5ed07c8ec08d4654f1710a23d1e3ab6274713804762fe17b9be0b8",
+    "bytes": 34017
+  },
+  {
+    "file": "before/mobile/02-screener.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "adb0c5c0d29087749dc17d74cc5a8cb40d0bb7439df5ea84890e179da63666b0",
+    "bytes": 36234
+  },
+  {
+    "file": "before/mobile/02a-screener-results.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "edaa9f9fd336c472a31b1c414cc18fca47e82c5da2b70df98819c52521d8f453",
+    "bytes": 33628
+  },
+  {
+    "file": "before/mobile/03-analysis-overview.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "010896573823f719427729b3d99a503c04a8cc9c56bf161ff6bc133bf8bb7e8a",
+    "bytes": 41627
+  },
+  {
+    "file": "before/mobile/03a-analysis-overview-details.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "d494ae8d1f112348f77bea4309dd5bd53c10732cbf035341db6f403899bdb1c5",
+    "bytes": 40520
+  },
+  {
+    "file": "before/mobile/04-watchlist.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "0e25b3bddc7367537f8778aecce667b744ade5691ebee644a86c892091d29534",
+    "bytes": 43835
+  },
+  {
+    "file": "before/mobile/05-portfolio.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "5ad4e276bea3db3a134579bcf1b4bf8e0832ab054ca997768b7adc740abe605b",
+    "bytes": 37110
+  },
+  {
+    "file": "before/mobile/06-reports.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "fbd8e557a10eedebca39c071c38cee693ccfb6d45907afdee69d4577bb968e49",
+    "bytes": 38777
+  },
+  {
+    "file": "before/mobile/07-news.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "e520b53e9a6f37c764c6cb65de3e8e86098ac4c5d195361038cb9b243df91f52",
+    "bytes": 51319
+  },
+  {
+    "file": "before/mobile/07a-news-articles.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "3c1b31896edb55ec9ed1c6bf499f7488876f66dcc10358efab969a760c3f6f2f",
+    "bytes": 49966
+  },
+  {
+    "file": "before/mobile/08-settings.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "2c474768face6e5c18bfe6521f4374ef47445ccfa473e998ac0bb71bbf74377f",
+    "bytes": 36070
+  },
+  {
+    "file": "before/mobile/08a-settings-lower.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "0000260eb2c3bc00ff767a1f27e7214e2599b12e06ae1c1d8a7fc40bd300b18c",
+    "bytes": 29563
+  },
+  {
+    "file": "before/mobile/09-analysis-technical.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "5fa0e319a01383efd4a5984dfe467c034bd9e4462f53657aa3a8f9ffd87d17c8",
+    "bytes": 33438
+  },
+  {
+    "file": "before/mobile/09a-analysis-technical-last.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "4d18aaf0a2c31c8c8aa8c93d6d30a412f416d1ed2557ee4ac4f39b3adcbf0a26",
+    "bytes": 27853
+  },
+  {
+    "file": "before/mobile/10a-analysis-fundamental-quarter.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "47bf5bd818343ace031325d4466bb38b05f9d5f535cbf6e4ed9bb6974fed2184",
+    "bytes": 40890
+  },
+  {
+    "file": "before/mobile/10a2-analysis-quarter-values.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "9f3eead979b2fe663e642f45135cb37c6147dbd0a4c2a567a5c242bb455184bb",
+    "bytes": 35524
+  },
+  {
+    "file": "before/mobile/10b-analysis-fundamental-year.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "afec31f929a3ea8e16132415a25c54d8f67d790221f0751b2107b710106e113a",
+    "bytes": 38134
+  },
+  {
+    "file": "before/mobile/10b2-analysis-year-values.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "1316d379e553717c5dff6906928f9aae572aab2802b5dd3c483f42a20a11068d",
+    "bytes": 34917
+  },
+  {
+    "file": "before/mobile/11-analysis-five-sessions.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "fefb933c345a135bb59b3a3e94121239ea603fbcd706556179c160868779ae06",
+    "bytes": 46990
+  },
+  {
+    "file": "before/mobile/12a-chat-open.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "e5bea9c76146f3ffe83852e32d08d147f2306be771008d781ba0986b2acb8f7d",
+    "bytes": 22996
+  },
+  {
+    "file": "before/mobile/12b-chat-answer.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "645cb25b5c90bd4eed1289c6bc35dfd27f296c576b49bad07aaff50d5cd89f92",
+    "bytes": 24950
+  },
+  {
+    "file": "before/mobile/13-navigation-open.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "9ef55b7a7c8ef44d374d88ab85ed61041de3f39e6b5120c0426c39b797635ade",
+    "bytes": 33100
+  },
+  {
+    "file": "before/mobile/14a-watchlist-first-columns.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "0babfd925a3c9eeed8ddff98270c119eeb546ad31b5d180aed90e572cbbd4b83",
+    "bytes": 41951
+  },
+  {
+    "file": "before/mobile/14b-watchlist-last-columns.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "880951e30db9eb374f3ebfd5228712cab7b388fbe58c3563373e27198e411036",
+    "bytes": 42888
+  },
+  {
+    "file": "before/mobile/20a-technical-same-scroll.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "5fa0e319a01383efd4a5984dfe467c034bd9e4462f53657aa3a8f9ffd87d17c8",
+    "bytes": 33438
+  },
+  {
+    "file": "before/mobile/20b-quarter-same-scroll.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "47bf5bd818343ace031325d4466bb38b05f9d5f535cbf6e4ed9bb6974fed2184",
+    "bytes": 40890
+  },
+  {
+    "file": "before/mobile/20c-year-same-scroll.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "afec31f929a3ea8e16132415a25c54d8f67d790221f0751b2107b710106e113a",
+    "bytes": 38134
+  },
+  {
+    "file": "before/mobile/20d-monitor-same-scroll.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "fefb933c345a135bb59b3a3e94121239ea603fbcd706556179c160868779ae06",
+    "bytes": 46990
+  },
+  {
+    "file": "after/desktop/01-dashboard.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "c80b0e2dcfa2d41d69ea7167f15567ee1ffd35d0cb25d4a56af871bb6879feec",
+    "bytes": 98980
+  },
+  {
+    "file": "after/desktop/02-screener.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "44035232a18e4cbcafa0e5c08e37355fb3824f1e4867c554c2593d51e75234fb",
+    "bytes": 75609
+  },
+  {
+    "file": "after/desktop/03-analysis-overview.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "97cd43c44c7f89a33ac83ffb0afe20d235dead9e12bc3cddb458748b3389df32",
+    "bytes": 86949
+  },
+  {
+    "file": "after/desktop/04-watchlist.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "b37e4e2e72a225ddf9221cef150500be31a06238e35976339e97f368b2ba327b",
+    "bytes": 131862
+  },
+  {
+    "file": "after/desktop/05-portfolio.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "33a9820d7be38637883b59b0c77865315eeb3d317148488a123a6b95f857770a",
+    "bytes": 88661
+  },
+  {
+    "file": "after/desktop/06-reports.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "24fef51da5df73e6aa7b24428457078bb79bb37a34dbfdfe944743e5010e43e9",
+    "bytes": 95883
+  },
+  {
+    "file": "after/desktop/07-news.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "bd000e33eb3f39a2969ca3c2a1b5baaf460462e069eda646b88e862fc4c4ff71",
+    "bytes": 102872
+  },
+  {
+    "file": "after/desktop/08-settings.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "692e6f14a69e8ab9bdb4246892677fd6b34d0638b7ad908c2edd434284b182af",
+    "bytes": 70790
+  },
+  {
+    "file": "after/desktop/09-analysis-technical.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "16db76f1e50af8fd97cfa2e1f1137345c6d9a847c379295f9a2861c7d9b81c3f",
+    "bytes": 74799
+  },
+  {
+    "file": "after/desktop/10a-analysis-fundamental-quarter.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "e41ff33401c7c8495b6eea28637fc66d5a67d1c6eb0af69e15f9bc736e2bdaa2",
+    "bytes": 73602
+  },
+  {
+    "file": "after/desktop/10b-analysis-fundamental-year.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "6f0599a22951e6ac21787e41cd4a4bd969f57ae0b600f0187e6f1666f7e5cf9d",
+    "bytes": 69883
+  },
+  {
+    "file": "after/desktop/11-analysis-five-sessions.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "1609fc03617015173fdfe8a65c925361d4d9a49886262be0f06a872406353b7a",
+    "bytes": 90703
+  },
+  {
+    "file": "after/desktop/12a-chat-open.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "acdf7ccc43dfdc91ff527b8540cb69117d53743a0f6e2376058300f5e205866c",
+    "bytes": 108179
+  },
+  {
+    "file": "after/desktop/12b-chat-answer.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "86e73ed8c4ae57491be0578512cbd3e045d474f0fe4d611226bef8d6650adf2f",
+    "bytes": 109978
+  },
+  {
+    "file": "after/desktop/15a-return-watchlist-before.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "8debce628e53437dd97c06f79d2686ac8575f29aa9099a6d153a477cdf4312de",
+    "bytes": 123640
+  },
+  {
+    "file": "after/desktop/15b-return-analysis.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "ff956023d44a1f5f7d70d250b7fdb2eb55514e86be4d838fce6b0043050f4e90",
+    "bytes": 87094
+  },
+  {
+    "file": "after/desktop/15c-return-watchlist-after.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "657f8a54382b84486d0f3feb4163f400307b9ea54129aa86e1c46be69ea21566",
+    "bytes": 123820
+  },
+  {
+    "file": "after/desktop/20a-technical-same-scroll.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "36bf482f319991ecab745bcf362f05d082dfab235ea94b825164042e25a2edc3",
+    "bytes": 80887
+  },
+  {
+    "file": "after/desktop/20b-quarter-same-scroll.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "5a5debab11655ab21e7cbb970b97b5e29b4f011e397b5c60a8143a5be0e83b0d",
+    "bytes": 73888
+  },
+  {
+    "file": "after/desktop/20c-year-same-scroll.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "e0f372817bb4de8bc767a6888776d654530e7c6904df3239be165d11f8fe525a",
+    "bytes": 72092
+  },
+  {
+    "file": "after/desktop/20d-monitor-same-scroll.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "sha256": "655fa56dce3100c0489a06aab6a44799f8f27014381764b17fab09bc0ccec1f0",
+    "bytes": 98514
+  },
+  {
+    "file": "after/mobile/01-dashboard.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "94dd34961f27e8ac5fab315a86a85cb5f775f7f1c1be48d978dca0e78d39d31b",
+    "bytes": 35508
+  },
+  {
+    "file": "after/mobile/01a-dashboard-portfolio.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "df8c05c92f6212c52fc30a859ec062a357dfc708478cdfad7bf2389462b4089c",
+    "bytes": 34168
+  },
+  {
+    "file": "after/mobile/02-screener.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "69993405288536bce84535c16c14ca389cf95785064f87fc2723d4b147616cba",
+    "bytes": 41231
+  },
+  {
+    "file": "after/mobile/02a-screener-results.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "b046ab3689abdbee58755bd238c0c70dfcf3523391c73b4e63962d8e436e755c",
+    "bytes": 36833
+  },
+  {
+    "file": "after/mobile/03-analysis-overview.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "454aea2bce55c875f6e38c256cb8bd549f000643d5800bc1f35c111fc1552a7d",
+    "bytes": 38129
+  },
+  {
+    "file": "after/mobile/03a-analysis-overview-details.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "e35fa4b1129fcfb00a0af534e29d491b6870710bd456833f7d0e46ee36d3580e",
+    "bytes": 39161
+  },
+  {
+    "file": "after/mobile/04-watchlist.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "255ff21d8c8717061836f3a1cac739bc889172ff8fc046e4997e0aae89de20a0",
+    "bytes": 45531
+  },
+  {
+    "file": "after/mobile/05-portfolio.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "0c22806c57e122c861f9b6562e01e420191a1df8ac4f427c2865b089c4b6c59a",
+    "bytes": 40670
+  },
+  {
+    "file": "after/mobile/06-reports.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "d57b4789816a16a34cf6130342b97e7af9537ed04b5a207b11ba16de11fb9b14",
+    "bytes": 32945
+  },
+  {
+    "file": "after/mobile/07-news.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "226bc729bd77f0559c9a366cad5d7d14f8d1d7d07052806a73fcd8465e56a0e1",
+    "bytes": 43342
+  },
+  {
+    "file": "after/mobile/07a-news-articles.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "7305db1df57539c54b92a35ec8e870d20d7cc4c346e7bdfc34464f9875f6a8c1",
+    "bytes": 45900
+  },
+  {
+    "file": "after/mobile/08-settings.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "34b63aa63424dbb9a0368b5a1494e158f5259c092c3c023190598b358c4f11f9",
+    "bytes": 33989
+  },
+  {
+    "file": "after/mobile/08a-settings-lower.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "05601108b1c04f9bd74ef6d952be21760797eedebb83fc7f4ac314db1e050731",
+    "bytes": 27131
+  },
+  {
+    "file": "after/mobile/09-analysis-technical.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "fe63abead8cd8c8c7e14fd60e7b60c66ed1928dfdff2653da9daf6d405d6b1d7",
+    "bytes": 34998
+  },
+  {
+    "file": "after/mobile/09a-analysis-technical-last.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "cbf41c072138c9713bb76ca486fbe145a235edc79a98c086d84773bbfb47d094",
+    "bytes": 30840
+  },
+  {
+    "file": "after/mobile/10a-analysis-fundamental-quarter.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "522de940724cea7f57e3eed6ce3cb78c5775b6e68549a28713bbd45af0e1dd33",
+    "bytes": 41251
+  },
+  {
+    "file": "after/mobile/10a2-analysis-quarter-values.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "2b3557f8bfc2436f7c77fb0fc187df083b09139449c5a69b05615789957d4442",
+    "bytes": 37156
+  },
+  {
+    "file": "after/mobile/10b-analysis-fundamental-year.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "e50f2ff7cda1c2a0af287c79778b51415379acf27faef9fe4a4b0461ee5ceccf",
+    "bytes": 39826
+  },
+  {
+    "file": "after/mobile/10b2-analysis-year-values.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "3b37cc3db6960da3d6f9a997b2e4c5ead411111c33c450cb63972cbbbc8c3593",
+    "bytes": 36592
+  },
+  {
+    "file": "after/mobile/11-analysis-five-sessions.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "3f35f006ced44118d3b926ce886b95c14e25c32dc06e8279f5fb2de2507922fe",
+    "bytes": 43651
+  },
+  {
+    "file": "after/mobile/12a-chat-open.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "0dcf628da83e4a9841bae80d110e1042ec64f3eacfba9a13c251da368d540479",
+    "bytes": 22064
+  },
+  {
+    "file": "after/mobile/12b-chat-answer.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "8d2ac0f552c2f8e5db09ea6a869515df038e2c135747958fd662241e4f2baa14",
+    "bytes": 23768
+  },
+  {
+    "file": "after/mobile/13-navigation-open.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "e4a0e5bcb00dd44a9604022e3b90d134260afdb6014fa24e21c756edf86bfc7e",
+    "bytes": 33177
+  },
+  {
+    "file": "after/mobile/14a-watchlist-first-columns.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "13073910ad61214a849f0e4fc72fa770ef9040e1a3f3ff69a1ab9125a94c9532",
+    "bytes": 43893
+  },
+  {
+    "file": "after/mobile/14b-watchlist-last-columns.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "6d4e7e97d7709ad43aaa6f875c082dc44a097d3d78ed2a76a0ebebbbdf254fbf",
+    "bytes": 43668
+  },
+  {
+    "file": "after/mobile/20a-technical-same-scroll.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "d9a721c8413014aa94ac35f488e0ac289010642137bbcd6992edefd46230afdb",
+    "bytes": 34719
+  },
+  {
+    "file": "after/mobile/20b-quarter-same-scroll.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "997f64389838d77fce4cdac7a79a05547c03a9b953ba0deee6e6d6239c1f6501",
+    "bytes": 42184
+  },
+  {
+    "file": "after/mobile/20c-year-same-scroll.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "498962281d33474fab8de9c5b831e83cba459d88c886714b534750be205578d9",
+    "bytes": 40713
+  },
+  {
+    "file": "after/mobile/20d-monitor-same-scroll.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "39e34127664ef62610f5b0806df1c1d0ddb5805235505d6972b6f3a8f8413686",
+    "bytes": 43590
+  }
+]

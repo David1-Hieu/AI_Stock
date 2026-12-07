@@ -1,0 +1,5 @@
+python -m unittest discover -s tests -p test_*.py -v
+Ran 148 tests in 38.793s
+
+OK
+Duplicate port guard: PASS, refused startup with existing listeners 44264,46972.

@@ -1,0 +1,5 @@
+2026-12-01 03:25:25,913 | INFO | services.analysis_jobs | analysis_job registered id=9b201eac7b0c48c9b858c2f29e2a0d7c symbol=HPG request_id=138cf5fc7f37
+2026-12-01 03:25:25,920 | INFO | services.analysis_jobs | analysis_job start id=9b201eac7b0c48c9b858c2f29e2a0d7c symbol=HPG request_id=138cf5fc7f37
+2026-12-01 03:25:26,769 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/stocks/HPG/profile "HTTP/1.1 200 OK"
+2026-12-01 03:25:28,215 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/quotes/stocks/HPG/history?from=1661274000&to=1796144399&resolution=1D "HTTP/1.1 200 OK"
+2026-12-01 03:25:29,036 | INFO | services.analysis_jobs | analysis_job phase id=9b201eac7b0c48c9b858c2f29e2a0d7c symbol=HPG phase=technical status=complete

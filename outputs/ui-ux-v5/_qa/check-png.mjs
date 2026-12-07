@@ -1,0 +1,4 @@
+import fs from 'node:fs/promises';import path from 'node:path';import {pathToFileURL} from 'node:url';import {browser} from './cdp.mjs';
+let b=await browser(),p=await b.tab(1440,900),items=JSON.parse(await fs.readFile('outputs/ui-ux-v5/_qa/png-integrity.json','utf8')),result=[];
+for(let row of items){let file=path.resolve('outputs/ui-ux-v5/_qa/zip-check',row.file);await p.nav(pathToFileURL(file).href,'img');let img=await p.eval('document.images[0].decode().then(()=>({w:document.images[0].naturalWidth,h:document.images[0].naturalHeight}))');if(img.w!==row.viewport[0]||img.h!==row.viewport[1])throw Error('Image size '+row.file);result.push({file:row.file,...img});}
+await fs.writeFile('outputs/ui-ux-v5/_qa/browser-png-decode.json',JSON.stringify(result,null,2));await p.close();await b.close();console.log('Browser decoded',result.length,'extracted PNGs');

@@ -1,0 +1,43 @@
+{
+  "runtime": {
+    "cwd": "D:\\Graduate project\\Graduate project",
+    "imported_vnstock": {
+      "file": null,
+      "version": null
+    },
+    "parent_pid": 23176,
+    "pid": 30152,
+    "prefix": "C:\\Users\\ASUS-PRO\\.venv",
+    "python": "C:\\Users\\ASUS-PRO\\.venv\\Scripts\\python.exe",
+    "repo": "D:\\Graduate project\\Graduate project",
+    "request_id": "35e8f8ef4fbe",
+    "versions": {
+      "vnstock": "6.0.1",
+      "vnstock-oapi": "0.1.2"
+    }
+  },
+  "analysis_job_count_before": 18,
+  "analysis_job_count_after": 18,
+  "cases": [
+    {
+      "width": 1440,
+      "source": "Actual main Flask endpoints, no request replay or injected data",
+      "job": "6102659202a041488b018a4a984c1783",
+      "monitor": "Theo dõi 5 phiên giao dịch\n\n23/11/2026 → 1/12/2026 · 6 giá đóng cửa\n\nGiá trong 5 phiên\nBiến động 5 phiên\n+3,99%\nĐóng cửa cuối kỳ so với trước 5 phiên\nGiá đóng cửa TB 5 phiên\n16,42\nBiến động lợi suất\n3,80%\nSụt giảm lớn nhất\n-4,91%\nSo với thị trường\nRS / VNINDEX\n+5,23 điểm %\nLợi suất cổ phiếu trừ lợi suất VNINDEX\nRS / VN30\n+4,31 điểm %\nLợi suất cổ phiếu trừ lợi suất VN30\nĐiểm và tín hiệu của phiên\nThay đổi điểm kỹ thuật\n+26,0 điểm\n23/11/2026: 24,0 điểm → 1/12/2026: 50,0 điểm\nTổng điểm của phiên\n63,4\nĐiểm phiên 1/12/2026\nTín hiệu của phiên\nTheo dõi\nPhiên 1/12/2026\nMốc so sánh và nguồn dữ liệu\nXem lịch sử phân tích",
+      "analysis_job_posts": 0,
+      "console_errors": [],
+      "filter_restored": true,
+      "sort_restored": true
+    },
+    {
+      "width": 390,
+      "source": "Actual main Flask endpoints, no request replay or injected data",
+      "job": "6102659202a041488b018a4a984c1783",
+      "monitor": "Theo dõi 5 phiên giao dịch\n\n23/11/2026 → 1/12/2026 · 6 giá đóng cửa\n\nGiá trong 5 phiên\nBiến động 5 phiên\n+3,99%\nĐóng cửa cuối kỳ so với trước 5 phiên\nGiá đóng cửa TB 5 phiên\n16,42\nBiến động lợi suất\n3,80%\nSụt giảm lớn nhất\n-4,91%\nSo với thị trường\nRS / VNINDEX\n+5,23 điểm %\nLợi suất cổ phiếu trừ lợi suất VNINDEX\nRS / VN30\n+4,31 điểm %\nLợi suất cổ phiếu trừ lợi suất VN30\nĐiểm và tín hiệu của phiên\nThay đổi điểm kỹ thuật\n+26,0 điểm\n23/11/2026: 24,0 điểm → 1/12/2026: 50,0 điểm\nTổng điểm của phiên\n63,4\nĐiểm phiên 1/12/2026\nTín hiệu của phiên\nTheo dõi\nPhiên 1/12/2026\nMốc so sánh và nguồn dữ liệu\nXem lịch sử phân tích",
+      "analysis_job_posts": 0,
+      "console_errors": [],
+      "filter_restored": true,
+      "sort_restored": true
+    }
+  ]
+}

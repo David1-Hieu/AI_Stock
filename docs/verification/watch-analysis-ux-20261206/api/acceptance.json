@@ -1,0 +1,280 @@
+[
+  {
+    "case": "QA worker continues after leaving; duplicate registration reuses job; reopen complete",
+    "passed": true,
+    "job_id": "c71423b653714172b9b9e4d35722fbc9",
+    "calls": [
+      {
+        "step": "technical",
+        "symbol": "HPG",
+        "at": 1796564807.0234876
+      },
+      {
+        "step": "financial-start",
+        "symbol": "HPG",
+        "at": 1796564807.0498805
+      },
+      {
+        "step": "financial-finish",
+        "symbol": "HPG",
+        "at": 1796564807.4646342
+      }
+    ],
+    "source": "QA copied SQLite, real worker/routes, historical HPG payload services simulated"
+  },
+  {
+    "case": "QA F5 retains exact job",
+    "passed": true,
+    "job_id": "c71423b653714172b9b9e4d35722fbc9"
+  },
+  {
+    "case": "Restore filter/sort/XY and analysis tab after reload 1440",
+    "passed": true,
+    "before": {
+      "y": 1567,
+      "x": 0
+    },
+    "after": {
+      "y": 1567,
+      "x": 0
+    },
+    "job": "6102659202a041488b018a4a984c1783",
+    "job_posts": 0,
+    "source": "QA 26 extra rows; real saved PVD job"
+  },
+  {
+    "case": "Stale signal and expandable details 1440",
+    "passed": true
+  },
+  {
+    "case": "Natural vertical wheel/internal horizontal/sticky symbol 1440",
+    "passed": true,
+    "geometry": {
+      "ch": 2548,
+      "sh": 2548,
+      "cw": 1150,
+      "sw": 1150
+    }
+  },
+  {
+    "case": "Chat suggestion/answer/input reachable 1440",
+    "passed": true,
+    "suggestions": [
+      "RSI của PVD thay đổi thế nào so với phiên trước?",
+      "Trong 5 phiên qua, PVD có mạnh hơn VN30 không?",
+      "P/E của PVD đang dùng EPS kỳ nào?"
+    ],
+    "response": {
+      "actions": [
+        {
+          "kind": "link",
+          "label": "Xem PVD phiên 2026-12-01",
+          "url": "/analysis/PVD?job=6102659202a041488b018a4a984c1783#technical"
+        }
+      ],
+      "answer": "Mình tìm thấy RSI(14) của PVD ở phiên 01/12/2026: 50,74, thuộc vùng trung tính; giảm 2,68 so với 53,42 ở phiên 30/11/2026.",
+      "context": {
+        "as_of": null,
+        "job_id": "6102659202a041488b018a4a984c1783",
+        "selection": "snapshot",
+        "symbol": "PVD"
+      },
+      "context_label": "PVD · 5 phiên",
+      "evidence": {
+        "analysis_date": "2026-12-01",
+        "indicators": {
+          "rsi": {
+            "change": -2.675961030829015,
+            "date": "2026-12-01",
+            "field": "technical.indicators.rsi",
+            "period": 14,
+            "previous_date": "2026-11-30",
+            "previous_field": "lookup_data.chart.rsi",
+            "previous_value": 53.416179760438695,
+            "regions": {
+              "neutral": "30..70 inclusive",
+              "overbought": ">70",
+              "oversold": "<30",
+              "source": "technical.detect_signals / analysis_page.renderTechnical"
+            },
+            "timeframe": "1D",
+            "value": 50.74
+          }
+        },
+        "job_id": "6102659202a041488b018a4a984c1783",
+        "symbol": "PVD",
+        "timeframe": "1D"
+      },
+      "lookup_seconds": 0.015,
+      "method": "lookup",
+      "success": true,
+      "usage": {
+        "fhsc_http": 0,
+        "ollama_generation": 0,
+        "ollama_http": 0,
+        "other_http": 0
+      }
+    },
+    "input_boxes": {
+      "#chatInput": {
+        "x": 961,
+        "y": 623,
+        "width": 373.53125,
+        "height": 64
+      },
+      "#chatForm button": {
+        "x": 1342.53125,
+        "y": 623,
+        "width": 52.46875,
+        "height": 64
+      },
+      "#chatClose": {
+        "x": 1349,
+        "y": 110.515625,
+        "width": 40,
+        "height": 42.296875
+      }
+    },
+    "source": "QA DB copied actual PVD saved context; backend local answer, no market/model request"
+  },
+  {
+    "case": "Chat closes and no JS errors 1440",
+    "passed": true
+  },
+  {
+    "case": "Restore filter/sort/XY and analysis tab after reload 390",
+    "passed": true,
+    "before": {
+      "y": 1740,
+      "x": 350
+    },
+    "after": {
+      "y": 1740,
+      "x": 350
+    },
+    "job": "6102659202a041488b018a4a984c1783",
+    "job_posts": 0,
+    "source": "QA 26 extra rows; real saved PVD job"
+  },
+  {
+    "case": "Stale signal and expandable details 390",
+    "passed": true
+  },
+  {
+    "case": "Natural vertical wheel/internal horizontal/sticky symbol 390",
+    "passed": true,
+    "geometry": {
+      "ch": 2586,
+      "sh": 2586,
+      "cw": 348,
+      "sw": 1040
+    }
+  },
+  {
+    "case": "Chat suggestion/answer/input reachable 390",
+    "passed": true,
+    "suggestions": [
+      "RSI của PVD thay đổi thế nào so với phiên trước?",
+      "Trong 5 phiên qua, PVD có mạnh hơn VN30 không?",
+      "P/E của PVD đang dùng EPS kỳ nào?"
+    ],
+    "response": {
+      "actions": [
+        {
+          "kind": "link",
+          "label": "Xem PVD phiên 2026-12-01",
+          "url": "/analysis/PVD?job=6102659202a041488b018a4a984c1783#technical"
+        }
+      ],
+      "answer": "Mình tìm thấy RSI(14) của PVD ở phiên 01/12/2026: 50,74, thuộc vùng trung tính; giảm 2,68 so với 53,42 ở phiên 30/11/2026.",
+      "context": {
+        "as_of": null,
+        "job_id": "6102659202a041488b018a4a984c1783",
+        "selection": "snapshot",
+        "symbol": "PVD"
+      },
+      "context_label": "PVD · 5 phiên",
+      "evidence": {
+        "analysis_date": "2026-12-01",
+        "indicators": {
+          "rsi": {
+            "change": -2.675961030829015,
+            "date": "2026-12-01",
+            "field": "technical.indicators.rsi",
+            "period": 14,
+            "previous_date": "2026-11-30",
+            "previous_field": "lookup_data.chart.rsi",
+            "previous_value": 53.416179760438695,
+            "regions": {
+              "neutral": "30..70 inclusive",
+              "overbought": ">70",
+              "oversold": "<30",
+              "source": "technical.detect_signals / analysis_page.renderTechnical"
+            },
+            "timeframe": "1D",
+            "value": 50.74
+          }
+        },
+        "job_id": "6102659202a041488b018a4a984c1783",
+        "symbol": "PVD",
+        "timeframe": "1D"
+      },
+      "lookup_seconds": 0.015,
+      "method": "lookup",
+      "success": true,
+      "usage": {
+        "fhsc_http": 0,
+        "ollama_generation": 0,
+        "ollama_http": 0,
+        "other_http": 0
+      }
+    },
+    "input_boxes": {
+      "#chatInput": {
+        "x": 21,
+        "y": 753,
+        "width": 284,
+        "height": 70
+      },
+      "#chatForm button": {
+        "x": 313,
+        "y": 753,
+        "width": 56,
+        "height": 70
+      },
+      "#chatClose": {
+        "x": 329,
+        "y": 32.765625,
+        "width": 40,
+        "height": 42.296875
+      }
+    },
+    "source": "QA DB copied actual PVD saved context; backend local answer, no market/model request"
+  },
+  {
+    "case": "Compact visual viewport 390x400 form visible; real mobile keyboard not simulated",
+    "passed": true
+  },
+  {
+    "case": "Chat closes and no JS errors 390",
+    "passed": true
+  },
+  {
+    "case": "QA monitor zero",
+    "passed": true,
+    "expected": "0,0 điểm",
+    "source": "Controlled monitor payload replay only"
+  },
+  {
+    "case": "QA monitor missing",
+    "passed": true,
+    "expected": "Chưa đủ điểm",
+    "source": "Controlled monitor payload replay only"
+  },
+  {
+    "case": "QA monitor failed",
+    "passed": true,
+    "expected": "Sinh tín hiệu gặp lỗi",
+    "source": "Controlled monitor payload replay only"
+  }
+]

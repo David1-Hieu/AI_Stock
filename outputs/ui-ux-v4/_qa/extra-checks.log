@@ -1,0 +1,186 @@
+2026-12-07 01:08:22,425 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 01:08:22,518 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 01:08:23,238 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:23] "GET /watchlist HTTP/1.1" 200 -
+2026-12-07 01:08:23,823 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:23] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-12-07 01:08:23,826 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:23] "GET /static/css/usability.css?v=20261130-1 HTTP/1.1" 200 -
+2026-12-07 01:08:23,831 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:23] "GET /static/css/refinement_v4.css?v=20261207-1 HTTP/1.1" 200 -
+2026-12-07 01:08:23,834 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:23] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-12-07 01:08:23,837 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:23] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-12-07 01:08:23,841 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:23] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-12-07 01:08:23,842 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:23] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-12-07 01:08:23,847 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:23] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-12-07 01:08:23,848 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:23] "GET /static/js/news_components.js?v=usability-1 HTTP/1.1" 200 -
+2026-12-07 01:08:23,849 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:23] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-12-07 01:08:23,852 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:23] "GET /static/js/article_chat.js HTTP/1.1" 200 -
+2026-12-07 01:08:23,852 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:23] "GET /static/js/watchlist_page.js HTTP/1.1" 200 -
+2026-12-07 01:08:23,852 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:23] "GET /static/js/exchange_eod_status.js HTTP/1.1" 200 -
+2026-12-07 01:08:23,852 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:23] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-12-07 01:08:23,863 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:23] "GET /static/css/workspace.css HTTP/1.1" 200 -
+2026-12-07 01:08:23,868 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:23] "GET /static/css/cyan_workspace.css?v=20261122-2 HTTP/1.1" 200 -
+2026-12-07 01:08:23,935 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:23] "GET /favicon.ico HTTP/1.1" 404 -
+2026-12-07 01:08:23,970 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:23] "POST /api/chat/conversations HTTP/1.1" 201 -
+2026-12-07 01:08:23,983 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:23] "GET /api/chat/conversations/eb0becbddb7c4bec89d3b0ef2feec26c HTTP/1.1" 200 -
+2026-12-07 01:08:23,993 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:23] "GET /api/eod/status HTTP/1.1" 200 -
+2026-12-07 01:08:24,289 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:24] "POST /api/chat/conversations/eb0becbddb7c4bec89d3b0ef2feec26c/prompts HTTP/1.1" 200 -
+2026-12-07 01:08:24,682 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:24] "GET /api/eod/status HTTP/1.1" 200 -
+2026-12-07 01:08:24,777 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:24] "GET /api/eod/status HTTP/1.1" 200 -
+2026-12-07 01:08:26,001 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:26] "GET /api/agent/status HTTP/1.1" 200 -
+2026-12-07 01:08:26,839 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:26] "GET /api/watchlist HTTP/1.1" 200 -
+2026-12-07 01:08:27,078 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "POST /api/chat/conversations/eb0becbddb7c4bec89d3b0ef2feec26c/prompts HTTP/1.1" 200 -
+PASS short desktop sidebar last route reachable
+2026-12-07 01:08:27,559 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /analysis HTTP/1.1" 200 -
+2026-12-07 01:08:27,574 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-12-07 01:08:27,576 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-12-07 01:08:27,577 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-12-07 01:08:27,578 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-12-07 01:08:27,580 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/css/workspace.css HTTP/1.1" 200 -
+2026-12-07 01:08:27,580 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/css/research_workspace.css HTTP/1.1" 200 -
+2026-12-07 01:08:27,587 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/css/cyan_workspace.css?v=20261122-2 HTTP/1.1" 200 -
+2026-12-07 01:08:27,587 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/css/usability.css?v=20261130-1 HTTP/1.1" 200 -
+2026-12-07 01:08:27,587 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/css/refinement_v4.css?v=20261207-1 HTTP/1.1" 200 -
+2026-12-07 01:08:27,587 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-12-07 01:08:27,602 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-12-07 01:08:27,603 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-12-07 01:08:27,606 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/js/news_components.js?v=usability-1 HTTP/1.1" 200 -
+2026-12-07 01:08:27,607 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-12-07 01:08:27,611 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/js/article_chat.js HTTP/1.1" 200 -
+2026-12-07 01:08:27,615 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/js/analysis_page.js HTTP/1.1" 200 -
+2026-12-07 01:08:27,619 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/js/manual_sentiment.js HTTP/1.1" 200 -
+2026-12-07 01:08:27,671 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "POST /api/chat/conversations HTTP/1.1" 201 -
+2026-12-07 01:08:27,684 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /api/chat/conversations/b05001b0a8b54552b772eed4a961da7c HTTP/1.1" 200 -
+2026-12-07 01:08:27,703 | INFO | app | stock_request id=f140b42296f0 pid=27040 method=GET path=/api/analysis-jobs/recent status=200 seconds=0.037
+2026-12-07 01:08:27,704 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /api/analysis-jobs/recent?limit=6 HTTP/1.1" 200 -
+PASS neutral analysis entry has visible title
+2026-12-07 01:08:27,947 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "POST /api/chat/conversations/b05001b0a8b54552b772eed4a961da7c/prompts HTTP/1.1" 200 -
+2026-12-07 01:08:27,958 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /settings HTTP/1.1" 200 -
+2026-12-07 01:08:27,983 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-12-07 01:08:27,983 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-12-07 01:08:27,983 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-12-07 01:08:27,983 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-12-07 01:08:27,983 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/css/workspace.css HTTP/1.1" 200 -
+2026-12-07 01:08:27,998 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/css/cyan_workspace.css?v=20261122-2 HTTP/1.1" 200 -
+2026-12-07 01:08:27,998 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/css/usability.css?v=20261130-1 HTTP/1.1" 200 -
+2026-12-07 01:08:27,998 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/css/refinement_v4.css?v=20261207-1 HTTP/1.1" 200 -
+2026-12-07 01:08:27,998 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-12-07 01:08:27,998 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:27] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-12-07 01:08:28,011 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-12-07 01:08:28,018 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-12-07 01:08:28,020 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/js/news_components.js?v=usability-1 HTTP/1.1" 200 -
+2026-12-07 01:08:28,022 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/js/article_chat.js HTTP/1.1" 200 -
+2026-12-07 01:08:28,024 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/js/settings_page.js HTTP/1.1" 200 -
+2026-12-07 01:08:28,087 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "POST /api/chat/conversations HTTP/1.1" 201 -
+2026-12-07 01:08:28,128 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /api/chat/conversations/8f694599c6b24a20aac57bd77d68991d HTTP/1.1" 200 -
+PASS status (False, False)
+2026-12-07 01:08:28,484 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /settings HTTP/1.1" 200 -
+2026-12-07 01:08:28,523 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-12-07 01:08:28,524 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-12-07 01:08:28,524 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-12-07 01:08:28,524 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/css/workspace.css HTTP/1.1" 200 -
+2026-12-07 01:08:28,524 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-12-07 01:08:28,524 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/css/cyan_workspace.css?v=20261122-2 HTTP/1.1" 200 -
+2026-12-07 01:08:28,539 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/css/usability.css?v=20261130-1 HTTP/1.1" 200 -
+2026-12-07 01:08:28,539 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/css/refinement_v4.css?v=20261207-1 HTTP/1.1" 200 -
+2026-12-07 01:08:28,539 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-12-07 01:08:28,539 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-12-07 01:08:28,539 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-12-07 01:08:28,539 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-12-07 01:08:28,559 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/js/news_components.js?v=usability-1 HTTP/1.1" 200 -
+2026-12-07 01:08:28,560 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/js/article_chat.js HTTP/1.1" 200 -
+2026-12-07 01:08:28,564 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/js/settings_page.js HTTP/1.1" 200 -
+2026-12-07 01:08:28,638 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "POST /api/chat/conversations HTTP/1.1" 201 -
+2026-12-07 01:08:28,657 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /api/chat/conversations/654a6beb284c46af8c5c2e2ba95ff430 HTTP/1.1" 200 -
+PASS status (True, False)
+2026-12-07 01:08:28,672 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /api/portfolio/news HTTP/1.1" 200 -
+2026-12-07 01:08:28,674 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "POST /api/chat/conversations/8f694599c6b24a20aac57bd77d68991d/prompts HTTP/1.1" 200 -
+2026-12-07 01:08:28,893 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /settings HTTP/1.1" 200 -
+2026-12-07 01:08:28,928 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-12-07 01:08:28,929 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-12-07 01:08:28,934 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-12-07 01:08:28,934 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-12-07 01:08:28,937 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/css/workspace.css HTTP/1.1" 200 -
+2026-12-07 01:08:28,942 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/css/cyan_workspace.css?v=20261122-2 HTTP/1.1" 200 -
+2026-12-07 01:08:28,945 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/css/usability.css?v=20261130-1 HTTP/1.1" 200 -
+2026-12-07 01:08:28,947 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-12-07 01:08:28,948 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/css/refinement_v4.css?v=20261207-1 HTTP/1.1" 200 -
+2026-12-07 01:08:28,968 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-12-07 01:08:28,970 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-12-07 01:08:28,972 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-12-07 01:08:28,977 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/js/news_components.js?v=usability-1 HTTP/1.1" 200 -
+2026-12-07 01:08:28,979 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/js/article_chat.js HTTP/1.1" 200 -
+2026-12-07 01:08:28,984 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:28] "GET /static/js/settings_page.js HTTP/1.1" 200 -
+2026-12-07 01:08:29,083 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "POST /api/chat/conversations HTTP/1.1" 201 -
+2026-12-07 01:08:29,096 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /api/chat/conversations/34f65db4bd4440e2a49c87c65e13ab8b HTTP/1.1" 200 -
+PASS status (True, True)
+2026-12-07 01:08:29,168 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /api/portfolio/news HTTP/1.1" 200 -
+2026-12-07 01:08:29,449 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /analysis/PVD?job=6102659202a041488b018a4a984c1783 HTTP/1.1" 200 -
+2026-12-07 01:08:29,482 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-12-07 01:08:29,552 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-12-07 01:08:29,552 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-12-07 01:08:29,555 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /static/css/workspace.css HTTP/1.1" 200 -
+2026-12-07 01:08:29,555 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /static/css/research_workspace.css HTTP/1.1" 200 -
+2026-12-07 01:08:29,557 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-12-07 01:08:29,561 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /static/css/cyan_workspace.css?v=20261122-2 HTTP/1.1" 200 -
+2026-12-07 01:08:29,567 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /static/css/usability.css?v=20261130-1 HTTP/1.1" 200 -
+2026-12-07 01:08:29,569 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /static/css/refinement_v4.css?v=20261207-1 HTTP/1.1" 200 -
+2026-12-07 01:08:29,573 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-12-07 01:08:29,573 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-12-07 01:08:29,573 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-12-07 01:08:29,586 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /static/js/news_components.js?v=usability-1 HTTP/1.1" 200 -
+2026-12-07 01:08:29,586 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-12-07 01:08:29,595 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /static/js/analysis_page.js HTTP/1.1" 200 -
+2026-12-07 01:08:29,596 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /static/js/manual_sentiment.js HTTP/1.1" 200 -
+2026-12-07 01:08:29,596 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /static/js/article_chat.js HTTP/1.1" 200 -
+2026-12-07 01:08:29,600 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "POST /api/chat/conversations/654a6beb284c46af8c5c2e2ba95ff430/prompts HTTP/1.1" 200 -
+2026-12-07 01:08:29,639 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /api/portfolio/news HTTP/1.1" 200 -
+2026-12-07 01:08:29,679 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "POST /api/chat/conversations HTTP/1.1" 201 -
+2026-12-07 01:08:29,688 | INFO | app | stock_request id=1a235eb9a091 pid=27040 method=GET path=/api/analysis-jobs/recent status=200 seconds=0.031
+2026-12-07 01:08:29,689 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /api/analysis-jobs/recent?limit=6 HTTP/1.1" 200 -
+2026-12-07 01:08:29,720 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /api/chat/conversations/b0f8c69613b5496785c6ee9467551eb3 HTTP/1.1" 200 -
+2026-12-07 01:08:29,741 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /api/agent/status HTTP/1.1" 200 -
+2026-12-07 01:08:29,784 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "POST /api/chat/conversations/34f65db4bd4440e2a49c87c65e13ab8b/prompts HTTP/1.1" 200 -
+2026-12-07 01:08:29,996 | INFO | app | stock_request id=25a4d72f0ef0 pid=27040 method=GET path=/api/analysis-jobs/6102659202a041488b018a4a984c1783 status=200 seconds=0.343
+2026-12-07 01:08:29,996 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:29] "GET /api/analysis-jobs/6102659202a041488b018a4a984c1783 HTTP/1.1" 200 -
+2026-12-07 01:08:30,028 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "POST /api/chat/conversations/b0f8c69613b5496785c6ee9467551eb3/prompts HTTP/1.1" 200 -
+2026-12-07 01:08:30,057 | INFO | app | stock_request id=1ef07ef1921a pid=27040 method=GET path=/api/analysis-jobs/recent status=200 seconds=0.017
+2026-12-07 01:08:30,058 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /api/analysis-jobs/recent?limit=6 HTTP/1.1" 200 -
+2026-12-07 01:08:30,081 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "POST /api/chat/conversations/b0f8c69613b5496785c6ee9467551eb3/prompts HTTP/1.1" 200 -
+2026-12-07 01:08:30,532 | INFO | services.analysis_jobs | analysis_job registered id=c9a80797cd354ccd96960b2a87a2ae90 symbol=PVD request_id=be3a7d8a4501
+2026-12-07 01:08:30,539 | INFO | services.analysis_jobs | analysis_job start id=c9a80797cd354ccd96960b2a87a2ae90 symbol=PVD request_id=be3a7d8a4501
+2026-12-07 01:08:30,560 | INFO | services.analysis_jobs | analysis_job phase id=c9a80797cd354ccd96960b2a87a2ae90 symbol=PVD phase=technical status=complete
+2026-12-07 01:08:30,616 | INFO | app | stock_request id=be3a7d8a4501 pid=27040 method=POST path=/api/analysis-jobs status=202 seconds=0.106
+2026-12-07 01:08:30,616 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "POST /api/analysis-jobs HTTP/1.1" 202 -
+2026-12-07 01:08:30,650 | INFO | app | stock_request id=25dd8c6438ef pid=27040 method=GET path=/api/analysis-jobs/recent status=200 seconds=0.023
+2026-12-07 01:08:30,656 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /api/analysis-jobs/recent?limit=6 HTTP/1.1" 200 -
+2026-12-07 01:08:30,680 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "POST /api/chat/conversations/b0f8c69613b5496785c6ee9467551eb3/prompts HTTP/1.1" 200 -
+2026-12-07 01:08:30,811 | INFO | app | stock_request id=9b20c342c203 pid=27040 method=POST path=/api/analysis-jobs status=200 seconds=0.124
+2026-12-07 01:08:30,811 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "POST /api/analysis-jobs HTTP/1.1" 200 -
+2026-12-07 01:08:30,834 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /analysis/ACB?chart_days=90 HTTP/1.1" 200 -
+2026-12-07 01:08:30,846 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /static/css/app.css HTTP/1.1" 304 -
+2026-12-07 01:08:30,846 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /static/css/chatbot.css HTTP/1.1" 304 -
+2026-12-07 01:08:30,850 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /static/css/components.css HTTP/1.1" 304 -
+2026-12-07 01:08:30,853 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /static/css/intelligence.css HTTP/1.1" 304 -
+2026-12-07 01:08:30,860 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /static/css/workspace.css HTTP/1.1" 304 -
+2026-12-07 01:08:30,860 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /static/css/research_workspace.css HTTP/1.1" 304 -
+2026-12-07 01:08:30,865 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /static/css/cyan_workspace.css?v=20261122-2 HTTP/1.1" 304 -
+2026-12-07 01:08:30,865 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /static/css/usability.css?v=20261130-1 HTTP/1.1" 304 -
+2026-12-07 01:08:30,872 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /static/css/refinement_v4.css?v=20261207-1 HTTP/1.1" 304 -
+2026-12-07 01:08:30,872 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /static/js/common.js HTTP/1.1" 304 -
+2026-12-07 01:08:30,878 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /static/js/ui_components.js HTTP/1.1" 304 -
+2026-12-07 01:08:30,881 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /static/js/chatbot.js HTTP/1.1" 304 -
+2026-12-07 01:08:30,881 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /static/js/shell.js HTTP/1.1" 304 -
+2026-12-07 01:08:30,884 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /static/js/news_components.js?v=usability-1 HTTP/1.1" 304 -
+2026-12-07 01:08:30,889 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /static/js/article_chat.js HTTP/1.1" 304 -
+2026-12-07 01:08:30,892 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /static/js/analysis_page.js HTTP/1.1" 304 -
+2026-12-07 01:08:30,893 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /static/js/manual_sentiment.js HTTP/1.1" 304 -
+2026-12-07 01:08:30,915 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /api/chat/conversations/b0f8c69613b5496785c6ee9467551eb3 HTTP/1.1" 200 -
+2026-12-07 01:08:30,936 | INFO | app | stock_request id=c494704c2a7d pid=27040 method=GET path=/api/analysis-jobs/recent status=200 seconds=0.035
+2026-12-07 01:08:30,936 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:30] "GET /api/analysis-jobs/recent?limit=6 HTTP/1.1" 200 -
+2026-12-07 01:08:31,133 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:31] "GET /api/analysis-state/ACB?chart_days=90 HTTP/1.1" 200 -
+2026-12-07 01:08:31,211 | INFO | app | stock_request id=277677d14fcf pid=27040 method=GET path=/api/analysis-jobs/recent status=200 seconds=0.035
+2026-12-07 01:08:31,212 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:31] "GET /api/analysis-jobs/recent?limit=6 HTTP/1.1" 200 -
+2026-12-07 01:08:31,222 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:31] "POST /api/chat/conversations/b0f8c69613b5496785c6ee9467551eb3/prompts HTTP/1.1" 200 -
+2026-12-07 01:08:31,254 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:31] "POST /api/chat/conversations/b0f8c69613b5496785c6ee9467551eb3/prompts HTTP/1.1" 200 -
+2026-12-07 01:08:31,726 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:31] "GET /api/agent/status HTTP/1.1" 200 -
+2026-12-07 01:08:32,983 | INFO | werkzeug | 127.0.0.1 - - [07/Dec/2026 01:08:32] "GET /api/agent/status HTTP/1.1" 200 -
+PASS PVD refresh finishes without overwriting ACB
+2026-12-07 01:08:34,871 | INFO | services.analysis_jobs | analysis_job finish id=c9a80797cd354ccd96960b2a87a2ae90 symbol=PVD state=complete

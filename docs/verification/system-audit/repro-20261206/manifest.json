@@ -1,0 +1,39 @@
+{
+  "HEAD": "cd0f683ce7074e1d4b2401729d39cb8a8996c772",
+  "dirty": true,
+  "application_changes_this_turn": [
+    "requirements.txt",
+    "README.md"
+  ],
+  "display_fix_files_unchanged": true,
+  "pairs_sha256": {
+    "M04-before.png": "665a0925bdff869d47aaf033145bfac2e1ae7fad41d76265bb2e098d90c8fc5c",
+    "M04-after.png": "47acde06793f306a8c4b97e6678f5e6191a628dee076319507fd78fce6ef9fe1",
+    "F04-before.png": "d577e437ac0d0771c0c670257954a4fcc87dbbe99278b2a985ab742617e33588",
+    "F04-after.png": "4c1ffbac7980bd302163c733be0447a9f9b84357dc75bb68340614eeda600c79"
+  },
+  "requirements_before": "253cbe625012d0d752c5c6dad60ddfba2e5f185de940f9c788610e60eee02eaa",
+  "requirements_after": "2541097d192a5e0f37d4971c9587e2dec39a96ae2090e6c49f8ccd4d29a0c74d",
+  "clean_python": "C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-clean-20261206-f8de87d5\\Scripts\\python.exe",
+  "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+  "independent_quality": "chưa kiểm chứng",
+  "fresh_tests": {
+    "targeted_unittest_pass": 22,
+    "manual_titles": 3,
+    "rss_replay_classified": 3,
+    "live_screener_symbols": [
+      "HPG"
+    ],
+    "live_analysis_job_state": "complete"
+  },
+  "full_39_or_344_rerun": false,
+  "pipeline_source_unchanged": {
+    "ai/sentiment/predictor.py": true,
+    "ai/sentiment/preprocessing.py": true,
+    "ai/sentiment/phobert_metadata.json": true
+  },
+  "system_site_packages": false,
+  "links_validated": true,
+  "key_scan_pass": true,
+  "requirements_current_hash": "2541097d192a5e0f37d4971c9587e2dec39a96ae2090e6c49f8ccd4d29a0c74d"
+}

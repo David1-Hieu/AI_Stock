@@ -1,0 +1,54 @@
+{
+  "HPG": {
+    "aliases": [
+      "Hòa Phát",
+      "Tập đoàn Hòa Phát",
+      "Thép Hòa Phát"
+    ],
+    "source": "https://www.hoaphat.com.vn/gioi-thieu"
+  },
+  "PVD": {
+    "aliases": [
+      "PV Drilling",
+      "Tổng công ty cổ phần Khoan và Dịch vụ Khoan Dầu khí"
+    ],
+    "source": "https://www.pvdrilling.com.vn/"
+  },
+  "ACB": {
+    "aliases": [
+      "Ngân hàng Á Châu",
+      "Ngân hàng TMCP Á Châu",
+      "Ngân hàng Thương mại Cổ phần Á Châu"
+    ],
+    "source": "https://acb.com.vn/"
+  },
+  "MBB": {
+    "aliases": [
+      "Ngân hàng Quân đội",
+      "Ngân hàng TMCP Quân đội",
+      "MB Bank",
+      "MBBank"
+    ],
+    "source": "https://www.mbbank.com.vn/ca-nhan/priority/vay-von/tieu-dung/mcompanion-goi-san-pham-danh-cho-khach-hang-quan-nhan"
+  },
+  "FPT": {
+    "aliases": [
+      "Tập đoàn FPT",
+      "FPT Corporation",
+      "FPT Software"
+    ],
+    "source": "https://fpt.com/vi/ve-fpt",
+    "exclude_phrases": [
+      "FPT Retail",
+      "Bán lẻ Kỹ thuật số FPT",
+      "Chứng khoán FPT",
+      "FPT Securities",
+      "FPT Telecom"
+    ],
+    "exclusion_sources": [
+      "https://fpt.com/en/news/fpt-retail-is-about-to-go-public",
+      "https://www.fpts.com.vn/",
+      "https://fpt.vn/"
+    ]
+  }
+}

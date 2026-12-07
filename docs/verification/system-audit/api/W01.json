@@ -1,0 +1,1 @@
+{"summary": "Thêm/đọc lại/xóa SHS; bootstrap queued, không lấy giá trong request", "response": {"bootstrap": {"message": "Đã đăng ký cập nhật cuối phiên ở backend", "queued": true, "success": true}, "data": {"added_at": "2026-12-03T21:25:43+07:00", "id": 1, "note": "", "status": "ACTIVE", "symbol": "SHS"}, "snapshot": null, "success": true}}

@@ -1,0 +1,52 @@
+{
+  "files": [
+    {
+      "file": "static/css/app.css",
+      "component_hex_remaining": 0
+    },
+    {
+      "file": "static/css/chatbot.css",
+      "component_hex_remaining": 0
+    },
+    {
+      "file": "static/css/components.css",
+      "component_hex_remaining": 0
+    },
+    {
+      "file": "static/css/intelligence.css",
+      "component_hex_remaining": 0
+    },
+    {
+      "file": "static/css/workspace.css",
+      "component_hex_remaining": 0
+    },
+    {
+      "file": "static/css/cyan_workspace.css",
+      "component_hex_remaining": 0
+    },
+    {
+      "file": "static/css/usability.css",
+      "component_hex_remaining": 0
+    },
+    {
+      "file": "static/css/refinement_v4.css",
+      "component_hex_remaining": 0
+    },
+    {
+      "file": "static/css/dashboard_overview.css",
+      "component_hex_remaining": 0
+    },
+    {
+      "file": "static/css/research_workspace.css",
+      "component_hex_remaining": 0
+    },
+    {
+      "file": "static/css/screener_page.css",
+      "component_hex_remaining": 0
+    }
+  ],
+  "legacy_color_count": 36,
+  "legacy_geometry_count": 120,
+  "breakpoints": "Kept literal: CSS var() is not supported in @media/@container conditions.",
+  "draw_function": "Unchanged; SVG data/geometry and existing candle colors remain in JS."
+}

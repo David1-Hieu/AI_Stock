@@ -1,0 +1,6 @@
+2026-11-30 17:15:46,598 | INFO | app | stock_request id=ea8a1d0f334b pid=28708 method=GET path=/api/analysis-data/ACB status=200 seconds=3.040
+2026-11-30 17:17:27,517 | INFO | app | stock_request id=a3b6e7275432 pid=28708 method=GET path=/api/analysis-data/ACB status=200 seconds=100.890
+2026-11-30 17:17:32,938 | INFO | app | stock_request id=41f263ffad1b pid=28708 method=GET path=/api/analysis-data/FPT status=200 seconds=2.043
+2026-11-30 17:19:01,825 | INFO | app | stock_request id=b2960cbc3937 pid=28708 method=GET path=/api/analysis-data/FPT status=200 seconds=88.873
+2026-11-30 17:19:07,212 | INFO | app | stock_request id=0150930d7d8c pid=28708 method=GET path=/api/analysis-data/PVD status=200 seconds=2.079
+2026-11-30 17:20:35,309 | INFO | app | stock_request id=ec5fe3516ba4 pid=28708 method=GET path=/api/analysis-data/PVD status=200 seconds=88.079

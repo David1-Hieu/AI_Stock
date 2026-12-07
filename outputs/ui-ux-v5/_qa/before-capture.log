@@ -1,0 +1,5 @@
+2026-12-07 04:16:05,675 | INFO | ai_routes | Đã đăng ký AI routes
+Traceback (most recent call last):
+  File "D:\Graduate project\Graduate project\outputs\ui-ux-v5\_qa\audit.py", line 16, in <module>
+    from playwright.sync_api import sync_playwright
+ModuleNotFoundError: No module named 'playwright'

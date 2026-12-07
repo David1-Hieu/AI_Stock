@@ -1,0 +1,30 @@
+[
+  {
+    "symbol": "ACB",
+    "pe": 7.890057,
+    "roe": 17.5577,
+    "period": "2025",
+    "score": 65.0,
+    "status": 200,
+    "chart_visible_seconds": 2.214,
+    "chart_stage_fhsc_requests": "1",
+    "chart_stage_financial_requests": "0",
+    "finance_visible_seconds": 100.815,
+    "fhsc_requests": "61",
+    "seconds": "100.784"
+  },
+  {
+    "symbol": "HPG",
+    "pe": 13.11,
+    "roe": 12.62,
+    "period": "2025",
+    "score": 77,
+    "status": 200,
+    "chart_visible_seconds": 1.853,
+    "chart_stage_fhsc_requests": "1",
+    "chart_stage_financial_requests": "0",
+    "finance_visible_seconds": 55.062,
+    "fhsc_requests": "33",
+    "seconds": "55.045"
+  }
+]

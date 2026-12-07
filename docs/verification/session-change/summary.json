@@ -1,0 +1,221 @@
+{
+  "verified_at": "2026-11-30T17:32:10.949688+07:00",
+  "real_base_url": "http://127.0.0.1:5000",
+  "runtime": {
+    "cwd": "D:\\Graduate project\\Graduate project",
+    "imported_vnstock": {
+      "file": "C:\\Users\\ASUS-PRO\\.venv\\Lib\\site-packages\\vnstock\\__init__.py",
+      "version": "6.0.1"
+    },
+    "parent_pid": 47980,
+    "pid": 28708,
+    "prefix": "C:\\Users\\ASUS-PRO\\.venv",
+    "python": "C:\\Users\\ASUS-PRO\\.venv\\Scripts\\python.exe",
+    "repo": "D:\\Graduate project\\Graduate project",
+    "request_id": "6efe9907f62b",
+    "versions": {
+      "vnstock": "6.0.1",
+      "vnstock-oapi": "0.1.2"
+    }
+  },
+  "root_cause": "Header used technical.trend (EMA50 vs EMA200), not previous-session price change",
+  "source_requests": 3,
+  "bar_final": null,
+  "symbols": {
+    "ACB": {
+      "previous_close_vnd": 19550,
+      "close_vnd": 19600,
+      "change": {
+        "available": true,
+        "bar_final": null,
+        "basis": "previous_session_close",
+        "close": 19.6,
+        "date": "2026-11-30",
+        "delta": 0.05,
+        "delta_pct": 0.2557544757033248,
+        "delta_vnd": 50.0,
+        "direction": "up",
+        "previous_close": 19.55,
+        "previous_date": "2026-11-27",
+        "price_unit": "thousand_vnd",
+        "reason": null,
+        "source": "vnstock6:fhsc",
+        "symbol": "ACB",
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "before_label": "GIẢM",
+      "before_field": "technical.trend",
+      "after_quote": "19,60\nnghìn đồng/cp\nPhiên 30/11/2026\n↑ TĂNG +50 đồng/cp (+0,26%)\nSo với đóng cửa 27/11/2026: 19,55 nghìn đồng/cp",
+      "scoring_unchanged": true,
+      "technical_status": 200,
+      "full_status": 200,
+      "full_request_id": "a3b6e7275432",
+      "final_score": 59.73,
+      "technical_at": "2026-11-30T17:15:46.625527+07:00",
+      "full_at": "2026-11-30T17:17:27.549321+07:00",
+      "source_http": {
+        "path": "/market/quotes/stocks/ACB/history",
+        "params": {
+          "from": "1795626000",
+          "to": "1796057999",
+          "resolution": "1D"
+        },
+        "status": 200,
+        "fetched_at": "2026-11-30T17:07:00.887468+07:00",
+        "seconds": 0.532
+      }
+    },
+    "FPT": {
+      "previous_close_vnd": 44600,
+      "close_vnd": 46300,
+      "change": {
+        "available": true,
+        "bar_final": null,
+        "basis": "previous_session_close",
+        "close": 46.3,
+        "date": "2026-11-30",
+        "delta": 1.7,
+        "delta_pct": 3.811659192825112,
+        "delta_vnd": 1700.0,
+        "direction": "up",
+        "previous_close": 44.6,
+        "previous_date": "2026-11-27",
+        "price_unit": "thousand_vnd",
+        "reason": null,
+        "source": "vnstock6:fhsc",
+        "symbol": "FPT",
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "before_label": "GIẢM",
+      "before_field": "technical.trend",
+      "after_quote": "46,30\nnghìn đồng/cp\nPhiên 30/11/2026\n↑ TĂNG +1.700 đồng/cp (+3,81%)\nSo với đóng cửa 27/11/2026: 44,60 nghìn đồng/cp",
+      "scoring_unchanged": true,
+      "technical_status": 200,
+      "full_status": 200,
+      "full_request_id": "b2960cbc3937",
+      "final_score": 54.74,
+      "technical_at": "2026-11-30T17:17:32.951307+07:00",
+      "full_at": "2026-11-30T17:19:01.851599+07:00",
+      "source_http": {
+        "path": "/market/quotes/stocks/FPT/history",
+        "params": {
+          "from": "1795626000",
+          "to": "1796057999",
+          "resolution": "1D"
+        },
+        "status": 200,
+        "fetched_at": "2026-11-30T17:07:02.180887+07:00",
+        "seconds": 0.161
+      }
+    },
+    "PVD": {
+      "previous_close_vnd": 16550,
+      "close_vnd": 17200,
+      "change": {
+        "available": true,
+        "bar_final": null,
+        "basis": "previous_session_close",
+        "close": 17.2,
+        "date": "2026-11-30",
+        "delta": 0.65,
+        "delta_pct": 3.9274924471299095,
+        "delta_vnd": 650.0,
+        "direction": "up",
+        "previous_close": 16.55,
+        "previous_date": "2026-11-27",
+        "price_unit": "thousand_vnd",
+        "reason": null,
+        "source": "vnstock6:fhsc",
+        "symbol": "PVD",
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "before_label": "GIẢM",
+      "before_field": "technical.trend",
+      "after_quote": "17,20\nnghìn đồng/cp\nPhiên 30/11/2026\n↑ TĂNG +650 đồng/cp (+3,93%)\nSo với đóng cửa 27/11/2026: 16,55 nghìn đồng/cp",
+      "scoring_unchanged": true,
+      "technical_status": 200,
+      "full_status": 200,
+      "full_request_id": "ec5fe3516ba4",
+      "final_score": 63.44,
+      "technical_at": "2026-11-30T17:19:07.222311+07:00",
+      "full_at": "2026-11-30T17:20:35.332731+07:00",
+      "source_http": {
+        "path": "/market/quotes/stocks/PVD/history",
+        "params": {
+          "from": "1795626000",
+          "to": "1796057999",
+          "resolution": "1D"
+        },
+        "status": 200,
+        "fetched_at": "2026-11-30T17:07:03.871441+07:00",
+        "seconds": 0.193
+      }
+    }
+  },
+  "qa": {
+    "mode": "Real Flask and browser; replay of after-browser real FHSC JSON, controlled negative/zero/missing and delayed ACB response; no fresh FHSC calls",
+    "results": {
+      "red_candle": "19,60\nnghìn đồng/cp\nPhiên 30/11/2026\n↑ TĂNG +50 đồng/cp (+0,26%)\nSo với đóng cửa 27/11/2026: 19,55 nghìn đồng/cp",
+      "flat": "19,55\nnghìn đồng/cp\nPhiên 30/11/2026\n→ ĐI NGANG 0 đồng/cp (0,00%)\nSo với đóng cửa 27/11/2026: 19,55 nghìn đồng/cp",
+      "down": "19,45\nnghìn đồng/cp\nPhiên 30/11/2026\n↓ GIẢM -100 đồng/cp (-0,51%)\nSo với đóng cửa 27/11/2026: 19,55 nghìn đồng/cp",
+      "missing": "19,60\nnghìn đồng/cp\nPhiên 30/11/2026\nChưa đủ dữ liệu\nChưa có cặp đóng cửa hai phiên cùng mã, đơn vị và ngày phù hợp",
+      "fast_switch": "46,30\nnghìn đồng/cp\nPhiên 30/11/2026\n↑ TĂNG +1.700 đồng/cp (+3,81%)\nSo với đóng cửa 27/11/2026: 44,60 nghìn đồng/cp"
+    },
+    "network": [
+      {
+        "url": "http://127.0.0.1:65382/api/analysis-data/ACB?chart_days=90&scope=technical",
+        "at": 1796034157.8288426
+      },
+      {
+        "url": "http://127.0.0.1:65382/api/analysis-data/ACB?chart_days=90",
+        "at": 1796034157.9582336
+      },
+      {
+        "url": "http://127.0.0.1:65382/api/analysis-data/ACB?chart_days=90&scope=technical",
+        "at": 1796034160.6173506
+      },
+      {
+        "url": "http://127.0.0.1:65382/api/analysis-data/ACB?chart_days=90",
+        "at": 1796034160.662772
+      },
+      {
+        "url": "http://127.0.0.1:65382/api/analysis-data/ACB?chart_days=90&scope=technical",
+        "at": 1796034163.3265126
+      },
+      {
+        "url": "http://127.0.0.1:65382/api/analysis-data/ACB?chart_days=90",
+        "at": 1796034163.378202
+      },
+      {
+        "url": "http://127.0.0.1:65382/api/analysis-data/ACB?chart_days=90&scope=technical",
+        "at": 1796034166.0229275
+      },
+      {
+        "url": "http://127.0.0.1:65382/api/analysis-data/ACB?chart_days=90",
+        "at": 1796034166.0510168
+      },
+      {
+        "url": "http://127.0.0.1:65382/api/analysis-data/ACB?chart_days=90&scope=technical",
+        "at": 1796034168.7248895
+      },
+      {
+        "url": "http://127.0.0.1:65382/api/analysis-data/ACB?chart_days=90",
+        "at": 1796034168.7528822
+      },
+      {
+        "url": "http://127.0.0.1:65382/api/analysis-data/FPT?chart_days=90&scope=technical",
+        "at": 1796034168.8795643
+      },
+      {
+        "url": "http://127.0.0.1:65382/api/analysis-data/FPT?chart_days=90",
+        "at": 1796034168.904974
+      }
+    ],
+    "js_errors": []
+  },
+  "tests": {
+    "count": 178,
+    "seconds": 17.744,
+    "result": "OK"
+  }
+}

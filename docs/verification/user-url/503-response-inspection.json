@@ -1,0 +1,53 @@
+[
+  {
+    "path": "/market/stocks/HPG/profile",
+    "status": 503,
+    "latency_ms": 500,
+    "request_count": 1,
+    "headers": {
+      "server": "nginx",
+      "date": "Wed, 25 Nov 2026 18:52:10 GMT",
+      "content-type": "application/json"
+    },
+    "body_bytes": 200,
+    "body_sha256": "cbe0847fc702338a3b1af6bd7f430306efb5186fbca1aa764c359d3858353f16",
+    "error_fields": {
+      "error_code": "503",
+      "message": "Hệ thống đang nâng cấp, vui lòng quay trở lại trong khung giờ 06h00 - 23h59. Chúng tôi đang nỗ lực đem lại trải nghiệm tốt hơn cho bạn."
+    }
+  },
+  {
+    "path": "/market/quotes/stocks/HPG/history",
+    "status": 503,
+    "latency_ms": 1250,
+    "request_count": 1,
+    "headers": {
+      "server": "nginx",
+      "date": "Wed, 25 Nov 2026 18:52:11 GMT",
+      "content-type": "application/json"
+    },
+    "body_bytes": 200,
+    "body_sha256": "cbe0847fc702338a3b1af6bd7f430306efb5186fbca1aa764c359d3858353f16",
+    "error_fields": {
+      "error_code": "503",
+      "message": "Hệ thống đang nâng cấp, vui lòng quay trở lại trong khung giờ 06h00 - 23h59. Chúng tôi đang nỗ lực đem lại trải nghiệm tốt hơn cho bạn."
+    }
+  },
+  {
+    "path": "/market/company-financial/analysis",
+    "status": 503,
+    "latency_ms": 1671,
+    "request_count": 1,
+    "headers": {
+      "server": "nginx",
+      "date": "Wed, 25 Nov 2026 18:52:13 GMT",
+      "content-type": "application/json"
+    },
+    "body_bytes": 200,
+    "body_sha256": "cbe0847fc702338a3b1af6bd7f430306efb5186fbca1aa764c359d3858353f16",
+    "error_fields": {
+      "error_code": "503",
+      "message": "Hệ thống đang nâng cấp, vui lòng quay trở lại trong khung giờ 06h00 - 23h59. Chúng tôi đang nỗ lực đem lại trải nghiệm tốt hơn cho bạn."
+    }
+  }
+]

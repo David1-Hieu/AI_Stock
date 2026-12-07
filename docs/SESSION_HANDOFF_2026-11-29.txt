@@ -1,0 +1,66 @@
+AI STOCK — MỐC TIẾN ĐỘ HIỆN TẠI
+Cập nhật: 29/11/2026, theo xác nhận mới của người dùng.
+
+TRẠNG THÁI ĐÃ CẬP NHẬT
+Người dùng xác nhận đã chạy được FHSC thật. Bỏ trạng thái nguồn FHSC đang chặn công việc; tiếp tục từ nền tảng đã tích hợp để hoàn thiện các hạng mục còn lại.
+Sự cố HTTP 503 ngày 26/11/2026 là lịch sử: body nguồn báo nâng cấp và yêu cầu quay lại 06:00–23:59. Giữ cơ chế báo lỗi/maintenance và bằng chứng cũ để hồi quy, không tiếp tục mô tả đó là lỗi đang tồn tại.
+Căn cứ mới: xác nhận trực tiếp của người dùng trong cuộc trò chuyện ngày 29/11/2026. Lượt cập nhật tài liệu này không chạy lại API hoặc đo lại hiệu năng. Không tạo số request/thời gian mới từ xác nhận chung.
+Bản bàn giao trước cập nhật: docs/SESSION_HANDOFF_2026-11-26.txt.
+
+1. REPO VÀ CÁCH CHẠY
+Repo thực tế: D:\Graduate project\Graduate project
+URL đã dùng: http://127.0.0.1:5000/analysis/HPG
+Flask phục vụ Jinja/static JS và API cùng origin.
+Python chuẩn: C:\Users\ASUS-PRO\.venv\Scripts\python.exe
+Mốc runtime đã kiểm chứng: Python 3.12.10; Vnstock 6.0.1; vnstock-oapi 0.1.2.
+Lệnh: & "D:\Graduate project\Graduate project\run.ps1"
+run.ps1 dùng shared venv, kiểm tra runtime, không reloader, log UTF-8, chặn cổng 5000 đang có listener.
+PID 26400/4084 là số lịch sử ngày 26/11, không dùng để dừng tiến trình nếu chưa đối chiếu lại.
+Working tree còn nhiều thay đổi chưa commit. Bảo toàn các thay đổi khác, không reset/checkout đè.
+
+2. NHỮNG PHẦN ĐÃ CÓ TRONG LUỒNG DỮ LIỆU
+- Kết nối nguồn: FHSC thật đã chạy theo người dùng xác nhận. Giá, tỷ số và BCTC đi qua gateway Vnstock hiện có; key ở backend.
+- Nhập mã và validation: chuẩn hóa mã, phân biệt sai định dạng/không tồn tại/lỗi nguồn, nhận diện nhóm ngân hàng.
+- OHLCV: chuẩn hóa cột, ngày giao dịch, thứ tự thời gian, đơn vị giá và khối lượng; tính chỉ báo và hiển thị nến/khối lượng.
+- Nút Phân tích: technical trước; sau khi render giá/biểu đồ tự gọi full analysis cho cùng mã. Mở tab Cơ bản chỉ đổi vùng hiển thị, không khởi chạy tài chính lần đầu.
+- Tải bất đồng bộ: chặn request trùng cùng mã; có abort/sequence guard để phản hồi mã cũ không ghi đè; báo tải/lỗi riêng và retry tài chính.
+- BCTC: gateway wide cho báo cáo; parser tỷ số mỗi kỳ một dòng; chuẩn hóa id/item_id VAS và kỳ. Giữ phân trang hợp lệ và rate limiter.
+- Cache: g.financial_tables tái sử dụng bảng trong cùng Flask request. Repo còn cache RAM cũ; chưa bổ sung cơ chế TTL liên request mới.
+- ACB: đã đối chiếu 20 ô Q3/2026 từ nguồn tới endpoint/UI; bộ đối chiếu ghi score 65, đánh giá một phần. HPG bộ đối chiếu score 77. Đây là kết quả có kỳ/dữ liệu cụ thể, không số cố định cho mọi lần chạy.
+- YoY: cùng year/quarter, lịch sử đủ trước khi giới hạn 4 quý hiển thị; doanh thu thuần/LNST toàn doanh nghiệp thống nhất giữa ô tổng hợp, bảng và nhận xét. PVD replay: 25.01 và -70.5, UI 25,0% và -70,5%. Giữ số 0 hợp lệ, thiếu kỳ hoặc mẫu số 0 trả null.
+- Scoring: giữ ngưỡng/trọng số hiện có; phân biệt dữ liệu thiếu và điểm 0. Định giá Quý phục vụ nhóm hiển thị, không thay ngầm đầu vào scoring/bộ lọc.
+- Định giá Quý: EPS TTM theo 4 quý liên tiếp; nhánh LNST mẹ TTM/cổ phiếu cuối kỳ gắn nhãn ước tính. P/E dùng đúng EPS TTM chưa làm tròn; P/B dùng BVPS cuối quý và cùng ngày giá. Kỳ BCTC, cửa sổ TTM, ngày/nguồn giá và lý do thiếu được giữ riêng.
+- Định giá Năm: giữ field FHSC năm và metadata; không lấy số năm điền ô Quý thiếu dữ liệu.
+- PVD/HPG: registry BCTC đã đối chiếu lưu trên đĩa, có nguồn/kỳ/ngày hiệu lực/định nghĩa; đọc lại sau restart. Fixture kiểm thử tách khỏi logic dùng chung.
+- Screener: lỗi từng mã/kết quả một phần, lọc nhanh/nâng cao/sort/kết quả gần nhất; lượt toàn bộ unavailable không ghi đè kết quả tốt.
+- PhoBERT: .pth mới, local config/tokenizer, strict load, eval/inference_mode, lazy load và reuse. Stock không phụ thuộc nạp ML. Nhập thủ công và tin danh mục dùng chung predictor.
+- Tiền xử lý: clean_text_v1; max_length 256; nhãn 0 negative/1 neutral/2 positive; mặc định segmentation=false theo bằng chứng training hiện có. Underthesea là tùy chọn đã triển khai; chuỗi rỗng sau clean không gán neutral giả.
+- Tin CafeF: mỗi feed một lần/lượt, gắn mã nguyên vẹn/tên doanh nghiệp, nhiều mã/bài, URL chuẩn hóa chống trùng, lưu SQLite, lọc lại khi vị thế đổi. RSS/PhoBERT lỗi vẫn giữ tin và trạng thái cập nhật.
+- Quan sát lỗi: X-Request-ID, thời gian/PID, upstream_status và source_notice an toàn; runtime diagnostics chỉ localhost.
+
+3. CÁC MỐC ĐỐI CHIẾU ĐÃ LƯU
+PVD Q3/2026, giá 16.200 đồng ngày 20/11/2026: EPS TTM ước tính 975.4242317; P/E 16.60815825; BVPS 18526.0406388; P/B 0.874444805.
+PVD FY2025, FHSC: P/E 15.17; P/B 0.94; EPS hiển thị 1868 đồng/cp. Ngày giá FHSC chưa xác minh khi metadata không có.
+HPG Q3/2026, giá 20.450 đồng ngày 20/11/2026: EPS TTM ước tính 3250.8066829; P/E 6.290746265; P/B 1.160375953.
+Đây là bộ đối chiếu theo ngày giá cụ thể, không ép kết quả live ngày mới khớp số cũ.
+Số đo live lịch sử: ACB biểu đồ 2.099s/cơ bản 102.409s; HPG 1.810s/57.189s. Nguồn: docs/automatic_financial_loading.md. Không phải số đo mới ngày 29/11.
+Mốc unittest gần nhất: 148 đạt, 38.793 giây, ngày 26/11/2026. Lượt này chỉ cập nhật tài liệu.
+PhoBERT đã chạy API/UI thật với .pth mới. SHA-256: 1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9.
+CafeF đã tải 100 bài thật từ hai feed; lượt đó không có bài HPG/PVD phù hợp. Các ca dương tính, trùng, thêm/xóa mã và nguồn/model lỗi đã kiểm tra bằng dữ liệu thử riêng.
+Giao diện Flask và Netlify preview đã được kiểm tra 1440/1024/390 trong các lượt UI trước; không kiểm tra lại layout ở cập nhật tài liệu này.
+
+4. PHẦN CÒN LẠI ĐỂ TRIỂN KHAI / HOÀN THIỆN
+A. Chốt phương pháp NIM/CIR/LDR và tăng trưởng ngân hàng (khoản mục, kỳ, bình quân hóa/annualization, dấu), rồi triển khai khi đủ đầu vào. Giữ null/lý do cho trường chưa đủ cơ sở; không tự chọn công thức để có số.
+B. Mở rộng tự động thu thập đầu vào định giá cho mã/kỳ khác: cổ phiếu phổ thông cuối kỳ, phạm vi hợp nhất, số quý riêng/lũy kế, cơ sở kế toán/điều chỉnh và ngày công bố. PVD/HPG vẫn có nguồn bổ sung đã đối chiếu, không mô tả là tất cả đầu vào đều tự động.
+C. Tối ưu độ trễ đầy đủ BCTC: chỉ bỏ truy vấn dư có bằng chứng; cache TTL liên request chỉ triển khai sau khi xác nhận phạm vi FHSC cho phép. Giữ limiter, phân trang và đủ lịch sử.
+D. Kiểm chứng thêm bài thật gắn đúng HPG/PVD khi có trong RSS; đánh giá PhoBERT trên tập test có nguồn gốc/version rõ, không dùng vài ví dụ để công bố accuracy toàn mô hình.
+E. Chênh EPS FireAnt 971 so với ước tính PVD khoảng 975 vẫn thiếu metadata phương pháp; giữ làm mục đối chiếu, không ép khớp.
+F. Gom tài liệu/demo, kiểm tra hồi quy sau thay đổi và tạo mốc Git khi được yêu cầu. Không thay đổi dữ liệu người dùng trong kiểm thử.
+Không còn đưa việc 'chờ FHSC hết 503 / chạy được FHSC thật' vào danh sách điểm chặn hiện tại.
+Kiểm thử nguồn thật là kiểm tra hồi quy bình thường khi sửa các phần trên, không mở lại lỗi bảo trì cũ nếu không có lỗi mới.
+
+5. TÀI LIỆU
+Tổng hợp hiện tại: docs/data_flow_status.html
+Bản ghi cũ: docs/SESSION_HANDOFF_2026-11-26.txt
+Các báo cáo kỹ thuật khác trong docs và docs/verification giữ nguyên ngày, số đo và loại bằng chứng live/cache/replay.
+Báo cáo FHSC 503 chỉ là hồ sơ sự cố lịch sử, đã được gắn ghi chú cập nhật trạng thái nguồn ngày 29/11/2026.

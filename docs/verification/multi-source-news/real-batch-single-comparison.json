@@ -1,0 +1,23 @@
+[
+  {
+    "source": "VnEconomy",
+    "title": "Khối ngoại bất ngờ mua ròng hơn 600 tỷ trên HoSE, FPT được gom bao nhiêu?",
+    "batch_label": "positive",
+    "single_label": "positive",
+    "max_probability_delta": 0.0
+  },
+  {
+    "source": "CafeF",
+    "title": "FPT bắt tay đối tác Nhật Bản, đề xuất đưa phương tiện di chuyển như phim viễn tưởng đến Quảng Ninh",
+    "batch_label": "neutral",
+    "single_label": "neutral",
+    "max_probability_delta": 1.7462298274040222e-10
+  },
+  {
+    "source": "CafeF",
+    "title": "Bức tranh dòng vốn ngoại sau gần một năm bán ròng hơn 5 tỷ USD: FPT bị bán hàng chục nghìn tỷ, PNJ không còn kín room, tỷ phú Trần Đình Long đón dòng tiền nghìn tỷ",
+    "batch_label": "negative",
+    "single_label": "negative",
+    "max_probability_delta": 1.0550138540565968e-10
+  }
+]

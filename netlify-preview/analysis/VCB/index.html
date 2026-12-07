@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Phân tích VCB · Stock Analyze</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+  <link rel="stylesheet" href="/static/css/chatbot.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+<link rel="stylesheet" href="/static/css/intelligence.css">
+  <link rel="stylesheet" href="/static/css/workspace.css">
+  <link rel="stylesheet" href="/static/css/research_workspace.css">
+  <link rel="stylesheet" href="/static/css/cyan_workspace.css?v=20261122-2">
+<script src="/demo-data.js"></script><script src="/demo.js"></script></head>
+<body data-page="analysis" data-symbol="VCB">
+  
+
+<aside id="sidebar" class="sidebar" aria-label="Điều hướng chính"><a class="brand" href="/" aria-label="AI STOCK — Tổng quan"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-word">AI STOCK</span></a><nav><div class="nav-group"><p>Tổng quan</p><a href="/" title="Tổng quan" aria-label="Tổng quan" class="" ><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/></svg></span><span class="nav-label">Tổng quan</span></a></div><div class="nav-group"><p>Nghiên cứu</p><a href="/screener" title="Bộ lọc cổ phiếu" aria-label="Bộ lọc cổ phiếu" class="" ><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18l-7 8v9l-4-2v-7z"/></svg></span><span class="nav-label">Bộ lọc cổ phiếu</span></a><a href="/analysis" title="Phân tích cổ phiếu" aria-label="Phân tích cổ phiếu" class="active" aria-current="page"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 12V9m3 3V6m3 6V8"/></svg></span><span class="nav-label">Phân tích cổ phiếu</span></a></div><div class="nav-group"><p>Đầu tư</p><a href="/watchlist" title="Danh sách theo dõi" aria-label="Danh sách theo dõi" class="" ><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></span><span class="nav-label">Danh sách theo dõi</span></a><a href="/portfolio" title="Danh mục đầu tư" aria-label="Danh mục đầu tư" class="" ><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V3h8v4M3 12h18m-12 0v3h6v-3"/></svg></span><span class="nav-label">Danh mục đầu tư</span></a></div><div class="nav-group"><p>Công cụ</p><a href="/ai-reports" title="Báo cáo &amp; tín hiệu" aria-label="Báo cáo &amp; tín hiệu" class="" ><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 17v-5m5 5V7m5 10V10"/></svg></span><span class="nav-label">Báo cáo &amp; tín hiệu</span></a><a href="/portfolio#newsMonitor" title="Tin tức &amp; cảm xúc" aria-label="Tin tức &amp; cảm xúc" class="" ><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h14v17H4a2 2 0 0 1-2-2V8h5m0-4v15M10 8h8m-8 4h8m-8 4h8"/></svg></span><span class="nav-label">Tin tức &amp; cảm xúc</span></a><a href="/settings" title="Cài đặt" aria-label="Cài đặt" class="" ><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 3-1 3-3 1-2 3 2 2-1 3 3 2 2-1 3 2 3-2 2 1 3-2-1-3 2-2-2-3-3-1-1-3z"/><circle cx="12" cy="11" r="3"/></svg></span><span class="nav-label">Cài đặt</span></a></div></nav><footer><span data-ollama-status>Đang kiểm tra Ollama…</span><small>Không gian cá nhân · v3</small></footer></aside>
+  
+  <header class="workspace-header"><button id="navToggle" class="button secondary" aria-controls="sidebar" aria-expanded="true" aria-label="Thu gọn điều hướng">☰</button><div class="breadcrumb"><span>Không gian đầu tư /</span><strong>Phân tích cổ phiếu</strong></div><details class="demo-disclosure"><summary>Bản demo</summary><div>Dữ liệu giá và BCTC đã lưu; vị thế là giả lập. Không kết nối FHSC, Ollama hoặc PhoBERT. Thao tác thêm/xóa chỉ lưu trên trình duyệt.</div></details><form id="globalSearch" class="global-search" role="search"><label class="sr-only" for="globalSymbol">Tìm mã cổ phiếu</label><input id="globalSymbol" placeholder="Tìm mã cổ phiếu…" maxlength="3" autocomplete="off" pattern="[A-Za-z]{3}" required><button aria-label="Phân tích mã cổ phiếu">⌕</button></form></header>
+  <button id="navBackdrop" class="nav-backdrop" aria-label="Đóng điều hướng" hidden></button>
+  <main class="page-shell">
+    
+<section class="analysis-workbench-head">
+ <div class="analysis-instrument-line"><div class="analysis-identity"><h1><span class="analysis-title-label">Phân tích cổ phiếu</span><span class="analysis-symbol-title">VCB</span></h1><div id="analysisQuote" class="analysis-quote" aria-live="polite"><span class="subtle">Đang tải giá…</span></div></div>
+ <form id="analysisSymbolForm" class="analysis-symbol-form"><label for="analysisSymbolInput">Mã cổ phiếu</label><div class="analysis-symbol-controls"><input id="analysisSymbolInput" value="VCB" placeholder="Ví dụ: ACB" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Mã cổ phiếu"><button class="button" type="submit">Phân tích</button></div></form></div>
+ <div class="analysis-utility-row"><span class="subtle">Dữ liệu cuối phiên; giá theo đơn vị nguồn</span><div class="button-row"><button id="addCurrentWatch" type="button" class="button secondary">Theo dõi</button><a class="button secondary" href="/portfolio?symbol=VCB">Thêm vị thế</a><button id="refreshAnalysis" type="button" class="button secondary">Làm mới dữ liệu</button></div></div>
+</section>
+<div id="analysisStatus" class="analysis-status" hidden></div>
+  <div id="analysisLoading" class="analysis-loading" hidden>
+    <div class="loading-spinner"></div>
+    <strong id="analysisLoadingText">Đang tải dữ liệu...</strong>
+  </div>
+<div id="scoreStrip" class="metric-grid analysis-score-strip" hidden></div>
+
+<section class="panel analysis-main-panel" hidden>
+  <div class="tabbar analysis-tabbar" role="tablist">
+    <button class="tab active" data-tab="overview" type="button">Tổng quan</button>
+    <button class="tab" data-tab="technical" type="button">Phân tích kỹ thuật</button>
+    <button class="tab" data-tab="fundamental" type="button">Phân tích cơ bản</button>
+    <button class="tab" data-tab="monitor" type="button">Theo dõi 5 phiên</button>
+    <button class="tab" data-tab="ai" type="button">Nhận định AI</button>
+  </div>
+
+
+
+  <div id="tab-overview" class="tab-content active"></div>
+  <div id="tab-technical" class="tab-content"></div>
+  <div id="tab-fundamental" class="tab-content"></div>
+  <div id="tab-monitor" class="tab-content"></div>
+  <div id="tab-ai" class="tab-content"></div><p class="context-note">Nhận định AI sử dụng dữ liệu kỹ thuật và cơ bản được tải cho mã này. Phân tích cảm xúc tin được cung cấp riêng bên dưới.</p>
+</section>
+<details class="panel sentiment-disclosure" id="manualSentiment">
+  <summary>Phân tích cảm xúc tin tài chính · PhoBERT</summary>
+  <p class="context-note">Nhập tiêu đề hoặc đoạn tin tiếng Việt. PhoBERT được huấn luyện trên tiêu đề và đọc tối đa 256 token; kết quả không phải dự báo giá.</p>
+  <form id="sentimentForm">
+    <label for="sentimentText">Nội dung tin</label>
+    <textarea id="sentimentText" rows="4" maxlength="5000" style="width:100%;box-sizing:border-box" placeholder="Nhập tiêu đề hoặc đoạn tin tài chính tiếng Việt…" required></textarea>
+    <button class="button" id="sentimentSubmit" type="submit">Phân tích tin</button>
+  </form>
+  <p id="sentimentStatus" role="status"></p>
+  <div id="sentimentResult" aria-live="polite" hidden></div>
+</details>
+
+  </main>
+
+  <button id="chatBubble" class="chat-bubble" type="button" aria-label="Mở AI Assistant" aria-controls="chatPanel" aria-expanded="false">✧ Trợ lý AI</button>
+<section id="chatPanel" class="chat-panel" hidden aria-hidden="true">
+  <div class="chat-head">
+    <div><strong>Trợ lý nghiên cứu đầu tư</strong><small><span data-ollama-status>Đang kiểm tra Ollama…</span></small></div>
+    <button id="chatClose" class="icon-button" type="button" aria-label="Đóng chatbot">×</button>
+  </div>
+  <div id="chatMessages" class="chat-messages" role="log" aria-live="polite">
+    <div class="context-note">Trang hiện tại: Phân tích VCB · News Sentiment chưa tích hợp</div><div class="chat-msg assistant">Tôi có thể đọc context của trang hiện tại, Watchlist, Portfolio và Recommendation Engine để giải thích kết quả.</div>
+  </div>
+<div class="chat-quick"><button type="button" data-chat-prompt="Giải thích tín hiệu hệ thống hiện có cho trang này.">Giải thích tín hiệu</button><button type="button" data-chat-prompt="Tóm tắt danh mục của tôi dựa trên dữ liệu đang có.">Tóm tắt danh mục</button></div>
+  <form id="chatForm" class="chat-form">
+    <textarea id="chatInput" aria-label="Câu hỏi cho AI Assistant" rows="2" placeholder="Ví dụ: Mã này đang mạnh hay yếu so với VNIndex?"></textarea>
+    <button type="submit">Gửi</button>
+  </form>
+</section>
+  <div id="toast" class="toast" hidden></div>
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/ui_components.js"></script>
+  <script src="/static/js/chatbot.js"></script>
+  <script src="/static/js/shell.js"></script>
+<script src="/static/js/news_components.js"></script>
+  
+<script>window.CURRENT_SYMBOL=window.DEMO_SYMBOL;</script>
+<script src="/static/js/analysis_page.js"></script>
+<script src="/static/js/manual_sentiment.js"></script>
+
+</body>
+</html>

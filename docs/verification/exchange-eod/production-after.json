@@ -1,0 +1,157 @@
+{
+  "runtime": {
+    "cwd": "D:\\Graduate project\\Graduate project",
+    "imported_vnstock": {
+      "file": "C:\\Users\\ASUS-PRO\\.venv\\Lib\\site-packages\\vnstock\\__init__.py",
+      "version": "6.0.1"
+    },
+    "parent_pid": 9948,
+    "pid": 24116,
+    "prefix": "C:\\Users\\ASUS-PRO\\.venv",
+    "python": "C:\\Users\\ASUS-PRO\\.venv\\Scripts\\python.exe",
+    "repo": "D:\\Graduate project\\Graduate project",
+    "request_id": "06136d1b0f4d",
+    "versions": {
+      "vnstock": "6.0.1",
+      "vnstock-oapi": "0.1.2"
+    }
+  },
+  "status": {
+    "calendar": {
+      "holidays": [
+        "2026-01-01",
+        "2026-01-02",
+        "2026-02-16",
+        "2026-02-17",
+        "2026-02-18",
+        "2026-02-19",
+        "2026-02-20",
+        "2026-04-27",
+        "2026-04-30",
+        "2026-05-01",
+        "2026-08-31",
+        "2026-09-01",
+        "2026-09-02",
+        "2026-11-24"
+      ],
+      "note": "Weekend make-up working days are not trading sessions. Out-of-coverage years stay calendar_unknown.",
+      "source": "HOSE/HNX official notices, verified 2026-12-02",
+      "sources": [
+        "https://www.hsx.vn/vi/tin-tuc/hose-thong-bao-lich-nghi-giao-dich-nam-2026/2437411",
+        "https://www.gov.hnx.vn/vi-vn/chi-tiet-lich-nghi-gd-60021971.html?_page=1",
+        "https://www.gov.hnx.vn/vi-vn/chi-tiet-lich-nghi-gd-60022084.html?_page=1",
+        "https://knowledge.hnx.vn/vi-vn/chi-tiet-lich-nghi-gd-60023839.html?_page=1"
+      ],
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31"
+    },
+    "data": {
+      "ACB": {
+        "attempted_at": "2026-12-02T16:21:29.435417+07:00",
+        "attempts": 0,
+        "data_date": "2026-12-01",
+        "exchange": "HOSE",
+        "message": "Có nến đúng ngày nhưng nguồn chưa xác nhận hoàn tất",
+        "next_at": "2026-12-03T00:05:00+07:00",
+        "phase": "historical_confirmation",
+        "session_date": "2026-12-02",
+        "state": "unconfirmed",
+        "symbol": "ACB"
+      },
+      "DGW": {
+        "attempted_at": "2026-12-02T16:21:54.827707+07:00",
+        "attempts": 0,
+        "data_date": "2026-12-01",
+        "exchange": "HOSE",
+        "message": "Có nến đúng ngày nhưng nguồn chưa xác nhận hoàn tất",
+        "next_at": "2026-12-03T00:05:00+07:00",
+        "phase": "historical_confirmation",
+        "session_date": "2026-12-02",
+        "state": "unconfirmed",
+        "symbol": "DGW"
+      },
+      "FRT": {
+        "attempted_at": "2026-12-02T16:22:20.114934+07:00",
+        "attempts": 0,
+        "data_date": "2026-12-01",
+        "exchange": "HOSE",
+        "message": "Có nến đúng ngày nhưng nguồn chưa xác nhận hoàn tất",
+        "next_at": "2026-12-03T00:05:00+07:00",
+        "phase": "historical_confirmation",
+        "session_date": "2026-12-02",
+        "state": "unconfirmed",
+        "symbol": "FRT"
+      },
+      "HPG": {
+        "attempted_at": "2026-12-02T16:22:20.114934+07:00",
+        "attempts": 0,
+        "data_date": "2026-12-01",
+        "exchange": "HOSE",
+        "message": "Có nến đúng ngày nhưng nguồn chưa xác nhận hoàn tất",
+        "next_at": "2026-12-03T00:05:00+07:00",
+        "phase": "historical_confirmation",
+        "session_date": "2026-12-02",
+        "state": "unconfirmed",
+        "symbol": "HPG"
+      },
+      "MBB": {
+        "attempted_at": "2026-12-02T16:22:20.114934+07:00",
+        "attempts": 0,
+        "data_date": "2026-12-01",
+        "exchange": "HOSE",
+        "message": "Có nến đúng ngày nhưng nguồn chưa xác nhận hoàn tất",
+        "next_at": "2026-12-03T00:05:00+07:00",
+        "phase": "historical_confirmation",
+        "session_date": "2026-12-02",
+        "state": "unconfirmed",
+        "symbol": "MBB"
+      },
+      "MWG": {
+        "attempted_at": "2026-12-02T16:22:57.247459+07:00",
+        "attempts": 0,
+        "data_date": "2026-12-01",
+        "exchange": "HOSE",
+        "message": "Có nến đúng ngày nhưng nguồn chưa xác nhận hoàn tất",
+        "next_at": "2026-12-03T00:05:00+07:00",
+        "phase": "historical_confirmation",
+        "session_date": "2026-12-02",
+        "state": "unconfirmed",
+        "symbol": "MWG"
+      },
+      "PVD": {
+        "attempted_at": "2026-12-02T16:22:57.247459+07:00",
+        "attempts": 0,
+        "data_date": "2026-12-01",
+        "exchange": "HOSE",
+        "message": "Có nến đúng ngày nhưng nguồn chưa xác nhận hoàn tất",
+        "next_at": "2026-12-03T00:05:00+07:00",
+        "phase": "historical_confirmation",
+        "session_date": "2026-12-02",
+        "state": "unconfirmed",
+        "symbol": "PVD"
+      },
+      "SSI": {
+        "attempted_at": "2026-12-02T16:23:19.074456+07:00",
+        "attempts": 0,
+        "data_date": "2026-12-01",
+        "exchange": "HOSE",
+        "message": "Có nến đúng ngày nhưng nguồn chưa xác nhận hoàn tất",
+        "next_at": "2026-12-03T00:05:00+07:00",
+        "phase": "historical_confirmation",
+        "session_date": "2026-12-02",
+        "state": "unconfirmed",
+        "symbol": "SSI"
+      }
+    },
+    "enabled": true,
+    "market_day": true,
+    "schedule": {
+      "HNX": "15:00",
+      "HOSE": "14:45",
+      "UPCOM": "15:00"
+    },
+    "success": true
+  },
+  "js_errors": [],
+  "mobile_overflow": false
+}

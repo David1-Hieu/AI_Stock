@@ -1,0 +1,453 @@
+--- before/templates\ai_reports.html
++++ after/templates\ai_reports.html
+@@ -1,6 +1,6 @@
+ {% extends 'base.html' %}
+ {% block content %}
+-<section class="page-heading"><div><h1>Báo cáo & tín hiệu</h1><p>Tín hiệu đã lưu, lý do đánh giá và diễn biến 5 phiên.</p></div></section>
+-<section class="reports-section"><div id="reportList" class="list-stack loading-text">Đang tải...</div></section>
++<section class="page-heading"><div><h1>Báo cáo & tín hiệu</h1><p>So sánh tín hiệu đã lưu; mở chi tiết để xem cơ sở và rủi ro.</p></div></section>
++<section class="panel reports-section"><div class="panel-head"><h2>Tín hiệu đã ghi nhận</h2><span id="reportCount" class="section-meta"></span></div><div id="reportList" class="list-stack loading-text">Đang tải…</div><button id="moreReports" class="button secondary" type="button" hidden>Xem thêm tín hiệu</button></section>
+ {% endblock %}
+-{% block scripts %}<script src="{{ url_for('static', filename='js/reports_page.js') }}"></script>{% endblock %}
++{% block scripts %}<script src="{{ url_for('static', filename='js/reports_page.js', v='20261130') }}"></script>{% endblock %}
+--- before/templates\base.html
++++ after/templates\base.html
+@@ -11,11 +11,12 @@
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/workspace.css') }}">
+   {% block page_styles %}{% endblock %}
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/cyan_workspace.css', v='20261122-2') }}">
++  <link rel="stylesheet" href="{{ url_for('static', filename='css/usability.css', v='20261130-1') }}">
+ </head>
+ <body data-page="{{ page or '' }}" data-symbol="{{ symbol or '' }}">
+   {% include 'components/sidebar.html' %}
+   {% set page_names={'dashboard':'Tổng quan','screener':'Bộ lọc cổ phiếu','analysis':'Phân tích cổ phiếu','watchlist':'Danh sách theo dõi','portfolio':'Danh mục đầu tư','ai_reports':'Báo cáo & tín hiệu','settings':'Cài đặt'} %}
+-  <header class="workspace-header"><button id="navToggle" class="button secondary" aria-controls="sidebar" aria-expanded="true" aria-label="Thu gọn điều hướng">☰</button>{% if page == "dashboard" %}<h1 class="workspace-title">Tổng quan thị trường</h1>{% else %}<div class="breadcrumb"><span>Không gian đầu tư /</span><strong>{{ page_names.get(page,title) }}</strong></div>{% endif %}{% if demo_mode %}<details class="demo-disclosure"><summary>Bản demo</summary><div>Dữ liệu giá và BCTC đã lưu; vị thế là giả lập. Không kết nối FHSC, Ollama hoặc PhoBERT. Thao tác thêm/xóa chỉ lưu trên trình duyệt.</div></details>{% endif %}<form id="globalSearch" class="global-search" role="search"><label class="sr-only" for="globalSymbol">Tìm mã cổ phiếu</label><input id="globalSymbol" placeholder="Tìm mã cổ phiếu…" maxlength="3" autocomplete="off" pattern="[A-Za-z]{3}" required><button aria-label="Phân tích mã cổ phiếu">⌕</button></form></header>
++  <header class="workspace-header"><button id="navToggle" class="button secondary" aria-controls="sidebar" aria-expanded="true" aria-label="Thu gọn điều hướng">☰</button><div class="breadcrumb"><span>Không gian đầu tư /</span><strong>{{ page_names.get(page,title) }}</strong></div>{% if demo_mode %}<details class="demo-disclosure"><summary>Bản demo</summary><div>Dữ liệu giá và BCTC đã lưu; vị thế là giả lập. Không kết nối FHSC, Ollama hoặc PhoBERT. Thao tác thêm/xóa chỉ lưu trên trình duyệt.</div></details>{% endif %}<form id="globalSearch" class="global-search" role="search"><label class="sr-only" for="globalSymbol">Tìm mã cổ phiếu</label><input id="globalSymbol" placeholder="Tìm mã cổ phiếu…" maxlength="3" autocomplete="off" pattern="[A-Za-z]{3}" required><button aria-label="Phân tích mã cổ phiếu">⌕</button></form><button id="chatBubble" class="chat-bubble" type="button" aria-label="Mở Chat AI" aria-controls="chatPanel" aria-expanded="false">Chat AI</button></header>
+   <button id="navBackdrop" class="nav-backdrop" aria-label="Đóng điều hướng" hidden></button>
+   <main class="page-shell">
+     {% block content %}{% endblock %}
+@@ -27,7 +28,7 @@
+   <script src="{{ url_for('static', filename='js/ui_components.js') }}"></script>
+   <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+   <script src="{{ url_for('static', filename='js/shell.js') }}"></script>
+-<script src="{{ url_for('static', filename='js/news_components.js') }}?v=multi-source-1"></script>
++<script src="{{ url_for('static', filename='js/news_components.js') }}?v=usability-1"></script>
+   {% block scripts %}{% endblock %}
+ </body>
+ </html>
+--- before/templates\dashboard.html
++++ after/templates\dashboard.html
+@@ -1,7 +1,7 @@
+ {% extends 'base.html' %}
+ {% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard_overview.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/research_workspace.css') }}">{% endblock %}
+ {% block content %}
+-<section class="page-heading"><p>Giá cuối phiên · Danh mục và tín hiệu đã lưu</p><button id="runMonitor" class="button secondary">Cập nhật cuối phiên</button></section>
++<section class="page-heading"><div><h1>Tổng quan thị trường</h1><p>Giá cuối phiên · Danh mục và tín hiệu đã lưu</p></div><button id="runMonitor" class="button secondary">Cập nhật cuối phiên</button></section>
+ <div id="dashboardStatus" role="status"></div>
+ <div class="dashboard-lead">
+ <section class="panel dashboard-market"><div class="market-quote-head"><div class="market-main-quote"><h2>VNINDEX</h2><strong id="vnindexValue">—</strong><span class="quote-unit">điểm</span><small id="vnindexDate">Đang tải…</small></div><div class="market-secondary-quote"><span>VN30</span><strong id="vn30Value">—</strong><small id="vn30Date">Đang tải…</small></div></div><p class="section-meta">Giá đóng cửa trong 30 phiên đã lưu gần nhất</p><div id="marketChart" class="chart-container"></div></section>
+@@ -13,6 +13,6 @@
+ </div>
+ <section class="panel dashboard-watch"><div class="panel-head"><h2>Danh sách theo dõi <span class="section-count" id="watchCount">—</span></h2><a href="/watchlist">Quản lý</a></div><div id="dashboardWatchlist"></div></section>
+ <section class="panel intelligence-preview"><div class="panel-head"><h2>Nghiên cứu cùng AI</h2><div class="button-row"><a href="/analysis" class="button secondary">Phân tích cổ phiếu</a><a href="/portfolio" class="button secondary">Nhận định danh mục</a></div></div><p class="context-note">AI diễn giải dữ liệu đã có; tín hiệu được tính bằng quy tắc hệ thống.</p></section>
+-{% include 'components/news_monitor.html' %}
++<section class="panel news-preview" id="newsMonitor" data-preview="true"><div class="panel-head"><h2>Tin mới trong danh mục</h2><a href="/news">Xem tất cả tin</a></div><p id="newsStatus" class="context-note" role="status">Đang đọc tin đã lưu…</p><div id="portfolioNews" class="news-preview-list"></div></section>
+ {% endblock %}
+ {% block scripts %}<script src="{{ url_for('static',filename='js/dashboard_page.js') }}"></script>{% endblock %}
+--- before/templates\news_sentiment.html
++++ after/templates\news_sentiment.html
+@@ -1,5 +1,5 @@
+ {% extends "base.html" %}
+ {% block content %}
+-<div class="page-head"><div><h1>Tin tức & cảm xúc</h1><p>Tổng hợp RSS tài chính và cảm xúc tin liên quan danh mục.</p></div></div>
++<section class="page-heading"><div><h1>Tin tức & cảm xúc</h1><p>Đọc tin liên quan đến các vị thế đang nắm giữ.</p></div></section>
+ {% include "components/news_monitor.html" %}
+ {% endblock %}
+--- before/templates\portfolio.html
++++ after/templates\portfolio.html
+@@ -2,8 +2,9 @@
+ {% block content %}
+ <section class="page-heading"><div><h1>Danh mục đầu tư</h1><p>Theo dõi giá vốn, phân bổ và hiệu quả các vị thế đang nắm giữ.</p></div></section>
+ <div class="portfolio-overview"><section class="panel"><h2>Hiệu quả danh mục</h2>{% include 'components/portfolio_summary.html' %}</section><section class="panel"><div class="panel-head"><h2>Phân bổ danh mục</h2></div><div id="portfolioAllocation"></div></section></div>
+-<section class="panel form-panel"><form id="holdingForm" class="holding-form"><label>Mã cổ phiếu<input id="holdingSymbol" placeholder="Mã" required></label><label>Số lượng<input id="holdingQty" type="number" step="any" min="0" placeholder="Số lượng" required></label><label>Giá vốn / cổ phiếu<input id="holdingAvg" type="number" step="any" min="0" placeholder="Giá vốn" required></label><button class="button">Lưu vị thế</button></form></section>
+-<section class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Mã</th><th>Số lượng</th><th>Giá vốn</th><th>Giá gần nhất</th><th>Lãi/lỗ (%)</th><th>Giá trị thị trường</th><th>Tỷ trọng</th><th></th></tr></thead><tbody id="portfolioBody"></tbody></table></div></section>
++<section class="panel table-panel positions-panel"><div class="panel-head table-toolbar"><h2>Vị thế đang nắm giữ</h2><button id="toggleHoldingForm" class="button" type="button" aria-expanded="false" aria-controls="holdingEditor">Thêm vị thế</button></div>
++<div id="holdingEditor" class="holding-editor" hidden><h3 id="holdingEditorTitle">Thêm vị thế</h3><form id="holdingForm" class="holding-form"><label for="holdingSymbol">Mã cổ phiếu<input id="holdingSymbol" placeholder="Mã" required></label><label for="holdingQty">Số lượng<input id="holdingQty" type="number" step="any" min="0" placeholder="Số lượng" required></label><label for="holdingAvg">Giá vốn / cổ phiếu<input id="holdingAvg" type="number" step="any" min="0" placeholder="Giá vốn" required></label><button class="button">Lưu vị thế</button><button class="button secondary" id="cancelHoldingEdit" type="button">Hủy</button></form><p class="context-note">Nhập giá vốn cùng đơn vị với giá thị trường.</p></div>
++<div class="table-wrap" tabindex="0" aria-label="Bảng vị thế danh mục"><table><thead><tr><th>Mã</th><th>Số lượng</th><th>Giá vốn</th><th>Giá gần nhất</th><th>Lãi/lỗ (%)</th><th>Giá trị thị trường</th><th>Tỷ trọng</th><th>Thao tác</th></tr></thead><tbody id="portfolioBody"></tbody></table></div></section>
+ <section class="panel ai-panel"><div class="panel-head"><h2>Nhận định danh mục bằng AI</h2><button id="portfolioAI" class="button secondary">Phân tích danh mục</button></div><p class="context-note">Nhận định dựa trên dữ liệu danh mục có sẵn. Dùng Hỏi AI trên thẻ tin để trao đổi về một bài cụ thể.</p><pre id="portfolioAIResult" class="analysis-output">Chưa chạy.</pre></section>
+ <section class="panel"><div class="panel-head"><h2>Rủi ro từng vị thế</h2><button id="loadPositionRisk" class="button secondary" type="button">Tính thống kê rủi ro</button></div><p class="context-note">vnstock_quant · Theo lịch sử giá đóng cửa từ nguồn. Chưa xác minh điều chỉnh quyền; không phải rủi ro tổng hợp danh mục.</p><div id="positionRisk" role="status">Chưa tính.</div></section>
+ {% include 'components/news_monitor.html' %}
+--- before/templates\screener.html
++++ after/templates\screener.html
+@@ -20,7 +20,7 @@
+   <button id="runScreening" type="button" class="button screener-run-btn">Chạy bộ lọc</button>
+  </div>
+  <div id="screenerInputError" class="screener-input-error" aria-live="polite"></div>
+- <div class="screener-control-footer"><p class="screener-helper">Sau khi chạy, ô nhập sẽ được làm trống. Thêm mã để ghép vào kết quả hiện tại.</p><div class="screener-actions"><details class="screener-options">
++ <div class="screener-control-footer"><p class="screener-helper">Thêm mã để ghép vào kết quả. Danh sách nhập sẽ trống sau khi chạy.</p><div class="screener-actions"><details class="screener-options">
+         <summary>Tùy chọn dữ liệu</summary>
+         <div class="screener-options-popover">
+           <label class="screener-refresh-option">
+@@ -35,7 +35,7 @@
+       </details><button id="newScreeningSet" type="button" class="button secondary screener-new-set-btn">Danh sách mới</button><button id="reloadScreening" type="button" class="button secondary screener-secondary-btn">Kết quả gần nhất</button></div></div>
+ </section>
+ <section class="panel table-panel screener-results-panel">
+- <div class="screener-results-head"><div><h2>Kết quả so sánh</h2><div id="screeningMeta" class="subtle">Đang tải kết quả gần nhất…</div></div></div>
++ <div class="screener-results-head"><div><h2>Kết quả so sánh</h2><p class="results-scope-note">Lọc và sắp xếp trên kết quả đã tải.</p><div id="screeningMeta" class="subtle">Đang tải kết quả gần nhất…</div></div></div>
+  <div class="screener-filter-builder" id="screenerFilterBuilder"><div class="screener-results-toolbar">
+  <div class="screener-quick-select" aria-label="Quick Select presets">
+       <span class="screener-quick-label">Lọc nhanh</span>
+@@ -108,7 +108,7 @@
+     </div>
+  <div class="screener-filter-actions"><span id="screenerFilterCount" class="screener-filter-count">0 / 0 mã</span><button id="resetScreenerFilters" type="button" class="button secondary screener-filter-reset">Đặt lại</button></div>
+  </div></div>
+- <div class="table-wrap">
++ <div class="table-wrap" tabindex="0" aria-label="Bảng kết quả bộ lọc, cuộn ngang để xem thêm chỉ tiêu">
+     <table>
+       <thead>
+         <tr>
+--- before/templates\settings.html
++++ after/templates\settings.html
+@@ -1,13 +1,15 @@
+ {% extends 'base.html' %}
+ {% block content %}
+-<section class="page-heading"><div><h1>Cài đặt & vận hành</h1><p>Cấu hình bộ lọc, lịch cập nhật và dịch vụ AI.</p></div></section>
+-<div class="two-column settings-grid">
+-<section class="panel"><h2>Bộ lọc cổ phiếu</h2><pre class="code-block">python batch_collect.py --symbols FPT,VCB,VNM --delay 6
+-python batch_collect.py --universe VN30 --delay 10</pre><p>Trọng số được cấu hình trong <code>config/scoring_config.json</code>.</p></section>
+-<section class="panel"><h2>Cập nhật cuối phiên</h2><pre class="code-block">python -m monitoring.run_eod
+-python -m monitoring.scheduler</pre><p>Scheduler mặc định: Thứ 2–Thứ 6 lúc 15:30 Asia/Ho_Chi_Minh.</p></section>
+-<section class="panel"><h2>Ollama</h2><pre class="code-block">ollama serve
+-ollama list</pre><p>Chatbot dùng Ollama để giải thích context; tín hiệu vẫn do Python Recommendation Engine tạo.</p></section>
+-<section class="panel"><h2>Lưu trữ dữ liệu</h2><p>Mặc định: <code>data/stock_analyze.db</code></p><p>Có thể đổi bằng biến môi trường <code>STOCK_ANALYZE_DB</code>.</p></section>
++<section class="page-heading"><div><h1>Cài đặt & vận hành</h1><p>Kiểm tra dịch vụ và mở công cụ cần dùng.</p></div></section>
++<div class="settings-grid">
++<section class="panel setting-item"><h2>Phân tích cổ phiếu</h2><p>So sánh chất lượng doanh nghiệp, định giá và kỹ thuật.</p><a class="button secondary" href="/screener">Mở bộ lọc</a><details><summary>Lệnh chạy & cấu hình điểm</summary><pre class="code-block">python batch_collect.py --symbols FPT,VCB,VNM --delay 6
++python batch_collect.py --universe VN30 --delay 10</pre><p>Trọng số được cấu hình trong <code>config/scoring_config.json</code>.</p></details></section>
++<section class="panel setting-item"><h2>Dữ liệu cuối phiên</h2><p>Lịch EOD mặc định: thứ 2–thứ 6, 15:30 giờ Việt Nam.</p><a class="button secondary" href="/">Mở Tổng quan</a><details><summary>Lệnh cập nhật & lịch chạy</summary><pre class="code-block">python -m monitoring.run_eod
++python -m monitoring.scheduler</pre></details></section>
++<section class="panel setting-item"><h2>Tin tức & cảm xúc</h2><p id="settingsNewsState" role="status">Đang đọc trạng thái thu thập…</p><a class="button secondary" href="/news">Mở tin danh mục</a><details><summary>Lịch RSS & mô hình</summary><p id="settingsNewsNext">Đang kiểm tra lịch…</p><p>Trạng thái từng nguồn và cập nhật thủ công ở trang Tin tức. PhoBERT chỉ nạp khi cần phân loại.</p></details></section>
++<section class="panel setting-item"><h2>Trợ lý Ollama</h2><p><span data-ollama-status>Đang kiểm tra Ollama…</span></p><button id="settingsOpenChat" class="button secondary" type="button">Mở Chat AI</button><details><summary>Lệnh khởi động dịch vụ</summary><pre class="code-block">ollama serve
++ollama list</pre><p>Ollama diễn giải context; tín hiệu vẫn do quy tắc Python tính.</p></details></section>
+ </div>
++<details class="panel storage-details"><summary>Lưu trữ & cấu hình backend</summary><p>Mặc định: <code>data/stock_analyze.db</code>. Đổi đường dẫn bằng biến <code>STOCK_ANALYZE_DB</code>.</p><p>Giá trị cấu hình được quản lý trên backend. Trang này cung cấp trạng thái và lối mở các chức năng hiện có.</p></details>
+ {% endblock %}
++{% block scripts %}<script src="{{ url_for('static', filename='js/settings_page.js') }}"></script>{% endblock %}
+--- before/templates\watchlist.html
++++ after/templates\watchlist.html
+@@ -1,6 +1,6 @@
+ {% extends 'base.html' %}
+ {% block content %}
+-<section class="page-heading"><div><h1>Danh sách theo dõi</h1><p>Theo dõi cổ phiếu qua snapshot cuối phiên. Cột Giá đóng cửa TB 5 phiên là trung bình giá đóng cửa của 5 phiên giao dịch gần nhất.</p></div><form id="watchAddForm" class="inline-form"><input id="watchSymbol" aria-label="Mã cổ phiếu cần theo dõi" required placeholder="HPG" maxlength="12"><button class="button">+ Thêm mã</button></form></section>
+-<section class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Mã</th><th>Ngày thêm</th><th>Giá gần nhất</th><th>Giá đóng cửa TB 5 phiên</th><th>RS / VNINDEX</th><th>Tổng điểm</th><th>Hạng</th><th>Tín hiệu đã lưu</th><th></th></tr></thead><tbody id="watchBody"></tbody></table></div></section>
++<section class="page-heading"><div><h1>Danh sách theo dõi</h1><p>So sánh giá, sức mạnh tương đối và tín hiệu của các mã đã lưu.</p></div></section>
++<section class="panel table-panel watchlist-panel"><div class="panel-head table-toolbar"><h2>Cổ phiếu đang theo dõi</h2><form id="watchAddForm" class="inline-form"><label class="sr-only" for="watchSymbol">Mã cổ phiếu cần theo dõi</label><input id="watchSymbol" required placeholder="Mã cổ phiếu" maxlength="12"><button class="button">Thêm mã</button></form></div><div class="table-wrap" tabindex="0" aria-label="Bảng so sánh cổ phiếu theo dõi"><table><thead><tr><th>Mã / ngày giá</th><th>Ngày thêm</th><th>Giá gần nhất</th><th>Giá đóng cửa TB 5 phiên</th><th>RS / VNINDEX</th><th>Tổng điểm</th><th>Hạng</th><th>Tín hiệu đã lưu</th><th>Thao tác</th></tr></thead><tbody id="watchBody"></tbody></table></div><p class="table-note">Giá theo đơn vị nguồn. Giá đóng cửa TB 5 phiên là trung bình của 5 phiên giao dịch gần nhất.</p></section>
+ {% endblock %}
+ {% block scripts %}<script src="{{ url_for('static', filename='js/watchlist_page.js') }}"></script>{% endblock %}
+--- before/tests\test_screener_incremental_compare_ux_v1.py
++++ after/tests\test_screener_incremental_compare_ux_v1.py
+@@ -11,7 +11,7 @@
+ # UX controls / copy
+ assert 'id="newScreeningSet"' in html
+ assert 'Thêm mã để phân tích hoặc so sánh' in html
+-assert 'Sau khi chạy, ô nhập sẽ được làm trống' in html
++assert 'Danh sách nhập sẽ trống sau khi chạy' in html
+ 
+ # Pending ticker chips must clear only after a successful run.
+ assert "const clearPendingSymbols=()" in js
+--- before/static\js\analysis_page.js
++++ after/static\js\analysis_page.js
+@@ -14,7 +14,11 @@
+     if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return 'N/A';
+     return Number(v).toLocaleString('vi-VN', {minimumFractionDigits: digits, maximumFractionDigits: digits});
+   };
+-  const money = (v, formatted) => formatted || (v === null || v === undefined ? 'N/A' : Number(v).toLocaleString('vi-VN'));
++  const money = (v, formatted) => {
++    // Localize the numeric prefix only; retain the source's scale and unit.
++    if(formatted)return String(formatted).replace(/^(-?\d+(?:,\d{3})*)(\.\d+)?(?=\s|$)/,(_,whole,fraction='')=>num(Number(whole.replaceAll(',','')+fraction),fraction?fraction.length-1:0));
++    return v === null || v === undefined ? 'N/A' : Number(v).toLocaleString('vi-VN');
++  };
+   const pct = (v, digits=1) => v === null || v === undefined ? 'N/A' : `${num(v,digits)}%`;
+   const pill = (text, tone='') => `<span class="analysis-pill ${tone}">${esc(text)}</span>`;
+   const scoreTone = (v) => Number(v) >= 80 ? 'good' : Number(v) >= 60 ? 'warn' : Number(v) > 0 ? 'bad' : '';
+@@ -28,11 +32,15 @@
+     tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab==='overview'));
+     document.querySelectorAll('.tab-content').forEach(t=>t.classList.toggle('active',t.id==='tab-overview'));
+   }
++  function syncTabAccessibility(){tabs.forEach(t=>{const active=t.classList.contains('active');t.setAttribute('role','tab');t.id=`analysis-tab-${t.dataset.tab}`;t.setAttribute('aria-selected',String(active));t.setAttribute('aria-controls',`tab-${t.dataset.tab}`);t.tabIndex=active?0:-1;const pane=$(`tab-${t.dataset.tab}`);pane?.setAttribute('role','tabpanel');pane?.setAttribute('aria-labelledby',t.id);});}
++  syncTabAccessibility();
++  tabs.forEach((t,index)=>t.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(index+1)%tabs.length;else if(e.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;else return;e.preventDefault();tabs[next].click();tabs[next].focus();}));
+   tabs.forEach(t=>t.addEventListener('click',()=>{
+     tabs.forEach(x=>x.classList.remove('active'));
+     document.querySelectorAll('.tab-content').forEach(x=>x.classList.remove('active'));
+     t.classList.add('active');
+     $(`tab-${t.dataset.tab}`)?.classList.add('active');
++    syncTabAccessibility();
+   }));
+ 
+   function setLoading(on){
+@@ -71,7 +79,7 @@
+   function renderMiniChart(rows=[], meta={}){
+     const clean=rows.filter(r=>['open','high','low','close','volume'].every(k=>r[k]!=null && Number.isFinite(Number(r[k]))));
+     if(!clean.length)return '<div class="empty-state">Nguồn chưa trả nến và khối lượng hợp lệ.</div>';
+-    const w=Math.max(300,Math.min(960,($('scoreStrip')?.clientWidth||1000)-40)),h=390,left=68,right=18,top=20,bottom=264,volumeTop=300,volumeBottom=362;
++    const w=Math.max(600,Math.min(960,($('scoreStrip')?.clientWidth||1000)-40)),h=390,left=68,right=18,top=20,bottom=264,volumeTop=300,volumeBottom=362;
+     const low=Math.min(...clean.map(r=>Number(r.low))),high=Math.max(...clean.map(r=>Number(r.high)));
+     const span=(high-low)||1,min=low-span*.05,max=high+span*.05;
+     const y=v=>bottom-(v-min)*(bottom-top)/(max-min),step=(w-left-right)/clean.length,bw=Math.max(1,step*.65);
+@@ -84,7 +92,7 @@
+       return `<g class="ohlcv-candle"><title>${title}</title><line x1="${x}" x2="${x}" y1="${y(r.high)}" y2="${y(r.low)}" stroke="${color}"/><rect x="${x-bw/2}" y="${bodyTop}" width="${bw}" height="${bodyHeight}" fill="${color}"/></g><rect class="ohlcv-volume" x="${x-bw/2}" y="${volumeBottom-vh}" width="${bw}" height="${vh}" fill="${color}" opacity=".65"><title>${title}</title></rect>`;
+     }).join('');
+     const ticks=[0,.25,.5,.75,1].map(t=>{const value=min+t*(max-min),py=y(value);return `<line x1="${left}" x2="${w-right}" y1="${py}" y2="${py}" stroke="#334155"/><text x="${left-8}" y="${py+4}" text-anchor="end" fill="#94a3b8" font-size="12">${num(value,2)}</text>`;}).join('');
+-    return `<div class="analysis-chart-wrap"><div class="chart-meta"><div><strong>${esc(symbol)} · Nến ngày và khối lượng</strong><small>${esc(meta.market_source||'Nguồn chưa xác định')} · Giá: nghìn đồng · Khối lượng: cổ phiếu</small></div></div><svg class="analysis-price-chart ohlcv-chart" style="height:auto;min-height:260px;width:100%" viewBox="0 0 ${w} ${h}" role="img" aria-label="Nến ngày và khối lượng ${esc(symbol)}">${ticks}${bars}<text x="${left}" y="${volumeTop-8}" fill="#94a3b8" font-size="12">Khối lượng · tối đa ${num(maxVolume,0)}</text><text x="${left}" y="385" fill="#94a3b8" font-size="12">${esc(clean[0].date)}</text><text x="${w-right}" y="385" text-anchor="end" fill="#94a3b8" font-size="12">${esc(clean[clean.length-1].date)}</text></svg></div>`;
++    return `<div class="analysis-chart-wrap"><div class="chart-meta"><div><strong>${esc(symbol)} · Nến ngày và khối lượng</strong><small>${esc(meta.market_source?String(meta.market_source).replace(/^vnstock6:/,'').toUpperCase():'Nguồn chưa xác định')} · Giá: nghìn đồng · Khối lượng: cổ phiếu</small></div></div><div class="chart-scroll" tabindex="0" aria-label="Biểu đồ giá và khối lượng, cuộn ngang khi cần"><svg class="analysis-price-chart ohlcv-chart" style="height:auto;min-height:260px;width:100%" viewBox="0 0 ${w} ${h}" role="img" aria-label="Nến ngày và khối lượng ${esc(symbol)}">${ticks}${bars}<text x="${left}" y="${volumeTop-8}" fill="#94a3b8" font-size="12">Khối lượng · tối đa ${num(maxVolume,0)}</text><text x="${left}" y="385" fill="#94a3b8" font-size="12">${esc(clean[0].date)}</text><text x="${w-right}" y="385" text-anchor="end" fill="#94a3b8" font-size="12">${esc(clean[clean.length-1].date)}</text></svg></div></div>`;
+   }
+ 
+   function renderTechnical(t, chartRows){
+@@ -259,13 +267,23 @@
+       <label><input type="radio" name="valuationMode" value="year" ${!quarterly?'checked':''}> Năm</label>
+       <label>Kỳ <select id="valuationPeriod" ${rows.length?'':'disabled'}>${rows.length?rows.map(r=>`<option value="${esc(r.period)}" ${r.period===record.period?'selected':''}>${esc(r.period)}</option>`).join(''):'<option>Chưa có bản ghi</option>'}</select></label>
+       </fieldset>
++      <div class="valuation-context ratio-summary"><span>Kỳ BCTC: <strong>${esc(quarterly?(record.period||'Chưa xác định'):`năm ${record.period||'Chưa có bản ghi'}`)}</strong></span>${quarterly?`<span>EPS TTM: <strong>${esc(ttm.window||'Chưa xác định')}</strong></span>`:`<span>Nguồn: <strong>${esc(sourceName(source))}</strong></span>`}</div>
++      <div class="valuation-context"><span>Ngày giá: <strong>${esc(quarterly?(price.date?StockApp.formatDate(price.date):'Chưa có giá phù hợp'):(record.price_date||'Ngày giá FHSC chưa xác minh'))}</strong></span>${quarterly?`<span>${num(price.value_vnd,0)} đồng/cp · ${esc(sourceName(price.source))}</span>`:''}</div>
++      ${quarterly&&display.input_origin==='reviewed_record'?'<p class="context-note">Bổ sung từ BCTC đã đối chiếu.</p>':''}
++      <div class="data-grid analysis-kpi-grid valuation-values">${dataCell(peLabel,num(quarterly?pe.value:record.pe,2),'lần')}${dataCell('P/B',num(quarterly?pb.value:record.pb,2),'lần')}${dataCell(epsLabel,num(quarterly?ttm.value:record.eps,0),'đồng/cp')}</div>
++      ${quarterly&&pe.value==null?`<p class="context-note" role="status">P/E: N/A — ${esc(pe.reason)}</p>`:''}
++      ${quarterly&&pb.value==null?`<p class="context-note" role="status">P/B: N/A — ${esc(pb.reason)}</p>`:''}
++      ${quarterly&&ttm.value==null?`<p class="context-note" role="status">EPS TTM: N/A — ${esc(ttm.reason||'Chưa đủ dữ liệu')}</p>`:''}
++      ${quarterly&&fetchNotice?`<p role="alert">${esc(fetchNotice)}${display.input_origin==='reviewed_record'?' Đang dùng bản ghi BCTC đã đối chiếu; không phải kết quả API mới.':''}</p>`:''}
++
++      <details class="valuation-method"><summary>Nguồn, phương pháp & đầu vào</summary>
+       ${quarterly?`<p class="context-note ratio-provenance">Kỳ BCTC: ${esc(record.period||'Chưa xác định')} · EPS TTM: ${esc(ttm.window||'Chưa xác định')}. Ngày kết thúc kỳ: ${esc(display.period_end||'Chưa xác minh')} · Công bố: ${esc(display.published_at||'Chưa xác minh')} · Phạm vi: ${display.scope==='consolidated'?'Hợp nhất':'Chưa xác minh'}. Định giá tự tính từ BCTC và giá đóng cửa; không thay ô thiếu bằng tỷ số FHSC.</p>
+       <p class="context-note valuation-price">Ngày giá: ${esc(price.date?StockApp.formatDate(price.date):'Chưa có giá phù hợp')} · Giá: ${num(price.value_vnd,0)} đồng/cp · Nguồn giá: ${esc(sourceName(price.source))}. ${esc(price.selection||price.reason||'')}${price.retrospective===true?' · Tính hồi cứu: BCTC công bố sau ngày giá.':''}${price.retrospective===null?' · Ngày công bố BCTC chưa xác minh; chưa kết luận tính hồi cứu.':''}</p>
+       <p class="context-note">${esc(price.adjustment_note||'')} ${esc(price.time_note||'')}</p>`:
+       `<p class="context-note ratio-provenance">Nguồn: ${esc(source==='Chưa xác định'?source:source.toUpperCase())} · Kỳ BCTC: năm ${esc(record.period||'Chưa có bản ghi')} · ${record.price_date?`Ngày giá: ${esc(record.price_date)}`:'Ngày giá FHSC chưa xác minh'}. P/E và P/B là tỷ số tại ngày định giá, không phải trung bình năm. EPS thuộc kỳ tài chính năm theo nguồn; ${esc(record.eps_definition||'chưa xác định loại EPS')}.</p>`}
+       ${quarterly&&fetchNotice?`<p role="alert">${esc(fetchNotice)}${display.input_origin==='reviewed_record'?' Đang dùng bản ghi BCTC đã đối chiếu; không phải kết quả API mới.':''}</p>`:''}
+       ${!rows.length?`<p role="status">${fetchNotice?'Chưa đọc được bản ghi do lỗi nguồn.':'Chưa có bản ghi cho kỳ này; không dùng số năm hoặc kỳ khác thay thế.'}</p>`:!quarterly&&missing.length?`<p role="status">Bản ghi ${esc(record.period)} thiếu ${esc(missing.map(k=>({pe:'P/E',pb:'P/B',eps:'EPS'})[k]).join(', '))}; các trường này hiển thị N/A.</p>`:''}
+-      <div class="data-grid analysis-kpi-grid valuation-values">${dataCell(peLabel,num(quarterly?pe.value:record.pe,2),'lần')}${dataCell('P/B',num(quarterly?pb.value:record.pb,2),'lần')}${dataCell(epsLabel,num(quarterly?ttm.value:record.eps,0),'đồng/cp')}</div>
++
+       ${quarterly?`<div class="context-note ttm-provenance">
+       ${pe.value==null?`<p role="status">P/E: N/A — ${esc(pe.reason)}</p>`:''}
+       ${pb.value==null?`<p role="status">P/B: N/A — ${esc(pb.reason)}</p>`:''}
+@@ -277,7 +295,7 @@
+       ${(ttm.evidence?.profit_inputs||[]).filter(i=>i.pdf_page).map(i=>`<a href="${esc(i.source)}" target="_blank" rel="noopener">${esc(i.period)} — trang PDF ${esc(i.pdf_page)}</a>`).join(' · ')}
+       ${bvps.evidence?.equity?.pdf_page?` · <a href="${esc(bvps.evidence.equity.source)}" target="_blank" rel="noopener">Vốn chủ — trang PDF ${esc(bvps.evidence.equity.pdf_page)}</a>`:''}
+       ${ttm.evidence?.shares?.pdf_page?` · <a href="${esc(ttm.evidence.shares.source)}" target="_blank" rel="noopener">Cổ phiếu — trang PDF ${esc(ttm.evidence.shares.pdf_page)}</a>`:''}
+-      </div>`:''}`;
++      </div>`:''}</details>`;
+   }
+   $('tab-fundamental').addEventListener('change',event=>{
+     if(event.target.name==='valuationMode')valuationMode=event.target.value;
+@@ -341,7 +359,7 @@
+ 
+           <h2>Phân tích cơ bản</h2><p>${esc(bank?.period_note||'')}</p><p>${bank?.partial_assessment?'Đánh giá một phần — còn thiếu chỉ tiêu ngân hàng.':''}</p><p>${esc(Object.entries(bank?.missing_reasons||{}).map(([k,v])=>`${k}: ${v}`).join('; '))}</p><p>${esc((score.warnings||[]).join('; '))}</p>
+         </div>
+-        <div>${pill(score.grade?`Grade ${score.grade}`:'Chưa đủ dữ liệu',scoreTone(score.score))}</div>
++        <div>${pill(score.grade?`Hạng ${score.grade}`:score.score==null?'Chưa đủ dữ liệu':`${num(score.score,0)}/100`,scoreTone(score.score))}</div>
+       </div>
+ 
+       <h3>Định giá & hiệu quả sinh lời</h3>
+--- before/static\js\dashboard_page.js
++++ after/static\js\dashboard_page.js
+@@ -1,10 +1,10 @@
+ (()=>{const A=StockApp,E=A.escape,$=id=>document.getElementById(id);
+-async function summary(){A.loading($('topStocks'));A.loading($('recentRecommendations'));try{const r=await A.api('/api/dashboard/summary');if(!r.success)throw Error('summary');const b=r.benchmarks||{};for(const [key,id] of [['VNINDEX','vnindex'],['VN30','vn30']]){$(id+'Value').textContent=A.num(b[key]?.close);$(id+'Date').textContent=b[key]?.trade_date?'Phiên '+A.formatDate(b[key].trade_date):'Chưa có dữ liệu phiên';}$('watchCount').textContent=A.num(r.watchlist_count,0);$('portfolioCount').textContent=A.num(r.portfolio_count,0);const rows=r.top_stocks||[];$('screeningUpdated').textContent=r.screening_generated_at?'Kết quả đã lưu · Phân tích lúc '+new Date(r.screening_generated_at).toLocaleString('vi-VN'):'Kết quả đã lưu · Chưa có thời điểm cập nhật';$('topStocks').removeAttribute('aria-busy');if(!rows.length)A.empty($('topStocks'),'Chưa có kết quả sàng lọc','Chạy bộ lọc để tìm cổ phiếu phù hợp.','/screener','Mở bộ lọc');else $('topStocks').innerHTML=`<div class="table-wrap"><table class="research-table"><thead><tr><th>Mã</th><th>Cơ bản</th><th>Kỹ thuật</th><th>Tổng điểm</th><th>Hạng</th></tr></thead><tbody>${rows.map(x=>`<tr><td><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a></td><td>${A.num(x.fundamental_score,1)}</td><td>${A.num(x.technical_score,1)}</td><td>${A.score(x.final_score??x.screening_score)}</td><td>${E(x.grade||'—')}</td></tr>`).join('')}</tbody></table></div>`;const recs=r.recent_recommendations||[];$('recentRecommendations').removeAttribute('aria-busy');if(recs.length)$('recentRecommendations').innerHTML=`<div class="table-wrap"><table class="dashboard-signal-table"><thead><tr><th>Mã</th><th>Tín hiệu</th><th>Nội dung / phiên</th></tr></thead><tbody>${recs.slice(0,4).map(x=>{const v=x.payload||{};return `<tr><td><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a></td><td>${A.badge(v.system_action||x.action)}</td><td>${E((v.risks||[])[0]||(v.signals||[])[0]||'Chưa có diễn giải bổ sung.')}<small>${A.formatDate(x.analysis_date)} · Quy tắc hệ thống</small></td></tr>`;}).join('')}</tbody></table></div>`;else A.empty($('recentRecommendations'),'Chưa có tín hiệu','Cần dữ liệu các phiên chung của cổ phiếu và chỉ số để phân tích.');$('dashboardStatus').replaceChildren();}catch(e){console.error(e);A.failure($('topStocks'),summary);A.failure($('recentRecommendations'),summary);$('vnindexDate').textContent=$('vn30Date').textContent='Chưa thể kiểm tra phiên mới nhất';}}
++async function summary(){A.loading($('topStocks'));A.loading($('recentRecommendations'));try{const r=await A.api('/api/dashboard/summary');if(!r.success)throw Error('summary');const b=r.benchmarks||{};for(const [key,id] of [['VNINDEX','vnindex'],['VN30','vn30']]){$(id+'Value').textContent=A.num(b[key]?.close);$(id+'Date').textContent=b[key]?.trade_date?'Phiên '+A.formatDate(b[key].trade_date):'Chưa có dữ liệu phiên';}$('watchCount').textContent=A.num(r.watchlist_count,0);$('portfolioCount').textContent=A.num(r.portfolio_count,0);const rows=r.top_stocks||[];$('screeningUpdated').textContent=r.screening_generated_at?'Kết quả đã lưu · Phân tích lúc '+new Date(r.screening_generated_at).toLocaleString('vi-VN'):'Kết quả đã lưu · Chưa có thời điểm cập nhật';$('topStocks').removeAttribute('aria-busy');if(!rows.length)A.empty($('topStocks'),'Chưa có kết quả sàng lọc','Chạy bộ lọc để tìm cổ phiếu phù hợp.','/screener','Mở bộ lọc');else $('topStocks').innerHTML=`<div class="table-wrap"><table class="research-table"><thead><tr><th>Mã</th><th>Cơ bản</th><th>Kỹ thuật</th><th>Tổng điểm</th><th>Hạng</th></tr></thead><tbody>${rows.slice(0,4).map(x=>`<tr><td><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a></td><td>${A.num(x.fundamental_score,1)}</td><td>${A.num(x.technical_score,1)}</td><td>${A.score(x.final_score??x.screening_score)}</td><td>${E(x.grade||'—')}</td></tr>`).join('')}</tbody></table></div>`;const recs=r.recent_recommendations||[];$('recentRecommendations').removeAttribute('aria-busy');if(recs.length)$('recentRecommendations').innerHTML=`<div class="table-wrap"><table class="dashboard-signal-table"><thead><tr><th>Mã</th><th>Tín hiệu</th><th>Nội dung / phiên</th></tr></thead><tbody>${recs.slice(0,3).map(x=>{const v=x.payload||{};return `<tr><td><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a></td><td>${A.badge(v.system_action||x.action)}</td><td>${E((v.risks||[])[0]||(v.signals||[])[0]||'Chưa có diễn giải bổ sung.')}<small>${A.formatDate(x.analysis_date)} · Quy tắc hệ thống</small></td></tr>`;}).join('')}</tbody></table></div>`;else A.empty($('recentRecommendations'),'Chưa có tín hiệu','Cần dữ liệu các phiên chung của cổ phiếu và chỉ số để phân tích.');$('dashboardStatus').replaceChildren();}catch(e){console.error(e);A.failure($('topStocks'),summary);A.failure($('recentRecommendations'),summary);$('vnindexDate').textContent=$('vn30Date').textContent='Chưa thể kiểm tra phiên mới nhất';}}
+ async function portfolio(){A.loading($('dashboardAllocation'));try{const r=await A.api('/api/portfolio');if(!r.success)throw Error('portfolio');A.summary(r.data||[]);A.allocation($('dashboardAllocation'),r.data||[]);}catch(e){console.error(e);$('portfolioCoverage').textContent='Không tải được dữ liệu danh mục.';A.failure($('dashboardAllocation'),portfolio);}}
+-async function watch(){A.loading($('dashboardWatchlist'));try{const r=await A.api('/api/watchlist');if(!r.success)throw Error('watchlist');const rows=r.data||[];$('dashboardWatchlist').removeAttribute('aria-busy');if(!rows.length)return A.empty($('dashboardWatchlist'),'Chưa có mã theo dõi','Lưu cổ phiếu quan tâm để theo dõi giá và tín hiệu.','/watchlist','Thêm mã theo dõi');$('dashboardWatchlist').innerHTML=`<div class="table-wrap"><table><thead><tr><th>Mã</th><th>Giá gần nhất</th><th>Phiên</th><th>Tổng điểm</th><th>Tín hiệu đã lưu</th></tr></thead><tbody>${rows.slice(0,6).map(x=>`<tr><td><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a></td><td>${A.num(x.latest_snapshot?.close)}</td><td>${A.formatDate(x.latest_snapshot?.trade_date)}</td><td>${A.score(x.latest_snapshot?.final_score)}</td><td>${A.badge(x.latest_recommendation?.payload?.system_action)}</td></tr>`).join('')}</tbody></table></div>`;}catch(e){console.error(e);A.failure($('dashboardWatchlist'),watch);}}
++async function watch(){A.loading($('dashboardWatchlist'));try{const r=await A.api('/api/watchlist');if(!r.success)throw Error('watchlist');const rows=r.data||[];$('dashboardWatchlist').removeAttribute('aria-busy');if(!rows.length)return A.empty($('dashboardWatchlist'),'Chưa có mã theo dõi','Lưu cổ phiếu quan tâm để theo dõi giá và tín hiệu.','/watchlist','Thêm mã theo dõi');$('dashboardWatchlist').innerHTML=`<div class="table-wrap"><table><thead><tr><th>Mã</th><th>Giá gần nhất</th><th>Phiên</th><th>Tổng điểm</th><th>Tín hiệu đã lưu</th></tr></thead><tbody>${rows.slice(0,3).map(x=>`<tr><td><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a></td><td>${A.num(x.latest_snapshot?.close)}</td><td>${A.formatDate(x.latest_snapshot?.trade_date)}</td><td>${A.score(x.latest_snapshot?.final_score)}</td><td>${A.badge(x.latest_recommendation?.payload?.system_action)}</td></tr>`).join('')}</tbody></table></div>`;}catch(e){console.error(e);A.failure($('dashboardWatchlist'),watch);}}
+ async function chart(){const el=$('marketChart');el._dashboardResize?.disconnect();A.loading(el);try{const r=await A.api('/api/monitor/VNINDEX/history?limit=30');const rows=(r.data||[]).filter(x=>x.close!=null&&Number.isFinite(Number(x.close))).sort((a,b)=>String(a.trade_date).localeCompare(String(b.trade_date)));if(rows.length<2)return A.empty(el,'Chưa đủ lịch sử chỉ số','Cập nhật cuối phiên để lưu dữ liệu thị trường.');const values=rows.map(x=>Number(x.close)),lo=Math.min(...values),hi=Math.max(...values),span=hi-lo||1;
+ function draw(){
+- const width=Math.max(280,el.clientWidth),height=width<500?248:316,right=width-12,top=20,bottom=height-20;
++ const width=Math.max(280,el.clientWidth),height=width<500?240:272,right=width-12,top=20,bottom=height-20;
+  const points=rows.map((x,i)=>[56+i/(rows.length-1)*(right-56),bottom-(Number(x.close)-lo)/span*(bottom-top)]);
+  const grid=[0,.25,.5,.75,1].map(f=>{const y=bottom-f*(bottom-top);return `<line class="market-grid-line" x1="56" y1="${y}" x2="${right}" y2="${y}"/><text x="0" y="${y+4}">${A.num(lo+(hi-lo)*f,0)}</text>`;}).join('');
+  el.removeAttribute('aria-busy');
+--- before/static\js\news_components.js
++++ after/static\js\news_components.js
+@@ -1,44 +1,58 @@
+-/* News cards use server-owned sentiment and original source URLs. */
+-(()=>{const link=(url,label)=>{try{const u=new URL(url);if(!['https:','http:'].includes(u.protocol))return null;const a=document.createElement('a');a.href=u.href;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer';return a;}catch(_){return null;}};
+-StockApp.renderSources=(parent,sources)=>{const list=document.createElement('ul');sources.forEach(s=>{const a=link(s.url,[s.source,s.title].filter(Boolean).join(' · '));if(a){const li=document.createElement('li');li.append(a);list.append(li);}});if(list.children.length){const title=document.createElement('strong');title.textContent='Nguồn tham khảo';parent.append(title,list);}};
+-StockApp.newsCard=(item,{onAskAI}={})=>{const card=document.createElement('article');card.className='news-card';const heading=document.createElement('h3');heading.textContent=item.title||'Chưa có tiêu đề';const meta=document.createElement('p');meta.textContent=[(item.symbols||[item.symbol]).join(', '),item.source,(item.published_at?new Date(item.published_at).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):'')].filter(Boolean).join(' · ');const sentiment=document.createElement('span');sentiment.className='status-pill '+({positive:'positive',negative:'negative'}[(item.label||item.sentiment)]||'');sentiment.textContent=({positive:'Tích cực',neutral:'Trung tính',negative:'Tiêu cực'})[item.label||item.sentiment]||'Chưa phân loại';const severity=document.createElement('span');severity.className='news-severity';severity.textContent=item.impact_score==null?'Chưa đánh giá':`Tác động ${StockApp.num(item.impact_score,1)} · ${item.severity}`;card.append(meta,heading,sentiment,severity);if(item.summary){const summary=document.createElement('p');summary.textContent=item.summary;card.append(summary);}const a=link(item.url,'Đọc bài gốc');if(a)card.append(a);if(typeof onAskAI==='function'){const btn=document.createElement('button');btn.className='button secondary';btn.textContent='Hỏi AI';btn.addEventListener('click',()=>onAskAI({symbol:item.symbol,news_id:item.news_id||item.id,current_page:document.body.dataset.page}));card.append(btn);}return card;};})();
++/* RSS presentation only. Existing API, scheduler and sentiment pipeline are unchanged. */
+ (()=>{
+-const root=document.getElementById('newsMonitor');if(!root)return;
+-const $=id=>document.getElementById(id),status=$('newsStatus'),cards=$('portfolioNews'),distribution=$('newsDistribution'),alerts=$('newsAlerts'),button=$('refreshPortfolioNews');
+-const filters={symbol:$('newsFilterSymbol'),source:$('newsFilterSource'),days:$('newsFilterTime'),label:$('newsFilterLabel')};
+-let latest=null,loading=false,refreshing=false;
+-const date=value=>value?new Date(value).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):'Chưa có';
+-function options(select,values,label){if(!select)return;const current=select.value;select.replaceChildren(new Option(label,''));[...new Set(values.filter(Boolean))].sort().forEach(x=>select.add(new Option(x,x)));select.value=[...select.options].some(x=>x.value===current)?current:'';}
+-function render(){
+- const r=latest;if(!r)return;
+- const rows=(r.data||[]).filter(item=>(!filters.symbol?.value||(item.symbols||[item.symbol]).includes(filters.symbol.value))&&(!filters.source?.value||item.source===filters.source.value||(item.provenance||[]).some(p=>p.source===filters.source.value))&&(!filters.label?.value||(item.label||'unclassified')===filters.label.value)&&(filters.days?.value==='all'||!filters.days?.value||(Date.now()-Date.parse(item.published_at))<=Number(filters.days.value)*86400000));
+- cards.replaceChildren();distribution.replaceChildren();
+- for(const [text,key] of [['Tích cực','positive'],['Trung tính','neutral'],['Tiêu cực','negative'],['Chưa phân loại','unclassified']]){const span=document.createElement('span');span.className='status-pill';span.textContent=text+': '+rows.filter(x=>(x.label||'unclassified')===key).length;distribution.append(span);}
+- for(const item of rows){const card=StockApp.newsCard(item,{onAskAI:ctx=>document.dispatchEvent(new CustomEvent('stock:ask-news',{detail:{...ctx,title:item.title}}))});
+-  if(item.label){const p=document.createElement('p');p.className='news-probabilities';p.textContent=`Tích cực ${StockApp.num(item.positive_prob*100,1)}% · Trung tính ${StockApp.num(item.neutral_prob*100,1)}% · Tiêu cực ${StockApp.num(item.negative_prob*100,1)}%`;card.append(p);}
+-  if(item.provenance?.length){const p=document.createElement('p');p.textContent='Cũng được đăng bởi: '+item.provenance.map(x=>x.source).join(', ');card.append(p);}
+-  if(item.possible_duplicate_of){const p=document.createElement('small');p.textContent='Có bài cùng tiêu đề; giữ riêng vì chưa đủ căn cứ gộp.';card.append(p);}
+-  cards.append(card);
++ const link=(url,label)=>{try{const u=new URL(url);if(!['https:','http:'].includes(u.protocol))return null;const a=document.createElement('a');a.href=u.href;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer';return a;}catch(_){return null;}};
++ StockApp.renderSources=(parent,sources)=>{const list=document.createElement('ul');sources.forEach(s=>{const a=link(s.url,[s.source,s.title].filter(Boolean).join(' · '));if(a){const li=document.createElement('li');li.append(a);list.append(li);}});if(list.children.length){const title=document.createElement('strong');title.textContent='Nguồn tham khảo';parent.append(title,list);}};
++ StockApp.newsCard=(item,{onAskAI,compact=false}={})=>{
++  const card=document.createElement('article');card.className='news-card'+(compact?' compact-news':'');
++  const heading=document.createElement('h3'),title=link(item.original_url||item.url,item.title||'Chưa có tiêu đề');if(title){title.className='news-title';heading.append(title);}else heading.textContent=item.title||'Chưa có tiêu đề';
++  const meta=document.createElement('p');meta.className='news-meta';meta.textContent=[(item.symbols||[item.symbol]).filter(Boolean).join(', '),item.source,item.published_at?new Date(item.published_at).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):''].filter(Boolean).join(' · ');
++  const sentiment=document.createElement('span');sentiment.className='status-pill '+({positive:'positive',negative:'negative'}[item.label||item.sentiment]||'');sentiment.textContent=({positive:'Tích cực',neutral:'Trung tính',negative:'Tiêu cực'})[item.label||item.sentiment]||'Chưa phân loại';meta.append(' ',sentiment);card.append(heading,meta);
++  if(compact)return card;
++  if(item.summary){const summary=document.createElement('p');summary.className='news-summary';summary.textContent=item.summary;card.append(summary);}
++  const actions=document.createElement('div');actions.className='news-actions';const a=link(item.original_url||item.url,'Đọc bài gốc');if(a)actions.append(a);
++  if(typeof onAskAI==='function'){const btn=document.createElement('button');btn.className='button secondary';btn.textContent='Hỏi AI';btn.addEventListener('click',()=>onAskAI({symbol:item.symbol,news_id:item.news_id||item.id,current_page:document.body.dataset.page}));actions.append(btn);}card.append(actions);
++  const details=document.createElement('details');details.className='news-sentiment-details';const summary=document.createElement('summary');summary.textContent='Chi tiết cảm xúc';details.append(summary);
++  const severity=document.createElement('p');severity.className='news-severity';severity.textContent=item.impact_score==null?'Chưa đánh giá tác động':`Điểm tác động cảm xúc ${StockApp.num(item.impact_score,1)} · ${item.severity}`;details.append(severity);
++  if(item.label){const p=document.createElement('p');p.className='news-probabilities';p.textContent=`Tích cực ${StockApp.num(item.positive_prob*100,1)}% · Trung tính ${StockApp.num(item.neutral_prob*100,1)}% · Tiêu cực ${StockApp.num(item.negative_prob*100,1)}%`;details.append(p);}
++  if(item.provenance?.length){const p=document.createElement('p');p.textContent='Cũng được đăng bởi: '+item.provenance.map(x=>x.source).join(', ');details.append(p);}
++  if(item.possible_duplicate_of){const p=document.createElement('p');p.textContent='Có bài cùng tiêu đề; giữ riêng vì chưa đủ căn cứ gộp.';details.append(p);}
++  card.append(details);return card;
++ };
++})();
++(()=>{
++ const root=document.getElementById('newsMonitor');if(!root)return;const preview=root.dataset.preview==='true';
++ const $=id=>document.getElementById(id),status=$('newsStatus'),cards=$('portfolioNews'),distribution=$('newsDistribution'),alerts=$('newsAlerts'),button=$('refreshPortfolioNews');
++ const filters={symbol:$('newsFilterSymbol'),source:$('newsFilterSource'),days:$('newsFilterTime'),label:$('newsFilterLabel')};let latest=null,loading=false,refreshing=false;
++ const date=value=>value?new Date(value).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):'Chưa có';
++ function options(select,values,label){if(!select)return;const current=select.value;select.replaceChildren(new Option(label,''));[...new Set(values.filter(Boolean))].sort().forEach(x=>select.add(new Option(x,x)));select.value=[...select.options].some(x=>x.value===current)?current:'';}
++ function render(){
++  const r=latest;if(!r)return;
++  const rows=(r.data||[]).filter(item=>(!filters.symbol?.value||(item.symbols||[item.symbol]).includes(filters.symbol.value))&&(!filters.source?.value||item.source===filters.source.value||(item.provenance||[]).some(p=>p.source===filters.source.value))&&(!filters.label?.value||(item.label||'unclassified')===filters.label.value)&&(filters.days?.value==='all'||!filters.days?.value||(Date.now()-Date.parse(item.published_at))<=Number(filters.days.value)*86400000));
++  cards.replaceChildren();distribution?.replaceChildren();
++  if(distribution)for(const [text,key] of [['Tích cực','positive'],['Trung tính','neutral'],['Tiêu cực','negative'],['Chưa phân loại','unclassified']]){const span=document.createElement('span');span.className='distribution-item '+key;span.textContent=text+': '+rows.filter(x=>(x.label||'unclassified')===key).length;distribution.append(span);}
++  for(const item of preview?rows.slice(0,2):rows)cards.append(StockApp.newsCard(item,{compact:preview,onAskAI:ctx=>document.dispatchEvent(new CustomEvent('stock:ask-news',{detail:{...ctx,title:item.title}}))}));
++  if(!rows.length){const empty=document.createElement('p');empty.className='empty-state';empty.textContent=(r.total||0)?'Không có tin phù hợp bộ lọc.':'Chưa có tin liên quan vị thế đang nắm giữ. Tin đã lưu sẽ được đối chiếu khi thêm mã.';cards.append(empty);}
++  if($('newsFilterCount'))$('newsFilterCount').textContent=`${rows.length} / ${(r.data||[]).length} tin liên quan danh mục`;
++  if($('newsActiveFilters'))$('newsActiveFilters').textContent=Object.entries(filters).filter(([key,el])=>el?.value&&!(key==='days'&&el.value==='all')).map(([,el])=>el.selectedOptions[0]?.textContent).filter(Boolean).join(' · ')||'Tất cả tin';
+  }
+- if(!rows.length){const empty=document.createElement('p');empty.className='empty-state';empty.textContent=(r.total||0)?'Không có tin phù hợp bộ lọc.':'Chưa có tin liên quan vị thế đang nắm giữ. Tin RSS đã thu vẫn được giữ trong kho để đối chiếu khi thêm mã.';cards.append(empty);}
+- if($('newsFilterCount'))$('newsFilterCount').textContent=`Hiển thị ${rows.length} / ${(r.data||[]).length} tin liên quan danh mục`;
+-}
+-async function load(){
+- if(loading)return;loading=true;
+- try{const r=await StockApp.api('/api/portfolio/news');latest=r;
+-  options(filters.symbol,[...(r.holding_symbols||[]),...(r.data||[]).flatMap(x=>x.symbols||[x.symbol])],'Tất cả mã');options(filters.source,[...(r.sources||[]).filter(x=>x.enabled).map(x=>x.label),...(r.data||[]).flatMap(x=>[x.source,...(x.provenance||[]).map(p=>p.source)])],'Tất cả nguồn');
+-  status.textContent=r.collection_running?'Đang thu thập và xử lý tin; bạn vẫn có thể đọc tin đã lưu.':!r.available?'Nguồn RSS đang lỗi; vẫn hiển thị tin đã lưu.':!r.sentiment_status?.available&&!r.sentiment_status?.cached_results?(r.sentiment_status?.reason==='not_loaded'?'Kho tin sẵn sàng; các bài chưa xử lý hiển thị Chưa phân loại.':'Mô hình cảm xúc chưa sẵn sàng; tin vẫn được lưu và hiển thị Chưa phân loại.'):'Tin đã lưu và cảm xúc của các vị thế hiện có.';
+-  if(r.partial)status.textContent+=' Một số nguồn lỗi; các nguồn còn lại tiếp tục hoạt động.';
+-  status.textContent+=' Cập nhật nguồn thành công gần nhất: '+date(r.last_success_at)+'.';
+-  if($('newsTotal'))$('newsTotal').textContent=`Kho RSS: ${r.catalog_total??r.total??0} tin · Liên quan danh mục: ${r.total??(r.data||[]).length} tin`;
+-  if($('newsSchedule'))$('newsSchedule').textContent=r.scheduler?.enabled?`Tự động mỗi ${Math.round((r.scheduler.interval_seconds||900)/60)} phút · Dự kiến: ${date(r.scheduler.next_run_at)}`:'Tự động thu thập chưa chạy hoặc đã tắt';
+-  const sources=$('newsSourceStatus');if(sources){sources.replaceChildren();for(const feed of r.feeds||[]){const p=document.createElement('p');p.className='news-source-line';p.textContent=`${feed.source||feed.feed_id}: ${feed.available===true?(feed.not_modified?'Không đổi (HTTP 304)':`${feed.fetched||0} bài`):feed.reason||'Chưa thu thập'} · ${date(feed.last_success_at)}`;sources.append(p);}for(const source of r.sources||[]){if(source.enabled)continue;const p=document.createElement('p');p.className='news-source-line';p.textContent=`${source.label}: chưa bật. ${source.terms_note||''}`;sources.append(p);}}
+-  const run=r.collection_runs?.[0];if($('newsLastRun'))$('newsLastRun').textContent=run?`Lượt gần nhất: ${run.trigger==='scheduler'?'Tự động':'Thủ công'} · ${run.status} · ${date(run.finished_at||run.started_at)} · ${run.result?.elapsed_seconds??'—'} giây`:'';
+-  alerts.replaceChildren();for(const item of r.alerts||[]){if(item.is_read)continue;const line=document.createElement('p');line.textContent=`${item.symbol} · ${item.severity} · ${item.message} `;const btn=document.createElement('button');btn.className='button secondary';btn.textContent='Đánh dấu đã đọc';btn.onclick=async()=>{try{await StockApp.api(`/api/news/alerts/${item.id}/read`,{method:'POST'});await load();}catch(e){StockApp.toast('Không cập nhật được cảnh báo.',true);}};line.append(btn);alerts.append(line);}
+-  button.disabled=refreshing||Boolean(r.collection_running);render();
+- }catch(e){status.textContent='Không đọc được kho tin. Vui lòng thử lại.';}finally{loading=false;}
+-}
+-button.onclick=async()=>{if(refreshing)return;refreshing=true;button.disabled=true;const result=$('newsRefreshResult');result.hidden=false;result.textContent='Đang thu thập RSS và phân tích tin liên quan danh mục…';try{const r=await StockApp.api('/api/portfolio/news/refresh',{method:'POST',body:'{}'});result.textContent=r.busy?'Một lượt tự động hoặc thủ công đang chạy; không tạo lượt trùng.':!r.available?'Nguồn tin hiện lỗi; tin cũ được giữ lại.':`Đã tải ${r.fetched||0} bài · ${r.catalog_new||0} tin mới trong kho · ${r.url_duplicates||0} URL đã có · ${r.cross_source_duplicates||0} bài trùng giữa nguồn · ${r.matched||0} tin liên quan · ${r.analyzed||0} tiêu đề phân loại mới · ${r.elapsed_seconds??'—'} giây.`;}catch(e){result.textContent='Không cập nhật được tin. Bạn có thể thử lại.';}finally{refreshing=false;button.disabled=false;await load();}};
+-Object.values(filters).forEach(x=>x?.addEventListener('change',render));document.addEventListener('stock:portfolio-changed',load);
+-const timer=setInterval(()=>{if(!document.hidden)load();},10000);addEventListener('pagehide',()=>clearInterval(timer));load();
++ async function load(){
++  if(loading)return;loading=true;
++  try{const r=await StockApp.api('/api/portfolio/news');latest=r;
++   options(filters.symbol,[...(r.holding_symbols||[]),...(r.data||[]).flatMap(x=>x.symbols||[x.symbol])],'Tất cả mã');options(filters.source,[...(r.sources||[]).filter(x=>x.enabled).map(x=>x.label),...(r.data||[]).flatMap(x=>[x.source,...(x.provenance||[]).map(p=>p.source)])],'Tất cả nguồn');
++   const modelIssue=!r.sentiment_status?.available&&!r.sentiment_status?.cached_results&&r.sentiment_status?.reason!=='not_loaded';
++   const message=r.collection_running?'Đang cập nhật; vẫn đọc được tin đã lưu.':!r.available?'Nguồn RSS lỗi; đang hiển thị tin đã lưu.':r.partial?'Một số nguồn lỗi; vẫn hiển thị tin đã lưu.':modelIssue?'Mô hình cảm xúc chưa sẵn sàng; tin chưa xử lý vẫn hiển thị.':'';
++   status.textContent=(message?message+' ':'')+'Cập nhật thành công: '+date(r.last_success_at);status.classList.toggle('news-warning',!r.available||r.partial||modelIssue);
++   if($('newsTotal'))$('newsTotal').textContent=`${r.total??(r.data||[]).length} tin danh mục · Kho RSS: ${r.catalog_total??r.total??0} tin`;
++   if($('newsSchedule'))$('newsSchedule').textContent=r.scheduler?.enabled?`Tự động mỗi ${Math.round((r.scheduler.interval_seconds||900)/60)} phút · Lượt tới: ${date(r.scheduler.next_run_at)}`:'Tự động thu thập chưa chạy hoặc đã tắt';
++   const sources=$('newsSourceStatus');if(sources){sources.replaceChildren();for(const feed of r.feeds||[]){const p=document.createElement('p');p.className='news-source-line';p.textContent=`${feed.source||feed.feed_id}: ${feed.available===true?(feed.not_modified?'Không đổi (HTTP 304)':`${feed.fetched||0} bài`):feed.reason||'Chưa thu thập'} · ${date(feed.last_success_at)}`;sources.append(p);}for(const source of r.sources||[]){if(source.enabled)continue;const p=document.createElement('p');p.className='news-source-line';p.textContent=`${source.label}: chưa bật. ${source.terms_note||''}`;sources.append(p);}}
++   const run=r.collection_runs?.[0];if($('newsLastRun'))$('newsLastRun').textContent=run?`Lượt gần nhất: ${run.trigger==='scheduler'?'Tự động':'Thủ công'} · ${run.status} · ${date(run.finished_at||run.started_at)} · ${run.result?.elapsed_seconds??'—'} giây`:'';
++   if(alerts){alerts.replaceChildren();for(const item of r.alerts||[]){if(item.is_read)continue;const line=document.createElement('p');line.textContent=`${item.symbol} · ${item.severity} · ${item.message} `;const btn=document.createElement('button');btn.className='button secondary';btn.textContent='Đánh dấu đã đọc';btn.onclick=async()=>{try{await StockApp.api(`/api/news/alerts/${item.id}/read`,{method:'POST'});await load();}catch(e){StockApp.toast('Không cập nhật được cảnh báo.',true);}};line.append(btn);alerts.append(line);}}
++   if(button)button.disabled=refreshing||Boolean(r.collection_running);render();
++  }catch(e){status.textContent='Không đọc được kho tin. Vui lòng thử lại.';status.classList.add('news-warning');}finally{loading=false;}
++ }
++ if(button)button.onclick=async()=>{if(refreshing)return;refreshing=true;button.disabled=true;const result=$('newsRefreshResult');result.hidden=false;result.textContent='Đang thu thập RSS và phân tích tin liên quan…';try{const r=await StockApp.api('/api/portfolio/news/refresh',{method:'POST',body:'{}'});result.textContent=r.busy?'Một lượt cập nhật đang chạy; không tạo lượt trùng.':!r.available?'Nguồn tin hiện lỗi; tin cũ được giữ lại.':`Đã tải ${r.fetched||0} mục · ${r.catalog_new||0} tin mới · ${r.url_duplicates||0} URL đã có · ${r.cross_source_duplicates||0} bài trùng giữa nguồn · ${r.matched||0} tin liên quan · ${r.analyzed||0} tiêu đề phân loại mới · ${r.elapsed_seconds??'—'} giây.`;}catch(e){result.textContent='Không cập nhật được tin. Bạn có thể thử lại.';}finally{refreshing=false;button.disabled=false;await load();}};
++ if($('newsFilters'))$('newsFilters').open=matchMedia('(min-width: 801px)').matches;
++ $('resetNewsFilters')?.addEventListener('click',()=>{for(const [key,el] of Object.entries(filters))if(el)el.value=key==='days'?'all':'';render();});
++ Object.values(filters).forEach(x=>x?.addEventListener('change',render));document.addEventListener('stock:portfolio-changed',load);
++ const timer=setInterval(()=>{if(!document.hidden)load();},10000);addEventListener('pagehide',()=>clearInterval(timer));load();
+ })();
+--- before/static\js\portfolio_page.js
++++ after/static\js\portfolio_page.js
+@@ -1,12 +1,16 @@
+ (()=>{
+ const body=document.getElementById('portfolioBody'),form=document.getElementById('holdingForm'),note=document.getElementById('portfolioCoverage');let rows=[];
++const editor=document.getElementById('holdingEditor'),toggle=document.getElementById('toggleHoldingForm');
++function openEditor(edit=false){editor.hidden=false;toggle.setAttribute('aria-expanded','true');document.getElementById('holdingEditorTitle').textContent=edit?'Sửa vị thế':'Thêm vị thế';}
++function closeEditor(){editor.hidden=true;toggle.setAttribute('aria-expanded','false');form.reset();toggle.focus();}
++toggle.onclick=()=>{if(editor.hidden){openEditor();document.getElementById('holdingSymbol').focus();}else closeEditor();};document.getElementById('cancelHoldingEdit').onclick=closeEditor;
+ ['holdingSymbol','holdingQty','holdingAvg'].forEach((id,i)=>document.getElementById(id).setAttribute('aria-label',['Mã cổ phiếu','Số lượng','Giá vốn theo đơn vị giá nguồn'][i]));
+-const query=new URLSearchParams(location.search).get('symbol');if(query&&/^[A-Z]{3}$/.test(query))document.getElementById('holdingSymbol').value=query;
++const query=new URLSearchParams(location.search).get('symbol');if(query&&/^[A-Z]{3}$/.test(query)){openEditor();document.getElementById('holdingSymbol').value=query;}
+ async function load(){document.dispatchEvent(new Event('stock:portfolio-changed'));body.innerHTML='<tr><td colspan="8">Đang tải danh mục…</td></tr>';try{const r=await StockApp.api('/api/portfolio');if(r.success===false)throw Error('portfolio');rows=r.data||[];const t=StockApp.portfolioTotals(rows);StockApp.allocation(document.getElementById('portfolioAllocation'),rows);document.querySelectorAll('[data-total]').forEach(el=>{el.textContent=StockApp.num(t[el.dataset.total]);el.classList.toggle('negative',el.dataset.total==='pnl'&&t.pnl<0);el.classList.toggle('positive',el.dataset.total==='pnl'&&t.pnl>0);});note.textContent=t.complete?'Giá trị theo đơn vị giá nguồn. Nhập giá vốn cùng đơn vị với giá thị trường.':'Thiếu giá thị trường; tổng giá trị, P/L và tỷ trọng chưa khả dụng.';
+ body.innerHTML=rows.map((x,i)=>`<tr><td><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${StockApp.escape(x.symbol)}</a></td><td>${StockApp.num(x.quantity)}</td><td>${StockApp.num(x.avg_cost)}</td><td>${StockApp.num(x.current_price)}</td><td class="${x.pl_percent>0?'positive':x.pl_percent<0?'negative':''}">${StockApp.pct(x.pl_percent)}</td><td>${StockApp.num(x.market_value)}</td><td>${t.value>0?StockApp.pct(x.market_value/t.value*100):'—'}</td><td><button class="button secondary" data-edit="${i}">Sửa</button> <button class="button danger" data-remove="${i}">Xóa</button></td></tr>`).join('')||'<tr><td colspan="8">Chưa có vị thế. Thêm cổ phiếu bằng biểu mẫu bên trên.</td></tr>';
+ }catch(e){console.error(e);body.innerHTML='<tr><td colspan="8">Không tải được danh mục. <button class="button secondary" data-retry>Thử lại</button></td></tr>';note.textContent='Dữ liệu danh mục chưa khả dụng.';}}
+-body.addEventListener('click',async e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.hasAttribute('data-retry'))return load();const x=rows[btn.dataset.edit??btn.dataset.remove];if(!x)return;if(btn.hasAttribute('data-edit')){document.getElementById('holdingSymbol').value=x.symbol;document.getElementById('holdingQty').value=x.quantity;document.getElementById('holdingAvg').value=x.avg_cost;form.scrollIntoView({block:'center'});document.getElementById('holdingQty').focus();return;}btn.disabled=true;try{await StockApp.api('/api/portfolio/'+encodeURIComponent(x.symbol),{method:'DELETE'});await load();}catch(err){console.error(err);StockApp.toast('Không xóa được vị thế. Vui lòng thử lại.',true);btn.disabled=false;}});
+-form.addEventListener('submit',async e=>{e.preventDefault();const btn=form.querySelector('button');btn.disabled=true;const payload={symbol:document.getElementById('holdingSymbol').value.trim().toUpperCase(),quantity:Number(document.getElementById('holdingQty').value),avg_cost:Number(document.getElementById('holdingAvg').value)};try{const r=await StockApp.api('/api/portfolio',{method:'POST',body:JSON.stringify(payload)});if(r.success===false)throw Error('save');form.reset();StockApp.toast('Đã lưu vị thế.');await load();}catch(err){console.error(err);StockApp.toast('Không lưu được vị thế. Kiểm tra mã và giá trị nhập.',true);}finally{btn.disabled=false;}});
++body.addEventListener('click',async e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.hasAttribute('data-retry'))return load();const x=rows[btn.dataset.edit??btn.dataset.remove];if(!x)return;if(btn.hasAttribute('data-edit')){openEditor(true);document.getElementById('holdingSymbol').value=x.symbol;document.getElementById('holdingQty').value=x.quantity;document.getElementById('holdingAvg').value=x.avg_cost;form.scrollIntoView({block:'center'});document.getElementById('holdingQty').focus();return;}btn.disabled=true;try{await StockApp.api('/api/portfolio/'+encodeURIComponent(x.symbol),{method:'DELETE'});await load();}catch(err){console.error(err);StockApp.toast('Không xóa được vị thế. Vui lòng thử lại.',true);btn.disabled=false;}});
++form.addEventListener('submit',async e=>{e.preventDefault();const btn=form.querySelector('button');btn.disabled=true;const payload={symbol:document.getElementById('holdingSymbol').value.trim().toUpperCase(),quantity:Number(document.getElementById('holdingQty').value),avg_cost:Number(document.getElementById('holdingAvg').value)};try{const r=await StockApp.api('/api/portfolio',{method:'POST',body:JSON.stringify(payload)});if(r.success===false)throw Error('save');closeEditor();StockApp.toast('Đã lưu vị thế.');await load();}catch(err){console.error(err);StockApp.toast('Không lưu được vị thế. Kiểm tra mã và giá trị nhập.',true);}finally{btn.disabled=false;}});
+ document.getElementById('portfolioAI').addEventListener('click',async e=>{const btn=e.currentTarget,out=document.getElementById('portfolioAIResult');btn.disabled=true;out.textContent='AI đang phân tích danh mục…';try{const r=await StockApp.api('/api/portfolio/overview',{method:'POST',body:'{}'});const data=r.data||r;const answer=data.llm_overview||data.analysis||data.llm_analysis||data.portfolio_analysis;StockApp.markdown(out,typeof answer==='string'?answer:'Chưa có nhận định. Kiểm tra danh mục và kết nối Ollama rồi thử lại.');}catch(err){console.error(err);out.textContent='Không tạo được nhận định. Kiểm tra kết nối Ollama rồi thử lại.';}finally{btn.disabled=false;}});load();})();
+ (()=>{const btn=document.getElementById('loadPositionRisk'),out=document.getElementById('positionRisk');if(!btn)return;
+ btn.onclick=async()=>{btn.disabled=true;out.textContent='Đang tính từ lịch sử giá…';try{const r=await StockApp.api('/api/portfolio/risk');out.replaceChildren();for(const item of r.data||[]){const p=document.createElement('p');p.textContent=item.available?`${item.symbol} · Biến động năm hóa: ${StockApp.num(item.annual_volatility*100)}% · Sụt giảm tối đa: ${StockApp.num(item.max_drawdown*100)}%`:`${item.symbol} · Chưa đủ dữ liệu hoặc quyền truy cập để tính.`;out.append(p);}if(!(r.data||[]).length)out.textContent='Chưa có vị thế để tính.';}catch(e){out.textContent='Không tải được thống kê rủi ro.';}finally{btn.disabled=false;}};})();
+--- before/static\js\reports_page.js
++++ after/static\js\reports_page.js
+@@ -1 +1,13 @@
+-(()=>{const el=document.getElementById('reportList'),A=StockApp;async function load(){A.loading(el);try{const r=await A.api('/api/recommendations/latest');if(!r.success)throw Error('reports');el.removeAttribute('aria-busy');if(!r.data?.length)return A.empty(el,'Chưa có báo cáo được lưu','Thêm cổ phiếu vào danh sách theo dõi và cập nhật cuối phiên.','/watchlist','Mở danh sách theo dõi');el.className='report-list';el.innerHTML=r.data.map(x=>{const p=x.payload||{};return `<article class="report-card">${A.recommendationCard(x)}<div class="data-grid"><div class="data-cell"><span>Biến động cửa sổ 5 phiên</span><strong>${A.pct(p.return_5d)}</strong></div><div class="data-cell"><span title="Chênh lệch lợi suất so với VNINDEX">RS / VNINDEX</span><strong>${A.pct(p.relative_strength_vnindex)}</strong></div></div><details><summary>Cơ sở tín hiệu & rủi ro</summary><h3>Tín hiệu</h3><ul>${(p.signals?.length?p.signals:['Chưa có tín hiệu bổ sung.']).map(t=>`<li>${A.escape(t)}</li>`).join('')}</ul><h3>Rủi ro</h3><ul>${(p.risks?.length?p.risks:['Chưa có rủi ro được ghi nhận trong báo cáo này.']).map(t=>`<li>${A.escape(t)}</li>`).join('')}</ul></details><a class="button secondary" href="/analysis/${encodeURIComponent(x.symbol)}">Mở phân tích</a></article>`;}).join('');}catch(e){console.error(e);A.failure(el,load);}}load();})();+(()=>{
++ const A=StockApp,E=A.escape,el=document.getElementById('reportList'),more=document.getElementById('moreReports');let rows=[],shown=10;
++ function render(){
++  el.className='report-list';el.removeAttribute('aria-busy');
++  el.innerHTML=rows.slice(0,shown).map(x=>{const p=x.payload||{},reason=(p.risks||[])[0]||(p.signals||[])[0]||'Chưa có diễn giải bổ sung.';return `<article class="report-row">
++   <div class="report-summary"><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a><div class="report-action">${A.badge(p.system_action||x.action)}</div><p class="report-reason">${E(reason)}</p><time>${A.formatDate(x.analysis_date)}</time><a class="report-open" href="/analysis/${encodeURIComponent(x.symbol)}">Mở phân tích</a></div>
++   <details class="report-detail"><summary>Chi tiết tín hiệu</summary><div class="report-detail-body"><div class="data-grid"><div class="data-cell"><span>Biến động 5 phiên</span><strong>${A.pct(p.return_5d)}</strong></div><div class="data-cell"><span>RS / VNINDEX</span><strong>${A.pct(p.relative_strength_vnindex)}</strong></div><div class="data-cell"><span>Độ tin cậy</span><strong>${E(({HIGH:'Cao',MEDIUM:'Trung bình',LOW:'Thấp'})[x.confidence]||'Chưa có')}</strong></div></div><div class="report-evidence"><div><h3>Cơ sở tín hiệu</h3><ul>${(p.signals?.length?p.signals:['Chưa có tín hiệu bổ sung.']).map(t=>`<li>${E(t)}</li>`).join('')}</ul></div><div><h3>Rủi ro</h3><ul>${(p.risks?.length?p.risks:['Chưa có rủi ro được ghi nhận.']).map(t=>`<li>${E(t)}</li>`).join('')}</ul></div></div><p class="context-note">Quy tắc hệ thống · Ngày ghi nhận ${A.formatDate(x.analysis_date)}</p></div></details>
++  </article>`;}).join('');
++  document.getElementById('reportCount').textContent=`${Math.min(shown,rows.length)} / ${rows.length} tín hiệu đã lưu`;more.hidden=shown>=rows.length;
++ }
++ async function load(){A.loading(el);try{const r=await A.api('/api/recommendations/latest');if(!r.success)throw Error('reports');rows=r.data||[];if(!rows.length){document.getElementById('reportCount').textContent='0 tín hiệu';more.hidden=true;return A.empty(el,'Chưa có báo cáo được lưu','Thêm cổ phiếu theo dõi và cập nhật cuối phiên.','/watchlist','Mở danh sách theo dõi');}render();}catch(e){A.failure(el,load);}}
++ more.onclick=()=>{shown+=10;render();};load();
++})();
+--- before/templates\components\chatbot.html
++++ after/templates\components\chatbot.html
+@@ -1,11 +1,10 @@
+-<button id="chatBubble" class="chat-bubble" type="button" aria-label="Mở AI Assistant" aria-controls="chatPanel" aria-expanded="false">✧ Trợ lý AI</button>
+ <section id="chatPanel" class="chat-panel" hidden aria-hidden="true">
+   <div class="chat-head">
+     <div><strong>Trợ lý nghiên cứu đầu tư</strong><small><span data-ollama-status>Đang kiểm tra Ollama…</span></small></div>
+     <button id="chatClose" class="icon-button" type="button" aria-label="Đóng chatbot">×</button>
+   </div>
+   <div id="chatMessages" class="chat-messages" role="log" aria-live="polite">
+-    <div class="context-note">Trang hiện tại: {{ title }} · News Sentiment chưa tích hợp</div><div class="chat-msg assistant">Tôi có thể đọc context của trang hiện tại, Watchlist, Portfolio và Recommendation Engine để giải thích kết quả.</div>
++    <div class="context-note">Trang hiện tại: {{ title }}</div><div class="chat-msg assistant">Tôi có thể đọc context của trang hiện tại, Watchlist, Portfolio và Recommendation Engine để giải thích kết quả.</div>
+   </div>
+ <div class="chat-quick"><button type="button" data-chat-prompt="Giải thích tín hiệu hệ thống hiện có cho trang này.">Giải thích tín hiệu</button><button type="button" data-chat-prompt="Tóm tắt danh mục của tôi dựa trên dữ liệu đang có.">Tóm tắt danh mục</button></div>
+   <form id="chatForm" class="chat-form">
+--- before/templates\components\news_monitor.html
++++ after/templates\components\news_monitor.html
+@@ -1,17 +1,17 @@
+-<section class="panel ai-panel" id="newsMonitor">
+-  <div class="panel-head"><h2>{{ 'Tin tức & cảm xúc' if page == 'news' else 'Tin tức & cảm xúc danh mục' }}</h2><button class="button secondary" id="refreshPortfolioNews" type="button">Cập nhật tin</button></div>
+-  <p class="context-note">Tin liên quan các vị thế đang nắm giữ. PhoBERT phân loại tiêu đề; xác suất cảm xúc không phải xác suất giá tăng hoặc giảm.</p>
+-  <div class="news-counts"><strong id="newsTotal">Đang đọc kho tin…</strong><span id="newsSchedule"></span></div>
+-  <p id="newsStatus" role="status">Đang kiểm tra nguồn tin…</p>
++<section class="panel news-workspace" id="newsMonitor">
++  <div class="panel-head news-heading"><div><h2 class="news-section-title">{{ 'Tin liên quan danh mục' if page == 'news' else 'Tin tức & cảm xúc danh mục' }}</h2><span id="newsTotal" class="section-meta">Đang đọc kho tin…</span></div><button class="button secondary" id="refreshPortfolioNews" type="button">Cập nhật tin</button></div>
++  <p id="newsStatus" class="news-status-line" role="status">Đang kiểm tra nguồn tin…</p>
+   <p id="newsRefreshResult" role="status" hidden></p>
+-  <div id="newsDistribution" class="button-row"></div>
+-  <div class="news-filters" aria-label="Lọc tin đã lưu">
+-    <label>Mã cổ phiếu<select id="newsFilterSymbol"><option value="">Tất cả mã</option></select></label>
+-    <label>Nguồn<select id="newsFilterSource"><option value="">Tất cả nguồn</option></select></label>
+-    <label>Thời gian<select id="newsFilterTime"><option value="all">Toàn bộ tin đã lưu</option><option value="1">24 giờ qua</option><option value="7">7 ngày qua</option><option value="30">30 ngày qua</option></select></label>
+-    <label>Cảm xúc<select id="newsFilterLabel"><option value="">Tất cả nhãn</option><option value="positive">Tích cực</option><option value="neutral">Trung tính</option><option value="negative">Tiêu cực</option><option value="unclassified">Chưa phân loại</option></select></label>
+-  </div>
+-  <details class="news-source-details"><summary>Nguồn RSS và trạng thái thu thập</summary><div id="newsSourceStatus"></div><div id="newsLastRun"></div></details>
++  <div id="newsDistribution" class="news-distribution" aria-label="Phân bố cảm xúc"></div>
++  <details class="news-filter-disclosure" id="newsFilters"><summary>Lọc tin <span id="newsActiveFilters">Tất cả tin</span></summary>
++    <div class="news-filters" aria-label="Lọc tin đã lưu">
++      <label>Mã cổ phiếu<select id="newsFilterSymbol"><option value="">Tất cả mã</option></select></label>
++      <label>Nguồn<select id="newsFilterSource"><option value="">Tất cả nguồn</option></select></label>
++      <label>Thời gian<select id="newsFilterTime"><option value="all">Toàn bộ tin đã lưu</option><option value="1">24 giờ qua</option><option value="7">7 ngày qua</option><option value="30">30 ngày qua</option></select></label>
++      <label>Cảm xúc<select id="newsFilterLabel"><option value="">Tất cả nhãn</option><option value="positive">Tích cực</option><option value="neutral">Trung tính</option><option value="negative">Tiêu cực</option><option value="unclassified">Chưa phân loại</option></select></label>
++    </div><button class="button secondary" id="resetNewsFilters" type="button">Xóa bộ lọc</button>
++  </details>
+   <p id="newsFilterCount" class="context-note"></p>
+   <div id="newsAlerts"></div><div id="portfolioNews" class="report-grid"></div>
++  <details class="news-source-details"><summary>Nguồn RSS & lịch cập nhật</summary><p id="newsSchedule"></p><div id="newsSourceStatus"></div><div id="newsLastRun"></div><p class="context-note">PhoBERT phân loại tiêu đề. Xác suất cảm xúc không phải xác suất giá tăng hoặc giảm.</p></details>
+ </section>

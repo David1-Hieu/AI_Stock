@@ -1,0 +1,15 @@
+<section id="chatPanel" class="chat-panel" hidden aria-hidden="true">
+  <div class="chat-head">
+    <div><strong>Trợ lý AI Stock</strong><small data-chat-ai-status>Đang kiểm tra phần diễn giải…</small><details class="chat-status-details"><summary>Chi tiết trạng thái</summary><span data-ollama-status>Đang kiểm tra kết nối mô hình…</span></details></div>
+    <button id="chatClose" class="icon-button" type="button" aria-label="Đóng chatbot">×</button>
+  </div>
+  <div id="chatAnalysisContext" class="context-note" role="status"></div>
+  <div id="chatMessages" class="chat-messages" role="log" aria-live="polite">
+    <p class="context-note">{% if symbol %}Bạn muốn tìm hiểu điều gì về {{symbol}}?{% else %}Bạn muốn xem nhanh mã nào hoặc kiểm tra danh mục của mình?{% endif %}</p>
+  </div>
+  <details class="chat-suggestions" id="chatSuggestions" open><summary>Câu hỏi gợi ý</summary><div class="chat-quick" id="chatQuick" aria-label="Câu hỏi gợi ý"></div></details>
+  <form id="chatForm" class="chat-form">
+    <textarea id="chatInput" aria-label="Câu hỏi cho Trợ lý AI Stock" rows="2" placeholder="Nhập câu hỏi của bạn…"></textarea>
+    <button type="submit">Gửi</button>
+  </form>
+</section>

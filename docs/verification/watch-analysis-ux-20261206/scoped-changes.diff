@@ -1,0 +1,338 @@
+--- before/templates/watchlist.html
++++ after/templates/watchlist.html
+@@ -1,7 +1,12 @@
+ {% extends 'base.html' %}
+ {% block content %}
+-<section class="page-heading"><div><h1>Danh sách theo dõi</h1><p>So sánh giá, sức mạnh tương đối và tín hiệu của các mã đã lưu.</p></div></section>
+-<section class="panel table-panel watchlist-panel"><div class="panel-head table-toolbar"><h2>Cổ phiếu đang theo dõi</h2><form id="watchAddForm" class="inline-form"><label class="sr-only" for="watchSymbol">Mã cổ phiếu cần theo dõi</label><input id="watchSymbol" required placeholder="Mã cổ phiếu" maxlength="12"><button class="button">Thêm mã</button></form></div><div class="table-wrap" tabindex="0" aria-label="Bảng so sánh cổ phiếu theo dõi"><table><thead><tr><th>Mã / ngày giá</th><th>Ngày thêm</th><th>Giá gần nhất</th><th>Giá đóng cửa TB 5 phiên</th><th>Biến động 5 phiên</th><th>RS / VNINDEX (điểm %)</th><th>Tổng điểm</th><th>Hạng</th><th>Tín hiệu đã lưu</th><th>Thao tác</th></tr></thead><tbody id="watchBody"></tbody></table></div><p class="table-note">Giá theo đơn vị nguồn. Giá đóng cửa TB 5 phiên dùng 5 giá; biến động 5 phiên dùng 6 giá đóng cửa. Nến hôm nay chưa xác nhận chốt không được tính. Điểm và tín hiệu giữ ngày phân tích riêng. Cuộn ngang để xem đủ các cột.</p></section>
++<section class="page-heading"><div><h1>Danh sách theo dõi</h1><p>Giá đóng cửa và tín hiệu, với ngày dữ liệu riêng cho từng kết quả.</p></div></section>
++<div id="watchUpdateStatus"></div>
++<section class="panel table-panel watchlist-panel">
++ <div class="panel-head table-toolbar"><h2>Cổ phiếu đang theo dõi <span id="watchCount" class="section-meta"></span></h2><form id="watchAddForm" class="inline-form"><label class="sr-only" for="watchSymbol">Mã cổ phiếu cần theo dõi</label><input id="watchSymbol" required placeholder="Thêm mã cổ phiếu" maxlength="12"><button class="button">Thêm mã</button></form></div>
++ <div class="watch-view-toolbar"><label class="watch-filter">Tìm trong danh sách<input id="watchFilter" type="search" placeholder="Ví dụ: PVD" autocomplete="off" spellcheck="false"></label><label>Sắp xếp<select id="watchSort"><option value="saved">Thứ tự đã lưu</option><option value="symbol">Mã A–Z</option><option value="price">Giá giảm dần</option><option value="change">Biến động 5 phiên giảm dần</option><option value="score">Tổng điểm giảm dần</option></select></label><button id="watchClearFilter" type="button" class="button secondary" hidden>Xóa bộ lọc</button></div>
++ <div class="table-wrap" tabindex="0" aria-label="Bảng theo dõi; cuộn ngang để xem đủ cột"><table class="watch-table"><colgroup><col class="watch-col-symbol"><col class="watch-col-price"><col class="watch-col-change"><col class="watch-col-signal"><col class="watch-col-average"><col class="watch-col-rs"><col class="watch-col-score"><col class="watch-col-actions"></colgroup><thead><tr><th>Mã / ngày giá</th><th class="numeric">Giá đóng cửa</th><th class="numeric">Biến động<br>5 phiên</th><th>Tín hiệu đã lưu</th><th class="numeric">Giá TB<br>5 phiên</th><th class="numeric">RS / VNINDEX<br>(điểm %)</th><th class="numeric">Tổng điểm</th><th>Thao tác</th></tr></thead><tbody id="watchBody"></tbody></table></div>
++ <details class="watch-method"><summary>Cách đọc dữ liệu</summary><p>Giá theo đơn vị nguồn. Giá đóng cửa TB 5 phiên dùng 5 giá; biến động 5 phiên dùng 6 giá đóng cửa. Nến chưa xác nhận chốt không được tính. Điểm và tín hiệu giữ ngày ghi nhận riêng, không tự mang ngày của giá mới. Chọn Chi tiết để xem ngày thêm, thời điểm phân tích và cập nhật giá.</p></details>
++</section>
+ {% endblock %}
+-{% block scripts %}<script src="{{ url_for('static', filename='js/watchlist_page.js') }}"></script><script defer src="{{ url_for('static', filename='js/exchange_eod_status.js') }}"></script>
+-{% endblock %}
++{% block scripts %}<script src="{{ url_for('static', filename='js/watchlist_page.js') }}"></script><script defer src="{{ url_for('static', filename='js/exchange_eod_status.js') }}"></script>{% endblock %}
+--- before/templates/stock_analysis.html
++++ after/templates/stock_analysis.html
+@@ -4,7 +4,7 @@
+ <section class="analysis-workbench-head">
+  <div class="analysis-instrument-line"><div class="analysis-identity"><h1><span class="analysis-title-label">Phân tích cổ phiếu</span>{% if symbol %}<span class="analysis-symbol-title">{{ symbol }}</span>{% endif %}</h1><div id="analysisQuote" class="analysis-quote" aria-live="polite">{% if symbol %}<span class="subtle">Đang tải giá…</span>{% else %}<span class="subtle">Nhập mã để xem giá, biểu đồ và phân tích cơ bản.</span>{% endif %}</div></div>
+  <form id="analysisSymbolForm" class="analysis-symbol-form"><label for="analysisSymbolInput">Mã cổ phiếu</label><div class="analysis-symbol-controls"><input id="analysisSymbolInput" value="{{ symbol or '' }}" placeholder="Ví dụ: ACB" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Mã cổ phiếu"><button class="button" type="submit">Phân tích</button></div></form></div>
+- {% if symbol %}<div class="analysis-utility-row"><span class="subtle">Dữ liệu nến ngày; giá theo đơn vị nguồn</span><div class="button-row"><button id="addCurrentWatch" type="button" class="button secondary">Theo dõi</button><a class="button secondary" href="/portfolio?symbol={{ symbol|urlencode }}">Thêm vị thế</a><button id="refreshAnalysis" type="button" class="button secondary">Làm mới dữ liệu</button></div></div>{% endif %}
++ {% if symbol %}<div class="analysis-utility-row"><a class="analysis-back-link" href="/watchlist">← Danh sách theo dõi</a><div class="button-row"><button id="addCurrentWatch" type="button" class="button secondary">Theo dõi</button><a class="button secondary" href="/portfolio?symbol={{ symbol|urlencode }}">Thêm vị thế</a><button id="refreshAnalysis" type="button" class="button secondary">Làm mới dữ liệu</button></div></div>{% endif %}
+ </section>
+ <p id="analysisJobMeta" class="context-note" aria-live="polite"></p>
+ <section class="analysis-recent" aria-label="Các mã đã phân tích"><h2>Đã phân tích gần đây</h2><div id="analysisRecentList" class="analysis-recent-list"></div></section>
+--- before/static/js/watchlist_page.js
++++ after/static/js/watchlist_page.js
+@@ -1,17 +1,27 @@
+ (()=>{
+-const A=StockApp,body=document.getElementById('watchBody'),form=document.getElementById('watchAddForm');let rows=[],loading=false;
+-const E=A.escape;
+-function metric(value,reason,percent=false){return `${percent==='points'?(value==null?'—':(Number(value)>=0?'+':'')+A.num(value)+' điểm %'):percent?A.pct(value):A.num(value)}${reason?`<small class="section-meta">${E(reason)}</small>`:''}`;}
+-async function load(){if(loading)return;loading=true;body.innerHTML='<tr><td colspan="10" role="status">Đang đọc và bổ sung lịch sử giá còn thiếu…</td></tr>';try{
+- const r=await A.api('/api/watchlist');if(!r.success)throw Error('watch');rows=r.data||[];
+- body.innerHTML=rows.map((x,i)=>{const s=x.latest_snapshot||{},f=x.five_day_analysis||{},a=x.latest_analysis||{},rec=x.latest_recommendation?.payload||{},missing=f.missing||{},price=x.price_status||{};
+- const signal=rec.system_action?`${A.badge(rec.system_action)}<small class="section-meta">Tín hiệu ghi nhận ngày ${A.formatDate(x.latest_recommendation.analysis_date)}</small><small class="section-meta">Phân tích lúc ${E(new Date(rec.analyzed_at||x.latest_recommendation.created_at).toLocaleString('vi-VN'))}</small>`:'Chưa ghi nhận tín hiệu<small class="section-meta">'+(a.final_score==null?'Cần chạy Phân tích để có điểm và tín hiệu':'Cần đủ dữ liệu cùng kỳ để tạo tín hiệu')+'</small>';
+- return `<tr><td><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a><small class="section-meta">${s.trade_date?'Giá phiên '+A.formatDate(s.trade_date):'Chưa có giá đóng cửa'}</small>${price.success===false?'<small class="section-meta negative">'+E(price.message)+'</small>':''}</td><td>${A.formatDate(x.added_at)}</td><td>${A.num(s.close)}</td><td>${metric(f.average_close_5d,missing.average_close_5d)}</td><td>${metric(f.return_5d,missing.return_5d,true)}${f.start_date?'<small class="section-meta">'+A.formatDate(f.start_date)+' → '+A.formatDate(f.end_date)+'</small>':''}</td><td>${metric(f.relative_strength_vnindex,missing.relative_strength_vnindex,'points')}</td><td>${A.score(a.final_score)}<small class="section-meta">${a.trade_date?'Điểm phiên '+A.formatDate(a.trade_date):'Chưa phân tích'}</small></td><td>${E(a.grade||'—')}</td><td>${signal}</td><td><a class="button secondary" href="/portfolio?symbol=${encodeURIComponent(x.symbol)}">Thêm vị thế</a> <button class="button secondary" data-refresh="${i}">Cập nhật giá</button> <button class="button danger" data-remove="${i}" aria-label="Xóa ${E(x.symbol)} khỏi theo dõi">Xóa</button></td></tr>`;
+- }).join('')||'<tr><td colspan="10"><div class="empty-state"><strong>Chưa có cổ phiếu theo dõi</strong><p>Nhập mã để tải lịch sử giá. Điểm và tín hiệu được lưu sau khi phân tích.</p></div></td></tr>';
+- document.dispatchEvent(new Event('stock:watchlist-changed'));
+-}catch(e){body.innerHTML='<tr><td colspan="10">Không tải được danh sách. <button class="button secondary" data-retry>Thử lại</button></td></tr>';}finally{loading=false;}}
+-body.addEventListener('click',async e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.hasAttribute('data-retry'))return load();const x=rows[btn.dataset.remove??btn.dataset.refresh];if(!x)return;btn.disabled=true;try{
+- if(btn.hasAttribute('data-refresh')){const r=await A.api('/api/prices/refresh',{method:'POST',body:JSON.stringify({symbols:[x.symbol]})});A.toast(r.queued?'Đã đăng ký cập nhật cuối phiên ở backend.':r.success?'Đã cập nhật giá.':'Nguồn chưa cập nhật được; giữ giá đã lưu.',!r.success);}
+- else {await A.api('/api/watchlist/'+encodeURIComponent(x.symbol),{method:'DELETE'});A.toast('Đã xóa khỏi danh sách theo dõi.');}await load();
+-}catch(err){A.toast('Không thực hiện được. Vui lòng thử lại.',true);btn.disabled=false;}});
+-form.addEventListener('submit',async e=>{e.preventDefault();const input=document.getElementById('watchSymbol'),symbol=input.value.trim().toUpperCase(),btn=form.querySelector('button');if(!symbol)return;btn.disabled=true;btn.textContent='Đang lưu mã…';try{const r=await A.api('/api/watchlist',{method:'POST',body:JSON.stringify({symbol})});if(!r.success)throw Error('add');input.value='';A.toast(r.bootstrap?.queued?'Đã lưu mã và đăng ký cập nhật cuối phiên ở backend.':r.bootstrap?.success?'Đã thêm mã và tải lịch sử giá.':'Đã lưu mã; nguồn giá chưa sẵn sàng, có thể thử cập nhật lại.',r.bootstrap?.success===false);await load();}catch(err){A.toast('Không thêm được mã. Kiểm tra mã và thử lại.',true);}finally{btn.disabled=false;btn.textContent='Thêm mã';}});window.addEventListener('exchange-eod-data',()=>load());load();})();
++const A=StockApp,E=A.escape,body=document.getElementById('watchBody'),form=document.getElementById('watchAddForm'),filter=document.getElementById('watchFilter'),sort=document.getElementById('watchSort'),wrap=document.querySelector('.watchlist-panel .table-wrap');
++const STORE='ai-stock.watchlist.view.v1';let rows=[],loading=false,restored=false,memory={};const expanded=new Set();
++try{memory=JSON.parse(sessionStorage.getItem(STORE)||'{}');}catch(_){}
++filter.value=typeof memory.query==='string'?memory.query:'';sort.value=['saved','symbol','price','change','score'].includes(memory.sort)?memory.sort:'saved';
++function persist(){try{sessionStorage.setItem(STORE,JSON.stringify({query:filter.value,sort:sort.value,scrollY:window.scrollY,scrollX:wrap.scrollLeft}));}catch(_){}}
++function restorePosition(){if(restored)return;restored=true;requestAnimationFrame(()=>{wrap.scrollLeft=Number(memory.scrollX)||0;window.scrollTo(0,Number(memory.scrollY)||0);});}
++function metric(value,percent=false){return percent==='points'?(value==null?'—':(Number(value)>=0?'+':'')+A.num(value)+' điểm %'):percent?A.pct(value):A.num(value);}
++function render(){
++ const query=filter.value.trim().toUpperCase();let visible=rows.filter(x=>x.symbol.includes(query));const key=sort.value;
++ if(key==='symbol')visible.sort((a,b)=>a.symbol.localeCompare(b.symbol));
++ else if(key!=='saved'){const val=x=>key==='price'?x.latest_snapshot?.close:key==='change'?x.five_day_analysis?.return_5d:x.latest_analysis?.final_score;visible.sort((a,b)=>{const x=val(a),y=val(b);return x==null?(y==null?a.symbol.localeCompare(b.symbol):1):y==null?-1:Number(y)-Number(x)||a.symbol.localeCompare(b.symbol);});}
++ document.getElementById('watchCount').textContent=`${visible.length} / ${rows.length} mã`;document.getElementById('watchClearFilter').hidden=!query;
++ body.innerHTML=visible.map(x=>{const i=rows.indexOf(x),s=x.latest_snapshot||{},f=x.five_day_analysis||{},a=x.latest_analysis||{},rec=x.latest_recommendation,missing=f.missing||{},price=x.price_status||{},info=A.signalInfo(rec||{signal_status:'not_run'}),signalDate=rec?.analysis_date,stale=Boolean(signalDate&&s.trade_date&&signalDate<s.trade_date),day=d=>d?A.formatDate(d):'Chưa có';
++ const signal=`<span class="watch-signal ${stale?'signal-stale':''}" data-signal-state="${E(info.status)}">${E(info.label)}</span><small class="section-meta ${stale?'stale-label':''}">${stale?'Tín hiệu cũ · ':signalDate?'Phiên ':''}${signalDate?day(signalDate):'Chưa có bản ghi'}</small>`;
++ const detailId='watch-detail-'+x.symbol;
++ return `<tr data-symbol="${E(x.symbol)}"><td class="watch-symbol-cell"><a class="ticker-link" data-symbol="${E(x.symbol)}" href="/analysis/${encodeURIComponent(x.symbol)}?from=watchlist">${E(x.symbol)}</a><small class="section-meta">${s.trade_date?day(s.trade_date):'Chưa có giá'}</small>${price.success===false?'<small class="section-meta negative">Nguồn giá chưa sẵn sàng</small>':''}</td><td class="numeric watch-close"><strong>${A.num(s.close)}</strong><small class="section-meta">${s.price_unit==='thousand_vnd'?'nghìn đồng/cp':s.price_unit==='vnd'?'đồng/cp':'đơn vị nguồn'}</small></td><td class="numeric ${f.return_5d>0?'positive':f.return_5d<0?'negative':''}">${metric(f.return_5d,true)}</td><td class="watch-signal-cell">${signal}</td><td class="numeric">${metric(f.average_close_5d)}</td><td class="numeric">${metric(f.relative_strength_vnindex,'points')}</td><td class="numeric">${A.score(a.final_score)}${a.grade?' <span class="watch-grade">'+E(a.grade)+'</span>':''}<small class="section-meta">${a.trade_date?'Phiên '+day(a.trade_date):'Chưa có điểm'}</small></td><td class="watch-actions"><a class="button secondary" href="/analysis/${encodeURIComponent(x.symbol)}?from=watchlist">Phân tích</a><button type="button" class="watch-more" data-details="${E(x.symbol)}" aria-label="Chi tiết ${E(x.symbol)}" aria-expanded="${expanded.has(x.symbol)}" aria-controls="${detailId}">•••</button></td></tr>
++ <tr id="${detailId}" class="watch-detail-row" ${expanded.has(x.symbol)?'':'hidden'}><td colspan="8"><div class="watch-detail-content"><div><strong>${E(x.symbol)} · Chi tiết dữ liệu</strong><p>Ngày thêm: ${day(x.added_at)} · Giá phiên: ${day(s.trade_date)}</p><p>${signalDate?'Tín hiệu phiên '+day(signalDate)+'. ':''}${E(info.reason||'')} ${rec?.created_at?'Ghi nhận lúc '+E(new Date(rec.payload?.analyzed_at||rec.created_at).toLocaleString('vi-VN')):''}</p><span id="watch-eod-${E(x.symbol)}"></span>${Object.values(missing).map(reason=>'<p>'+E(reason)+'</p>').join('')}${price.success===false?'<p>'+E(price.message)+'</p>':''}${f.start_date?'<p>5 phiên: '+day(f.start_date)+' → '+day(f.end_date)+' (6 giá đóng cửa)</p>':''}</div><div class="button-row"><button class="button secondary" data-refresh="${i}">Cập nhật giá</button><a class="button secondary" href="/portfolio?symbol=${encodeURIComponent(x.symbol)}">Thêm vị thế</a><button class="button danger" data-remove="${i}" aria-label="Xóa ${E(x.symbol)} khỏi theo dõi">Xóa mã</button></div></div></td></tr>`;
++ }).join('')||`<tr><td colspan="8"><div class="empty-state"><strong>${rows.length?'Không có mã khớp bộ lọc':'Chưa có cổ phiếu theo dõi'}</strong><p>${rows.length?'Đổi từ khóa hoặc xóa bộ lọc để xem lại danh sách.':'Nhập mã để tải lịch sử giá. Điểm và tín hiệu được lưu sau khi phân tích.'}</p></div></td></tr>`;
++ document.dispatchEvent(new Event('stock:watchlist-changed'));restorePosition();
++}
++async function load(){if(loading)return;loading=true;if(!rows.length)body.innerHTML='<tr><td colspan="8" role="status">Đang đọc dữ liệu theo dõi…</td></tr>';try{const r=await A.api('/api/watchlist');if(!r.success)throw Error('watch');rows=r.data||[];render();}catch(e){if(!rows.length)body.innerHTML='<tr><td colspan="8">Không tải được danh sách. <button class="button secondary" data-retry>Thử lại</button></td></tr>';else A.toast('Chưa cập nhật được; đang giữ danh sách đã tải.',true);}finally{loading=false;}}
++filter.addEventListener('input',()=>{render();persist();});sort.addEventListener('change',()=>{render();persist();});document.getElementById('watchClearFilter').onclick=()=>{filter.value='';render();persist();filter.focus();};
++let timer;addEventListener('scroll',()=>{clearTimeout(timer);timer=setTimeout(persist,100);},{passive:true});wrap.addEventListener('scroll',()=>{clearTimeout(timer);timer=setTimeout(persist,100);},{passive:true});addEventListener('pagehide',persist);document.addEventListener('click',e=>{if(e.target.closest('a[href^="/analysis/"]'))persist();});
++body.addEventListener('click',async e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.hasAttribute('data-details')){const code=btn.dataset.details,detail=document.getElementById('watch-detail-'+code),open=detail.hidden;detail.hidden=!open;btn.setAttribute('aria-expanded',String(open));if(open)expanded.add(code);else expanded.delete(code);return;}if(btn.hasAttribute('data-retry'))return load();const x=rows[btn.dataset.remove??btn.dataset.refresh];if(!x)return;btn.disabled=true;try{if(btn.hasAttribute('data-refresh')){const r=await A.api('/api/prices/refresh',{method:'POST',body:JSON.stringify({symbols:[x.symbol]})});A.toast(r.queued?'Đã đăng ký cập nhật cuối phiên ở backend.':r.success?'Đã cập nhật giá.':'Nguồn chưa cập nhật được; giữ giá đã lưu.',!r.success);}else{await A.api('/api/watchlist/'+encodeURIComponent(x.symbol),{method:'DELETE'});A.toast('Đã xóa khỏi danh sách theo dõi.');}await load();}catch(err){A.toast('Không thực hiện được. Vui lòng thử lại.',true);btn.disabled=false;}});
++form.addEventListener('submit',async e=>{e.preventDefault();const input=document.getElementById('watchSymbol'),symbol=input.value.trim().toUpperCase(),btn=form.querySelector('button');if(!symbol)return;btn.disabled=true;btn.textContent='Đang lưu mã…';try{const r=await A.api('/api/watchlist',{method:'POST',body:JSON.stringify({symbol})});if(!r.success)throw Error('add');input.value='';A.toast(r.bootstrap?.queued?'Đã lưu mã và đăng ký cập nhật cuối phiên ở backend.':r.bootstrap?.success?'Đã thêm mã và tải lịch sử giá.':'Đã lưu mã; nguồn giá chưa sẵn sàng, có thể thử cập nhật lại.',r.bootstrap?.success===false);await load();}catch(err){A.toast('Không thêm được mã. Kiểm tra mã và thử lại.',true);}finally{btn.disabled=false;btn.textContent='Thêm mã';}});window.addEventListener('exchange-eod-data',()=>load());load();
++})();
+--- before/static/js/analysis_page.js
++++ after/static/js/analysis_page.js
+@@ -13,7 +13,7 @@
+   const readMemory=()=>{try{return JSON.parse(localStorage.getItem(STORE)||"{}");}catch(_){return {};}};
+   const remembered=readMemory().views?.[symbol]||{};
+   const validTabs=["overview","technical","fundamental","monitor","ai"];
+-  function remember(next=symbol,days=chartDays){try{const memory=readMemory();memory.last={symbol:next,chart_days:days};if(next===symbol){memory.views||={};memory.views[symbol]={tab:document.querySelector(".tab.active")?.dataset.tab||"overview",valuationMode,valuationPeriods};}localStorage.setItem(STORE,JSON.stringify(memory));}catch(_){}}
++  function remember(next=symbol,days=chartDays){try{const memory=readMemory();memory.last={symbol:next,chart_days:days,job:next===symbol?(currentJobId||new URLSearchParams(location.search).get("job")||null):null};if(next===symbol){memory.views||={};memory.views[symbol]={tab:document.querySelector(".tab.active")?.dataset.tab||"overview",valuationMode,valuationPeriods,job:currentJobId||memory.views[symbol]?.job||null};}localStorage.setItem(STORE,JSON.stringify(memory));}catch(_){}}
+   window.addEventListener("focus",()=>{if(symbol)remember();});
+   window.addEventListener('pagehide',()=>{disposed=true;requestSequence++;clearTimeout(pollTimer);activeController?.abort();});
+   const $ = (id) => document.getElementById(id);
+@@ -69,6 +69,7 @@
+     t.classList.add('active');
+     $(`tab-${t.dataset.tab}`)?.classList.add('active');
+     syncTabAccessibility();
++    const url=new URL(location.href);url.hash=t.dataset.tab;history.replaceState(history.state,'',url);
+     remember();
+   }));
+ 
+@@ -453,21 +454,21 @@
+   }
+ 
+   function renderMonitor(m){
+-    if(!m)return '<p>Đang chuẩn bị chỉ tiêu từ lịch sử giá; không cần chờ tích lũy snapshot hằng ngày.</p>';
+-    const missing=m.missing||{};
+-    const signal=StockApp.signalInfo(m);
+-    const fields=[
+-      ['Giá đóng cửa TB 5 phiên',num(m.average_close_5d,2)],
+-      ['Biến động 5 phiên (6 giá đóng cửa)',pct(m.return_5d,2)],
+-      ['Volatility 5 phiên',pct(m.volatility_5d,2)],
+-      ['Max Drawdown',pct(m.max_drawdown_5d,2)],
+-      ['RS / VNINDEX (điểm %)',m.relative_strength_vnindex==null?'N/A':num(m.relative_strength_vnindex,2)+' điểm %'],
+-      ['RS / VN30 (điểm %)',m.relative_strength_vn30==null?'N/A':num(m.relative_strength_vn30,2)+' điểm %'],
+-      ['Thay đổi điểm kỹ thuật sau 5 phiên',m.technical_score_change==null?'N/A':num(m.technical_score_change,1)+' điểm',`${m.start_date||'—'}: ${num(m.technical_score_start,1)} → ${m.end_date||'—'}: ${num(m.technical_score_end,1)} · ${m.technical_score_origins?.start==='recomputed_ohlcv'?'Mốc đầu tính lại từ OHLCV':'Mốc đầu từ snapshot'} · ${m.technical_score_origins?.end==='recomputed_ohlcv'?'Mốc cuối tính lại từ OHLCV':'Mốc cuối từ snapshot'}`],
+-      ['Tổng điểm của phiên',num(m.final_score,1),m.scoring_trade_date?'Phiên '+StockApp.formatDate(m.scoring_trade_date):'Chưa có phân tích'],
+-      ['Tín hiệu của phiên',signal.action?pill(signal.label,'warn'):esc(signal.label),m.end_date?'Phiên '+StockApp.formatDate(m.end_date):''],
+-    ];
+-    return `<div class="analysis-section-head"><div><h2>Theo dõi 5 phiên giao dịch</h2><p class="subtle">Giá phiên ${esc(m.end_date||'chưa có')} · ${esc(m.start_date||'chưa đủ đầu cửa sổ')} → ${esc(m.end_date||'—')} · ${num(m.available_price_points,0)} giá đang có</p></div></div><div class="data-grid">${fields.map(([a,b,c])=>dataCell(a,b,c)).join('')}</div>${Object.values(missing).map(x=>`<p class="subtle">${esc(x)}</p>`).join('')}<button id="loadAnalysisHistory" class="button secondary">Xem lịch sử phân tích</button><div id="analysisHistory"></div>`;
++    if(!m)return '<p role="status">Đang chuẩn bị chỉ tiêu từ lịch sử giá; không cần chờ snapshot hằng ngày.</p>';
++    const missing=m.missing||{},signal=StockApp.signalInfo(m),day=d=>d?StockApp.formatDate(d):'Chưa có phiên';
++    const signed=(v,d=2)=>v==null?'N/A':(Number(v)>0?'+':'')+num(v,d);
++    const origins={recomputed_ohlcv:'tính lại từ OHLCV',snapshot:'snapshot đã lưu'};
++    const scoreMissing=missing.technical_score_change||[m.technical_score_start==null?'Thiếu điểm đầu kỳ '+day(m.start_date):'',m.technical_score_end==null?'Thiếu điểm cuối kỳ '+day(m.end_date):''].filter(Boolean).join('. ')||'Chưa có kết quả thay đổi điểm hợp lệ cho hai mốc';
++    const scoreDetail=`${day(m.start_date)}: ${num(m.technical_score_start,1)} điểm → ${day(m.end_date)}: ${num(m.technical_score_end,1)} điểm`;
++    const dateNote=m.scoring_trade_date?'Điểm phiên '+day(m.scoring_trade_date)+(m.end_date&&m.scoring_trade_date!==m.end_date?' (khác phiên giá)':''):'Chưa có bản ghi điểm cho phiên này';
++    return `<div class="analysis-section-head monitor-heading"><div><h2>Theo dõi 5 phiên giao dịch</h2><p class="subtle">${esc(day(m.start_date))} → ${esc(day(m.end_date))} · ${m.window_price_points==null?'Số giá chưa xác minh':num(m.window_price_points,0)+' giá đóng cửa'}</p></div></div>
++      <div class="monitor-groups">
++       <section class="monitor-group"><h3>Giá trong 5 phiên</h3><div class="data-grid">${dataCell('Biến động 5 phiên',m.return_5d==null?'N/A':signed(m.return_5d)+'%', 'Đóng cửa cuối kỳ so với trước 5 phiên')}${dataCell('Giá đóng cửa TB 5 phiên',num(m.average_close_5d,2))}${dataCell('Biến động lợi suất',pct(m.volatility_5d,2))}${dataCell('Sụt giảm lớn nhất',pct(m.max_drawdown_5d,2))}</div></section>
++       <section class="monitor-group"><h3>So với thị trường</h3><div class="data-grid">${dataCell('RS / VNINDEX',m.relative_strength_vnindex==null?'N/A':signed(m.relative_strength_vnindex)+' điểm %',missing.relative_strength_vnindex||'Lợi suất cổ phiếu trừ lợi suất VNINDEX')}${dataCell('RS / VN30',m.relative_strength_vn30==null?'N/A':signed(m.relative_strength_vn30)+' điểm %',missing.relative_strength_vn30||'Lợi suất cổ phiếu trừ lợi suất VN30')}</div></section>
++       <section class="monitor-group monitor-record"><h3>Điểm và tín hiệu của phiên</h3><div class="data-grid">${dataCell('Thay đổi điểm kỹ thuật',m.technical_score_change==null?'Chưa đủ điểm':signed(m.technical_score_change,1)+' điểm',m.technical_score_change==null?scoreMissing:scoreDetail)}${dataCell('Tổng điểm của phiên',num(m.final_score,1),dateNote)}${dataCell('Tín hiệu của phiên',signal.action?pill(signal.label,'warn'):esc(signal.label),'Phiên '+day(m.end_date))}</div></section>
++      </div>
++      <details class="monitor-evidence"><summary>Mốc so sánh và nguồn dữ liệu</summary><p>${esc(scoreDetail)}. Mức thay đổi = điểm cuối kỳ − điểm trước 5 phiên.</p><p>Mốc đầu: ${esc(origins[m.technical_score_origins?.start]||'Chưa xác minh nguồn điểm')}. Mốc cuối: ${esc(origins[m.technical_score_origins?.end]||'Chưa xác minh nguồn điểm')}. Có ${num(m.available_price_points,0)} giá trong lịch sử.</p>${Object.values(missing).map(x=>`<p>${esc(x)}</p>`).join('')}${signal.reason?'<p>'+esc(signal.reason)+'</p>':''}</details>
++      <button id="loadAnalysisHistory" class="button secondary">Xem lịch sử phân tích</button><div id="analysisHistory"></div>`;
+   }
+ 
+   function renderAI(){
+@@ -536,7 +537,7 @@
+   function applyState(view){
+     const job=view.job;if(!job || job.symbol!==symbol)return;
+     currentJobId=job.id;jobRevision=job.revision;$('analysisStatus').dataset.jobId=job.id;
+-    history.replaceState(null,'',`/analysis/${encodeURIComponent(symbol)}?chart_days=${chartDays}&job=${encodeURIComponent(job.id)}`);
++    const pinnedURL=new URL(location.href);pinnedURL.searchParams.set('chart_days',chartDays);pinnedURL.searchParams.set('job',job.id);history.replaceState(history.state,'',pinnedURL);remember();
+     const active=['queued','running'].includes(job.state),choice=view.unchanged?null:chooseBundle(view);
+     if(choice?.bundle){renderBundle(choice.bundle,choice.cachedFinance);chatContextId=view.chat_context_id;publishChatContext();}
+     priceLoading=active&&!latestBundle?.technical;fullLoading=active;setLoading(priceLoading);
+@@ -625,5 +626,5 @@
+   });
+   loadRecent();
+   if(symbol){remember();restore();}
+-  else {const last=readMemory().last;if(last?.symbol&&/^[A-Z]{3}$/.test(last.symbol)){window.location.replace(`/analysis/${encodeURIComponent(last.symbol)}?chart_days=${Number(last.chart_days)||90}`);return;}setLoading(false);status('Nhập mã cổ phiếu để bắt đầu phân tích.');$('analysisSymbolInput')?.focus();}
++  else {const last=readMemory().last;if(last?.symbol&&/^[A-Z]{3}$/.test(last.symbol)){window.location.replace(`/analysis/${encodeURIComponent(last.symbol)}?chart_days=${Number(last.chart_days)||90}${last.job?'&job='+encodeURIComponent(last.job):''}`);return;}setLoading(false);status('Nhập mã cổ phiếu để bắt đầu phân tích.');$('analysisSymbolInput')?.focus();}
+ })();
+--- before/static/js/chatbot.js
++++ after/static/js/chatbot.js
+@@ -3,7 +3,11 @@
+  const STORE='ai-stock.chat.global.v2';let conversationId=null,data=null,timer=null,loading=false;const nodes=new Map();let open=false,ensurePromise=null,selectedArticleId=null,promptData=null,promptKey=null,promptSequence=0,sending=false,promptStockSymbol=document.body.dataset.symbol||null;
+  try{const saved=JSON.parse(localStorage.getItem(STORE)||'{}');conversationId=saved.id;open=Boolean(saved.open);}catch(_){}
+  const remember=()=>{try{localStorage.setItem(STORE,JSON.stringify({id:conversationId,open}));}catch(_){}};
+- function toggle(value){open=value;panel.hidden=!open;panel.setAttribute('aria-hidden',String(!open));bubble.setAttribute('aria-expanded',String(open));remember();if(open){refresh();input.focus();}}
++ panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Trợ lý AI Stock');
++ function fitViewport(){panel.setAttribute('aria-modal',String(open&&innerWidth<=600));const v=window.visualViewport;panel.style.setProperty('--chat-vh',(v?.height||innerHeight)+'px');panel.style.setProperty('--chat-top',(v?.offsetTop||0)+'px');panel.classList.toggle('chat-compact',(v?.height||innerHeight)<500);document.body.classList.toggle('chat-open',open&&innerWidth<=600);}
++ window.visualViewport?.addEventListener('resize',fitViewport);addEventListener('resize',fitViewport);
++ function toggle(value,focus=true){open=value;fitViewport();panel.hidden=!open;panel.setAttribute('aria-hidden',String(!open));bubble.setAttribute('aria-expanded',String(open));remember();if(open){refresh();if(focus){if(innerWidth>600)input.focus();else close.focus({preventScroll:true});}}else if(focus)bubble.focus({preventScroll:true});}
++ document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!open||innerWidth>600)return;const items=[...panel.querySelectorAll('button:not([disabled]),a[href],textarea,summary')].filter(el=>el.getClientRects().length);if(!items.length)return;const first=items[0],last=items.at(-1);if(e.shiftKey&&(document.activeElement===first||!panel.contains(document.activeElement))){e.preventDefault();last.focus();}else if(!e.shiftKey&&(document.activeElement===last||!panel.contains(document.activeElement))){e.preventDefault();first.focus();}});
+  bubble.onclick=()=>toggle(!open);close.onclick=()=>toggle(false);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)toggle(false);});
+  const view=()=>({symbol:document.body.dataset.symbol||undefined,...window.CHAT_VIEW,...window.analysisChatContext,page:document.body.dataset.page||'',article_id:selectedArticleId});
+  function safeURL(value){try{if(value.startsWith('/')&&!value.startsWith('//'))return value;const u=new URL(value);if(['https:','http:'].includes(u.protocol))return u.href;}catch(_){}return null;}
+@@ -37,13 +41,13 @@
+  }
+  async function ensure(){if(conversationId)return;if(ensurePromise)return ensurePromise;ensurePromise=(async()=>{const r=await StockApp.api('/api/chat/conversations',{method:'POST',body:'{}'});conversationId=r.id;remember();})();try{await ensurePromise;}finally{ensurePromise=null;}}
+  async function refresh(){if(loading)return;loading=true;clearTimeout(timer);try{await ensure();const response=await fetch(`/api/chat/conversations/${conversationId}`);if(response.status===404){conversationId=null;remember();await ensure();loading=false;return refresh();}data=await response.json();render();if(data.turns?.some(t=>t.status==='running')||data.analysis_jobs?.some(j=>['queued','running'].includes(j.state)))timer=setTimeout(refresh,open?1200:5000);}catch(error){label.textContent='Chưa mở được hội thoại. Bạn có thể đóng rồi mở lại để thử.';}finally{loading=false;}}
+- async function send(message,action){if((!message&&!action)||sending)return;sending=true;quick.querySelectorAll('button').forEach(b=>b.disabled=true);try{if(action?.kind==='article')selectedArticleId=action.article_id;await ensure();input.value='';const r=await StockApp.api(`/api/chat/conversations/${conversationId}/turns`,{method:'POST',keepalive:true,body:JSON.stringify({message,action,request_key:crypto.randomUUID(),view:view()})});if(!r.success)throw Error(r.error);await refresh();messages.scrollTop=messages.scrollHeight;}catch(error){StockApp.toast(error.message,true);}finally{sending=false;quick.querySelectorAll('button').forEach(b=>b.disabled=false);}}
++ async function send(message,action){if((!message&&!action)||sending)return;sending=true;form.querySelector('button').disabled=true;quick.querySelectorAll('button').forEach(b=>b.disabled=true);try{if(action?.kind==='article')selectedArticleId=action.article_id;await ensure();input.value='';const r=await StockApp.api(`/api/chat/conversations/${conversationId}/turns`,{method:'POST',keepalive:true,body:JSON.stringify({message,action,request_key:crypto.randomUUID(),view:view()})});if(!r.success)throw Error(r.error);await refresh();messages.scrollTop=messages.scrollHeight;}catch(error){StockApp.toast(error.message,true);}finally{sending=false;form.querySelector('button').disabled=false;quick.querySelectorAll('button').forEach(b=>b.disabled=false);}}
+  form.addEventListener('submit',e=>{e.preventDefault();send(input.value.trim());});async function loadPrompts(){
+   const current=view(),state=data?.state||{},last=data?.turns?.at(-1);const key=JSON.stringify([current,state.topic,state.symbol,state.article_id,last?.id,last?.status]);if(key===promptKey)return;promptKey=key;const sequence=++promptSequence;
+   try{await ensure();const r=await StockApp.api(`/api/chat/conversations/${conversationId}/prompts`,{method:'POST',body:JSON.stringify(current)});if(sequence!==promptSequence)return;promptData=r;quick.replaceChildren();
+-   for(const item of (r.suggestions||[]).slice(0,2)){const button=document.createElement('button');button.type='button';button.textContent=item.label;button.dataset.chatPrompt=item.message;button.disabled=sending;button.onclick=()=>send(item.message,item.action);quick.append(button);}quick.hidden=!quick.childElementCount;
++   for(const item of (r.suggestions||[]).slice(0,3)){const button=document.createElement('button');button.type='button';button.textContent=item.label;button.dataset.chatPrompt=item.message;button.disabled=sending;button.onclick=()=>send(item.message,item.action);quick.append(button);}quick.hidden=!quick.childElementCount;
+    if(!data?.turns?.length){const note=messages.querySelector('.context-note');if(note)note.textContent=r.opening;}
+   }catch(_){if(sequence===promptSequence){promptKey=null;quick.hidden=true;}}
+  }
+- document.addEventListener('stock:read-article',e=>{toggle(true);send(e.detail.action==='summary'?'Tóm tắt bài đã chọn':'Hỏi về bài đã chọn',{kind:'article',article_id:Number(e.detail.article_id),action:e.detail.action});});document.addEventListener('stock:ask-news',e=>{toggle(true);send('Hỏi về bài đã chọn',{kind:'article',article_id:Number(e.detail.news_id),action:'ask'});});document.addEventListener('stock:analysis-context',()=>{const code=window.analysisChatContext?.symbol;if(code&&code!==promptStockSymbol){selectedArticleId=null;promptStockSymbol=code;}promptKey=null;render();loadPrompts();});for(const name of ['stock:portfolio-changed','stock:watchlist-changed','exchange-eod-data'])document.addEventListener(name,()=>{promptKey=null;loadPrompts();});addEventListener('pagehide',()=>clearTimeout(timer));toggle(open);refresh();
++ document.addEventListener('stock:read-article',e=>{toggle(true);send(e.detail.action==='summary'?'Tóm tắt bài đã chọn':'Hỏi về bài đã chọn',{kind:'article',article_id:Number(e.detail.article_id),action:e.detail.action});});document.addEventListener('stock:ask-news',e=>{toggle(true);send('Hỏi về bài đã chọn',{kind:'article',article_id:Number(e.detail.news_id),action:'ask'});});document.addEventListener('stock:analysis-context',()=>{const code=window.analysisChatContext?.symbol;if(code&&code!==promptStockSymbol){selectedArticleId=null;promptStockSymbol=code;}promptKey=null;render();loadPrompts();});for(const name of ['stock:portfolio-changed','stock:watchlist-changed','exchange-eod-data'])document.addEventListener(name,()=>{promptKey=null;loadPrompts();});addEventListener('pagehide',()=>clearTimeout(timer));toggle(open,false);refresh();
+ })();
+--- before/static/js/exchange_eod_status.js
++++ after/static/js/exchange_eod_status.js
+@@ -1,13 +1,13 @@
+ (()=>{
+  if(!/^(\/watchlist|\/portfolio)/.test(location.pathname))return;
+- const box=document.createElement('p');box.className='section-meta';box.setAttribute('role','status');document.querySelector('main')?.prepend(box);
++ const box=document.createElement('p');box.className='section-meta';box.setAttribute('role','status');const host=document.getElementById('watchUpdateStatus');if(host)host.append(box);else document.querySelector('main')?.prepend(box);
+  let signature='';
+  async function read(){try{
+   const r=await StockApp.api('/api/eod/status');if(!r.enabled)return;box.replaceChildren();
+   const btn=document.createElement('button');btn.type='button';btn.className='button secondary';btn.textContent='Cập nhật cuối phiên';btn.onclick=async()=>{btn.disabled=true;try{await StockApp.api('/api/eod/refresh',{method:'POST',body:'{}'});StockApp.toast('Đã đăng ký cập nhật ở backend.');}catch(e){StockApp.toast(e.message,true);}finally{btn.disabled=false;}};box.append(btn);
+   const day=document.createElement('span');day.textContent=r.market_day===false?' Thị trường nghỉ giao dịch hôm nay. ':r.market_day==null?' Chưa có lịch giao dịch đã xác minh cho ngày hiện tại. ':' HOSE '+r.schedule.HOSE+' · HNX/UPCoM '+r.schedule.HNX+' · Giờ Việt Nam. ';box.append(day);
+   const states=Object.values(r.data||{});const count=document.createElement('span');count.textContent=states.length?' '+states.filter(x=>x.state==='complete').length+'/'+states.length+' mã đã cập nhật; các mã còn lại giữ trạng thái riêng.':'';box.append(count);
+-  document.querySelectorAll('a.ticker-link').forEach(link=>{const code=decodeURIComponent(link.getAttribute('href').split('/').pop()),x=r.data?.[code];if(!x)return;const cell=link.closest('td');if(!cell)return;let note=cell.querySelector('.exchange-eod-row-status');if(!note){note=document.createElement('small');note.className='section-meta exchange-eod-row-status';cell.append(note);}note.textContent=x.message+(x.attempted_at?' · Thử lúc '+new Date(x.attempted_at).toLocaleString('vi-VN'):'');});
++  document.querySelectorAll('a.ticker-link').forEach(link=>{const code=link.dataset.symbol||decodeURIComponent(new URL(link.href,location.origin).pathname.split('/').pop()),x=r.data?.[code];if(!x)return;const cell=document.getElementById('watch-eod-'+code)||link.closest('td');if(!cell)return;let note=cell.querySelector('.exchange-eod-row-status');if(!note){note=document.createElement('small');note.className='section-meta exchange-eod-row-status';cell.append(note);}note.textContent=x.message+(x.attempted_at?' · Thử lúc '+new Date(x.attempted_at).toLocaleString('vi-VN'):'');});
+   const next=JSON.stringify(Object.entries(r.data||{}).map(([code,x])=>[code,x.data_date,x.attempted_at,x.state]));
+   if(next!==signature){const refresh=states.some(x=>x.data_date);signature=next;if(refresh){window.dispatchEvent(new Event('exchange-eod-data'));setTimeout(read,700);}}
+  }catch(_){box.textContent='Chưa đọc được trạng thái cập nhật cuối phiên.';}}
+--- before/static/css/usability.css
++++ after/static/css/usability.css
+@@ -407,3 +407,65 @@
+  margin-block:2px;
+  white-space:nowrap;
+ }
++
++/* Follow a saved stock, then return to the same list. Unslop craft guidance:
++   Damir Sokolovsky, CC BY 4.0. Scope: watchlist, analysis and mobile chat. */
++body[data-page="watchlist"] .watchlist-panel .panel-head h2{display:flex;align-items:baseline;gap:12px}
++body[data-page="watchlist"] #watchCount{display:inline;font-weight:400;font-size:12px;white-space:nowrap}
++.watch-view-toolbar{display:flex;gap:12px;align-items:flex-end;padding:12px 20px;border-bottom:1px solid var(--border)}
++.watch-view-toolbar label{display:grid;gap:6px;font-size:12px;color:var(--text-secondary)}
++.watch-view-toolbar .watch-filter{flex:1;max-width:280px}.watch-view-toolbar input,.watch-view-toolbar select{min-height:40px;width:100%;font:inherit;font-size:14px}
++body[data-page="watchlist"] .watchlist-panel .watch-table{width:100%;min-width:1040px;table-layout:fixed;font-size:13px;font-variant-numeric:tabular-nums}
++.watch-col-symbol{width:94px}.watch-col-price{width:108px}.watch-col-change{width:108px}.watch-col-signal{width:194px}.watch-col-average{width:104px}.watch-col-rs{width:122px}.watch-col-score{width:110px}.watch-col-actions{width:144px}
++body[data-page="watchlist"] .watch-table :is(th,td){padding:12px 10px;vertical-align:middle}
++body[data-page="watchlist"] .watch-table th{font-size:12px;line-height:1.4}
++body[data-page="watchlist"] .watch-table .numeric{text-align:right!important;white-space:nowrap}
++body[data-page="watchlist"] .watch-table tr:not(.watch-detail-row)>:first-child{position:sticky;left:0;z-index:1;background:var(--bg-secondary,#14202c);text-align:left;box-shadow:1px 0 var(--border)}
++body[data-page="watchlist"] .watch-table thead th:first-child{z-index:2;background:var(--panel2)}
++body[data-page="watchlist"] .watch-table .ticker-link{color:var(--accent);font-size:16px;font-weight:600}
++body[data-page="watchlist"] .watch-table .section-meta{display:block;margin-top:4px;font-size:11px;line-height:1.5;white-space:normal}
++body[data-page="watchlist"] .watch-table .watch-close strong{font-size:16px;font-weight:500}
++body[data-page="watchlist"] .watch-table .watch-signal-cell{text-align:left;white-space:normal}
++.watch-signal{display:block;line-height:1.5;font-size:13px;color:var(--text-primary)}
++.watch-signal-cell .stale-label{color:var(--warning,#e6bb68)}.watch-grade{font-size:11px;color:var(--text-secondary)}
++body[data-page="watchlist"] .watch-table .watch-actions{width:auto;min-width:0;white-space:nowrap;text-align:left}
++body[data-page="watchlist"] .watch-actions .button{margin:0;min-height:36px;font-size:12px;padding:6px 10px}
++.watch-more{border:1px solid var(--border);border-radius:6px;color:var(--text-secondary);background:transparent;min-height:36px;min-width:36px;margin-left:4px;cursor:pointer}
++.watch-more:hover,.watch-more[aria-expanded="true"]{color:var(--accent);border-color:var(--accent)}
++.watch-detail-row[hidden]{display:none!important}.watch-detail-content{display:grid;gap:12px;position:sticky;left:12px;width:min(900px,calc(100vw - 88px));white-space:normal;font-size:12px;color:var(--text-secondary)}
++.watch-detail-content p{margin:4px 0;line-height:1.6}.watch-detail-content .button-row{display:flex;gap:8px;flex-wrap:wrap}
++.watch-method{padding:12px 20px;font-size:12px;color:var(--text-secondary)}.watch-method summary{cursor:pointer;min-height:24px}.watch-method p{margin:8px 0;line-height:1.6}
++#watchUpdateStatus>.section-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;margin:0 0 16px}
++body[data-page="analysis"] .analysis-back-link{font-size:13px;color:var(--accent);text-decoration:none;padding:4px 0}
++body[data-page="analysis"] .analysis-quote{gap:12px 16px}.analysis-quote .session-change{line-height:1.5}.analysis-quote .session-change small{display:block;color:var(--text-secondary);font-size:12px;margin-top:4px}
++body[data-page="analysis"] .analysis-recent{margin:12px 0;gap:12px}.analysis-recent-list{max-width:100%}
++body[data-page="analysis"] .analysis-recent-list{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.analysis-recent-link{flex-shrink:0}
++.monitor-groups{display:grid;grid-template-columns:1.1fr .9fr 1.1fr;gap:24px;margin:16px 0}
++.monitor-group{min-width:0}.monitor-group h3{font-size:14px;font-weight:500;margin:0 0 8px;color:var(--text-secondary)}
++body[data-page="analysis"] .monitor-group .data-grid{grid-template-columns:1fr;gap:0;margin:0}
++body[data-page="analysis"] .monitor-group:first-child .data-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
++body[data-page="analysis"] .monitor-group .data-cell{background:transparent;border:0;border-bottom:1px solid var(--border);padding:12px 0;min-width:0;border-radius:0}
++body[data-page="analysis"] .monitor-group .data-cell>span{font-size:12px}.monitor-group .data-cell strong{font-size:20px;font-weight:500;line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
++.monitor-group .data-cell small{font-size:12px;line-height:1.5;margin-top:4px;color:var(--text-secondary)}
++.monitor-group .analysis-pill{display:inline-block;width:auto;max-width:100%;white-space:normal;text-align:left;font-size:14px}
++.monitor-heading .subtle{margin:4px 0 0!important;font-size:13px;line-height:1.5}
++.monitor-evidence{font-size:12px;line-height:1.6;color:var(--text-secondary);margin:16px 0}.monitor-evidence summary{cursor:pointer;min-height:28px}.monitor-evidence p{margin:8px 0}
++#chatPanel .chat-messages{min-height:0;overscroll-behavior:contain}#chatPanel .chat-form{flex-shrink:0}#chatPanel .chat-form button{min-height:44px}#chatClose{min-width:40px;min-height:40px}
++@media(max-width:800px){.monitor-groups{grid-template-columns:1fr;gap:24px}body[data-page="analysis"] .monitor-group .data-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}body[data-page="analysis"] .monitor-record .data-cell:first-child{grid-column:1/-1}}
++@media(max-width:600px){
++ .watch-view-toolbar{padding:12px 16px;flex-wrap:wrap}.watch-view-toolbar .watch-filter{max-width:none;flex-basis:100%}.watch-view-toolbar label:not(.watch-filter){flex:1;min-width:0}
++ body[data-page="watchlist"] .watchlist-panel .panel-head{gap:12px;flex-wrap:wrap}body[data-page="watchlist"] #watchAddForm{width:100%;display:flex}body[data-page="watchlist"] #watchAddForm input{width:0;min-width:0;flex:1}
++ body[data-page="analysis"] .analysis-recent{gap:4px;margin:8px 0 12px}body[data-page="analysis"] .analysis-recent-list{width:100%}body[data-page="analysis"] .analysis-recent-link{flex-wrap:nowrap}
++ body[data-page="analysis"] .analysis-instrument-line{gap:16px}body[data-page="analysis"] .analysis-identity{gap:8px}.analysis-quote .session-change{width:100%}
++ body[data-page="analysis"] .analysis-score-strip .metric-card small{font-size:11px}body[data-page="analysis"] #analysisJobMeta{font-size:12px;line-height:1.5}
++ body.chat-open{overflow-y:hidden}
++ #chatPanel{left:8px;right:8px;top:calc(var(--chat-top,0px) + 8px);bottom:auto;width:auto;height:calc(var(--chat-vh,100dvh) - 16px);max-height:none;border-radius:12px}
++ #chatPanel .chat-head{padding:12px}#chatPanel .chat-head small{font-size:12px}#chatPanel .chat-quick{max-height:none;overflow:visible;padding:8px 12px}#chatPanel .chat-quick button{font-size:13px;min-height:44px}
++ #chatPanel .chat-form{padding:12px 12px max(12px,env(safe-area-inset-bottom));gap:8px}#chatPanel .chat-form textarea{font-size:16px;min-height:48px;max-height:96px}#chatPanel .chat-form button{min-width:56px;padding:8px 12px}
++ #chatPanel.chat-compact .chat-quick,#chatPanel.chat-compact .chat-status-details{display:none}#chatPanel.chat-compact .chat-head small{display:none}
++ #chatPanel .chat-msg{max-width:100%;font-size:14px;line-height:1.6}
++}
++
++#chatPanel .chat-msg.user{background:#173841;color:#eef7fa;border:1px solid #2b4a55}
++
++#chatPanel .chat-form button{color:#071820!important}
+--- before/services/chat_prompts.py
++++ after/services/chat_prompts.py
+@@ -25,16 +25,30 @@
+    return {'opening':'Bạn muốn tìm hiểu điều gì về '+symbol+'? Bản đang mở vẫn đang tải.', 'suggestions':[prompt('Giá đóng cửa mới nhất đã lưu của '+symbol+' là bao nhiêu?')] if available else [],'scope':'stock-loading:'+symbol}
+   p=pinned or load_stock(symbol);t=p.get('technical') or {};m=p.get('monitor') or {};f=p.get('fundamental') or {}
+   relative=(last_response.get('evidence') or {}).get('relative')
++  valid_window=bool(m.get('start_date') and m.get('end_date'))
++  ready={index:valid_window and m.get('relative_strength_'+index.lower()) is not None for index in ('VNINDEX','VN30')}
+   if state.get('symbol')==symbol and relative and state.get('market_state'):
+-   indices=state['market_state'].get('last_indices') or [];other='VN30' if 'VN30' not in indices else 'VNINDEX';items.append(prompt('Còn so với '+other+'?'))
+-  if m.get('start_date'):items.append(prompt('Trong 5 phiên gần nhất, '+symbol+' tăng hay giảm so với VNINDEX?'))
+-  if f.get('quarterly_valuation_ratios') or f.get('ratios'):items.append(prompt('P/E của '+symbol+' đang dùng EPS kỳ nào?'))
+-  if len(items)<3 and (t.get('indicators') or {}).get('rsi') is not None:items.append(prompt('RSI của '+symbol+' đang ở mức nào?'))
++   indices=state['market_state'].get('last_indices') or [];other='VN30' if 'VN30' not in indices else 'VNINDEX'
++   if ready[other] and (state['market_state'].get('period') or {}).get('n',5)==5:items.append(prompt('Còn so với '+other+'?'))
++  indicator=(t.get('indicators') or {}).get('rsi')
++  if indicator is not None:
++   data=p.get('lookup_data') or {};series=(data.get('indicator_series') or {}).get('rsi') or data.get('chart') or []
++   from services.session_history import closed_rows,number
++   history=closed_rows([{**r,'trade_date':str(r.get('date') or r.get('trade_date') or '')[:10]} for r in series])
++   spec=(data.get('indicator_spec') or {}).get('rsi') or {}
++   prior=next((r for r in reversed(history) if r['trade_date']<str(t.get('last_date') or '')),None)
++   if prior is not None and number(prior.get('rsi')) is None:prior=None
++   if spec.get('length')!=14 or spec.get('frame')!='1D' or data.get('timeframe','1D')!='1D':prior=None
++   items.append(prompt('RSI của '+symbol+' thay đổi thế nào so với phiên trước?' if prior else 'RSI của '+symbol+' đang ở mức nào?'))
++  target='VN30' if ready['VN30'] else 'VNINDEX' if ready['VNINDEX'] else None
++  if target and not any(target in i['message'] for i in items):items.append(prompt('Trong 5 phiên qua, '+symbol+' có mạnh hơn '+target+' không?'))
++  if len(items)<3 and (f.get('quarterly_valuation_ratios') or f.get('ratios')):items.append(prompt('P/E của '+symbol+' đang dùng EPS kỳ nào?'))
+   if not items and t.get('last_price') is not None:items.append(prompt('Giá đóng cửa gần nhất của '+symbol+' là bao nhiêu?'))
+   return {'opening':'Bạn muốn tìm hiểu điều gì về '+symbol+'?','suggestions':items[:3],'scope':'stock:'+symbol}
+  relative=(last_response.get('evidence') or {}).get('relative')
+  if relative and state.get('topic')=='stock':
+-  indices=(state.get('market_state') or {}).get('last_indices') or [];items.append(prompt('Còn so với '+('VN30' if 'VN30' not in indices else 'VNINDEX')+'?'))
++  indices=(state.get('market_state') or {}).get('last_indices') or [];other='VN30' if 'VN30' not in indices else 'VNINDEX'
++  if relative.get('relative_strength_'+other.lower()) is not None:items.append(prompt('Còn so với '+other+'?'))
+  if page=='portfolio':
+   opening='Bạn muốn xem lãi/lỗ hay kiểm tra tin về các mã đang nắm giữ?' if holdings else 'Danh mục đang trống. Bạn có thể xem các mã đã lưu hoặc tìm hiểu một cổ phiếu.'
+   if holdings:items.extend([prompt('Vị thế nào đang lỗ nhiều nhất theo số tiền?'),prompt('Gần đây có tin gì về các mã tôi đang nắm giữ?')])
+--- before/tests/test_chat_prompts.py
++++ after/tests/test_chat_prompts.py
+@@ -22,7 +22,7 @@
+  def test_followup_names_other_index_and_new_page_overrides(self):
+   state={'topic':'stock','symbol':'PVD','market_state':{'last_indices':['VNINDEX']}}
+   
+-  with patch('services.chat_prompts.saved_context',return_value={'symbol':'PVD','technical':{},'monitor':{'start_date':'2026-11-23'}}):r=prompts({'page':'analysis','symbol':'PVD','analysis_context_id':'ready'},state,{'evidence':{'relative':{'start_date':'2026-11-23'}}})
++  with patch('services.chat_prompts.saved_context',return_value={'symbol':'PVD','technical':{},'monitor':{'start_date':'2026-11-23','end_date':'2026-12-01','relative_strength_vn30':0}}):r=prompts({'page':'analysis','symbol':'PVD','analysis_context_id':'ready'},state,{'evidence':{'relative':{'start_date':'2026-11-23'}}})
+   self.assertEqual(r['suggestions'][0]['label'],'Còn so với VN30?')
+   r=prompts({'page':'analysis','symbol':'HPG'},state,{'evidence':{'relative':{'start_date':'2026-11-23'}}});self.assertFalse(any(p['label']=='Còn so với VN30?' for p in r['suggestions']))
+  def test_followup_freezes_endpoints_even_if_new_prices_arrive(self):
+@@ -38,6 +38,22 @@
+   r=create_app().test_client().post('/api/chat/conversations/'+self.key+'/prompts',json={'page':'portfolio'})
+   self.assertEqual(r.status_code,200);self.assertTrue(all(v==0 for v in r.json['usage'].values()));self.assertEqual(read(self.key)['turns'],[])
+ 
++ def test_no_index_prompt_when_only_dates_without_relative_metric(self):
++  payload={'symbol':'PVD','technical':{'indicators':{'rsi':0}},'monitor':{'start_date':'2026-11-23','end_date':'2026-12-01'}}
++  with patch('services.chat_prompts.saved_context',return_value=payload):r=prompts({'page':'analysis','symbol':'PVD','analysis_context_id':'fixture'})
++  self.assertFalse(any('VN30' in x['label'] or 'VNINDEX' in x['label'] for x in r['suggestions']));self.assertTrue(any('RSI của PVD đang' in x['label'] for x in r['suggestions']))
++ def test_previous_rsi_prompt_needs_matching_spec_and_history(self):
++  p={'symbol':'PVD','technical':{'last_date':'2026-12-01','indicators':{'rsi':50}},'monitor':{'start_date':'2026-11-23','end_date':'2026-12-01','relative_strength_vn30':0},'lookup_data':{'indicator_spec':{'rsi':{'length':14,'frame':'1D'}},'chart':[{'date':'2026-11-30','close':17,'rsi':53},{'date':'2026-12-01','close':16.95,'rsi':50}]}}
++  with patch('services.chat_prompts.saved_context',return_value=p):r=prompts({'page':'analysis','symbol':'PVD','analysis_context_id':'fixture'})
++  self.assertTrue(any('RSI của PVD thay đổi' in x['label'] for x in r['suggestions']));self.assertTrue(any('VN30' in x['label'] for x in r['suggestions']));self.assertLessEqual(len(r['suggestions']),3)
++  p['lookup_data']['indicator_spec']['rsi']['length']=7
++  with patch('services.chat_prompts.saved_context',return_value=p):r=prompts({'page':'analysis','symbol':'PVD','analysis_context_id':'fixture'})
++  self.assertFalse(any('RSI của PVD thay đổi' in x['label'] for x in r['suggestions']))
++
++ def test_missing_immediately_previous_rsi_does_not_skip_to_older_session(self):
++  p={'symbol':'PVD','technical':{'last_date':'2026-12-01','indicators':{'rsi':50}},'lookup_data':{'timeframe':'1D','indicator_spec':{'rsi':{'length':14,'frame':'1D'}},'chart':[{'date':'2026-11-27','close':17,'rsi':49},{'date':'2026-11-30','close':17.2,'rsi':None},{'date':'2026-12-01','close':16.95,'rsi':50}]}}
++  with patch('services.chat_prompts.saved_context',return_value=p):r=prompts({'page':'analysis','symbol':'PVD','analysis_context_id':'fixture'})
++  self.assertTrue(any('đang ở mức nào' in x['label'] for x in r['suggestions']));self.assertFalse(any('thay đổi' in x['label'] for x in r['suggestions']))
+ 
+ class ChatLanguageTests(unittest.TestCase):
+  def test_summary_schema_is_not_misread_as_market_lookup(self):

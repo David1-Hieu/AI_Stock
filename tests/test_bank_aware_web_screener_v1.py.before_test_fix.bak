@@ -1,0 +1,154 @@
+from __future__ import annotations
+
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+import batch_collect
+import services.bank_financial_metrics as bank_module
+import services.symbol_validation_service as symbol_module
+
+
+def technical_fixture(symbol: str, days: int = 520):
+    return {
+        "symbol": symbol,
+        "last_price": 30.0,
+        "last_date": "2026-09-09",
+        "trend": "TĂNG",
+        "indicators": {
+            "rsi": 50.0,
+            "macd": 1.0,
+            "macd_signal": 0.8,
+            "macd_hist": 0.2,
+            "ema20": 29.0,
+            "ema50": 28.0,
+            "ema200": 25.0,
+            "bb_upper": 32.0,
+            "bb_mid": 30.0,
+            "bb_lower": 28.0,
+        },
+        "signals": {},
+    }
+
+
+def fundamental_fixture(symbol: str):
+    return {
+        "symbol": symbol,
+        "ratios": [{
+            "year": "2025-Năm",
+            "pe": 10.0,
+            "pb": 1.5,
+            "roe": 18.0,
+            "roa": 1.8,
+            "debt_equity": 0.5,
+            "eps": 3000.0,
+            "net_margin": 20.0,
+        }],
+        "income": [{
+            "period": "2026-Q2",
+            "net_income": 1_000_000_000.0,
+            "revenue_growth_yoy": 10.0,
+            "profit_growth_yoy": 12.0,
+        }],
+        "balance": {
+            "total_assets": 10_000_000_000.0,
+            "total_debt": 4_000_000_000.0,
+            "cash": 2_000_000_000.0,
+        },
+    }
+
+
+def bank_metrics_fixture(symbol: str):
+    return {
+        "symbol": symbol,
+        "period": "2026-Q2",
+        "roe": 18.0,
+        "roa": 1.8,
+        "nim": 0.7,
+        "cir": 35.0,
+        "ldr": 78.0,
+        "nii_growth": 8.0,
+        "credit_growth": 15.0,
+        "deposit_growth": 12.0,
+        "profit_growth": 10.0,
+        "provision_growth": 2.0,
+    }
+
+
+def main():
+    original_technical = batch_collect.get_technical_summary
+    original_fundamental = batch_collect.get_fundamental_summary
+    original_validate = symbol_module.validate_analysis_symbol
+    original_bank = bank_module.get_bank_financial_metrics
+
+    try:
+        batch_collect.get_technical_summary = technical_fixture
+        batch_collect.get_fundamental_summary = fundamental_fixture
+
+        def fake_validate(symbol):
+            code = str(symbol).upper().strip()
+            return {
+                "symbol": code,
+                "valid": True,
+                "is_bank": code in {"VCB", "ACB", "MBB"},
+            }
+
+        symbol_module.validate_analysis_symbol = fake_validate
+        bank_module.get_bank_financial_metrics = bank_metrics_fixture
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_dir = Path(tmp)
+
+            bank_row = batch_collect.collect_one_symbol(
+                "VCB",
+                cache_dir=cache_dir,
+                include_fundamental=True,
+                force_refresh=True,
+                technical_days=520,
+            )
+            generic_row = batch_collect.collect_one_symbol(
+                "FPT",
+                cache_dir=cache_dir,
+                include_fundamental=True,
+                force_refresh=True,
+                technical_days=520,
+            )
+
+        assert bank_row["scoring_mode"] == "BANK", bank_row
+        assert str(bank_row["scoring_profile_version"]).startswith("bank-"), bank_row
+        assert generic_row["scoring_mode"] == "GENERIC", generic_row
+        assert str(generic_row["scoring_profile_version"]).startswith("generic-"), generic_row
+
+        print("PASS | bank-aware web screener v1")
+        print(
+            "VCB =",
+            bank_row["scoring_mode"],
+            bank_row["scoring_profile_version"],
+            "final=",
+            bank_row["final_score"],
+            "fund=",
+            bank_row["fundamental_score"],
+            "safety=",
+            bank_row["risk_score"],
+        )
+        print(
+            "FPT =",
+            generic_row["scoring_mode"],
+            generic_row["scoring_profile_version"],
+            "final=",
+            generic_row["final_score"],
+        )
+        print("Web Screener/Batch now enriches bank_metrics before score_stock().")
+    finally:
+        batch_collect.get_technical_summary = original_technical
+        batch_collect.get_fundamental_summary = original_fundamental
+        symbol_module.validate_analysis_symbol = original_validate
+        bank_module.get_bank_financial_metrics = original_bank
+
+
+if __name__ == "__main__":
+    main()

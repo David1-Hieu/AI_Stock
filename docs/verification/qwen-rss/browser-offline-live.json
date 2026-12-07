@@ -1,0 +1,52 @@
+{
+  "cached_offline": {
+    "status": 200,
+    "seconds": 0.016,
+    "result": {
+      "answer": "1. Khối ngoại mua ròng 607,5 tỷ đồng trên HOSE trong phiên giao dịch ngày 27/11, trong đó FPT được mua ròng mạnh nhất với 181,9 tỷ đồng.  \n2. VN-Index tăng 24,22 điểm (1,49%) nhờ lực kéo từ nhóm cổ phiếu vốn hóa lớn, đặc biệt là VIC đóng góp 8,02 điểm, trong khi các mã như PGV, VNM và SAB làm giảm chỉ số.  \n3. Trong giao dịch tự doanh, BID dẫn đầu được mua ròng với 25,5 tỷ đồng, nhưng GMD bị bán ròng mạnh nhất với 46,1 tỷ đồng, trong khi FPT và HDB bị bán ròng lần lượt 27,4 tỷ đồng và 27,5 tỷ đồng.",
+      "article": {
+        "content_hash": "d3db944c3136bf8e78f14820d30bc29de00fc9a544620ed27e8069cebc664251",
+        "id": 1,
+        "level": "body",
+        "published_at": "2026-11-28T08:17:29+07:00",
+        "read_error": null,
+        "source": "VnEconomy",
+        "title": "Khối ngoại bất ngờ mua ròng hơn 600 tỷ trên HoSE, FPT được gom bao nhiêu?",
+        "url": "https://vneconomy.vn/khoi-ngoai-bat-ngo-mua-rong-hon-600-ty-tren-hose-fpt-duoc-gom-bao-nhieu.htm"
+      },
+      "cache_hit": true,
+      "content_label": "Đã đọc thân bài",
+      "fetch_seconds": 0,
+      "generation_seconds": 0,
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "success": true
+    }
+  },
+  "uncached_offline": {
+    "status": 503,
+    "result": {
+      "article": {
+        "content_hash": "ccf7cc9d61c640cdfcc9f56917689428531bbb0f14254a784d85822bac86ddbb",
+        "id": 2,
+        "level": "body",
+        "published_at": "2026-11-25T09:25:12+07:00",
+        "read_error": null,
+        "source": "VnEconomy",
+        "title": "8 ngân hàng muốn thành lập công ty con tại Trung tâm Tài chính quốc tế Việt Nam",
+        "url": "https://vneconomy.vn/8-ngan-hang-muon-thanh-lap-cong-ty-con-tai-trung-tam-tai-chinh-quoc-te-viet-nam.htm"
+      },
+      "content_label": "Đã đọc thân bài",
+      "error": "Chưa nhận được phản hồi từ Qwen. Bạn có thể thử lại; bài gốc và mô tả RSS vẫn có sẵn.",
+      "fetch_seconds": 0.984,
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "retryable": true,
+      "success": false
+    }
+  },
+  "original_links": 3,
+  "sentiment_labels": [
+    "Tích cực",
+    "Tích cực",
+    "Trung tính"
+  ]
+}

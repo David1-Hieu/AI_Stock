@@ -1,0 +1,48 @@
+CAPTURE desktop/01-dashboard.png {'x': 0, 'y': 0}
+CAPTURE desktop/02-screener.png {'x': 0, 'y': 0}
+CAPTURE desktop/03-analysis-overview.png {'x': 0, 'y': 0}
+CAPTURE desktop/04-watchlist.png {'x': 0, 'y': 0}
+CAPTURE desktop/05-portfolio.png {'x': 0, 'y': 0}
+CAPTURE desktop/06-reports.png {'x': 0, 'y': 0}
+CAPTURE desktop/07-news.png {'x': 0, 'y': 0}
+CAPTURE desktop/08-settings.png {'x': 0, 'y': 0}
+CAPTURE desktop/09-analysis-technical.png {'x': 0, 'y': 473}
+CAPTURE desktop/10a-analysis-fundamental-quarter.png {'x': 0, 'y': 596}
+CAPTURE desktop/10b-analysis-fundamental-year.png {'x': 0, 'y': 596}
+CAPTURE desktop/11-analysis-five-sessions.png {'x': 0, 'y': 369}
+CAPTURE desktop/12a-chat-open.png {'x': 0, 'y': 0}
+chat-click {'size': 'desktop', 'prompt': 'RSI của PVD thay đổi thế nào so với phiên trước?'}
+CAPTURE desktop/12b-chat-answer.png {'x': 0, 'y': 0}
+chat-answer {'size': 'desktop', 'text': 'RSI của PVD thay đổi thế nào so với phiên trước?\nMình tìm thấy RSI(14) của PVD ở phiên 01/12/2026: 50,74, thuộc vùng trung tính; giảm 2,68 so với 53,42 ở phiên 30/11/2026.\nPVD · 5 phiên\nXem PVD phiên 2026-12-01'}
+CAPTURE desktop/15a-return-watchlist-before.png {'x': 0, 'y': 147}
+CAPTURE desktop/15b-return-analysis.png {'x': 0, 'y': 0}
+CAPTURE desktop/15c-return-watchlist-after.png {'x': 0, 'y': 147}
+return-flow {'before': {'query': '', 'sort': 'symbol', 'scroll': 147}, 'after': {'query': '', 'sort': 'symbol', 'scroll': 147}}
+completed {'size': 'desktop'}
+CAPTURE mobile/01-dashboard.png {'x': 0, 'y': 0}
+CAPTURE mobile/01a-dashboard-portfolio.png {'x': 0, 'y': 650}
+CAPTURE mobile/02-screener.png {'x': 0, 'y': 0}
+CAPTURE mobile/02a-screener-results.png {'x': 0, 'y': 52}
+CAPTURE mobile/03-analysis-overview.png {'x': 0, 'y': 0}
+CAPTURE mobile/03a-analysis-overview-details.png {'x': 0, 'y': 395}
+CAPTURE mobile/04-watchlist.png {'x': 0, 'y': 0}
+CAPTURE mobile/14a-watchlist-first-columns.png {'x': 0, 'y': 414}
+CAPTURE mobile/14b-watchlist-last-columns.png {'x': 0, 'y': 414}
+CAPTURE mobile/05-portfolio.png {'x': 0, 'y': 0}
+CAPTURE mobile/06-reports.png {'x': 0, 'y': 0}
+CAPTURE mobile/07-news.png {'x': 0, 'y': 0}
+CAPTURE mobile/07a-news-articles.png {'x': 0, 'y': 289}
+CAPTURE mobile/08-settings.png {'x': 0, 'y': 0}
+CAPTURE mobile/08a-settings-lower.png {'x': 0, 'y': 435}
+CAPTURE mobile/09-analysis-technical.png {'x': 0, 'y': 690}
+CAPTURE mobile/10a-analysis-fundamental-quarter.png {'x': 0, 'y': 814}
+CAPTURE mobile/10a2-analysis-quarter-values.png {'x': 0, 'y': 1005}
+CAPTURE mobile/10b-analysis-fundamental-year.png {'x': 0, 'y': 814}
+CAPTURE mobile/10b2-analysis-year-values.png {'x': 0, 'y': 967}
+CAPTURE mobile/11-analysis-five-sessions.png {'x': 0, 'y': 1010}
+CAPTURE mobile/12a-chat-open.png {'x': 0, 'y': 0}
+chat-click {'size': 'mobile', 'prompt': 'RSI của PVD thay đổi thế nào so với phiên trước?'}
+CAPTURE mobile/12b-chat-answer.png {'x': 0, 'y': 0}
+chat-answer {'size': 'mobile', 'text': 'RSI của PVD thay đổi thế nào so với phiên trước?\nMình tìm thấy RSI(14) của PVD ở phiên 01/12/2026: 50,74, thuộc vùng trung tính; giảm 2,68 so với 53,42 ở phiên 30/11/2026.\nPVD · 5 phiên\nXem PVD phiên 2026-12-01'}
+CAPTURE mobile/13-navigation-open.png {'x': 0, 'y': 0}
+completed {'size': 'mobile'}

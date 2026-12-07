@@ -1,0 +1,8 @@
+{
+  "late_quarter_response_not_in_year": true,
+  "late_response_retained_in_original_thread": true,
+  "offline_retry_visible": true,
+  "PVD_to_ACB_stale_response_safe": true,
+  "mode": "Browser with controlled delayed/offline chat responses; actual stored analysis views",
+  "js_errors": []
+}

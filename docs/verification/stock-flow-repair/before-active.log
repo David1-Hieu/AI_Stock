@@ -1,0 +1,3 @@
+2026-11-26 00:55:34,323 | INFO | ai_routes | Đã đăng ký AI routes
+2026-11-26 00:55:34,647 | INFO | ai_routes | Đã đăng ký AI routes
+{"phase": "before-active", "responses": [["screener/latest", 200, null, null], ["screener/run", 200, null, null], ["analysis-data/HPG?chart_days=90&scope=technical", 503, "Không thể kiểm tra mã từ nguồn đã cấu hình.", "REFERENCE_UNAVAILABLE"]], "js_errors": []}

@@ -1,0 +1,245 @@
+{
+  "captured_at": "2026-11-30T00:39:31.707079+07:00",
+  "base_url": "http://127.0.0.1:5000",
+  "runtime": {
+    "cwd": "D:\\Graduate project\\Graduate project",
+    "imported_vnstock": {
+      "file": null,
+      "version": null
+    },
+    "parent_pid": 27940,
+    "pid": 5884,
+    "prefix": "C:\\Users\\ASUS-PRO\\.venv",
+    "python": "C:\\Users\\ASUS-PRO\\.venv\\Scripts\\python.exe",
+    "repo": "D:\\Graduate project\\Graduate project",
+    "request_id": "991f7c8c828a",
+    "versions": {
+      "vnstock": "6.0.1",
+      "vnstock-oapi": "0.1.2"
+    }
+  },
+  "data_mode": "Actual Flask, existing saved data and live responses; no mocked payloads or portfolio changes",
+  "pages": [
+    {
+      "title": "Tổng quan",
+      "route": "/",
+      "api": [
+        {
+          "url": "http://127.0.0.1:5000/api/monitor/VNINDEX/history?limit=30",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5000/api/portfolio",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5000/api/dashboard/summary",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5000/api/portfolio/news",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5000/api/watchlist",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5000/api/agent/status",
+          "status": 200
+        }
+      ],
+      "js_errors": [],
+      "screenshots": [
+        "01-tong-quan-desktop.png",
+        "01-tong-quan-mobile.png"
+      ],
+      "http_status": 200,
+      "pending_at_capture": [],
+      "desktop_overflow": false,
+      "mobile_overflow": false
+    },
+    {
+      "title": "Bộ lọc cổ phiếu",
+      "route": "/screener",
+      "api": [
+        {
+          "url": "http://127.0.0.1:5000/api/screener/latest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5000/api/agent/status",
+          "status": 200
+        }
+      ],
+      "js_errors": [],
+      "screenshots": [
+        "02-bo-loc-co-phieu-desktop.png",
+        "02-bo-loc-co-phieu-mobile.png"
+      ],
+      "http_status": 200,
+      "pending_at_capture": [],
+      "desktop_overflow": false,
+      "mobile_overflow": false
+    },
+    {
+      "title": "Phân tích cổ phiếu — nhập mã",
+      "route": "/analysis",
+      "api": [
+        {
+          "url": "http://127.0.0.1:5000/api/agent/status",
+          "status": 200
+        }
+      ],
+      "js_errors": [],
+      "screenshots": [
+        "03-phan-tich-nhap-ma-desktop.png",
+        "03-phan-tich-nhap-ma-mobile.png"
+      ],
+      "http_status": 200,
+      "pending_at_capture": [],
+      "desktop_overflow": false,
+      "mobile_overflow": false
+    },
+    {
+      "title": "Danh sách theo dõi",
+      "route": "/watchlist",
+      "api": [
+        {
+          "url": "http://127.0.0.1:5000/api/watchlist",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5000/api/agent/status",
+          "status": 200
+        }
+      ],
+      "js_errors": [],
+      "screenshots": [
+        "04-danh-sach-theo-doi-desktop.png",
+        "04-danh-sach-theo-doi-mobile.png"
+      ],
+      "http_status": 200,
+      "pending_at_capture": [],
+      "desktop_overflow": false,
+      "mobile_overflow": false
+    },
+    {
+      "title": "Danh mục đầu tư",
+      "route": "/portfolio",
+      "api": [
+        {
+          "url": "http://127.0.0.1:5000/api/portfolio",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5000/api/portfolio/news",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5000/api/agent/status",
+          "status": 200
+        }
+      ],
+      "js_errors": [],
+      "screenshots": [
+        "05-danh-muc-dau-tu-desktop.png",
+        "05-danh-muc-dau-tu-mobile.png"
+      ],
+      "http_status": 200,
+      "pending_at_capture": [],
+      "desktop_overflow": false,
+      "mobile_overflow": false
+    },
+    {
+      "title": "Báo cáo & tín hiệu",
+      "route": "/ai-reports",
+      "api": [
+        {
+          "url": "http://127.0.0.1:5000/api/recommendations/latest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5000/api/agent/status",
+          "status": 200
+        }
+      ],
+      "js_errors": [],
+      "screenshots": [
+        "06-bao-cao-tin-hieu-desktop.png",
+        "06-bao-cao-tin-hieu-mobile.png"
+      ],
+      "http_status": 200,
+      "pending_at_capture": [],
+      "desktop_overflow": false,
+      "mobile_overflow": false
+    },
+    {
+      "title": "Tin tức & cảm xúc",
+      "route": "/news",
+      "api": [
+        {
+          "url": "http://127.0.0.1:5000/api/portfolio/news",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5000/api/agent/status",
+          "status": 200
+        }
+      ],
+      "js_errors": [],
+      "screenshots": [
+        "07-tin-tuc-cam-xuc-desktop.png",
+        "07-tin-tuc-cam-xuc-mobile.png"
+      ],
+      "http_status": 200,
+      "pending_at_capture": [],
+      "desktop_overflow": false,
+      "mobile_overflow": false
+    },
+    {
+      "title": "Cài đặt",
+      "route": "/settings",
+      "api": [
+        {
+          "url": "http://127.0.0.1:5000/api/agent/status",
+          "status": 200
+        }
+      ],
+      "js_errors": [],
+      "screenshots": [
+        "08-cai-dat-desktop.png",
+        "08-cai-dat-mobile.png"
+      ],
+      "http_status": 200,
+      "pending_at_capture": [],
+      "desktop_overflow": false,
+      "mobile_overflow": false
+    },
+    {
+      "title": "Phân tích HPG — trạng thái thực tế",
+      "route": "/analysis/HPG",
+      "api": [
+        {
+          "url": "http://127.0.0.1:5000/api/analysis-data/HPG?chart_days=90&scope=technical",
+          "status": 503
+        },
+        {
+          "url": "http://127.0.0.1:5000/api/agent/status",
+          "status": 200
+        }
+      ],
+      "js_errors": [],
+      "screenshots": [
+        "09-phan-tich-HPG-desktop.png",
+        "09-phan-tich-HPG-mobile.png"
+      ],
+      "http_status": 200,
+      "pending_at_capture": [],
+      "analysis_status": "Không thể tải phân tích HPG: FHSC thông báo đang bảo trì hoặc nâng cấp. Hãy thử lại trong khung giờ 06:00–23:59 theo thông báo nguồn.",
+      "analysis_quote": "N/A · Chưa tải được giá",
+      "desktop_overflow": false,
+      "mobile_overflow": false
+    }
+  ]
+}

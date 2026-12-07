@@ -1,0 +1,82 @@
+2026-11-25 23:45:15,243 | INFO | ai_routes | Đã đăng ký AI routes
+2026-11-25 23:45:15,290 | INFO | ai_routes | Đã đăng ký AI routes
+............2026-11-25 23:45:18,819 | INFO | ai_routes | Đã đăng ký AI routes
+..........2026-11-25 23:45:20,675 | WARNING | services.portfolio_news_service | News article processing failed type=RuntimeError
+....2026-11-25 23:45:21,356 | INFO | ai_routes | Đã đăng ký AI routes
+.............2026-11-25 23:45:22,374 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=CredentialError
+2026-11-25 23:45:22,378 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=AuthError
+2026-11-25 23:45:22,382 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=RateLimitError
+2026-11-25 23:45:22,386 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=RuntimeError
+..2026-11-25 23:45:22,498 | INFO | ai_routes | Đã đăng ký AI routes
+....2026-11-25 23:45:22,977 | INFO | services.fundamental_data_service | Fundamental provider not configured
+.2026-11-25 23:45:23,085 | WARNING | ai.sentiment.predictor | Sentiment load failed type=JSONDecodeError
+...2026-11-25 23:45:23,761 | INFO | ai_routes | Đã đăng ký AI routes
+..........2026-11-25 23:45:25,169 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-11-25 23:45:25,314 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-11-25 23:45:25,467 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-11-25 23:45:25,596 | INFO | ai_routes | Đã đăng ký AI routes
+........2026-11-25 23:45:25,666 | INFO | agent.ollama_client | Gửi request Ollama chat, attempt=1, model=installed
+2026-11-25 23:45:25,666 | WARNING | agent.ollama_client | Ollama timeout ở lần 1/1
+.2026-11-25 23:45:25,670 | INFO | agent.ollama_client | Dùng model Ollama duy nhất đã cài: glm-4.7-flash:latest
+..................2026-11-25 23:45:47,728 | INFO | ai_routes | Đã đăng ký AI routes
+2026-11-25 23:45:48,037 | INFO | fundamental | Chuẩn hoá bảng income từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 55 dòng, 23 cột
+2026-11-25 23:45:48,362 | INFO | fundamental | Chuẩn hoá bảng balance từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 22 dòng, 106 cột
+2026-11-25 23:45:48,772 | INFO | fundamental | Chuẩn hoá bảng cash_flow từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 55 dòng, 46 cột
+.............2026-11-25 23:45:53,721 | INFO | ai_routes | Đã đăng ký AI routes
+..2026-11-25 23:45:53,816 | WARNING | services.fundamental_data_service | Fundamental unavailable symbol=HPG table=income error=SourceError
+.2026-11-25 23:45:53,962 | INFO | ai_routes | Đã đăng ký AI routes
+...2026-11-25 23:45:54,231 | INFO | ai_routes | Đã đăng ký AI routes
+...................2026-11-25 23:45:54,605 | INFO | ai_routes | Đã đăng ký AI routes
+2026-11-25 23:45:54,815 | INFO | fundamental | Chuẩn hoá bảng income từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 55 dòng, 23 cột
+2026-11-25 23:45:55,168 | INFO | fundamental | Chuẩn hoá bảng balance từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 22 dòng, 106 cột
+2026-11-25 23:45:55,641 | INFO | fundamental | Chuẩn hoá bảng cash_flow từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 55 dòng, 46 cột
+...
+----------------------------------------------------------------------
+Ran 130 tests in 38.188s
+
+OK
+PASS | Analysis bank balance UI contract v1
+BANK -> bank-specific balance table
+REGULAR -> existing generic balance panel preserved
+PASS | Analysis bank cash flow UI contract v1
+BANK -> CFO/CFI/reconciled CFF/net cash change/loan-deposit flows
+BANK -> no conventional FCF field or CFO-Net Income metric
+BANK -> disclaimer about not calculating FCF is allowed
+REGULAR -> existing generic cash-flow presentation preserved
+PASS | Analysis bank income UI contract v1
+BANK -> TOI/NII/PPOP/Provision/PBT/PAT table
+REGULAR -> existing Revenue/Gross Profit/Net Income table
+PASS | Analysis bank score/ratio consistency v1
+BANK Fundamental tab -> bank scoring component
+BANK Overview P/E/ROE -> bank_metrics current period
+BANK Overview Fundamental Score -> scoring component
+REGULAR fallback -> legacy fundamental score/ratios preserved
+PASS | analysis entry UX v1
+/analysis -> neutral landing page
+default FPT -> REMOVED
+loading copy -> single generic line
+loading hidden state -> FIXED
+success status -> separate price/financial completion
+symbol-specific analysis/API -> UNCHANGED
+PASS | analysis template syntax regression v1
+/analysis -> HTTP 200
+/analysis/HPG -> HTTP 200
+Jinja symbol input -> valid
+PASS | screener filter builder v1
+client-side only = YES
+score filters = Final/Fundamental/Valuation/Technical/Safety
+RS filters = 1D/1W/1M
+eligible-only = YES
+server scoring / ranking / DB = UNCHANGED
+PASS | screener incremental comparison UX v1
+successful run -> pending ticker chips cleared
+new ticker run -> existing result universe preserved
+combined universe -> server reranks consistently
+failed incremental run -> previous table preserved
+new comparison button -> client-side reset only
+backend API / scoring / ranking rules / DB = UNCHANGED
+PASS | screener phase 5.5.4 + 5.5.5
+Quick Select presets = Quality / Momentum / Value / Strong Candidates
+Sorting = Server Rank + score + RS + symbol
+client-side only = YES
+server rank / scoring / DB / Recommendation = UNCHANGED

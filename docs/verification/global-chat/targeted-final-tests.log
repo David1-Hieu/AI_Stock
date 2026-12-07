@@ -1,0 +1,9 @@
+2026-12-03 15:24:08,526 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-03 15:24:08,563 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-03 15:24:08,592 | INFO | services.analysis_jobs | analysis_job registered id=c7401c0a52094994bc212800c5203e50 symbol=PVD request_id=4f1a0069c082
+2026-12-03 15:24:16,052 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-03 15:24:16,931 | INFO | agent.ollama_client | Gửi request Ollama chat, attempt=1, model=qwen3:4b-instruct-2507-q4_K_M
+----------------------------------------------------------------------
+Ran 74 tests in 13.360s
+
+OK

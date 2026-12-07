@@ -1,0 +1,122 @@
+[
+  {
+    "width": 1440,
+    "scroll": 1440,
+    "page": "dashboard"
+  },
+  {
+    "width": 1440,
+    "scroll": 1440,
+    "page": "screener"
+  },
+  {
+    "width": 1440,
+    "scroll": 1440,
+    "page": "analysis-empty"
+  },
+  {
+    "width": 1440,
+    "scroll": 1440,
+    "page": "analysis-ACB"
+  },
+  {
+    "width": 1440,
+    "scroll": 1440,
+    "page": "watchlist"
+  },
+  {
+    "width": 1440,
+    "scroll": 1440,
+    "page": "portfolio"
+  },
+  {
+    "width": 1440,
+    "scroll": 1440,
+    "page": "reports"
+  },
+  {
+    "width": 1440,
+    "scroll": 1440,
+    "page": "settings"
+  },
+  {
+    "width": 1024,
+    "scroll": 1024,
+    "page": "dashboard"
+  },
+  {
+    "width": 1024,
+    "scroll": 1024,
+    "page": "screener"
+  },
+  {
+    "width": 1024,
+    "scroll": 1024,
+    "page": "analysis-empty"
+  },
+  {
+    "width": 1024,
+    "scroll": 1024,
+    "page": "analysis-ACB"
+  },
+  {
+    "width": 1024,
+    "scroll": 1024,
+    "page": "watchlist"
+  },
+  {
+    "width": 1024,
+    "scroll": 1024,
+    "page": "portfolio"
+  },
+  {
+    "width": 1024,
+    "scroll": 1024,
+    "page": "reports"
+  },
+  {
+    "width": 1024,
+    "scroll": 1024,
+    "page": "settings"
+  },
+  {
+    "width": 390,
+    "scroll": 390,
+    "page": "dashboard"
+  },
+  {
+    "width": 390,
+    "scroll": 390,
+    "page": "screener"
+  },
+  {
+    "width": 390,
+    "scroll": 390,
+    "page": "analysis-empty"
+  },
+  {
+    "width": 390,
+    "scroll": 390,
+    "page": "analysis-ACB"
+  },
+  {
+    "width": 390,
+    "scroll": 390,
+    "page": "watchlist"
+  },
+  {
+    "width": 390,
+    "scroll": 390,
+    "page": "portfolio"
+  },
+  {
+    "width": 390,
+    "scroll": 390,
+    "page": "reports"
+  },
+  {
+    "width": 390,
+    "scroll": 390,
+    "page": "settings"
+  }
+]

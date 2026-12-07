@@ -1,0 +1,338 @@
+{
+  "added_at": "2026-12-01T00:37:32+07:00",
+  "five_day_analysis": {
+    "adjustment_basis": "provider_default:vnstock6:fhsc",
+    "adjustment_status": "unverified",
+    "aligned_dates": [
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01"
+    ],
+    "alignment_mode": "exact_same_endpoint_dates",
+    "analysis_date": "2026-12-01",
+    "analyzed_at": "2026-09-09T04:21:11+07:00",
+    "analyzer_version": "five-day-v3",
+    "available_common_sessions": 59,
+    "available_price_points": 60,
+    "average_close_5d": 19.84780346820809,
+    "average_dates": [
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01"
+    ],
+    "avg_close_5d": 19.84780346820809,
+    "end_close": 19.8,
+    "end_date": "2026-12-01",
+    "error": null,
+    "final_score": 81.95,
+    "grade": "A",
+    "macd_end": -0.46,
+    "macd_signal_end": -0.43,
+    "max_drawdown_5d": -3.3671428571428574,
+    "missing": {
+      "final_score": "Điểm ghi nhận từ phiên 2026-09-08; chưa có phân tích cho phiên giá 2026-12-01",
+      "relative_strength_vn30": "Thiếu giá VN30 cùng cơ sở tại đúng hai ngày 2026-11-24 và 2026-12-01",
+      "relative_strength_vnindex": "Thiếu giá VNINDEX cùng cơ sở tại đúng hai ngày 2026-11-24 và 2026-12-01"
+    },
+    "price_source": "vnstock6:fhsc",
+    "price_unit": "thousand_vnd",
+    "relative_strength_vn30": null,
+    "relative_strength_vnindex": null,
+    "required_price_points": 6,
+    "required_sessions": 5,
+    "return_5d": -2.131428571428573,
+    "return_definition": "close_t_div_close_t_minus_5_minus_1",
+    "return_interval_count": 5,
+    "rsi_end": 17.83,
+    "rsi_start": 0.0,
+    "score_current": false,
+    "scoring_as_of_safe": true,
+    "scoring_mode": "BANK",
+    "scoring_profile_version": "bank-v1.1",
+    "scoring_trade_date": "2026-09-08",
+    "session_status": "historical_daily",
+    "signal_status": "not_run",
+    "start_close": 20.23121387283237,
+    "start_date": "2026-11-24",
+    "stock_sessions": 60,
+    "success": true,
+    "symbol": "ACB",
+    "technical_end_available": true,
+    "technical_score_change": 5,
+    "technical_score_end": 22,
+    "technical_score_origins": {
+      "end": "recomputed_ohlcv",
+      "start": "recomputed_ohlcv"
+    },
+    "technical_score_start": 17,
+    "technical_start_available": true,
+    "technical_version": "technical-v1",
+    "timeframe": "1D",
+    "vn30_return_5d": null,
+    "vn30_sessions": 60,
+    "vnindex_return_5d": null,
+    "vnindex_sessions": 60,
+    "volatility_5d": 1.2874682741744896,
+    "window_price_points": 6,
+    "window_sessions": 5
+  },
+  "id": 23,
+  "latest_analysis": {
+    "captured_at": "2026-09-09T04:21:11+07:00",
+    "eligible": 1,
+    "final_score": 81.95,
+    "fundamental_score": 75.0,
+    "grade": "A",
+    "payload": {
+      "action": "ƯU TIÊN PHÂN TÍCH",
+      "components": {
+        "fundamental": {
+          "available_metrics": 9,
+          "breakdown": {
+            "cir": 85.0,
+            "credit_growth": 85.0,
+            "deposit_growth": 65.0,
+            "ldr": 100.0,
+            "nii_growth": 10.0,
+            "nim": 65.0,
+            "profit_growth": 85.0,
+            "roa": 85.0,
+            "roe": 85.0
+          },
+          "configured_weights": {
+            "cir": 0.1,
+            "credit_growth": 0.1,
+            "deposit_growth": 0.05,
+            "ldr": 0.1,
+            "nii_growth": 0.1,
+            "nim": 0.15,
+            "profit_growth": 0.15,
+            "roa": 0.1,
+            "roe": 0.15
+          },
+          "effective_weights": {
+            "cir": 0.1,
+            "credit_growth": 0.1,
+            "deposit_growth": 0.05,
+            "ldr": 0.1,
+            "nii_growth": 0.1,
+            "nim": 0.15,
+            "profit_growth": 0.15,
+            "roa": 0.1,
+            "roe": 0.15
+          },
+          "metrics": {
+            "cir": 32.37,
+            "credit_growth": 20.59,
+            "deposit_growth": 11.5,
+            "ldr": 80.21,
+            "nii_growth": -1.62,
+            "nim": 0.73,
+            "profit_growth": 11.1,
+            "roa": 1.91,
+            "roe": 19.92
+          },
+          "mode": "BANK",
+          "profile_version": "bank-v1.1",
+          "reasons": [
+            "ROE tích cực (19.92)",
+            "ROA tích cực (1.91)",
+            "CIR tích cực (32.37)",
+            "LDR tích cực (80.21)",
+            "Credit Growth tích cực (20.59)",
+            "Profit Growth tích cực (11.10)"
+          ],
+          "score": 75.0,
+          "warnings": [
+            "NII Growth cần lưu ý (-1.62)"
+          ]
+        },
+        "risk": {
+          "available_metrics": 5,
+          "breakdown": {
+            "bb_width": 85.0,
+            "ldr": 100.0,
+            "provision_growth": 100.0,
+            "roa": 85.0,
+            "rsi": 100.0,
+            "trend_distance_pct": 85.0
+          },
+          "configured_weights": {
+            "bb_width": 0.2,
+            "ldr": 0.25,
+            "provision_growth": 0.0,
+            "roa": 0.2,
+            "rsi": 0.15,
+            "trend_distance_pct": 0.2
+          },
+          "effective_weights": {
+            "bb_width": 0.2,
+            "ldr": 0.25,
+            "provision_growth": 0.0,
+            "roa": 0.2,
+            "rsi": 0.15,
+            "trend_distance_pct": 0.2
+          },
+          "meaning": "Điểm càng cao = mức an toàn quan sát được càng tốt",
+          "metrics": {
+            "bb_width": 0.0579,
+            "ldr": 80.21,
+            "provision_growth": 1.26,
+            "roa": 1.91,
+            "rsi": 49.425273107762145,
+            "trend_distance_pct": 3.9927
+          },
+          "mode": "BANK",
+          "profile_version": "bank-v1.1",
+          "reasons": [
+            "LDR tích cực (80.21)",
+            "ROA tích cực (1.91)",
+            "Khoảng cách so với EMA200 tích cực (3.99)",
+            "RSI tích cực (49.43)",
+            "Bollinger Width tích cực (0.06)"
+          ],
+          "score": 91.0,
+          "warnings": []
+        },
+        "technical": {
+          "available_metrics": 5,
+          "breakdown": {
+            "ema_structure": 10,
+            "macd": 20,
+            "rsi": 15,
+            "signals": 0,
+            "trend": 25,
+            "volume": 5
+          },
+          "metrics": {
+            "ema20": 22.31991966104815,
+            "ema200": 21.443821063213036,
+            "ema50": 22.26194526907038,
+            "macd": -0.02595073851613705,
+            "macd_hist": 0.01001565571317968,
+            "macd_signal": -0.03596639422931673,
+            "rsi": 49.425273107762145,
+            "trend": "TĂNG"
+          },
+          "reasons": [
+            "Xu hướng trung hạn tăng",
+            "RSI cân bằng/tích cực 49.4",
+            "MACD histogram dương"
+          ],
+          "score": 75,
+          "warnings": []
+        },
+        "valuation": {
+          "available_metrics": 2,
+          "breakdown": {
+            "pb": 90.0,
+            "pe": 90.0
+          },
+          "industry_profile": "BANK",
+          "metrics": {
+            "pb": 1.3,
+            "pe": 7.43
+          },
+          "reasons": [
+            "P/E 7.43x",
+            "P/B 1.30x"
+          ],
+          "score": 90.0,
+          "warnings": [],
+          "weights": {
+            "pb": 0.75,
+            "pe": 0.25
+          }
+        }
+      },
+      "eligible": true,
+      "explanation": {
+        "negative": [
+          "NII Growth cần lưu ý (-1.62)"
+        ],
+        "positive": [
+          "ROE tích cực (19.92)",
+          "ROA tích cực (1.91)",
+          "P/E 7.43x",
+          "P/B 1.30x",
+          "Xu hướng trung hạn tăng",
+          "RSI cân bằng/tích cực 49.4"
+        ],
+        "summary": "ACB đạt 82.0/100, hạng A. Fundamental 75.0, Valuation 90.0, Technical 75.0, Risk 91.0."
+      },
+      "filters": {
+        "eligible": true,
+        "reasons": [],
+        "warnings": []
+      },
+      "final_score": 81.95,
+      "grade": "A",
+      "scoring_mode": "BANK",
+      "scoring_profile_version": "bank-v1.1",
+      "symbol": "ACB",
+      "version": "2.0",
+      "weighted_contribution": {
+        "fundamental": 22.5,
+        "risk": 18.2,
+        "technical": 18.75,
+        "valuation": 22.5
+      },
+      "weights": {
+        "fundamental": 0.3,
+        "risk": 0.2,
+        "technical": 0.25,
+        "valuation": 0.25
+      }
+    },
+    "risk_score": 91.0,
+    "scoring_mode": "BANK",
+    "scoring_profile_version": "bank-v1.1",
+    "scoring_version": "2.0",
+    "symbol": "ACB",
+    "technical_score": 75.0,
+    "trade_date": "2026-09-08",
+    "valuation_score": 90.0
+  },
+  "latest_recommendation": null,
+  "latest_snapshot": {
+    "adjustment_basis": "provider_default:vnstock6:fhsc",
+    "analyzed_at": null,
+    "captured_at": "2026-12-02T17:31:29+07:00",
+    "close": 19.8,
+    "eligible": null,
+    "ema20": null,
+    "ema200": null,
+    "ema50": null,
+    "final_score": null,
+    "fundamental_score": null,
+    "grade": null,
+    "high": 19.85,
+    "is_benchmark": 0,
+    "low": 19.45,
+    "macd": null,
+    "macd_signal": null,
+    "open": 19.55,
+    "price_unit": "thousand_vnd",
+    "risk_score": null,
+    "rsi": null,
+    "scoring_mode": null,
+    "scoring_profile_version": null,
+    "scoring_trade_date": null,
+    "session_status": "historical_daily",
+    "source": "vnstock6:fhsc",
+    "symbol": "ACB",
+    "technical_score": null,
+    "trade_date": "2026-12-01",
+    "valuation_score": null,
+    "volume": 6318900.0
+  },
+  "note": "",
+  "price_status": null,
+  "status": "ACTIVE",
+  "symbol": "ACB"
+}

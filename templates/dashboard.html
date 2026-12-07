@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard_overview.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/research_workspace.css') }}">{% endblock %}
+{% block content %}
+<section class="page-heading"><div><h1>Tổng quan thị trường</h1><p>Giá cuối phiên · Danh mục và tín hiệu đã lưu</p></div><div class="page-actions"><button id="runMonitor" class="button secondary">Cập nhật dữ liệu giá</button></div></section>
+<div id="dashboardStatus" role="status"></div>
+<div class="dashboard-lead">
+<section class="panel dashboard-market"><div class="market-quote-head"><div class="market-main-quote"><h2>VNINDEX</h2><strong id="vnindexValue">—</strong><span class="quote-unit">điểm</span><small id="vnindexDate">Đang tải…</small></div><div class="market-secondary-quote"><span>VN30</span><strong id="vn30Value">—</strong><small id="vn30Date">Đang tải…</small></div></div><p class="section-meta">Giá đóng cửa trong 30 phiên đã lưu gần nhất</p><div id="marketChart" class="chart-container"></div></section>
+<section class="panel portfolio-primary"><div class="panel-head"><h2>Danh mục đầu tư <span class="portfolio-position-count"><strong id="portfolioCount">—</strong><span>vị thế</span></span></h2><a href="/portfolio">Quản lý</a></div><div class="metric-grid" id="portfolioSummary"><article class="metric-card"><span>Giá trị thị trường</span><strong data-total="value">—</strong></article><article class="metric-card"><span>Lãi/lỗ chưa thực hiện</span><strong data-total="pnl">—</strong></article><article class="metric-card"><span>Tổng giá vốn</span><strong data-total="cost">—</strong></article></div><p class="context-note" id="portfolioCoverage">Đang tải danh mục…</p><h3>Phân bổ theo giá trị</h3><div id="dashboardAllocation"></div></section>
+</div>
+<div class="dashboard-research">
+<section class="panel dashboard-stocks"><div class="panel-head"><div><h2>Cổ phiếu đáng chú ý</h2><span class="section-meta" id="screeningUpdated">Kết quả sàng lọc gần nhất</span></div><a href="/screener">Mở bộ lọc</a></div><div id="topStocks"></div></section>
+<section class="panel dashboard-signals"><div class="panel-head"><h2>Tín hiệu cần chú ý</h2><a href="/ai-reports">Xem tất cả</a></div><div id="recentRecommendations"></div></section>
+</div>
+<section class="panel dashboard-watch"><div class="panel-head"><h2>Danh sách theo dõi <span class="section-count" id="watchCount">—</span></h2><a href="/watchlist">Quản lý</a></div><div id="dashboardWatchlist"></div></section>
+<section class="panel intelligence-preview"><div class="panel-head"><h2>Nghiên cứu cùng AI</h2><div class="button-row"><a href="/analysis" class="button secondary">Phân tích cổ phiếu</a><a href="/portfolio" class="button secondary">Nhận định danh mục</a></div></div><p class="context-note">AI diễn giải dữ liệu đã có; tín hiệu được tính bằng quy tắc hệ thống.</p></section>
+<section class="panel news-preview" id="newsMonitor" data-preview="true"><div class="panel-head"><h2>Tin mới trong danh mục</h2><a href="/news">Xem tất cả tin</a></div><p id="newsStatus" class="context-note" role="status">Đang đọc tin đã lưu…</p><div id="portfolioNews" class="news-preview-list"></div></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static',filename='js/dashboard_page.js') }}"></script>{% endblock %}

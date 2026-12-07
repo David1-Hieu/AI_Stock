@@ -1,0 +1,15 @@
+<button id="chatBubble" class="chat-bubble" type="button" aria-label="Mở AI Assistant" aria-controls="chatPanel" aria-expanded="false">✧ Trợ lý AI</button>
+<section id="chatPanel" class="chat-panel" hidden aria-hidden="true">
+  <div class="chat-head">
+    <div><strong>Trợ lý nghiên cứu đầu tư</strong><small><span data-ollama-status>Đang kiểm tra Ollama…</span></small></div>
+    <button id="chatClose" class="icon-button" type="button" aria-label="Đóng chatbot">×</button>
+  </div>
+  <div id="chatMessages" class="chat-messages" role="log" aria-live="polite">
+    <div class="context-note">Trang hiện tại: {{ title }} · News Sentiment chưa tích hợp</div><div class="chat-msg assistant">Tôi có thể đọc context của trang hiện tại, Watchlist, Portfolio và Recommendation Engine để giải thích kết quả.</div>
+  </div>
+<div class="chat-quick"><button type="button" data-chat-prompt="Giải thích tín hiệu hệ thống hiện có cho trang này.">Giải thích tín hiệu</button><button type="button" data-chat-prompt="Tóm tắt danh mục của tôi dựa trên dữ liệu đang có.">Tóm tắt danh mục</button></div>
+  <form id="chatForm" class="chat-form">
+    <textarea id="chatInput" aria-label="Câu hỏi cho AI Assistant" rows="2" placeholder="Ví dụ: Mã này đang mạnh hay yếu so với VNIndex?"></textarea>
+    <button type="submit">Gửi</button>
+  </form>
+</section>

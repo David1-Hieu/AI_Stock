@@ -1,0 +1,20 @@
+{
+  "5000": {
+    "catalog_total": 1066,
+    "total": 3,
+    "last_success_at": "2026-12-07T05:08:33+07:00",
+    "partial": false,
+    "holding_symbols": [
+      "MBB"
+    ]
+  },
+  "5014": {
+    "catalog_total": 1064,
+    "total": 3,
+    "last_success_at": "2026-12-07T04:10:26+07:00",
+    "partial": false,
+    "holding_symbols": [
+      "MBB"
+    ]
+  }
+}

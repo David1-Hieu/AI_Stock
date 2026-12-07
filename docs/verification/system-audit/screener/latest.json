@@ -1,0 +1,631 @@
+{
+  "success": true,
+  "data_status": "partial",
+  "engine_version": "2.0",
+  "web_screener_version": "1.0",
+  "source": "web_screener",
+  "requested_symbols": [
+    "HPG",
+    "PVD",
+    "ZZZ"
+  ],
+  "processed_symbols": [
+    "HPG",
+    "PVD",
+    "ZZZ"
+  ],
+  "count": 3,
+  "eligible_count": 2,
+  "rs_version": "audit-no-benchmark",
+  "rs_benchmark": "VNINDEX",
+  "rs_coverage_count": 0,
+  "rs_errors": [],
+  "errors": [
+    {
+      "symbol": "ZZZ",
+      "error": "TimeoutError: Nguồn mô phỏng chưa trả dữ liệu"
+    }
+  ],
+  "started_at": "2026-12-03T21:25:43+07:00",
+  "generated_at": "2026-12-03T21:25:45+07:00",
+  "elapsed_seconds": 1.51,
+  "data_warnings": [],
+  "force_refresh": false,
+  "data": [
+    {
+      "rank": 1,
+      "eligible_rank": 1,
+      "symbol": "HPG",
+      "screening_score": 65.12,
+      "final_score": 65.12,
+      "fundamental_score": 77.0,
+      "valuation_score": 87.29,
+      "technical_score": 24.0,
+      "risk_score": 71.0,
+      "scoring_mode": "GENERIC",
+      "scoring_profile_version": "generic-v2",
+      "grade": "B",
+      "eligible": true,
+      "action": "THEO DÕI",
+      "filter_reasons": "",
+      "score_explanation": "Doanh thu YoY tăng mạnh 70.9% | Lợi nhuận YoY tăng mạnh 106.0% | P/E 13.11x | ⚠ Xu hướng trung hạn giảm | ⚠ Cấu trúc EMA giảm rõ",
+      "last_price": 20.1,
+      "last_date": "2026-12-03",
+      "trend": "GIẢM",
+      "rsi": 42.57,
+      "macd": -0.25,
+      "macd_signal": -0.2,
+      "macd_hist": -0.06,
+      "ema20": 20.44,
+      "ema50": 20.77,
+      "ema200": 21.98,
+      "bb_upper": 21.72,
+      "bb_lower": 19.5,
+      "active_signals": "price_below_ema20",
+      "pe": 13.11,
+      "pb": 1.57,
+      "roe": 12.62,
+      "roa": 6.43,
+      "debt_equity": null,
+      "eps": 2013.32,
+      "net_margin": 9.94,
+      "revenue_growth_yoy": 70.88,
+      "profit_growth_yoy": 106.01,
+      "latest_revenue": "62.21 nghìn tỷ đ",
+      "latest_net_income": "8.27 nghìn tỷ đ",
+      "legacy_fundamental_score": 65.0,
+      "error": null,
+      "generated_at": "2026-12-03T21:25:43+07:00",
+      "scoring_v2": {
+        "version": "2.0",
+        "symbol": "HPG",
+        "scoring_mode": "GENERIC",
+        "scoring_profile_version": "generic-v2",
+        "final_score": 65.12,
+        "grade": "B",
+        "eligible": true,
+        "action": "THEO DÕI",
+        "weights": {
+          "fundamental": 0.3,
+          "valuation": 0.25,
+          "technical": 0.25,
+          "risk": 0.2
+        },
+        "weighted_contribution": {
+          "fundamental": 23.1,
+          "valuation": 21.8225,
+          "technical": 6.0,
+          "risk": 14.2
+        },
+        "components": {
+          "fundamental": {
+            "score": 77,
+            "breakdown": {
+              "roe": 11,
+              "roa": 8,
+              "revenue_growth": 20,
+              "profit_growth": 20,
+              "net_margin": 8,
+              "eps": 10
+            },
+            "reasons": [
+              "Doanh thu YoY tăng mạnh 70.9%",
+              "Lợi nhuận YoY tăng mạnh 106.0%",
+              "EPS dương"
+            ],
+            "warnings": [],
+            "available_metrics": 6,
+            "metrics": {
+              "roe": 12.62,
+              "roa": 6.43,
+              "revenue_growth_yoy": 70.88,
+              "profit_growth_yoy": 106.01,
+              "net_margin": 9.94,
+              "eps": 2013.32
+            },
+            "available": true
+          },
+          "valuation": {
+            "score": 87.29,
+            "industry_profile": "DEFAULT",
+            "breakdown": {
+              "pe": 85.84,
+              "pb": 90.0
+            },
+            "weights": {
+              "pe": 0.65,
+              "pb": 0.35
+            },
+            "metrics": {
+              "pe": 13.11,
+              "pb": 1.57
+            },
+            "reasons": [
+              "P/E 13.11x",
+              "P/B 1.57x"
+            ],
+            "warnings": [],
+            "available_metrics": 2,
+            "available": true
+          },
+          "technical": {
+            "score": 24,
+            "breakdown": {
+              "trend": 4,
+              "ema_structure": 0,
+              "rsi": 10,
+              "macd": 5,
+              "signals": 0,
+              "volume": 5
+            },
+            "metrics": {
+              "trend": "GIẢM",
+              "rsi": 42.57,
+              "macd": -0.25,
+              "macd_signal": -0.2,
+              "macd_hist": -0.06,
+              "ema20": 20.44,
+              "ema50": 20.77,
+              "ema200": 21.98
+            },
+            "reasons": [],
+            "warnings": [
+              "Xu hướng trung hạn giảm",
+              "Cấu trúc EMA giảm rõ"
+            ],
+            "available_metrics": 5,
+            "available": true
+          },
+          "risk": {
+            "score": 71,
+            "meaning": "Điểm càng cao = mức an toàn quan sát được càng tốt",
+            "breakdown": {
+              "leverage": 10,
+              "debt_assets": 15,
+              "profitability": 15,
+              "trend_risk": 9,
+              "momentum_risk": 10,
+              "volatility_proxy": 12
+            },
+            "metrics": {
+              "debt_equity": null,
+              "debt_assets": 0.4912,
+              "net_income": 8265460462966.0,
+              "cash": 4602047650138.0,
+              "bb_width": 0.1077
+            },
+            "reasons": [],
+            "warnings": [
+              "Thiếu Debt/Equity"
+            ],
+            "available_metrics": 6,
+            "available": true
+          }
+        },
+        "filters": {
+          "eligible": true,
+          "reasons": [],
+          "warnings": []
+        },
+        "explanation": {
+          "positive": [
+            "Doanh thu YoY tăng mạnh 70.9%",
+            "Lợi nhuận YoY tăng mạnh 106.0%",
+            "P/E 13.11x",
+            "P/B 1.57x"
+          ],
+          "negative": [
+            "Xu hướng trung hạn giảm",
+            "Cấu trúc EMA giảm rõ",
+            "Thiếu Debt/Equity"
+          ],
+          "summary": "HPG đạt 65.1/100, hạng B. Fundamental 77.0, Valuation 87.3, Technical 24.0, Risk 71.0."
+        },
+        "available": true,
+        "missing_components": []
+      }
+    },
+    {
+      "rank": 2,
+      "eligible_rank": 2,
+      "symbol": "PVD",
+      "screening_score": 54.94,
+      "final_score": 54.94,
+      "fundamental_score": 51.0,
+      "valuation_score": 85.77,
+      "technical_score": 24.0,
+      "risk_score": 61.0,
+      "scoring_mode": "GENERIC",
+      "scoring_profile_version": "generic-v2",
+      "grade": "C",
+      "eligible": true,
+      "action": "TRUNG LẬP",
+      "filter_reasons": "",
+      "score_explanation": "Doanh thu YoY tăng mạnh 25.0% | EPS dương | P/E 15.17x | ⚠ Lợi nhuận YoY giảm 70.5% | ⚠ Xu hướng trung hạn giảm",
+      "last_price": 16.2,
+      "last_date": "2026-11-20",
+      "trend": "GIẢM",
+      "rsi": 37.5,
+      "macd": -0.61,
+      "macd_signal": -0.5,
+      "macd_hist": -0.11,
+      "ema20": 16.87,
+      "ema50": 17.63,
+      "ema200": 18.05,
+      "bb_upper": 19.11,
+      "bb_lower": 15.18,
+      "active_signals": "price_below_ema20",
+      "pe": 15.17,
+      "pb": 0.94,
+      "roe": 6.34,
+      "roa": 4.05,
+      "debt_equity": null,
+      "eps": 1868.45,
+      "net_margin": 9.65,
+      "revenue_growth_yoy": 25.01,
+      "profit_growth_yoy": -70.5,
+      "latest_revenue": "3.21 nghìn tỷ đ",
+      "latest_net_income": "81.74 tỷ đ",
+      "legacy_fundamental_score": 28.0,
+      "error": null,
+      "generated_at": "2026-12-03T21:25:44+07:00",
+      "scoring_v2": {
+        "version": "2.0",
+        "symbol": "PVD",
+        "scoring_mode": "GENERIC",
+        "scoring_profile_version": "generic-v2",
+        "final_score": 54.94,
+        "grade": "C",
+        "eligible": true,
+        "action": "TRUNG LẬP",
+        "weights": {
+          "fundamental": 0.3,
+          "valuation": 0.25,
+          "technical": 0.25,
+          "risk": 0.2
+        },
+        "weighted_contribution": {
+          "fundamental": 15.3,
+          "valuation": 21.4425,
+          "technical": 6.0,
+          "risk": 12.2
+        },
+        "components": {
+          "fundamental": {
+            "score": 51,
+            "breakdown": {
+              "roe": 5,
+              "roa": 8,
+              "revenue_growth": 20,
+              "profit_growth": 0,
+              "net_margin": 8,
+              "eps": 10
+            },
+            "reasons": [
+              "Doanh thu YoY tăng mạnh 25.0%",
+              "EPS dương"
+            ],
+            "warnings": [
+              "Lợi nhuận YoY giảm 70.5%"
+            ],
+            "available_metrics": 6,
+            "metrics": {
+              "roe": 6.34,
+              "roa": 4.05,
+              "revenue_growth_yoy": 25.01,
+              "profit_growth_yoy": -70.5,
+              "net_margin": 9.65,
+              "eps": 1868.45
+            },
+            "available": true
+          },
+          "valuation": {
+            "score": 85.77,
+            "industry_profile": "DEFAULT",
+            "breakdown": {
+              "pe": 78.11,
+              "pb": 100.0
+            },
+            "weights": {
+              "pe": 0.65,
+              "pb": 0.35
+            },
+            "metrics": {
+              "pe": 15.17,
+              "pb": 0.94
+            },
+            "reasons": [
+              "P/E 15.17x",
+              "P/B 0.94x"
+            ],
+            "warnings": [],
+            "available_metrics": 2,
+            "available": true
+          },
+          "technical": {
+            "score": 24,
+            "breakdown": {
+              "trend": 4,
+              "ema_structure": 0,
+              "rsi": 10,
+              "macd": 5,
+              "signals": 0,
+              "volume": 5
+            },
+            "metrics": {
+              "trend": "GIẢM",
+              "rsi": 37.5,
+              "macd": -0.61,
+              "macd_signal": -0.5,
+              "macd_hist": -0.11,
+              "ema20": 16.87,
+              "ema50": 17.63,
+              "ema200": 18.05
+            },
+            "reasons": [],
+            "warnings": [
+              "Xu hướng trung hạn giảm",
+              "Cấu trúc EMA giảm rõ"
+            ],
+            "available_metrics": 5,
+            "available": true
+          },
+          "risk": {
+            "score": 61,
+            "meaning": "Điểm càng cao = mức an toàn quan sát được càng tốt",
+            "breakdown": {
+              "leverage": 10,
+              "debt_assets": 15,
+              "profitability": 15,
+              "trend_risk": 3,
+              "momentum_risk": 10,
+              "volatility_proxy": 8
+            },
+            "metrics": {
+              "debt_equity": null,
+              "debt_assets": 0.396,
+              "net_income": 81735772950.0,
+              "cash": 1700983804175.0,
+              "bb_width": 0.2293
+            },
+            "reasons": [],
+            "warnings": [
+              "Thiếu Debt/Equity",
+              "Giá thấp hơn EMA200 đáng kể"
+            ],
+            "available_metrics": 6,
+            "available": true
+          }
+        },
+        "filters": {
+          "eligible": true,
+          "reasons": [],
+          "warnings": []
+        },
+        "explanation": {
+          "positive": [
+            "Doanh thu YoY tăng mạnh 25.0%",
+            "EPS dương",
+            "P/E 15.17x",
+            "P/B 0.94x"
+          ],
+          "negative": [
+            "Lợi nhuận YoY giảm 70.5%",
+            "Xu hướng trung hạn giảm",
+            "Cấu trúc EMA giảm rõ",
+            "Thiếu Debt/Equity",
+            "Giá thấp hơn EMA200 đáng kể"
+          ],
+          "summary": "PVD đạt 54.9/100, hạng C. Fundamental 51.0, Valuation 85.8, Technical 24.0, Risk 61.0."
+        },
+        "available": true,
+        "missing_components": []
+      }
+    },
+    {
+      "rank": 3,
+      "eligible_rank": null,
+      "symbol": "ZZZ",
+      "screening_score": null,
+      "final_score": null,
+      "fundamental_score": null,
+      "valuation_score": null,
+      "technical_score": null,
+      "risk_score": null,
+      "scoring_mode": "GENERIC",
+      "scoring_profile_version": "generic-v2",
+      "grade": null,
+      "eligible": false,
+      "action": "INSUFFICIENT_DATA",
+      "filter_reasons": "Thiếu dữ liệu: chỉ có 0/4 nhóm điểm đủ thông tin",
+      "score_explanation": "⚠ Thiếu ROE | ⚠ Thiếu ROA",
+      "last_price": null,
+      "last_date": null,
+      "trend": null,
+      "rsi": null,
+      "macd": null,
+      "macd_signal": null,
+      "macd_hist": null,
+      "ema20": null,
+      "ema50": null,
+      "ema200": null,
+      "bb_upper": null,
+      "bb_lower": null,
+      "active_signals": "",
+      "pe": null,
+      "pb": null,
+      "roe": null,
+      "roa": null,
+      "debt_equity": null,
+      "eps": null,
+      "net_margin": null,
+      "revenue_growth_yoy": null,
+      "profit_growth_yoy": null,
+      "latest_revenue": null,
+      "latest_net_income": null,
+      "legacy_fundamental_score": null,
+      "error": "Nguồn mô phỏng chưa trả dữ liệu",
+      "generated_at": "2026-12-03T21:25:45+07:00",
+      "scoring_v2": {
+        "version": "2.0",
+        "symbol": "ZZZ",
+        "scoring_mode": "GENERIC",
+        "scoring_profile_version": "generic-v2",
+        "final_score": null,
+        "grade": null,
+        "eligible": false,
+        "action": "INSUFFICIENT_DATA",
+        "weights": {
+          "fundamental": 0.3,
+          "valuation": 0.25,
+          "technical": 0.25,
+          "risk": 0.2
+        },
+        "weighted_contribution": {
+          "fundamental": null,
+          "valuation": null,
+          "technical": null,
+          "risk": null
+        },
+        "components": {
+          "fundamental": {
+            "score": null,
+            "breakdown": {
+              "roe": 0,
+              "roa": 0,
+              "revenue_growth": 0,
+              "profit_growth": 0,
+              "net_margin": 0,
+              "eps": 0
+            },
+            "reasons": [],
+            "warnings": [
+              "Thiếu ROE",
+              "Thiếu ROA",
+              "Thiếu tăng trưởng doanh thu YoY",
+              "Thiếu tăng trưởng lợi nhuận YoY",
+              "Thiếu biên lợi nhuận ròng",
+              "Thiếu EPS"
+            ],
+            "available_metrics": 0,
+            "metrics": {
+              "roe": null,
+              "roa": null,
+              "revenue_growth_yoy": null,
+              "profit_growth_yoy": null,
+              "net_margin": null,
+              "eps": null
+            },
+            "available": false
+          },
+          "valuation": {
+            "score": null,
+            "industry_profile": "DEFAULT",
+            "breakdown": {
+              "pe": 0.0,
+              "pb": 0.0
+            },
+            "weights": {
+              "pe": 0.65,
+              "pb": 0.35
+            },
+            "metrics": {
+              "pe": null,
+              "pb": null
+            },
+            "reasons": [],
+            "warnings": [
+              "P/E thiếu hoặc không có ý nghĩa",
+              "P/B thiếu hoặc không có ý nghĩa"
+            ],
+            "available_metrics": 0,
+            "available": false
+          },
+          "technical": {
+            "score": null,
+            "breakdown": {
+              "trend": 0,
+              "ema_structure": 0,
+              "rsi": 0,
+              "macd": 0,
+              "signals": 0,
+              "volume": 5
+            },
+            "metrics": {
+              "trend": null,
+              "rsi": null,
+              "macd": null,
+              "macd_signal": null,
+              "macd_hist": null,
+              "ema20": null,
+              "ema50": null,
+              "ema200": null
+            },
+            "reasons": [],
+            "warnings": [
+              "Thiếu dữ liệu EMA",
+              "Thiếu RSI",
+              "Thiếu MACD"
+            ],
+            "available_metrics": 0,
+            "available": false
+          },
+          "risk": {
+            "score": null,
+            "meaning": "Điểm càng cao = mức an toàn quan sát được càng tốt",
+            "breakdown": {
+              "leverage": 10,
+              "debt_assets": 8,
+              "profitability": 7,
+              "trend_risk": 7,
+              "momentum_risk": 5,
+              "volatility_proxy": 7
+            },
+            "metrics": {
+              "debt_equity": null,
+              "debt_assets": null,
+              "net_income": null,
+              "cash": null,
+              "bb_width": null
+            },
+            "reasons": [],
+            "warnings": [
+              "Thiếu Debt/Equity"
+            ],
+            "available_metrics": 0,
+            "available": false
+          }
+        },
+        "filters": {
+          "eligible": false,
+          "reasons": [
+            "Thiếu dữ liệu: chỉ có 0/4 nhóm điểm đủ thông tin"
+          ],
+          "warnings": [
+            "Không kiểm tra được EPS do thiếu dữ liệu",
+            "Không kiểm tra được lợi nhuận ròng do thiếu dữ liệu"
+          ]
+        },
+        "explanation": {
+          "positive": [],
+          "negative": [
+            "Thiếu ROE",
+            "Thiếu ROA",
+            "P/E thiếu hoặc không có ý nghĩa",
+            "P/B thiếu hoặc không có ý nghĩa",
+            "Thiếu dữ liệu EMA",
+            "Thiếu RSI"
+          ],
+          "summary": "Chưa đủ dữ liệu để tính tổng điểm hoặc xếp hạng. Các nhóm thiếu dữ liệu không được quy thành 0 điểm."
+        },
+        "available": false,
+        "missing_components": [
+          "fundamental",
+          "valuation",
+          "technical",
+          "risk"
+        ]
+      }
+    }
+  ]
+}

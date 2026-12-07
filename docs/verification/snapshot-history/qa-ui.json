@@ -1,0 +1,137 @@
+{
+  "mode": "Replay of captured real OHLCV and HPG full JSON, with controlled source failures and short-history symbol NEW; no fresh FHSC",
+  "cases": {
+    "first_open_existing_code_without_prices": "SSI\nGiá phiên 30/11/2026\n\t1/12/2026\t19,1\t19,19\t-4,50%\n20/11/2026 → 30/11/2026\n\t-2,36 điểm %\t—\nChưa phân tích\n\t—\tChưa ghi nhận tín hiệu\nCần chạy Phân tích để có điểm và tín hiệu\n\tThêm vị thế Cập nhật giá Xóa",
+    "missing_and_one_code_error": "BAD\nChưa có giá đóng cửa\nChưa cập nhật được giá từ nguồn; dữ liệu đã lưu vẫn được giữ\n\t1/12/2026\t—\t—\nCần 5 giá đóng cửa cùng cơ sở; hiện có 0\n\t—\nCần 6 giá đóng cửa cùng cơ sở cho 5 khoảng thay đổi; hiện có 0\n\t—\nThiếu giá VNINDEX cùng cơ sở tại đúng hai ngày đầu cửa sổ và cuối cửa sổ\n\t—\nChưa phân tích\n\t—\tChưa ghi nhận tín hiệu\nCần chạy Phân tích để có điểm và tín hiệu\n\tThêm vị thế Cập nhật giá Xóa\nNEW\nGiá phiên 30/11/2026\n\t1/12/2026\t19,1\t—\nCần 5 giá đóng cửa cùng cơ sở; hiện có 4\n\t—\nCần 6 giá đóng cửa cùng cơ sở cho 5 khoảng thay đổi; hiện có 4\n\t—\nThiếu giá VNINDEX cùng cơ sở tại đúng hai ngày đầu cửa sổ và 2026-11-30\n\t—\nChưa phân tích\n\t—\tChưa ghi nhận tín hiệu\nCần chạy Phân tích để có điểm và tín hiệu\n\tThêm vị thế Cập nhật giá Xóa\nSSI\nGiá phiên 30/11/2026\n\t1/12/2026\t19,1\t19,19\t-4,50%\n20/11/2026 → 30/11/2026\n\t-2,36 điểm %\t—\nChưa phân tích\n\t—\tChưa ghi nhận tín hiệu\nCần chạy Phân tích để có điểm và tín hiệu\n\tThêm vị thế Cập nhật giá Xóa",
+    "stale_price_after_source_failure": "BAD\nChưa có giá đóng cửa\nChưa cập nhật được giá từ nguồn; dữ liệu đã lưu vẫn được giữ\n\t1/12/2026\t—\t—\nCần 5 giá đóng cửa cùng cơ sở; hiện có 0\n\t—\nCần 6 giá đóng cửa cùng cơ sở cho 5 khoảng thay đổi; hiện có 0\n\t—\nThiếu giá VNINDEX cùng cơ sở tại đúng hai ngày đầu cửa sổ và cuối cửa sổ\n\t—\nChưa phân tích\n\t—\tChưa ghi nhận tín hiệu\nCần chạy Phân tích để có điểm và tín hiệu\n\tThêm vị thế Cập nhật giá Xóa\nNEW\nGiá phiên 30/11/2026\n\t1/12/2026\t19,1\t—\nCần 5 giá đóng cửa cùng cơ sở; hiện có 4\n\t—\nCần 6 giá đóng cửa cùng cơ sở cho 5 khoảng thay đổi; hiện có 4\n\t—\nThiếu giá VNINDEX cùng cơ sở tại đúng hai ngày đầu cửa sổ và 2026-11-30\n\t—\nChưa phân tích\n\t—\tChưa ghi nhận tín hiệu\nCần chạy Phân tích để có điểm và tín hiệu\n\tThêm vị thế Cập nhật giá Xóa\nSSI\nGiá phiên 30/11/2026\nChưa cập nhật được giá từ nguồn; dữ liệu đã lưu vẫn được giữ\n\t1/12/2026\t19,1\t19,19\t-4,50%\n20/11/2026 → 30/11/2026\n\t-2,36 điểm %\t—\nChưa phân tích\n\t—\tChưa ghi nhận tín hiệu\nCần chạy Phân tích để có điểm và tín hiệu\n\tThêm vị thế Cập nhật giá Xóa",
+    "monitor_history": "Theo dõi 5 phiên giao dịch\n\nGiá phiên 2026-11-30 · 2026-11-20 → 2026-11-30 · 60 giá đang có\n\nGiá đóng cửa TB 5 phiên\n20,00\nBiến động 5 phiên (6 giá đóng cửa)\n-1,96%\nVolatility 5 phiên\n1,43%\nMax Drawdown\n-4,16%\nRS / VNINDEX (điểm %)\n0,18 điểm %\nRS vs VN30\n-0,54%\nTechnical Score thay đổi\nN/A\nTổng điểm\n65,1\nTín hiệu\nWATCH\nXem lịch sử phân tích\nLoại\tNgày dữ liệu\tThời điểm phân tích\nrecommendation\t2026-11-30\t02:02:00 1/12/2026\nscoring\t2026-11-30\t02:01:59 1/12/2026",
+    "dashboard": "Tổng quan thị trường\n\nGiá cuối phiên · Danh mục và tín hiệu đã lưu\n\nCập nhật dữ liệu giá\nVNINDEX\n1.652,64\nđiểm\nPhiên 30/11/2026\nVN30\n1.761,47\nPhiên 30/11/2026\n\nGiá đóng cửa trong 30 phiên đã lưu gần nhất\n\n1.630\n1.656\n1.683\n1.710\n1.737\n12/11/2026\n30/11/2026\n\n12 điểm đóng cửa đã lưu; trục dọc từ 1.630 đến 1.737 điểm\n\nDanh mục đầu tư\nQuản lý\n1\nvị thế\nGiá trị thị trường\n2.005\nLãi/lỗ chưa thực hiện\n5\nTổng giá vốn\n2.000\n\nLãi/lỗ: +0,25% · Giá trị theo đơn vị giá nguồn, không phải báo giá trực tiếp.\n\nPhân bổ theo giá trị\nHPG\n100%\nCổ phiếu đáng chú ý\nKết quả đã lưu · Phân tích lúc 01:56:17 30/11/2026\nMở bộ lọc\nMã\tCơ bản\tKỹ thuật\tTổng điểm\tHạng\nHPG\t77\t24\t65,1\tB\nTín hiệu cần chú ý\nXem tất cả\nMã\tTín hiệu\tNội dung / phiên\nHPG\tTheo dõi\tMACD đang nằm dưới Signal\n30/11/2026 · Quy tắc hệ thống\nDanh sách theo dõi 3\nQuản lý\nMã\tGiá gần nhất\tPhiên\tTổng điểm\tTín hiệu đã lưu\nBAD\t—\t—\t—\nChưa phân tích\n\tChưa ghi nhận\nNEW\t19,1\t30/11/2026\t—\nChưa phân tích\n\tChưa ghi nhận\nSSI\t19,1\t30/11/2026\t—\nChưa phân tích\n\tChưa ghi nhận\nNghiên cứu cùng AI\nPhân tích cổ phiếu\nNhận định danh mục\nTin mới trong danh mục\nXem tất cả tin\n\nCập nhật thành công: Chưa có\n\nChưa có tin liên quan vị thế đang nắm giữ. Tin đã lưu sẽ được đối chiếu khi thêm mã.",
+    "portfolio": "Danh mục đầu tư\n\nTheo dõi giá vốn, phân bổ và hiệu quả các vị thế đang nắm giữ.\n\nHiệu quả danh mục\nGiá trị thị trường\n2.005\nTổng giá vốn\n2.000\nLãi/lỗ chưa thực hiện\n5\nSố vị thế\n1\n\nGiá trị theo đơn vị giá nguồn. Nhập giá vốn cùng đơn vị với giá thị trường.\n\nPhân bổ danh mục\nHPG\n100%\nVị thế đang nắm giữ\nThêm vị thế\nMã\tSố lượng\tGiá vốn\tGiá gần nhất\tLãi/lỗ (%)\tGiá trị thị trường\tTỷ trọng\tThao tác\nHPG\t100\t20\t20,05\nGiá phiên 30/11/2026\n\t+0,25%\t2.005\t+100,00%\tSửa Xóa\nNhận định danh mục bằng AI\nPhân tích danh mục\n\nNhận định dựa trên dữ liệu danh mục có sẵn. Dùng Hỏi AI trên thẻ tin để trao đổi về một bài cụ thể.\n\nChưa chạy.\nRủi ro từng vị thế\nTính thống kê rủi ro\n\nvnstock_quant · Theo lịch sử giá đóng cửa từ nguồn. Chưa xác minh điều chỉnh quyền; không phải rủi ro tổng hợp danh mục.\n\nChưa tính.\nTin tức & cảm xúc danh mục\n0 tin danh mục · Kho RSS: 0 tin\nCập nhật tin\n\nCập nhật thành công: Chưa có\n\nTích cực: 0\nTrung tính: 0\nTiêu cực: 0\nChưa phân loại: 0\nLọc tin Tất cả tin\nMã cổ phiếu\nTất cả mã\nHPG\nNguồn\nTất cả nguồn\nCafeF\nVietstock\nVnEconomy\nVnExpress\nThời gian\nToàn bộ tin đã lưu\n24 giờ qua\n7 ngày qua\n30 ngày qua\nCảm xúc\nTất cả nhãn\nTích cực\nTrung tính\nTiêu cực\nChưa phân loại\nXóa bộ lọc\n\n0 / 0 tin liên quan danh mục\n\nChưa có tin liên quan vị thế đang nắm giữ. Tin đã lưu sẽ được đối chiếu khi thêm mã.\n\nNguồn RSS & lịch cập nhật",
+    "reports": "Báo cáo & tín hiệu\n\nSo sánh tín hiệu đã lưu; mở chi tiết để xem cơ sở và rủi ro.\n\nTín hiệu đã ghi nhận\n1 / 1 tín hiệu đã lưu\nHPG\nTheo dõi\n\nMACD đang nằm dưới Signal\n\nTín hiệu ghi nhận ngày 30/11/2026\nMở phân tích\nChi tiết tín hiệu"
+  },
+  "network": [
+    {
+      "url": "http://127.0.0.1:51920/api/watchlist",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/watchlist",
+      "status": 201
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/watchlist",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/watchlist",
+      "status": 201
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/watchlist",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/prices/refresh",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/watchlist",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/prices/refresh",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/watchlist",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/analysis-data/HPG?chart_days=90",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/monitor/HPG/analysis-history",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/dashboard/summary",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/monitor/VNINDEX/history?limit=30",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/portfolio",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/watchlist",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/portfolio",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/recommendations/latest",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/watchlist",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:51920/api/agent/status",
+      "status": 200
+    }
+  ],
+  "js_errors": [],
+  "provider_calls": [
+    "VNINDEX",
+    "VN30",
+    "SSI",
+    "NEW",
+    "BAD",
+    "VNINDEX",
+    "VN30",
+    "SSI",
+    "VNINDEX",
+    "VN30",
+    "SSI",
+    "HPG"
+  ]
+}

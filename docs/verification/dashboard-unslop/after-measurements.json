@@ -1,0 +1,54 @@
+[
+  {
+    "width": 1440,
+    "scroll": 1440,
+    "chart": {
+      "x": 252,
+      "y": 328.109375,
+      "width": 757.328125,
+      "height": 365.1875,
+      "top": 328.109375,
+      "right": 1009.328125,
+      "bottom": 693.296875,
+      "left": 252
+    },
+    "signals": {
+      "x": 252,
+      "y": 925.09375,
+      "width": 1160,
+      "height": 391.28125,
+      "top": 925.09375,
+      "right": 1412,
+      "bottom": 1316.375,
+      "left": 252
+    },
+    "stockRows": 1,
+    "signalRows": 5
+  },
+  {
+    "width": 390,
+    "scroll": 390,
+    "chart": {
+      "x": 16,
+      "y": 421.96875,
+      "width": 358,
+      "height": 297.1875,
+      "top": 421.96875,
+      "right": 374,
+      "bottom": 719.15625,
+      "left": 16
+    },
+    "signals": {
+      "x": 16,
+      "y": 1417.828125,
+      "width": 358,
+      "height": 701.5,
+      "top": 1417.828125,
+      "right": 374,
+      "bottom": 2119.328125,
+      "left": 16
+    },
+    "stockRows": 1,
+    "signalRows": 5
+  }
+]

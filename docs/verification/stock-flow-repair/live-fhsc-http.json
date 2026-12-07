@@ -1,0 +1,151 @@
+[
+  {
+    "path": "/market/quotes/stocks/ACB/history",
+    "params": {},
+    "status": 503
+  },
+  {
+    "path": "/market/company-financial/analysis",
+    "params": {
+      "symbol": "ACB",
+      "period": "annual"
+    },
+    "status": 503
+  },
+  {
+    "path": "/market/v2/financial-statement/statement",
+    "params": {
+      "symbol": "ACB",
+      "type": "income-statement",
+      "period": "quarterly",
+      "page": "1"
+    },
+    "status": 503
+  },
+  {
+    "path": "/market/v2/financial-statement/statement",
+    "params": {
+      "symbol": "ACB",
+      "type": "balance-sheet",
+      "period": "annual",
+      "page": "1"
+    },
+    "status": 503
+  },
+  {
+    "path": "/market/v2/financial-statement/statement",
+    "params": {
+      "symbol": "ACB",
+      "type": "cash-flow",
+      "period": "quarterly",
+      "page": "1"
+    },
+    "status": 503
+  },
+  {
+    "path": "/market/stocks/ACB/profile",
+    "params": {},
+    "status": 503
+  },
+  {
+    "path": "/market/quotes/stocks/HPG/history",
+    "params": {},
+    "status": 503
+  },
+  {
+    "path": "/market/company-financial/analysis",
+    "params": {
+      "symbol": "HPG",
+      "period": "annual"
+    },
+    "status": 503
+  },
+  {
+    "path": "/market/v2/financial-statement/statement",
+    "params": {
+      "symbol": "HPG",
+      "type": "income-statement",
+      "period": "quarterly",
+      "page": "1"
+    },
+    "status": 503
+  },
+  {
+    "path": "/market/v2/financial-statement/statement",
+    "params": {
+      "symbol": "HPG",
+      "type": "balance-sheet",
+      "period": "annual",
+      "page": "1"
+    },
+    "status": 503
+  },
+  {
+    "path": "/market/v2/financial-statement/statement",
+    "params": {
+      "symbol": "HPG",
+      "type": "cash-flow",
+      "period": "quarterly",
+      "page": "1"
+    },
+    "status": 503
+  },
+  {
+    "path": "/market/stocks/HPG/profile",
+    "params": {},
+    "status": 503
+  },
+  {
+    "path": "/market/quotes/stocks/PVD/history",
+    "params": {},
+    "status": 503
+  },
+  {
+    "path": "/market/company-financial/analysis",
+    "params": {
+      "symbol": "PVD",
+      "period": "annual"
+    },
+    "status": 503
+  },
+  {
+    "path": "/market/v2/financial-statement/statement",
+    "params": {
+      "symbol": "PVD",
+      "type": "income-statement",
+      "period": "quarterly",
+      "page": "1"
+    },
+    "status": 503
+  },
+  {
+    "path": "/market/v2/financial-statement/statement",
+    "params": {
+      "symbol": "PVD",
+      "type": "balance-sheet",
+      "period": "annual",
+      "page": "1"
+    },
+    "status": 503
+  },
+  {
+    "path": "/market/v2/financial-statement/statement",
+    "params": {
+      "symbol": "PVD",
+      "type": "cash-flow",
+      "period": "quarterly",
+      "page": "1"
+    },
+    "status": 503
+  },
+  {
+    "path": "/market/stocks/PVD/profile",
+    "params": {},
+    "status": 503
+  },
+  {
+    "path": "/market/stocks/HPG/profile",
+    "params": {},
+    "status": 503
+  }
+]

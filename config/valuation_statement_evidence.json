@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "symbol": "PVD",
+      "period": "2026-Q3",
+      "scope": "consolidated",
+      "reviewed": true,
+      "review_note": "Đối chiếu BCTC VND kiểm toán/lũy kế; không xác nhận đây là EPS cơ bản theo thuyết minh. Không trộn chuỗi quý công bố cũ.",
+      "profit_inputs": [
+        {
+          "period": "2025-FY",
+          "value_vnd": 1038634292340,
+          "coefficient": 1,
+          "definition": "parent_profit_after_tax",
+          "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2025/20260330%20-%20PVD%20-%20BCTC%20kiem%20toan%20-%20Hop%20nhat%202025_Signed.pdf",
+          "pdf_page": 9,
+          "line": "61 - LNST cổ đông công ty mẹ"
+        },
+        {
+          "period": "2025-9M",
+          "value_vnd": 673813308238,
+          "coefficient": -1,
+          "definition": "parent_profit_after_tax",
+          "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+          "pdf_page": 35,
+          "line": "61 - lũy kế năm trước"
+        },
+        {
+          "period": "2026-9M",
+          "value_vnd": 540121229775,
+          "coefficient": 1,
+          "definition": "parent_profit_after_tax",
+          "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+          "pdf_page": 35,
+          "line": "61 - lũy kế năm nay"
+        }
+      ],
+      "shares": {
+        "period": "2026-Q3",
+        "value": 927742191,
+        "definition": "ordinary_shares_outstanding_end",
+        "issued": 928158191,
+        "treasury": 416000,
+        "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+        "pdf_page": 55,
+        "note": "V.18(d) - Cổ phiếu; không có cổ phiếu ưu đãi",
+        "effective_date": "2026-09-30",
+        "unit": "shares"
+      },
+      "corporate_action_note": "Tăng vốn từ nguồn chủ sở hữu trong 2026; dùng cổ phiếu cuối kỳ cho phép ước tính, không thay thế bình quân gia quyền đã hồi tố.",
+      "source_label": "Bổ sung từ BCTC đã đối chiếu — PV Drilling",
+      "published_at": "2026-10-29",
+      "equity": {
+        "period": "2026-Q3",
+        "total_equity_vnd": 17475076995110,
+        "noncontrolling_vnd": 287687462290,
+        "non_common_equity_vnd": 0,
+        "deductions_complete": true,
+        "unit": "VND",
+        "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+        "pdf_page": 34,
+        "line": "400 - Vốn chủ sở hữu; 429 - Lợi ích cổ đông không kiểm soát",
+        "note": "Không có cổ phiếu ưu đãi; cổ phiếu quỹ đã phản ánh trong vốn chủ, không trừ giá trị lần nữa.",
+        "review_correction": "2026-11-23: mã 400 PDF tr.34 = 17.475.076.995.110; sửa lỗi chép thấp hơn 40.000 đồng.",
+        "effective_date": "2026-09-30"
+      },
+      "flow_basis": "annual_minus_prior_ytd_plus_current_ytd",
+      "accounting_basis_id": "PVD-consolidated-VND-FY2025-audited-Q3-2026-comparatives",
+      "period_end": "2026-09-30"
+    },
+    {
+      "symbol": "HPG",
+      "period": "2026-Q3",
+      "scope": "consolidated",
+      "reviewed": true,
+      "source_label": "Bổ sung từ BCTC đã đối chiếu — Hòa Phát",
+      "published_at": "2026-10-29",
+      "profit_inputs": [
+        {
+          "period": "2025-FY",
+          "value_vnd": 15453174006223,
+          "coefficient": 1,
+          "definition": "parent_profit_after_tax",
+          "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/03/20260327-hpg-bctc-hop-nhat-nam-2025-sau-kiem-toan.pdf",
+          "pdf_page": 10
+        },
+        {
+          "period": "2025-9M",
+          "value_vnd": 11589090380691,
+          "coefficient": -1,
+          "definition": "parent_profit_after_tax",
+          "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+          "pdf_page": 6
+        },
+        {
+          "period": "2026-9M",
+          "value_vnd": 23582361859679,
+          "coefficient": 1,
+          "definition": "parent_profit_after_tax",
+          "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+          "pdf_page": 6
+        }
+      ],
+      "shares": {
+        "period": "2026-Q3",
+        "value": 8442964520,
+        "definition": "ordinary_shares_outstanding_end",
+        "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+        "pdf_page": 29,
+        "issued": 8442964520,
+        "treasury": 0,
+        "effective_date": "2026-09-30",
+        "unit": "shares"
+      },
+      "equity": {
+        "period": "2026-Q3",
+        "unit": "VND",
+        "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+        "pdf_page": 5,
+        "total_equity_vnd": 149568352619326,
+        "noncontrolling_vnd": 772935036121,
+        "non_common_equity_vnd": 0,
+        "deductions_complete": true,
+        "effective_date": "2026-09-30"
+      },
+      "review_note": "FY2025 LNST mẹ kiểm toán tr.10 khớp số lợi nhuận FY2025 trong bảng biến động vốn chủ tr.27 Q3/2026. 9T so sánh và hiện hành lấy cùng BCTC Q3. Không coi là EPS cơ bản; dùng cổ phiếu cuối kỳ, phát hành thêm 767.498.665 cp.",
+      "accounting_basis_id": "HPG-consolidated-VND-FY2025-audited-Q3-2026-comparatives",
+      "flow_basis": "annual_minus_prior_ytd_plus_current_ytd",
+      "period_end": "2026-09-30"
+    }
+  ]
+}

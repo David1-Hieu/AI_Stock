@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\ASUS-PRO\.codex\plugins\cache\openai-primary-runtime\spreadsheets\26.1205.12249\skills\spreadsheets\container_tools\set_default_font.py", line 296, in <module>
+    print('Updated defaults' if set_default_font(args.workbook, args.font, args.middle, args.print_one_wide, args.print_repeat_labels, args.print_repeat_headers, args.supporting_labels, args.time_helpers, covers=args.print_cover, outputs=args.print_output, inputs=args.print_input, supports=args.print_support, receipt=receipt, calculation_only=args.calculation_only, keep_calculation=args.keep_calculation) else 'Defaults already match')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS-PRO\.codex\plugins\cache\openai-primary-runtime\spreadsheets\26.1205.12249\skills\spreadsheets\container_tools\set_default_font.py", line 265, in set_default_font
+    os.fchmod(tmp.fileno(), stat.S_IMODE(path.stat().st_mode))
+    ^^^^^^^^^
+AttributeError: module 'os' has no attribute 'fchmod'. Did you mean: 'chmod'?

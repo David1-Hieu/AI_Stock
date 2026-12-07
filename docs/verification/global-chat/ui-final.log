@@ -1,0 +1,13 @@
+pvd-latest Theo dữ liệu mới nhất đã lưu của PVD (khung 1D): RSI(14): 50,20, phiên 2026-12-02 — vùng trung tính. Giá đóng cửa 16,90 nghìn đồng/cp, phiên 2026-12-02; so với đóng cửa phiên 2026-12-01 (16,95 nghìn đồng/cp): -50 đồng/cp (-0,29%); mốc là giá đóng cửa, không phải giá tham chiếu.
+pvd-vn30 Theo dữ liệu mới nhất đã lưu của PVD (khung 1D): Trong 5 phiên (2026-11-25 → 2026-12-02), PVD có lợi suất +6,29%; VN30 -0,34%, PVD vượt VN30 6,63 điểm phần trăm.
+hpg-follow Theo dữ liệu mới nhất đã lưu của HPG (khung 1D): Trong 5 phiên (2026-11-25 → 2026-12-02), HPG có lợi suất 0,00%; VN30 -0,34%, HPG vượt VN30 0,34 điểm phần trăm.
+explicit-pvd-on-acb Theo dữ liệu mới nhất đã lưu của PVD (khung 1D): RSI(14): 50,20, phiên 2026-12-02 — vùng trung tính.
+pvd-old Theo bản phân tích phiên 2026-12-01 của PVD (khung 1D): RSI(14): 50,74 — vùng trung tính.
+pvd-new Theo dữ liệu mới nhất đã lưu của PVD (khung 1D): RSI(14): 50,20, phiên 2026-12-02 — vùng trung tính.
+quarter EPS TTM ước tính 975 đồng/cp, cửa sổ 2025-Q4 – 2026-Q3, kỳ BCTC 2026-Q3. P/E TTM ước tính 17,38 lần; P/B 0,91 lần, ngày giá 2026-12-01, nguồn vnstock6:fhsc. Ước tính bằng LNST công ty mẹ 4 quý / cổ phiếu lưu hành cuối kỳ; P/E dùng EPS TTM chưa làm tròn và P/B dùng BVPS cuối quý chưa làm tròn.
+annual Kỳ BCTC: năm 2025, nguồn vnstock6:fhsc: P/E 15,17 lần, P/B 0,94 lần, EPS 1.868 đồng/cp. Ngày giá FHSC chưa xác minh. EPS thuộc kỳ tài chính năm theo nguồn; loại EPS chưa xác minh.
+daily-ranking Phiên 2026-12-02: MBB giảm mạnh nhất (-0,80%). Đủ dữ liệu 1/1 mã; so với đóng cửa phiên trước, không phải lãi/lỗ vị thế.
+position-ranking MBB đang lỗ nhiều nhất theo số tiền: -174.000 đồng. Đủ dữ liệu 1/1 vị thế. Lỗ chưa thực hiện = (giá dùng định giá − giá vốn) × số lượng; ngày giá ghi riêng từng mã.
+comparison So sánh 5 phiên cùng hai mốc 2026-11-25 → 2026-12-02. Đủ dữ liệu lợi suất 2/2 mã; RS dùng điểm phần trăm.
+watch-signals Tín hiệu mới được hiểu trong 7 ngày, 2026-11-26–2026-12-03, theo ngày dữ liệu (không theo thời điểm tạo sau nửa đêm). Có bản ghi 4/7 mã theo dõi.
+hpg-news Kho RSS đã lưu: tìm HPG trong 7 ngày (2026-11-26–2026-12-03). Có 5 bài hiển thị; chưa chạy PhoBERT hay tải RSS mới.

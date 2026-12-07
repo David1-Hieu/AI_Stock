@@ -1,0 +1,27 @@
+2026-11-21 21:47:39,981 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-11-21 21:47:39,999 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-11-21 21:47:40,859 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:40] "GET /analysis/ACB HTTP/1.1" 200 -
+2026-11-21 21:47:41,372 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-11-21 21:47:41,375 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-11-21 21:47:41,379 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-11-21 21:47:41,382 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/js/news_components.js HTTP/1.1" 200 -
+2026-11-21 21:47:41,386 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/js/analysis_page.js HTTP/1.1" 200 -
+2026-11-21 21:47:41,389 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/js/manual_sentiment.js HTTP/1.1" 200 -
+2026-11-21 21:47:41,405 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-11-21 21:47:41,452 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-11-21 21:47:41,460 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-11-21 21:47:41,471 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-11-21 21:47:41,473 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-11-21 21:47:42,171 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:42] "GET /analysis/HPG HTTP/1.1" 200 -
+2026-11-21 21:47:42,196 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:42] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-11-21 21:47:42,198 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:42] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-11-21 21:47:42,200 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:42] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-11-21 21:47:42,202 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:42] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-11-21 21:47:42,207 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:42] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-11-21 21:47:42,207 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:42] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-11-21 21:47:42,208 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:42] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-11-21 21:47:42,215 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:42] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-11-21 21:47:42,216 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:42] "GET /static/js/news_components.js HTTP/1.1" 200 -
+2026-11-21 21:47:42,220 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:42] "GET /static/js/analysis_page.js HTTP/1.1" 200 -
+2026-11-21 21:47:42,223 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:42] "GET /static/js/manual_sentiment.js HTTP/1.1" 200 -
+PASS: automatic finance after chart, finance-only error, repeated-tab deduplication, ACB->HPG stale response isolation, chart survives finance failure

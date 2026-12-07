@@ -1,0 +1,153 @@
+2026-11-26 00:53:07,386 | INFO | ai_routes | Đã đăng ký AI routes
+2026-11-26 00:53:07,919 | INFO | ai_routes | Đã đăng ký AI routes
+2026-11-26 00:53:10,837 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:10] "GET /screener HTTP/1.1" 200 -
+2026-11-26 00:53:12,088 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:12] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-11-26 00:53:12,113 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:12] "GET /static/css/research_workspace.css HTTP/1.1" 200 -
+2026-11-26 00:53:12,127 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:12] "GET /static/css/workspace.css HTTP/1.1" 200 -
+2026-11-26 00:53:12,133 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:12] "GET /static/css/cyan_workspace.css?v=20261122-2 HTTP/1.1" 200 -
+2026-11-26 00:53:12,152 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:12] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-11-26 00:53:12,159 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:12] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-11-26 00:53:12,182 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:12] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-11-26 00:53:12,184 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:12] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-11-26 00:53:12,198 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:12] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-11-26 00:53:12,217 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:12] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-11-26 00:53:12,246 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:12] "GET /static/js/news_components.js HTTP/1.1" 200 -
+2026-11-26 00:53:12,252 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:12] "GET /static/css/screener_page.css HTTP/1.1" 200 -
+2026-11-26 00:53:12,253 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:12] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-11-26 00:53:12,261 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:12] "GET /static/js/screener_page.js HTTP/1.1" 200 -
+2026-11-26 00:53:12,492 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:12] "GET /api/screener/latest HTTP/1.1" 200 -
+2026-11-26 00:53:12,626 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:12] "GET /favicon.ico HTTP/1.1" 404 -
+2026-11-26 00:53:14,633 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:14] "GET /api/agent/status HTTP/1.1" 200 -
+
+  ╭────────────────────────────────────────────────────────────────────╮
+  │       🚀 MÔI TRƯỜNG NÀY ĐÃ CÀI THƯ VIỆN VNSTOCK SPONSOR            │
+  │                                                                    │
+  │  Để mở khóa các quyền lợi trong gói tài trợ (rate limit, APIs, vv) │
+  │  hãy thay đổi cách gọi thư viện trong code của bạn:                │
+  │                                                                    │
+  │  Hiện tại (Old): from vnstock import ...                           │
+  │  Nên dùng (New): from vnstock_data import ...                      │
+  │                                                                    │
+  │  Ghi chú: Chỉ nhập API key trên bản free sẽ KHÔNG mở khóa được     │
+  │  các giới hạn của hệ thống (bản free và sponsor là 2 gói riêng).   │
+  ╰────────────────────────────────────────────────────────────────────╯
+
+2026-11-26 00:53:28,844 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=ACB type=TypeError
+2026-11-26 00:53:28,845 | ERROR | batch_collect | Lỗi technical ACB
+Traceback (most recent call last):
+  File "D:\Graduate project\Graduate project\batch_collect.py", line 343, in collect_one_symbol
+    technical = get_cached_or_fetch(
+                ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Graduate project\Graduate project\batch_collect.py", line 183, in get_cached_or_fetch
+    data = fetch_func()
+           ^^^^^^^^^^^^
+  File "D:\Graduate project\Graduate project\batch_collect.py", line 345, in <lambda>
+    lambda: get_technical_summary(normalized, days=effective_technical_days),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Graduate project\Graduate project\technical.py", line 462, in get_technical_summary
+    df = load_ohlcv(symbol=symbol, days=days)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Graduate project\Graduate project\technical.py", line 184, in load_ohlcv
+    return service.get_ohlcv(symbol=symbol, days=requested_rows, interval="1D")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Graduate project\Graduate project\services\market_data_service.py", line 53, in get_ohlcv
+    frame = self.get_price_history(symbol, end-timedelta(days=max(count*3,count+60)), end, interval)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Graduate project\Graduate project\services\market_data_service.py", line 49, in get_price_history
+    raise MarketDataError("market_source_unavailable", f"Không kết nối được nguồn giá {self.source.upper()}. Vui lòng thử lại sau.") from None
+services.market_data_service.MarketDataError: Không kết nối được nguồn giá FHSC. Vui lòng thử lại sau.
+2026-11-26 00:53:28,848 | WARNING | services.fundamental_data_service | Fundamental unavailable symbol=ACB table=ratio error=TypeError
+2026-11-26 00:53:28,863 | WARNING | services.fundamental_data_service | Fundamental unavailable symbol=ACB table=income error=TypeError
+2026-11-26 00:53:28,868 | WARNING | services.fundamental_data_service | Fundamental unavailable symbol=ACB table=balance error=TypeError
+2026-11-26 00:53:28,870 | WARNING | services.fundamental_data_service | Fundamental unavailable symbol=ACB table=cash_flow error=TypeError
+2026-11-26 00:53:29,650 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=TypeError
+2026-11-26 00:53:29,650 | ERROR | batch_collect | Lỗi technical HPG
+Traceback (most recent call last):
+  File "D:\Graduate project\Graduate project\batch_collect.py", line 343, in collect_one_symbol
+    technical = get_cached_or_fetch(
+                ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Graduate project\Graduate project\batch_collect.py", line 183, in get_cached_or_fetch
+    data = fetch_func()
+           ^^^^^^^^^^^^
+  File "D:\Graduate project\Graduate project\batch_collect.py", line 345, in <lambda>
+    lambda: get_technical_summary(normalized, days=effective_technical_days),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Graduate project\Graduate project\technical.py", line 462, in get_technical_summary
+    df = load_ohlcv(symbol=symbol, days=days)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Graduate project\Graduate project\technical.py", line 184, in load_ohlcv
+    return service.get_ohlcv(symbol=symbol, days=requested_rows, interval="1D")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Graduate project\Graduate project\services\market_data_service.py", line 53, in get_ohlcv
+    frame = self.get_price_history(symbol, end-timedelta(days=max(count*3,count+60)), end, interval)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Graduate project\Graduate project\services\market_data_service.py", line 49, in get_price_history
+    raise MarketDataError("market_source_unavailable", f"Không kết nối được nguồn giá {self.source.upper()}. Vui lòng thử lại sau.") from None
+services.market_data_service.MarketDataError: Không kết nối được nguồn giá FHSC. Vui lòng thử lại sau.
+2026-11-26 00:53:29,653 | WARNING | services.fundamental_data_service | Fundamental unavailable symbol=HPG table=ratio error=TypeError
+2026-11-26 00:53:29,656 | WARNING | services.fundamental_data_service | Fundamental unavailable symbol=HPG table=income error=TypeError
+2026-11-26 00:53:29,658 | WARNING | services.fundamental_data_service | Fundamental unavailable symbol=HPG table=balance error=TypeError
+2026-11-26 00:53:29,659 | WARNING | services.fundamental_data_service | Fundamental unavailable symbol=HPG table=cash_flow error=TypeError
+2026-11-26 00:53:30,419 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=PVD type=TypeError
+2026-11-26 00:53:30,419 | ERROR | batch_collect | Lỗi technical PVD
+Traceback (most recent call last):
+  File "D:\Graduate project\Graduate project\batch_collect.py", line 343, in collect_one_symbol
+    technical = get_cached_or_fetch(
+                ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Graduate project\Graduate project\batch_collect.py", line 183, in get_cached_or_fetch
+    data = fetch_func()
+           ^^^^^^^^^^^^
+  File "D:\Graduate project\Graduate project\batch_collect.py", line 345, in <lambda>
+    lambda: get_technical_summary(normalized, days=effective_technical_days),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Graduate project\Graduate project\technical.py", line 462, in get_technical_summary
+    df = load_ohlcv(symbol=symbol, days=days)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Graduate project\Graduate project\technical.py", line 184, in load_ohlcv
+    return service.get_ohlcv(symbol=symbol, days=requested_rows, interval="1D")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Graduate project\Graduate project\services\market_data_service.py", line 53, in get_ohlcv
+    frame = self.get_price_history(symbol, end-timedelta(days=max(count*3,count+60)), end, interval)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Graduate project\Graduate project\services\market_data_service.py", line 49, in get_price_history
+    raise MarketDataError("market_source_unavailable", f"Không kết nối được nguồn giá {self.source.upper()}. Vui lòng thử lại sau.") from None
+services.market_data_service.MarketDataError: Không kết nối được nguồn giá FHSC. Vui lòng thử lại sau.
+2026-11-26 00:53:30,422 | WARNING | services.fundamental_data_service | Fundamental unavailable symbol=PVD table=ratio error=TypeError
+2026-11-26 00:53:30,425 | WARNING | services.fundamental_data_service | Fundamental unavailable symbol=PVD table=income error=TypeError
+2026-11-26 00:53:30,427 | WARNING | services.fundamental_data_service | Fundamental unavailable symbol=PVD table=balance error=TypeError
+2026-11-26 00:53:30,429 | WARNING | services.fundamental_data_service | Fundamental unavailable symbol=PVD table=cash_flow error=TypeError
+2026-11-26 00:53:30,505 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:30] "POST /api/screener/run HTTP/1.1" 200 -
+2026-11-26 00:53:30,917 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:30] "GET /analysis HTTP/1.1" 200 -
+2026-11-26 00:53:30,963 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:30] "GET /static/css/app.css HTTP/1.1" 304 -
+2026-11-26 00:53:30,969 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:30] "GET /static/css/chatbot.css HTTP/1.1" 304 -
+2026-11-26 00:53:30,984 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:30] "GET /static/css/components.css HTTP/1.1" 304 -
+2026-11-26 00:53:30,988 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:30] "GET /static/css/intelligence.css HTTP/1.1" 304 -
+2026-11-26 00:53:30,991 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:30] "GET /static/css/workspace.css HTTP/1.1" 304 -
+2026-11-26 00:53:30,999 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:30] "GET /static/css/research_workspace.css HTTP/1.1" 304 -
+2026-11-26 00:53:31,019 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:31] "GET /static/css/cyan_workspace.css?v=20261122-2 HTTP/1.1" 304 -
+2026-11-26 00:53:31,030 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:31] "GET /static/js/common.js HTTP/1.1" 304 -
+2026-11-26 00:53:31,051 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:31] "GET /static/js/ui_components.js HTTP/1.1" 304 -
+2026-11-26 00:53:31,053 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:31] "GET /static/js/chatbot.js HTTP/1.1" 304 -
+2026-11-26 00:53:31,058 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:31] "GET /static/js/shell.js HTTP/1.1" 304 -
+2026-11-26 00:53:31,064 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:31] "GET /static/js/news_components.js HTTP/1.1" 304 -
+2026-11-26 00:53:31,081 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:31] "GET /static/js/analysis_page.js HTTP/1.1" 200 -
+2026-11-26 00:53:31,093 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:31] "GET /static/js/manual_sentiment.js HTTP/1.1" 200 -
+2026-11-26 00:53:33,189 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:33] "GET /api/agent/status HTTP/1.1" 200 -
+2026-11-26 00:53:34,201 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:34] "GET /analysis/HPG HTTP/1.1" 200 -
+2026-11-26 00:53:34,243 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:34] "GET /static/css/app.css HTTP/1.1" 304 -
+2026-11-26 00:53:34,250 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:34] "GET /static/css/chatbot.css HTTP/1.1" 304 -
+2026-11-26 00:53:34,257 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:34] "GET /static/css/components.css HTTP/1.1" 304 -
+2026-11-26 00:53:34,268 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:34] "GET /static/css/intelligence.css HTTP/1.1" 304 -
+2026-11-26 00:53:34,271 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:34] "GET /static/css/workspace.css HTTP/1.1" 304 -
+2026-11-26 00:53:34,304 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:34] "GET /static/css/research_workspace.css HTTP/1.1" 304 -
+2026-11-26 00:53:34,325 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:34] "GET /static/css/cyan_workspace.css?v=20261122-2 HTTP/1.1" 304 -
+2026-11-26 00:53:34,329 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:34] "GET /static/js/common.js HTTP/1.1" 304 -
+2026-11-26 00:53:34,346 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:34] "GET /static/js/ui_components.js HTTP/1.1" 304 -
+2026-11-26 00:53:34,353 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:34] "GET /static/js/chatbot.js HTTP/1.1" 304 -
+2026-11-26 00:53:34,360 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:34] "GET /static/js/shell.js HTTP/1.1" 304 -
+2026-11-26 00:53:34,371 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:34] "GET /static/js/news_components.js HTTP/1.1" 304 -
+2026-11-26 00:53:34,383 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:34] "GET /static/js/analysis_page.js HTTP/1.1" 304 -
+2026-11-26 00:53:34,402 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:34] "GET /static/js/manual_sentiment.js HTTP/1.1" 304 -
+2026-11-26 00:53:34,407 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:34] "GET /api/analysis-data/HPG?chart_days=90&scope=technical HTTP/1.1" 503 -
+2026-11-26 00:53:36,517 | INFO | werkzeug | 127.0.0.1 - - [26/Nov/2026 00:53:36] "GET /api/agent/status HTTP/1.1" 200 -
+{"phase": "before", "responses": [["screener/latest", 200, null, null], ["screener/run", 200, null, null], ["analysis-data/HPG?chart_days=90&scope=technical", 503, "Không thể kiểm tra mã từ nguồn đã cấu hình.", "REFERENCE_UNAVAILABLE"]], "js_errors": []}

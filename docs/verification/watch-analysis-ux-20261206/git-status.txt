@@ -1,0 +1,225 @@
+ M .env.example
+ M .gitignore
+ M README.md
+ M agent/chatbot.py
+ M agent/ollama_client.py
+ M ai_routes.py
+ M app.py
+ M batch_collect.py
+ M data/providers/dnse_provider.py
+ M data/providers/vnstock_provider.py
+ M database/__init__.py
+ M fundamental.py
+ M monitoring/five_day_analyzer.py
+ M monitoring/scheduler.py
+ M requirements.txt
+ M routes/features.py
+ M routes/pages.py
+ M screening/scoring_engine.py
+ M services/analysis_service.py
+ M services/bank_balance_sheet.py
+ M services/bank_cash_flow.py
+ M services/bank_financial_metrics.py
+ M services/bank_income_statement.py
+ M services/derived_financial_metrics_safe.py
+ M services/eod_persistence_service.py
+ M services/fundamental_data_service.py
+ M services/market_data_service.py
+ M services/reference_service.py
+ M services/screener_service.py
+ M services/symbol_validation_service.py
+ M services/watchlist_bootstrap_service.py
+ M setup.ps1
+ M static/css/chatbot.css
+ M static/js/analysis_page.js
+ M static/js/chatbot.js
+ M static/js/common.js
+ M static/js/dashboard.js
+ M static/js/dashboard_page.js
+ M static/js/portfolio_page.js
+ M static/js/reports_page.js
+ M static/js/screener_page.js
+ M static/js/watchlist_page.js
+ M technical.py
+ M templates/ai_reports.html
+ M templates/base.html
+ M templates/components/chatbot.html
+ M templates/dashboard.html
+ M templates/index.html
+ M templates/portfolio.html
+ M templates/screener.html
+ M templates/settings.html
+ M templates/stock_analysis.html
+ M templates/watchlist.html
+ M tests/smoke_data_layer.py
+ M tests/test_analysis_bank_score_ratio_consistency_v1.py
+ M tests/test_analysis_entry_ux_v1.py
+ M tests/test_analysis_template_syntax_v1.py
+ M tests/test_community_income_provider_priority_v1.py
+ M tests/test_five_day_analyzer.py
+ M tests/test_five_day_analyzer_v2.py
+ M tests/test_screener_incremental_compare_ux_v1.py
+ M tests/test_screener_phase5_completion_v1.py
+ M tests/test_watchlist_bootstrap_v1.py
+ M tests/test_web_screener_rs_v1.py
+ M tests/test_web_screener_ui_v1_1.py
+?? .agents/
+?? "This PC - Shortcut.lnk"
+?? agent/analysis_chat.py
+?? agent/article_chat.py
+?? agent/chat_language.py
+?? agent/global_chat.py
+?? agent/llm_config.py
+?? agent/market_lookup.py
+?? ai/
+?? config/llm.json
+?? config/news_company_aliases.json
+?? config/news_sources.json
+?? config/trading_calendar.json
+?? config/valuation_statement_evidence.json
+?? data/stock_analyze.db-shm
+?? data/stock_analyze.db-wal
+?? database/news.py
+?? docs/SESSION_HANDOFF.txt
+?? docs/SESSION_HANDOFF_2026-11-26.txt
+?? docs/SESSION_HANDOFF_2026-11-29.txt
+?? docs/analysis_chat_v1.html
+?? docs/analysis_resume.html
+?? docs/automatic_financial_loading.md
+?? docs/bank_vas_validation.md
+?? docs/cafef_news_integration.md
+?? docs/cafef_portfolio_completion.html
+?? docs/computed_quarterly_valuation.md
+?? docs/cyan_design_refresh.md
+?? docs/dashboard_cyan_finish.md
+?? docs/dashboard_unslop.md
+?? docs/data_flow_status.html
+?? docs/exchange_eod_scheduler.html
+?? docs/fhsc_finance_validation.md
+?? docs/fhsc_maintenance_diagnosis.html
+?? docs/fhsc_market_integration.md
+?? docs/finance_speed_investigation.md
+?? docs/financial_data_diagnosis.md
+?? docs/global_chat.html
+?? docs/hpg_automatic_valuation_audit.html
+?? docs/manual_phobert_integration.md
+?? docs/market_chat_lookup.html
+?? docs/monitor_five_day_fix.html
+?? docs/multi_source_news.html
+?? docs/phobert_checkpoint_audit.md
+?? docs/phobert_new_checkpoint.html
+?? docs/progressive_finance_loading.md
+?? docs/pvd_quarterly_valuation.md
+?? docs/pvd_valuation_defense.html
+?? docs/pvd_valuation_defense.pdf
+?? docs/pvd_yoy_fix.md
+?? docs/qwen_rss_chat.html
+?? docs/reference_retry_fix.html
+?? docs/rs_acb_calendar_fix.html
+?? docs/screenshots/
+?? docs/scrollbar_theme.html
+?? docs/session_price_change_audit.html
+?? docs/snapshot_history_improvement.html
+?? docs/stock_flow_repair.html
+?? docs/three_screen_design.md
+?? docs/ttm_display.md
+?? docs/ui_redesign.md
+?? docs/ui_refinement_validation.md
+?? docs/ui_workspace_refresh.md
+?? docs/usability_refinement.html
+?? docs/user_url_stock_verification.html
+?? docs/valuation_quarter_year_audit.html
+?? docs/valuation_registry_restart.html
+?? docs/verification/
+?? docs/vnstock6_migration.md
+?? model_prepare/
+?? netlify-preview/
+?? outputs/
+?? routes/analysis_jobs.py
+?? routes/intelligence.py
+?? run.ps1
+?? scripts/
+?? services/analysis_jobs.py
+?? services/analysis_snapshot_service.py
+?? services/article_reader.py
+?? services/cafef_news_provider.py
+?? services/chat_audit.py
+?? services/chat_conversations.py
+?? services/chat_data.py
+?? services/chat_prompts.py
+?? services/exchange_eod_scheduler.py
+?? services/financial_statement_ids.py
+?? services/news_impact_service.py
+?? services/news_matcher.py
+?? services/news_provider.py
+?? services/news_scheduler.py
+?? services/news_urls.py
+?? services/portfolio_news_service.py
+?? services/portfolio_values.py
+?? services/price_history_refresh.py
+?? services/quant_analytics_service.py
+?? services/quarterly_display_valuation.py
+?? services/rss_news_provider.py
+?? services/runtime_checks.py
+?? services/session_history.py
+?? services/session_price_change.py
+?? services/source_diagnostics.py
+?? services/trading_calendar.py
+?? services/valuation_statement_inputs.py
+?? services/valuation_ttm_display.py
+?? skills-lock.json
+?? static/css/components.css
+?? static/css/cyan_workspace.css
+?? static/css/dashboard_overview.css
+?? static/css/intelligence.css
+?? static/css/research_workspace.css
+?? static/css/usability.css
+?? static/css/workspace.css
+?? static/js/article_chat.js
+?? static/js/exchange_eod_status.js
+?? static/js/manual_sentiment.js
+?? static/js/news_components.js
+?? static/js/settings_page.js
+?? static/js/shell.js
+?? static/js/ui_components.js
+?? templates/chat_source.html
+?? templates/components/news_monitor.html
+?? templates/components/portfolio_summary.html
+?? templates/components/sidebar.html
+?? templates/news_sentiment.html
+?? tests/fixtures/
+?? tests/test_analysis_chat.py
+?? tests/test_analysis_jobs.py
+?? tests/test_article_chat.py
+?? tests/test_bank_vas_ids.py
+?? tests/test_cafef_news.py
+?? tests/test_chat_prompts.py
+?? tests/test_display_result_consistency.py
+?? tests/test_exchange_eod_scheduler.py
+?? tests/test_fhsc_finance_contract.py
+?? tests/test_fhsc_market.py
+?? tests/test_fundamental_transport_fallback.py
+?? tests/test_global_chat.py
+?? tests/test_intelligence_v6.py
+?? tests/test_manual_sentiment.py
+?? tests/test_market_chat.py
+?? tests/test_missing_financial_data.py
+?? tests/test_monitor_score_reconstruction.py
+?? tests/test_multi_source_news.py
+?? tests/test_ollama_model_selection.py
+?? tests/test_phobert_preprocessing.py
+?? tests/test_phobert_rss_evaluation.py
+?? tests/test_price_snapshot_history.py
+?? tests/test_quarterly_display_valuation.py
+?? tests/test_quarterly_valuation.py
+?? tests/test_rs_trading_calendar.py
+?? tests/test_session_price_change.py
+?? tests/test_source_maintenance.py
+?? tests/test_stock_flow_isolation.py
+?? tests/test_stock_source_diagnostics.py
+?? tests/test_symbol_reference_fallback.py
+?? tests/test_valuation_registry_restart.py
+?? tests/test_valuation_source_status.py
+?? tests/test_valuation_statement_inputs.py
+?? tests/test_valuation_ttm_display.py
+?? tests/test_yoy_period_regression.py

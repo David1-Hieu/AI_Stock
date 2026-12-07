@@ -1,0 +1,306 @@
+consistency  http://127.0.0.1:5011/
+--quick: not checked: scroll-linked (stepping), scroll-reveal (the reveal walk; IntersectionObserver reveals are read), hover-spill, hidden-visual, loop-pause, forms, reduced-motion, the dead-IntersectionObserver walk (hidden content is read with scripts off and under reduced motion), hover-move, street-number (--no-address), postcode (--no-address), coordinates (--no-address), company-number (--no-address), phone-number (--no-address), hero-screen (--no-rhythm), section-height (--no-rhythm), section-air (--no-rhythm), one-section (--no-rhythm), one-heading (--no-rhythm), container-edges (--no-rhythm), row-lines (--no-rhythm), split-pair (--no-rhythm), motion-layer (--no-motion-hooks), count-text (--no-motion-hooks), loop-cycle (--no-motion-hooks), section-tile (--no-tiles). Still told: IntersectionObserver reveals (scroll-reveal), held sections (pinned) and CSS scroll timelines (scroll-linked); faults inside held or [data-big-scene] sections are WARNs
+
+1440x900  3 screens  15 FAIL  25 WARN
+  FAIL hero-fill       main.page-shell > div.metric-grid.market-strip > article.metric-card:nth-of-type(1)  "VNINDEX 1.688,79 Phiên 20/11/2026"
+       the next section shows on the first screen: it starts at 172px on a 900px screen (the hero ends at 143px)  [1440-01-hero-fill.jpg]
+       fix: let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load
+  FAIL flush           small#vnindexDate  "Phiên 20/11/2026"
+       article.metric-card:nth-of-type(1) and article.metric-card:nth-of-type(2) run together: -55px between their content, on one ground  [1440-02-flush.jpg]
+       fix: give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)
+  FAIL flush           small#vn30Date  "Phiên 20/11/2026"
+       article.metric-card:nth-of-type(2) and article.metric-card:nth-of-type(3) run together: -55px between their content, on one ground  [1440-03-flush.jpg]
+       fix: give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)
+  FAIL flush           strong#watchCount  "4"
+       article.metric-card:nth-of-type(3) and article.metric-card:nth-of-type(4) run together: -32px between their content, on one ground  [1440-04-flush.jpg]
+       fix: give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)
+  FAIL flush           div#marketChart > p.chart-source  "30 điểm đóng cửa đã lưu; trục dọc từ 1.6"
+       section.panel.dashboard-market and section.panel.portfolio-primary run together: -427px between their content, on one ground  [1440-05-flush.jpg]
+       fix: give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)
+  FAIL nav             header.workspace-header
+       the nav has no bar, and its pieces sit past the content's edges (252-1399px against 252-1188px)  [1440-06-nav.jpg]
+       fix: make the nav one bar from the content's left edge to its right edge, with every link and action inside it
+  FAIL nav-covers      button#chatBubble  "✧ Trợ lý AI"
+       sits on top of the text "Theo dõi" while the page scrolls: part of the line shows beside it  [1440-27-nav-covers.jpg]
+       fix: make the fixed nav one opaque band across the whole screen, or let it scroll away with the page
+  FAIL fold-cut        div.dashboard-research > section.panel.dashboard-signals > div.panel-head > h2  "Tín hiệu cần chú ý"
+       a 17px line is sliced by the bottom of the first screen (12px of it below the fold)  [1440-07-fold-cut.jpg]
+       fix: size the hero so the heading ends above the fold, or starts below it
+  FAIL no-visual       main.page-shell > div.dashboard-research > section.panel.dashboard-signals  "Tín hiệu cần chú ý"
+       no picture, effect or mock in this section; a feature section needs a visual  [1440-28-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL text-only       section#newsMonitor  "Tin tức & cảm xúc danh mục"
+       the closing section is only text: no picture, icon, mock or effect in it  [1440-31-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  FAIL heading-scale   div#portfolioSummary > article.metric-card:nth-of-type(1) > strong  "18,25"
+       the figure "18,25" is set at 36px, larger than the h1 (24px)  [1440-08-heading-scale.jpg]
+       fix: set figures below the h1: a stat reads as data, not as the headline
+  FAIL heading-scale   strong#vnindexValue  "1.688,79"
+       the figure "1.688,79" is set at 24px, larger than the section headings (h2 17px); 5 more like it  [1440-09-heading-scale.jpg]
+       fix: set figures at the h2 size or under: a stat reads as data, not as the heading
+  FAIL section-gaps    main.page-shell > div.dashboard-lead > section.panel.portfolio-primary / main.page-shell > div.dashboard-research > section.panel.dashboard-stocks
+       101px between these sections, +66% against the median 61px  [1440-10-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  FAIL field-label     input#globalSymbol
+       a input[type=text] without a label you can see: its <label> is hidden  [1440-11-field-label.jpg]
+       fix: put a <label for> with the field's name above it (references/system.md, Forms); a placeholder is no label
+  FAIL focus-ring      body[data-page="dashboard"] .market-point:hover, body[data-page="dashboard"] .market-point
+       "body[data-page="dashboard"] .market-point:hover, body[data-page="dashboard"] .market-point" in dashboard.css removes the focus outline and sets nothing in its place
+       fix: keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it
+  WARN flush           tbody > tr:nth-of-type(4) > td:nth-of-type(1) > a.ticker-link  "DGW"
+       its button sits 19px above the rule on top of section.panel.intelligence-preview  [1440-29-flush.jpg]
+       fix: give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)
+  WARN flush           section.panel.intelligence-preview > div.panel-head > div.button-row > a.button.secondary:nth-of-type(1)  "Phân tích cổ phiếu"
+       its button sits 21px above the rule on top of section#newsMonitor  [1440-32-flush.jpg]
+       fix: give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)
+  WARN flush           button#refreshPortfolioNews  "Cập nhật tin"
+       its first line sits 21px under the top edge of section#newsMonitor, where the ground changes  [1440-33-flush.jpg]
+       fix: give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)
+  WARN copy-headline   main.page-shell > section.page-heading > div > h1  "Tổng quan thị trường"
+       "Tổng quan thị trường": no category known to check it against (pass --category, or write the <title> as "Name: what it is for whom")  [1440-12-copy-headline.jpg]
+       fix: put the category noun in the h1 (and who it is for, or where), in 2 to 8 words
+  WARN copy-headings   section.panel.dashboard-stocks > div.panel-head > div > h2  "Cổ phiếu đáng chú ý"
+       "Cổ phiếu đáng chú ý" names no product, part, place or section (3 headings like it; at most one brand line per page) (and 2 more like it: "Tín hiệu cần chú ý", "Nghiên cứu cùng AI")  [1440-13-copy-headings.jpg]
+       fix: name the thing in every heading: the product, a part, the place or a section noun
+  WARN copy-buttons    button#runMonitor  "Cập nhật cuối phiên"
+       "Cập nhật cuối phiên" does not start with a verb (book, buy, try, start, get, see...) (and 4 more like it: "Phân tích cổ phiếu", "Nhận định danh mục", "Cập nhật tin", "✧ Trợ lý AI")  [1440-14-copy-buttons.jpg]
+       fix: label buttons with a verb and what the visitor gets ("Book a room", "Start free trial")
+  WARN copy-actions    (the page)
+       the main action "✧ Trợ lý AI" does not read word for word the same in the closing section
+       fix: few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close
+  WARN heading-scale   div#portfolioSummary > article.metric-card:nth-of-type(1) > strong  "18,25"
+       figures in 2 sizes, 24, 36px ("1.688,79" at 24px, "18,25" at 36px)  [1440-15-heading-scale.jpg]
+       fix: set the page's figures (stats, measures, prices) in one or two sizes
+  WARN off-grid        div.dashboard-lead > section.panel.portfolio-primary > div.panel-head > h2  "Danh mục đầu tư"
+       the section's heading starts at 1058px, 806px off the page margin (252px), and no other section starts there  [1440-16-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  WARN section-gaps    main.page-shell > section.page-heading / main.page-shell > div.metric-grid.market-strip > article.metric-card:nth-of-type(1)
+       32px between these sections, -48% against the median 61px  [1440-17-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    main.page-shell > div.metric-grid.market-strip > article.metric-card:nth-of-type(1) / main.page-shell > div.metric-grid.market-strip > article.metric-card:nth-of-type(2)
+       the sections overlap by 55px  [1440-18-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    main.page-shell > div.metric-grid.market-strip > article.metric-card:nth-of-type(2) / main.page-shell > div.metric-grid.market-strip > article.metric-card:nth-of-type(3)
+       the sections overlap by 55px  [1440-19-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    main.page-shell > div.metric-grid.market-strip > article.metric-card:nth-of-type(3) / main.page-shell > div.metric-grid.market-strip > article.metric-card:nth-of-type(4)
+       the sections overlap by 32px  [1440-20-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    main.page-shell > div.dashboard-lead > section.panel.dashboard-market / main.page-shell > div.dashboard-lead > section.panel.portfolio-primary
+       the sections overlap by 427px  [1440-21-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    main.page-shell > div.dashboard-research > section.panel.dashboard-stocks / main.page-shell > div.dashboard-research > section.panel.dashboard-signals
+       39px between these sections, -36% against the median 61px  [1440-22-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN stranded-action button#runMonitor  "Cập nhật cuối phiên"
+       stands 765px across from the nearest text of its block ("Tổng quan thị trường") (and 3 more like it: "Phân tích cổ phiếu", "Nhận định danh mục", "Cập nhật tin")  [1440-23-stranded-action.jpg]
+       fix: put the button under or beside the text it belongs to
+  WARN copy-length     main.page-shell > div.dashboard-research > section.panel.dashboard-signals  "Tín hiệu cần chú ý"
+       1 section over 90 words a screen outside the UI mocks ("Tín hiệu cần chú ý" 112); 30 words a screen across the page (333 words in 11 screens): a tech page says it in about 80 or fewer  [1440-30-copy-length.jpg]
+       fix: cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences
+  WARN one-screen      main.page-shell > div.dashboard-lead > section.panel.dashboard-market  "Diễn biến VNINDEX"
+       3 sections are shorter than the screen, so the next one's heading or picture shows with them: "Diễn biến VNINDEX" is 428px of the 836px under the nav, and "Danh mục đầu tư" shows below it ("Danh mục đầu tư", "Tín hiệu cần chú ý")  [1440-24-one-screen.jpg]
+       fix: give each section the screen (min-height: 100svh less the nav, its content centred), or join two short ones into one
+  WARN visual-caption  div#marketChart > div.chart-date-range > span:nth-of-type(1)  "12/10/2026"
+       a muted 12px line of 1 row sits 0px under the drawing (svg): it reads as a caption: "12/10/2026"; no caption or description under any image, render or visual (house rule)  [1440-25-visual-caption.jpg]
+       fix: take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line
+  WARN visual-empty    div#marketChart > svg.dashboard-chart  "drawing (svg)"
+       the drawing (svg) is nearly empty at 1440px: 2 colours in its 757x316px, 94.1% one colour (a thin line drawing or a logo can be this plain: look at it)  [1440-34-visual-empty.jpg]
+       fix: make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame
+  WARN moment-none     (the page)
+       a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)
+       fix: deal one (moments.mjs pick --page software) and mount it in its own section
+  WARN skip-link       aside#sidebar > a.brand  "AI STOCK — Tổng quan"
+       the first Tab stop is "AI STOCK — Tổng quan", not a skip link: a keyboard user tabs through the whole nav on every visit
+       fix: add the starter's skip link as the header's first child: <a class="skip-link" href="#top">Skip to content</a>
+  WARN page-meta       head  "Dashboard · Stock Analyze"
+       no <meta name="description">: a search result and a shared link show a scrap of the page instead
+       fix: write a <title> "Name: what it is for whom or where" and a one-sentence description in other words (starter.html)
+  WARN share-meta      head
+       the head lacks og:title, og:description, og:image, twitter:card, an icon, theme-color: a shared link shows no picture or title of its own
+       fix: copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)
+  WARN form-fields     form#globalSearch
+       the form has no status line (role="status"): sending, sent and errors are never read out  [1440-26-form-fields.jpg]
+       fix: give each field its type, autocomplete and inputmode, never block paste or disable the button before a submit, and add the status line (references/system.md, Forms)
+
+390x844  5 screens  13 FAIL  20 WARN
+  FAIL hero-fill       main.page-shell > div.metric-grid.market-strip > article.metric-card:nth-of-type(1)  "VNINDEX 1.688,79 Phiên 20/11/2026"
+       the next section shows on the first screen: it starts at 224px on a 844px screen (the hero ends at 195px)  [390-01-hero-fill.jpg]
+       fix: let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load
+  FAIL flush           strong#watchCount  "4"
+       article.metric-card:nth-of-type(3) and article.metric-card:nth-of-type(4) run together: -27px between their content, on one ground  [390-02-flush.jpg]
+       fix: give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)
+  FAIL flush           div#marketChart > p.chart-source  "30 điểm đóng cửa đã lưu; trục dọc từ 1.6"
+       its last line sits 2px above the rule on top of section.panel.portfolio-primary  [390-03-flush.jpg]
+       fix: give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)
+  FAIL nav             button#navToggle  "☰"
+       "☰" sits outside the nav bar form#globalSearch (163-374px)  [390-04-nav.jpg]
+       fix: make the nav one bar from the content's left edge to its right edge, with every link and action inside it
+  FAIL nav             form#globalSearch
+       the nav bar spans 163-374px but the content spans 16-374px, and its actions sit outside it  [390-05-nav.jpg]
+       fix: make the nav one bar from the content's left edge to its right edge, with every link and action inside it
+  FAIL tap-size        div.dashboard-lead > section.panel.portfolio-primary > div.panel-head > a  "Quản lý"
+       a 44x20px tap target: 0px from the next one ("✧ Trợ lý AI"), so a thumb lands on the wrong one  [390-06-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  FAIL fold-cut        div#portfolioSummary > article.metric-card:nth-of-type(1) > strong  "18,25"
+       a 36px line is sliced by the bottom of the first screen (32px of it below the fold)  [390-07-fold-cut.jpg]
+       fix: size the hero so the heading ends above the fold, or starts below it
+  FAIL no-visual       main.page-shell > div.dashboard-lead > section.panel.portfolio-primary  "Danh mục đầu tư"
+       no picture, effect or mock in this section; a feature section needs a visual  [390-19-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL no-visual       main.page-shell > div.dashboard-research > section.panel.dashboard-signals  "Tín hiệu cần chú ý"
+       no picture, effect or mock in this section; a feature section needs a visual  [390-26-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL no-visual       main.page-shell > section.panel.dashboard-watch  "Danh sách theo dõi"
+       no picture, effect or mock in this section; a feature section needs a visual  [390-29-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL text-only       section#newsMonitor  "Tin tức & cảm xúc danh mục"
+       the closing section is only text: no picture, icon, mock or effect in it  [390-33-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  FAIL heading-scale   div#portfolioSummary > article.metric-card:nth-of-type(1) > strong  "18,25"
+       the figure "18,25" is set at 36px, larger than the h1 (24px)  [390-20-heading-scale.jpg]
+       fix: set figures below the h1: a stat reads as data, not as the headline
+  FAIL heading-scale   div#portfolioSummary > article.metric-card:nth-of-type(2) > strong  "19"
+       the figure "19" is set at 24px, larger than the section headings (h2 17px); 1 more like it  [390-21-heading-scale.jpg]
+       fix: set figures at the h2 size or under: a stat reads as data, not as the heading
+  WARN flush           small#vnindexDate  "Phiên 20/11/2026"
+       its last line sits 13px above the rule on top of article.metric-card:nth-of-type(2)  [390-08-flush.jpg]
+       fix: give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)
+  WARN flush           small#vn30Date  "Phiên 20/11/2026"
+       its last line sits 13px above the rule on top of article.metric-card:nth-of-type(3)  [390-09-flush.jpg]
+       fix: give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)
+  WARN flush           section#newsMonitor > div.panel-head > h2  "Tin tức & cảm xúc danh mục"
+       its first line sits 17px under the top edge of section#newsMonitor, where the ground changes  [390-30-flush.jpg]
+       fix: give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)
+  WARN nav             form#globalSearch > button  "⌕"
+       the nav is lopsided: its last item ends 13px inside the content's edge (374px), while its first starts on the other edge  [390-10-nav.jpg]
+       fix: start the nav's first item and end its last on the content's two edges
+  WARN tap-size        input#globalSymbol
+       a 171x40px tap target: under the 44px a phone needs  [390-11-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        form#globalSearch > button  "⌕"
+       a 38x37px tap target: under the 44px a phone needs  [390-12-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        div.dashboard-research > section.panel.dashboard-stocks > div.panel-head > a  "Mở bộ lọc"
+       a 59x20px tap target: under the 44px a phone needs  [390-22-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        tbody > tr > td:nth-of-type(1) > a.ticker-link  "FPT"
+       a 21x44px tap target: under the 44px a phone needs  [390-23-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        div.dashboard-research > section.panel.dashboard-signals > div.panel-head > a  "Xem tất cả"
+       a 61x20px tap target: under the 44px a phone needs  [390-24-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        div#recentRecommendations > article.signal-card:nth-of-type(3) > div.signal-heading > a.ticker-link  "FRT"
+       a 23x44px tap target (and 1 more like it on this screen): under the 44px a phone needs  [390-27-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        main.page-shell > section.panel.dashboard-watch > div.panel-head > a  "Quản lý"
+       a 44x20px tap target: under the 44px a phone needs  [390-28-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN heading-scale   div#portfolioSummary > article.metric-card:nth-of-type(1) > strong  "18,25"
+       figures in 2 sizes, 24, 36px ("19" at 24px, "18,25" at 36px)  [390-25-heading-scale.jpg]
+       fix: set the page's figures (stats, measures, prices) in one or two sizes
+  WARN section-gaps    main.page-shell > section.page-heading / main.page-shell > div.metric-grid.market-strip > article.metric-card:nth-of-type(1)
+       29px between these sections, -42% against the median 50px  [390-13-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    main.page-shell > div.metric-grid.market-strip > article.metric-card:nth-of-type(1) / main.page-shell > div.metric-grid.market-strip > article.metric-card:nth-of-type(2)
+       the sections overlap by 48px  [390-14-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    main.page-shell > div.metric-grid.market-strip > article.metric-card:nth-of-type(2) / main.page-shell > div.metric-grid.market-strip > article.metric-card:nth-of-type(3)
+       26px between these sections, -48% against the median 50px  [390-15-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    main.page-shell > div.metric-grid.market-strip > article.metric-card:nth-of-type(3) / main.page-shell > div.metric-grid.market-strip > article.metric-card:nth-of-type(4)
+       the sections overlap by 27px  [390-16-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    main.page-shell > div.metric-grid.market-strip > article.metric-card:nth-of-type(4) / main.page-shell > div.dashboard-lead > section.panel.dashboard-market
+       34px between these sections, -32% against the median 50px  [390-17-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    main.page-shell > section.panel.dashboard-watch / main.page-shell > section.panel.intelligence-preview
+       80px between these sections, +60% against the median 50px  [390-31-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    main.page-shell > section.panel.intelligence-preview / section#newsMonitor
+       78px between these sections, +56% against the median 50px  [390-32-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN visual-caption  div#marketChart > div.chart-date-range > span:nth-of-type(1)  "12/10/2026"
+       a muted 12px line of 1 row sits 0px under the drawing (svg): it reads as a caption: "12/10/2026"; no caption or description under any image, render or visual (house rule)  [390-18-visual-caption.jpg]
+       fix: take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line
+
+first screen at 1280, 1152, 1024, 896, 768  0 FAIL  0 WARN
+
+the page at 320x640, walked for what runs past the screen's edge  1 FAIL
+  WARN tap-size        [320] input#globalSymbol
+       a 171x40px tap target: under the 44px a phone needs  [narrow-320-01-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        [320] form#globalSearch > button  "⌕"
+       a 38x37px tap target: under the 44px a phone needs  [narrow-320-02-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        [320] div.dashboard-lead > section.panel.portfolio-primary > div.panel-head > a  "Quản lý"
+       a 44x20px tap target: under the 44px a phone needs  [narrow-320-03-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        [320] tbody > tr > td:nth-of-type(1) > a.ticker-link  "FPT"
+       a 21x44px tap target: under the 44px a phone needs  [narrow-320-04-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        [320] div.dashboard-research > section.panel.dashboard-signals > div.panel-head > a  "Xem tất cả"
+       a 61x20px tap target: under the 44px a phone needs  [narrow-320-05-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        [320] div#recentRecommendations > article.signal-card:nth-of-type(3) > div.signal-heading > a.ticker-link  "FRT"
+       a 23x44px tap target: under the 44px a phone needs  [narrow-320-06-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        [320] main.page-shell > section.panel.dashboard-watch > div.panel-head > a  "Quản lý"
+       a 44x20px tap target: under the 44px a phone needs
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  FAIL off-viewport    [320] aside#sidebar  "AI STOCK INVESTMENT INTELLIGENCE Tổng qu"
+       at 320px wide it runs 248px past the screen's left edge (cut there: the page clips what runs past it)  [narrow-320-07-off-viewport.jpg]
+       fix: keep it inside the screen at this width: let it shrink, wrap or stack
+
+checks
+  PASS assets                 PASS shader-lint            PASS gl-fallback            
+  PASS empty-visual           FAIL hero-fill              FAIL flush                  
+  PASS placeholder            PASS sample-label           PASS caption                
+  PASS credit-wall            FAIL nav                    FAIL nav-covers             
+  PASS spill                  FAIL off-viewport           PASS fold-card              
+  SKIP hover-spill            PASS overlap-text           PASS collide                
+  FAIL tap-size               PASS row-gap                PASS cut-text               
+  FAIL fold-cut               PASS marquee                SKIP scroll-linked          
+  SKIP scroll-reveal          PASS pinned                 SKIP loop-pause             
+  SKIP reduced-motion         PASS hidden-content         PASS webgl                  
+  FAIL no-visual              FAIL text-only              PASS card-visual            
+  SKIP hidden-visual          PASS card-family            PASS card-layout            
+  PASS nesting                PASS effect-repeat          PASS ui-fit                 
+  PASS ui-centre              PASS dark-ground            PASS button-styles          
+  PASS button-shape           PASS same-action            PASS button-picture         
+  PASS cta                    PASS pricing-tiers          WARN copy-headline          
+  PASS copy-fact              WARN copy-headings          WARN copy-buttons           
+  WARN copy-actions           FAIL heading-scale          PASS stagger                
+  PASS top-stagger            WARN off-grid               PASS col-edge               
+  PASS right-edge             PASS centre-axis            PASS tilt                   
+  PASS contrast               PASS text-contrast          PASS body-size              
+  PASS busy-ground            FAIL section-gaps           PASS proximity              
+  PASS hole                   PASS links                  SKIP forms                  
+  PASS photo-upscale          PASS photo-set              PASS photo-credit           
+  PASS nav-family             PASS nav-labels             PASS link-styles            
+  PASS heading-align          PASS label-centre           PASS fake-button            
+  WARN stranded-action        PASS orphan                 PASS unit-break             
+  PASS tab-wrap               PASS effects-fit            PASS fade-cut               
+  PASS photo-weight           WARN copy-length            PASS nav-current            
+  PASS progress-bar           PASS photo-repeat           PASS button-contrast        
+  PASS photo-print            PASS grounds                PASS split-align            
+  PASS fact-agree             PASS fold-action            PASS action-count           
+  WARN one-screen             SKIP hover                  SKIP hover-move             
+  PASS product-shown          PASS same-object            PASS font-load              
+  WARN visual-caption         WARN visual-empty           PASS effect-kind            
+  PASS hero-enter             WARN moment-none            SKIP street-number          
+  SKIP postcode               SKIP coordinates            SKIP company-number         
+  SKIP phone-number           SKIP hero-screen            SKIP section-height         
+  SKIP section-air            SKIP one-section            SKIP one-heading            
+  SKIP container-edges        SKIP row-lines              SKIP split-pair             
+  SKIP motion-layer           SKIP count-text             SKIP loop-cycle             
+  SKIP section-tile           PASS empty-area             PASS a11y-name              
+  PASS img-alt                FAIL field-label            PASS heading-order          
+  PASS tabindex               FAIL focus-ring             PASS focus-visible          
+  PASS focus-hidden           WARN skip-link              PASS menu-toggle            
+  PASS lang                   WARN page-meta              WARN share-meta             
+  PASS action-repeat          PASS map-link               PASS open-now               
+  PASS assumed                PASS run-on                 WARN form-fields            
+  PASS form-send              
+
+total  29 FAIL  52 WARN  (crops and report.json in D:\Graduate project\Graduate project\docs\verification\dashboard-unslop\taste)

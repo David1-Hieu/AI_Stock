@@ -1,0 +1,64 @@
+[
+  {
+    "width": 1440,
+    "geometry": {
+      "width": 1440,
+      "scrollWidth": 1432,
+      "scrollbar": [
+        {
+          "cls": "sidebar",
+          "clientHeight": 900,
+          "scrollHeight": 900,
+          "clientWidth": 231,
+          "scrollWidth": 231,
+          "overflowX": "auto",
+          "overflowY": "auto"
+        },
+        {
+          "cls": "table-wrap",
+          "clientHeight": 545,
+          "scrollHeight": 545,
+          "clientWidth": 1150,
+          "scrollWidth": 1150,
+          "overflowX": "auto",
+          "overflowY": "auto"
+        }
+      ]
+    },
+    "errors": [],
+    "job_posts": 0,
+    "job_id": "6102659202a041488b018a4a984c1783",
+    "kind": "Main Flask HTML/JS; frozen real watchlist and saved PVD job payload for identical before/after data; no sample prices."
+  },
+  {
+    "width": 390,
+    "geometry": {
+      "width": 390,
+      "scrollWidth": 382,
+      "scrollbar": [
+        {
+          "cls": "sidebar",
+          "clientHeight": 844,
+          "scrollHeight": 844,
+          "clientWidth": 231,
+          "scrollWidth": 231,
+          "overflowX": "auto",
+          "overflowY": "auto"
+        },
+        {
+          "cls": "table-wrap",
+          "clientHeight": 545,
+          "scrollHeight": 545,
+          "clientWidth": 348,
+          "scrollWidth": 1040,
+          "overflowX": "auto",
+          "overflowY": "auto"
+        }
+      ]
+    },
+    "errors": [],
+    "job_posts": 0,
+    "job_id": "6102659202a041488b018a4a984c1783",
+    "kind": "Main Flask HTML/JS; frozen real watchlist and saved PVD job payload for identical before/after data; no sample prices."
+  }
+]

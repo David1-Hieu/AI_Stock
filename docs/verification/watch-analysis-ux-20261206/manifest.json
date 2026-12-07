@@ -1,0 +1,90 @@
+{
+  "head": "cd0f683ce7074e1d4b2401729d39cb8a8996c772",
+  "dirty": true,
+  "runtime": {
+    "cwd": "D:\\Graduate project\\Graduate project",
+    "imported_vnstock": {
+      "file": null,
+      "version": null
+    },
+    "parent_pid": 23176,
+    "pid": 30152,
+    "prefix": "C:\\Users\\ASUS-PRO\\.venv",
+    "python": "C:\\Users\\ASUS-PRO\\.venv\\Scripts\\python.exe",
+    "repo": "D:\\Graduate project\\Graduate project",
+    "request_id": "806aca784e40",
+    "versions": {
+      "vnstock": "6.0.1",
+      "vnstock-oapi": "0.1.2"
+    }
+  },
+  "main_retained": true,
+  "changed_files": [
+    "templates/watchlist.html",
+    "templates/stock_analysis.html",
+    "static/js/watchlist_page.js",
+    "static/js/analysis_page.js",
+    "static/js/chatbot.js",
+    "static/js/exchange_eod_status.js",
+    "static/css/usability.css",
+    "services/chat_prompts.py",
+    "tests/test_chat_prompts.py"
+  ],
+  "source_hashes": {
+    "templates/watchlist.html": "7ebc61c5f5e5e96a41925bb6b2a103e8e0fce89a3ef67a8513925d0e0343ee02",
+    "templates/stock_analysis.html": "1cf1ce479a57e9577e864ca0bb5573b451dfe7a5e09a136a44287dbf54460268",
+    "static/js/watchlist_page.js": "7da4949864b68d2d9ecc3745c0b7762392c15b46e758addf8632b131eabe6097",
+    "static/js/analysis_page.js": "44fb6aadcdd70e6e864dead716e5e15a22c9cb25263833f679495db177fd0d5f",
+    "static/js/chatbot.js": "fa0de5510782d338276921d3651b2d17a91f9a6cdb8fee351045872a782df958",
+    "static/js/exchange_eod_status.js": "2fc18030e3644dc142645b94c982503aa1917fe418c4cfdda6155838ade43bde",
+    "static/css/usability.css": "83d5419d20b097bdb963b0b5d7ae181cddd1b8d77e878271c7c8470207296fdd",
+    "services/chat_prompts.py": "7225d4be03c60179b63bab74c0e99ee3c32d0798f0689baf69e00e6c66f7994f",
+    "tests/test_chat_prompts.py": "3367d7708af810b9c7931888f81eb836e2a41a5e74ea500749d38c3576ff9851"
+  },
+  "images": {
+    "after-analysis-1440.png": "c427c0d7e2ad8e8a6a9acafdb8df42169dfa1977af24749d72d9a450077ac29e",
+    "after-analysis-390.png": "daff1f0ad9a3071da1ff16301b2b05f57d22aebb9d24a26e055811597b49058b",
+    "after-chat-390.png": "92a204ed70514ff7e71f0223d9c23e8036ce4a1d21d00937c9a7b9d6e2cbbbf5",
+    "after-monitor-1440.png": "d66919787be75dfba1d5762dba5957b6850bf62e5317f5746f1ef611473ff567",
+    "after-monitor-390.png": "e3bb4e7099aba5c456095585c2c16824e4029479716149d6b83f2e7089941562",
+    "after-watch-1440.png": "576fb237cb683b661d8c08187114de76ac2504c4c3dd5832969169cada8c0205",
+    "after-watch-390.png": "b7f13fa040e4b74fd2e6c1b3840fd218b6c4272a88aa58b7eb7cf1d41d380b13",
+    "before-analysis-1440.png": "06d661373b79db741d3025e17d5627e040fd00a396d25a6dfb26400e63404637",
+    "before-analysis-390.png": "c617513c5527f69cfdc983f071c051d73c7ee2b6f29d7a2af8bd6dbaa04195be",
+    "before-chat-390.png": "6654087519e37c82dcd25267559833aa65b72dab38b1824014600d327b381be7",
+    "before-monitor-1440.png": "efb6e1e5be4407919fcd19a1ad696a3c480cb6a30ebdd4c558e0a537a83a254e",
+    "before-monitor-390.png": "0007a7f6979459ff114ea1df3273a3bc9c107a5bce53e53bab86008f5b68bb82",
+    "before-watch-1440.png": "8e7c389939fdb0dc4e5d21ac94a3e12061dfd9ea234778f491f0e583d9cfaa8b",
+    "before-watch-390.png": "747591a34a05ddfd2f447cc735dbca49f5610f73079b9f96433ce969dcd3ece6",
+    "qa-chat-1440.png": "b5ad2f1fa135be2cadcb820d7e6b67ca8dab6eaf35310df9d3c01c1d9c260530",
+    "qa-chat-390.png": "75a94946a5cf1defaef1d1f93f2608131ede39fd64435ff0f78ca63bf2bc9822",
+    "qa-chat-compact-390.png": "d5f9804de7bec50919fcdaaf1f7d2fbbc197e9edbdadd7e0bc361dddeb7357d8"
+  },
+  "model_frozen_files_unchanged": {
+    "ai/sentiment/predictor.py": true,
+    "ai/sentiment/preprocessing.py": true,
+    "ai/sentiment/phobert_metadata.json": true,
+    "ai/sentiment/models/phobert_finetuned/added_tokens.json": true,
+    "ai/sentiment/models/phobert_finetuned/bpe.codes": true,
+    "ai/sentiment/models/phobert_finetuned/config.json": true,
+    "ai/sentiment/models/phobert_finetuned/special_tokens_map.json": true,
+    "ai/sentiment/models/phobert_finetuned/tokenizer_config.json": true,
+    "ai/sentiment/models/phobert_finetuned/vocab.txt": true
+  },
+  "full_unittest": "359 passed in104.339s after backend/prompt changes; final browser proof after URL-hash preservation and CSS contrast polish",
+  "acceptance_counts": {
+    "QA_core": 16,
+    "extra": 3,
+    "native_scroll": 1,
+    "main_live": 2
+  },
+  "main_analysis_job_count_before": 18,
+  "main_analysis_job_count_after": 18,
+  "qa_stop_pid": 17336,
+  "limitations": [
+    "Physical phone and real onscreen keyboard not tested; 390px/compact viewport and native emulated touch tested.",
+    "No new live FHSC financial run started; saved real payloads and isolated QA worker used for hard states.",
+    "CUA/node helper could not launch due invalid workspace path; Edge Playwright fallback used after reading Computer Use guidance."
+  ],
+  "qa_stopped": true
+}

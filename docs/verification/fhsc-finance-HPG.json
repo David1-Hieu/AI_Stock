@@ -1,0 +1,1126 @@
+{
+  "symbol": "HPG",
+  "endpoint": "/api/analysis-data/HPG?chart_days=90",
+  "status": 200,
+  "seconds": 52.039,
+  "http_count": 31,
+  "http": [
+    {
+      "path": "/market/stocks/HPG/profile",
+      "params": {},
+      "identity": "/market/stocks/HPG/profile{}",
+      "attempt": 1,
+      "seconds": 0.195,
+      "status": 200
+    },
+    {
+      "path": "/market/quotes/stocks/HPG/history",
+      "params": {},
+      "identity": "/market/quotes/stocks/HPG/history{}",
+      "attempt": 1,
+      "seconds": 0.127,
+      "status": 429
+    },
+    {
+      "path": "/market/company-financial/analysis",
+      "params": {
+        "symbol": "HPG",
+        "period": "annual"
+      },
+      "identity": "/market/company-financial/analysis{\"period\": \"annual\", \"symbol\": \"HPG\"}",
+      "attempt": 1,
+      "seconds": 0.25,
+      "status": 200
+    },
+    {
+      "path": "/market/company-financial/analysis",
+      "params": {
+        "symbol": "HPG",
+        "period": "annual",
+        "page": "2"
+      },
+      "identity": "/market/company-financial/analysis{\"page\": \"2\", \"period\": \"annual\", \"symbol\": \"HPG\"}",
+      "attempt": 1,
+      "seconds": 0.224,
+      "status": 200
+    },
+    {
+      "path": "/market/company-financial/analysis",
+      "params": {
+        "symbol": "HPG",
+        "period": "annual",
+        "page": "3"
+      },
+      "identity": "/market/company-financial/analysis{\"page\": \"3\", \"period\": \"annual\", \"symbol\": \"HPG\"}",
+      "attempt": 1,
+      "seconds": 0.125,
+      "status": 429
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "1"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"1\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"income-statement\"}",
+      "attempt": 1,
+      "seconds": 0.133,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "2"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"2\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"income-statement\"}",
+      "attempt": 1,
+      "seconds": 0.131,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "3"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"3\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"income-statement\"}",
+      "attempt": 1,
+      "seconds": 0.139,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "4"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"4\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"income-statement\"}",
+      "attempt": 1,
+      "seconds": 0.145,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "5"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"5\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"income-statement\"}",
+      "attempt": 1,
+      "seconds": 0.144,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "6"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"6\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"income-statement\"}",
+      "attempt": 1,
+      "seconds": 0.169,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "7"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"7\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"income-statement\"}",
+      "attempt": 1,
+      "seconds": 0.146,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "8"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"8\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"income-statement\"}",
+      "attempt": 1,
+      "seconds": 0.142,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "9"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"9\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"income-statement\"}",
+      "attempt": 1,
+      "seconds": 0.124,
+      "status": 429
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "balance-sheet",
+        "period": "annual",
+        "page": "1"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"1\", \"period\": \"annual\", \"symbol\": \"HPG\", \"type\": \"balance-sheet\"}",
+      "attempt": 1,
+      "seconds": 0.186,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "balance-sheet",
+        "period": "annual",
+        "page": "2"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"2\", \"period\": \"annual\", \"symbol\": \"HPG\", \"type\": \"balance-sheet\"}",
+      "attempt": 1,
+      "seconds": 0.162,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "balance-sheet",
+        "period": "annual",
+        "page": "3"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"3\", \"period\": \"annual\", \"symbol\": \"HPG\", \"type\": \"balance-sheet\"}",
+      "attempt": 1,
+      "seconds": 0.176,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "balance-sheet",
+        "period": "annual",
+        "page": "4"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"4\", \"period\": \"annual\", \"symbol\": \"HPG\", \"type\": \"balance-sheet\"}",
+      "attempt": 1,
+      "seconds": 0.151,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "balance-sheet",
+        "period": "annual",
+        "page": "5"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"5\", \"period\": \"annual\", \"symbol\": \"HPG\", \"type\": \"balance-sheet\"}",
+      "attempt": 1,
+      "seconds": 0.144,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "cash-flow",
+        "period": "quarterly",
+        "page": "1"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"1\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"cash-flow\"}",
+      "attempt": 1,
+      "seconds": 0.165,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "cash-flow",
+        "period": "quarterly",
+        "page": "2"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"2\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"cash-flow\"}",
+      "attempt": 1,
+      "seconds": 0.139,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "cash-flow",
+        "period": "quarterly",
+        "page": "3"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"3\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"cash-flow\"}",
+      "attempt": 1,
+      "seconds": 0.149,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "cash-flow",
+        "period": "quarterly",
+        "page": "4"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"4\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"cash-flow\"}",
+      "attempt": 1,
+      "seconds": 0.152,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "cash-flow",
+        "period": "quarterly",
+        "page": "5"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"5\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"cash-flow\"}",
+      "attempt": 1,
+      "seconds": 0.15,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "cash-flow",
+        "period": "quarterly",
+        "page": "6"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"6\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"cash-flow\"}",
+      "attempt": 1,
+      "seconds": 0.152,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "cash-flow",
+        "period": "quarterly",
+        "page": "7"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"7\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"cash-flow\"}",
+      "attempt": 1,
+      "seconds": 0.16,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "cash-flow",
+        "period": "quarterly",
+        "page": "8"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"8\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"cash-flow\"}",
+      "attempt": 1,
+      "seconds": 0.24,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "cash-flow",
+        "period": "quarterly",
+        "page": "9"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"9\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"cash-flow\"}",
+      "attempt": 1,
+      "seconds": 0.159,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "cash-flow",
+        "period": "quarterly",
+        "page": "10"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"10\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"cash-flow\"}",
+      "attempt": 1,
+      "seconds": 0.162,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "cash-flow",
+        "period": "quarterly",
+        "page": "11"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"11\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"cash-flow\"}",
+      "attempt": 1,
+      "seconds": 0.162,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "HPG",
+        "type": "cash-flow",
+        "period": "quarterly",
+        "page": "12"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"12\", \"period\": \"quarterly\", \"symbol\": \"HPG\", \"type\": \"cash-flow\"}",
+      "attempt": 1,
+      "seconds": 0.136,
+      "status": 200
+    }
+  ],
+  "gateway": [
+    {
+      "symbol": "HPG",
+      "table": "ratio",
+      "period": "year",
+      "cache_hit": false,
+      "http_requests": 3,
+      "seconds": 4.996,
+      "shape": [
+        0,
+        0
+      ]
+    },
+    {
+      "symbol": "HPG",
+      "table": "income",
+      "period": "quarter",
+      "cache_hit": false,
+      "http_requests": 9,
+      "seconds": 15.002,
+      "shape": [
+        0,
+        0
+      ]
+    },
+    {
+      "symbol": "HPG",
+      "table": "balance",
+      "period": "year",
+      "cache_hit": false,
+      "http_requests": 5,
+      "seconds": 8.373,
+      "shape": [
+        117,
+        25
+      ]
+    },
+    {
+      "symbol": "HPG",
+      "table": "cash_flow",
+      "period": "quarter",
+      "cache_hit": false,
+      "http_requests": 12,
+      "seconds": 19.763,
+      "shape": [
+        45,
+        62
+      ]
+    }
+  ],
+  "payload": {
+    "chart": [],
+    "error_codes": {
+      "technical": "market_rate_limited"
+    },
+    "errors": {
+      "fundamental": "ratio (year): nguồn giới hạn lượt gọi; income (quarter): nguồn giới hạn lượt gọi",
+      "technical": "Nguồn giá giới hạn lượt gọi. Vui lòng thử lại sau."
+    },
+    "fundamental": {
+      "balance": {
+        "cash": 4602047650138.0,
+        "cash_formatted": "4.60 nghìn tỷ đ",
+        "current_assets": 103659402759724.0,
+        "current_assets_formatted": "103.66 nghìn tỷ đ",
+        "current_liabilities": 94186268324508.0,
+        "current_liabilities_formatted": "94.19 nghìn tỷ đ",
+        "equity": 131220010876575.0,
+        "equity_formatted": "131.22 nghìn tỷ đ",
+        "total_assets": 257899200817547.0,
+        "total_assets_formatted": "257.90 nghìn tỷ đ",
+        "total_debt": 126679189940972.0,
+        "total_debt_formatted": "126.68 nghìn tỷ đ",
+        "year": "2025"
+      },
+      "cash_flow": [
+        {
+          "capex": -2083588212012.0,
+          "capex_formatted": "-2.08 nghìn tỷ đ",
+          "cff": 7755320117720.0,
+          "cff_formatted": "7.76 nghìn tỷ đ",
+          "cfi": -18975745163431.0,
+          "cfi_formatted": "-18.98 nghìn tỷ đ",
+          "cfo": 8294632187118.0,
+          "cfo_formatted": "8.29 nghìn tỷ đ",
+          "free_cash_flow": 6211043975106.0,
+          "free_cash_flow_formatted": "6.21 nghìn tỷ đ",
+          "period": "2026-Q3"
+        },
+        {
+          "capex": -7033737846145.0,
+          "capex_formatted": "-7.03 nghìn tỷ đ",
+          "cff": 4024342246375.0,
+          "cff_formatted": "4.02 nghìn tỷ đ",
+          "cfi": -11521888900048.0,
+          "cfi_formatted": "-11.52 nghìn tỷ đ",
+          "cfo": 5824941667264.0,
+          "cfo_formatted": "5.82 nghìn tỷ đ",
+          "free_cash_flow": -1208796178881.0,
+          "free_cash_flow_formatted": "-1.21 nghìn tỷ đ",
+          "period": "2026-Q2"
+        },
+        {
+          "capex": -5489839982929.0,
+          "capex_formatted": "-5.49 nghìn tỷ đ",
+          "cff": -767794471020.0,
+          "cff_formatted": "-767.79 tỷ đ",
+          "cfi": -2921294017214.0,
+          "cfi_formatted": "-2.92 nghìn tỷ đ",
+          "cfo": 6816755450021.0,
+          "cfo_formatted": "6.82 nghìn tỷ đ",
+          "free_cash_flow": 1326915467092.0,
+          "free_cash_flow_formatted": "1.33 nghìn tỷ đ",
+          "period": "2026-Q1"
+        },
+        {
+          "capex": -1885559821997.0,
+          "capex_formatted": "-1.89 nghìn tỷ đ",
+          "cff": -5747615552117.0,
+          "cff_formatted": "-5.75 nghìn tỷ đ",
+          "cfi": -3607680554438.0,
+          "cfi_formatted": "-3.61 nghìn tỷ đ",
+          "cfo": 8564297977440.0,
+          "cfo_formatted": "8.56 nghìn tỷ đ",
+          "free_cash_flow": 6678738155443.0,
+          "free_cash_flow_formatted": "6.68 nghìn tỷ đ",
+          "period": "2025-Q4"
+        }
+      ],
+      "cfo_net_income": null,
+      "current_ratio": 1.1005787213331077,
+      "data_errors": [
+        {
+          "code": "VNSTOCK_SOURCE_RATE_LIMITED",
+          "period": "year",
+          "reason": "RateLimitError",
+          "symbol": "HPG",
+          "table": "ratio"
+        },
+        {
+          "code": "VNSTOCK_SOURCE_RATE_LIMITED",
+          "period": "quarter",
+          "reason": "RateLimitError",
+          "symbol": "HPG",
+          "table": "income"
+        }
+      ],
+      "debt_equity": 0.9653953622982544,
+      "derived_metrics": {
+        "cfo_net_income": null,
+        "current_ratio": 1.1005787213331077,
+        "debt_equity": 0.9653953622982544,
+        "fcf_margin": null,
+        "free_cash_flow": 6211043975106.0,
+        "gross_margin": null,
+        "net_margin": null,
+        "profit_qoq": null,
+        "profit_yoy": null,
+        "revenue_qoq": null,
+        "revenue_yoy": null
+      },
+      "fcf_margin": null,
+      "free_cash_flow": 6211043975106.0,
+      "generated_at": "2026-11-21T15:59:07+07:00",
+      "gross_margin": null,
+      "income": [],
+      "net_margin": null,
+      "profit_qoq": null,
+      "profit_yoy": null,
+      "ratios": [],
+      "revenue_qoq": null,
+      "revenue_yoy": null,
+      "score": {
+        "available": false,
+        "breakdown": {},
+        "grade": null,
+        "score": null,
+        "summary_vi": "Chưa đủ dữ liệu tài chính để chấm điểm hoặc xếp hạng HPG."
+      },
+      "symbol": "HPG"
+    },
+    "monitor": {
+      "aligned_dates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19"
+      ],
+      "alignment_mode": "exact_common_trading_dates",
+      "analysis_date": "2026-11-19",
+      "analyzer_version": "five-day-v2",
+      "average_close_5d": 20.8,
+      "avg_close_5d": 20.8,
+      "confidence": "MEDIUM",
+      "disclaimer": "Tín hiệu phục vụ nghiên cứu và hỗ trợ ra quyết định, không phải khuyến nghị đầu tư cá nhân hóa.",
+      "end_close": 20.45,
+      "end_date": "2026-11-19",
+      "evidence": {
+        "final_score": true,
+        "macd": false,
+        "max_drawdown_5d": true,
+        "relative_strength_vn30": true,
+        "relative_strength_vnindex": true,
+        "return_5d": true,
+        "rsi": false,
+        "technical_score_change": false
+      },
+      "evidence_count": 5,
+      "final_score": 64.3,
+      "grade": "C",
+      "macd_end": null,
+      "macd_signal_end": null,
+      "max_drawdown_5d": -2.8504,
+      "quality_band": "NEUTRAL",
+      "recommendation_version": "recommendation-v2",
+      "relative_strength_vn30": 0.2067,
+      "relative_strength_vnindex": -0.2387,
+      "return_5d": -2.8504,
+      "return_definition": "first_to_last_close_of_aligned_session_window",
+      "return_interval_count": 4,
+      "risks": [],
+      "rsi_end": null,
+      "rsi_start": null,
+      "rule_score": 0,
+      "scoring_as_of_safe": true,
+      "scoring_mode": "GENERIC",
+      "scoring_profile_version": "generic-v2",
+      "scoring_trade_date": "2026-09-08",
+      "signals": [],
+      "start_close": 21.05,
+      "start_date": "2026-11-13",
+      "success": true,
+      "symbol": "HPG",
+      "system_action": "WATCH",
+      "tactical_score": 0,
+      "tactical_state": "NEUTRAL",
+      "technical_end_available": true,
+      "technical_score_change": null,
+      "technical_score_end": null,
+      "technical_score_start": null,
+      "technical_start_available": true,
+      "technical_version": "technical-v1",
+      "timeframe": "1D",
+      "vn30_return_5d": -3.0571,
+      "vnindex_return_5d": -2.6116,
+      "volatility_5d": 1.1041,
+      "window_price_points": 5,
+      "window_sessions": 5
+    },
+    "scoring": {
+      "action": "INSUFFICIENT_DATA",
+      "available": false,
+      "components": {
+        "fundamental": {
+          "available": false,
+          "available_metrics": 0,
+          "breakdown": {
+            "eps": 0,
+            "net_margin": 0,
+            "profit_growth": 0,
+            "revenue_growth": 0,
+            "roa": 0,
+            "roe": 0
+          },
+          "metrics": {
+            "eps": null,
+            "net_margin": null,
+            "profit_growth_yoy": null,
+            "revenue_growth_yoy": null,
+            "roa": null,
+            "roe": null
+          },
+          "reasons": [],
+          "score": null,
+          "warnings": [
+            "Thiếu ROE",
+            "Thiếu ROA",
+            "Thiếu tăng trưởng doanh thu YoY",
+            "Thiếu tăng trưởng lợi nhuận YoY",
+            "Thiếu biên lợi nhuận ròng",
+            "Thiếu EPS"
+          ]
+        },
+        "risk": {
+          "available": true,
+          "available_metrics": 1,
+          "breakdown": {
+            "debt_assets": 15,
+            "leverage": 10,
+            "momentum_risk": 5,
+            "profitability": 7,
+            "trend_risk": 7,
+            "volatility_proxy": 7
+          },
+          "meaning": "Điểm càng cao = mức an toàn quan sát được càng tốt",
+          "metrics": {
+            "bb_width": null,
+            "cash": 4602047650138.0,
+            "debt_assets": 0.4912,
+            "debt_equity": null,
+            "net_income": null
+          },
+          "reasons": [],
+          "score": 51,
+          "warnings": [
+            "Thiếu Debt/Equity"
+          ]
+        },
+        "technical": {
+          "available": false,
+          "available_metrics": 0,
+          "breakdown": {
+            "ema_structure": 0,
+            "macd": 0,
+            "rsi": 0,
+            "signals": 0,
+            "trend": 0,
+            "volume": 5
+          },
+          "metrics": {
+            "ema20": null,
+            "ema200": null,
+            "ema50": null,
+            "macd": null,
+            "macd_hist": null,
+            "macd_signal": null,
+            "rsi": null,
+            "trend": null
+          },
+          "reasons": [],
+          "score": null,
+          "warnings": [
+            "Thiếu dữ liệu EMA",
+            "Thiếu RSI",
+            "Thiếu MACD"
+          ]
+        },
+        "valuation": {
+          "available": false,
+          "available_metrics": 0,
+          "breakdown": {
+            "pb": 0.0,
+            "pe": 0.0
+          },
+          "industry_profile": "DEFAULT",
+          "metrics": {
+            "pb": null,
+            "pe": null
+          },
+          "reasons": [],
+          "score": null,
+          "warnings": [
+            "P/E thiếu hoặc không có ý nghĩa",
+            "P/B thiếu hoặc không có ý nghĩa"
+          ],
+          "weights": {
+            "pb": 0.35,
+            "pe": 0.65
+          }
+        }
+      },
+      "eligible": false,
+      "explanation": {
+        "negative": [
+          "Thiếu ROE",
+          "Thiếu ROA",
+          "P/E thiếu hoặc không có ý nghĩa",
+          "P/B thiếu hoặc không có ý nghĩa",
+          "Thiếu dữ liệu EMA",
+          "Thiếu RSI"
+        ],
+        "positive": [],
+        "summary": "Chưa đủ dữ liệu để tính tổng điểm hoặc xếp hạng. Các nhóm thiếu dữ liệu không được quy thành 0 điểm."
+      },
+      "filters": {
+        "eligible": false,
+        "reasons": [
+          "Thiếu dữ liệu: chỉ có 1/4 nhóm điểm đủ thông tin"
+        ],
+        "warnings": [
+          "Không kiểm tra được EPS do thiếu dữ liệu",
+          "Không kiểm tra được lợi nhuận ròng do thiếu dữ liệu"
+        ]
+      },
+      "final_score": null,
+      "grade": null,
+      "missing_components": [
+        "fundamental",
+        "valuation",
+        "technical"
+      ],
+      "scoring_mode": "GENERIC",
+      "scoring_profile_version": "generic-v2",
+      "symbol": "HPG",
+      "version": "2.0",
+      "weighted_contribution": {
+        "fundamental": null,
+        "risk": 10.2,
+        "technical": null,
+        "valuation": null
+      },
+      "weights": {
+        "fundamental": 0.3,
+        "risk": 0.2,
+        "technical": 0.25,
+        "valuation": 0.25
+      }
+    },
+    "success": true,
+    "symbol": "HPG",
+    "symbol_meta": {
+      "exists": true,
+      "fundamental_mode": "generic",
+      "is_bank": false,
+      "sector_group": "NON_BANK",
+      "symbol": "HPG"
+    },
+    "technical": null
+  },
+  "statement_schema": {
+    "income:quarter": {
+      "columns": [],
+      "rows": []
+    },
+    "balance:year": {
+      "columns": [
+        "id",
+        "item",
+        "order",
+        "level",
+        "unit",
+        "line_code",
+        "2008",
+        "2009"
+      ],
+      "rows": [
+        {
+          "id": "BS_SHORT_TERM_ASSETS",
+          "item": "TÀI SẢN NGẮN HẠN",
+          "order": 1,
+          "level": 1,
+          "unit": "VNĐ",
+          "line_code": "100",
+          "2008": 3849010000000.0,
+          "2009": 5407840665885.0,
+          "2010": 7866093787662.0,
+          "2011": 9485630335670.0,
+          "2012": 10220788345768.0,
+          "2013": 12402515338144.0,
+          "2014": 11745859365753.0,
+          "2015": 11915177133485.0,
+          "2016": 18182786709294.0,
+          "2017": 33068060366641.0,
+          "2018": 25308725187618.0,
+          "2019": 30436936909894.0,
+          "2020": 56747258197010.0,
+          "2021": 94154859648304.0,
+          "2022": 80514708725456.0,
+          "2023": 82716439173043.0,
+          "2024": 86674276272995.0,
+          "2025": 103659402759724.0,
+          "item_id": null
+        },
+        {
+          "id": "BS_CASH_AND_PRECIOUS_METALS",
+          "item": "Tiền và các khoản tương đương tiền",
+          "order": 2,
+          "level": 1,
+          "unit": "VNĐ",
+          "line_code": "110",
+          "2008": 510218000000.0,
+          "2009": 1480490925374.0,
+          "2010": 1047177227261.0,
+          "2011": 1064384090542.0,
+          "2012": 1294493700487.0,
+          "2013": 2125322390697.0,
+          "2014": 2026280467705.0,
+          "2015": 2372761840865.0,
+          "2016": 4558660713745.0,
+          "2017": 4264641954689.0,
+          "2018": 2515617135457.0,
+          "2019": 4544900252204.0,
+          "2020": 13696099298228.0,
+          "2021": 22471375562130.0,
+          "2022": 8324588920227.0,
+          "2023": 12252001160884.0,
+          "2024": 6887646139852.0,
+          "2025": 8300890304205.0,
+          "item_id": "cash_and_precious_metals"
+        },
+        {
+          "id": "BS_CASH",
+          "item": "Tiền",
+          "order": 3,
+          "level": 2,
+          "unit": "VNĐ",
+          "line_code": "111",
+          "2008": 253418000000.0,
+          "2009": 915772994337.0,
+          "2010": 136131658520.0,
+          "2011": 251182025315.0,
+          "2012": 171268004046.0,
+          "2013": 282763115669.0,
+          "2014": 491949294021.0,
+          "2015": 349396206420.0,
+          "2016": 556922713967.0,
+          "2017": 764396954689.0,
+          "2018": 1822302135457.0,
+          "2019": 1678314252204.0,
+          "2020": 2094314298228.0,
+          "2021": 6316299666510.0,
+          "2022": 3458049733104.0,
+          "2023": 3771595160884.0,
+          "2024": 2919531945908.0,
+          "2025": 4602047650138.0,
+          "item_id": null
+        }
+      ]
+    },
+    "cash_flow:quarter": {
+      "columns": [
+        "id",
+        "item",
+        "order",
+        "level",
+        "unit",
+        "line_code",
+        "2013-Q1",
+        "2013-Q2"
+      ],
+      "rows": [
+        {
+          "id": "CF_NET_CASH_FLOWS_FROM_OPERATING_ACTIVITIES",
+          "item": "LƯU CHUYỂN TIỀN THUẦN TỪ HOẠT ĐỘNG KINH DOANH",
+          "order": 1,
+          "level": 1,
+          "unit": "VNĐ",
+          "line_code": "20",
+          "2013-Q1": 758374221165.0,
+          "2013-Q2": 1139803381524.0,
+          "2013-Q3": 813095684229.0,
+          "2013-Q4": 735784600431.0,
+          "2014-Q1": 675564716104.0,
+          "2014-Q2": 1183447763329.0,
+          "2014-Q3": -319493138894.0,
+          "2014-Q4": 1036849094695.0,
+          "2015-Q1": 500012110163.0,
+          "2015-Q2": 2828892100348.0,
+          "2015-Q3": 641158544038.0,
+          "2015-Q4": 646783427602.0,
+          "2016-Q1": 1743566987275.0,
+          "2016-Q2": 673321029209.0,
+          "2016-Q3": 1994173666739.0,
+          "2016-Q4": 2078788574716.0,
+          "2017-Q1": 216804958947.0,
+          "2017-Q2": 2783782296306.0,
+          "2017-Q3": 1791596220529.0,
+          "2017-Q4": 1263655129113.0,
+          "2018-Q1": 2754870075796.0,
+          "2018-Q2": 1459330087913.0,
+          "2018-Q3": 1658166580948.0,
+          "2018-Q4": 1728078424799.0,
+          "2019-Q1": 2133897345378.0,
+          "2019-Q2": 2444315976349.0,
+          "2019-Q3": -2995757054845.0,
+          "2019-Q4": 6771574919276.0,
+          "2020-Q1": 714368443643.0,
+          "2020-Q2": 5262251018628.0,
+          "2020-Q3": 2975694138839.0,
+          "2020-Q4": 51456869771.0,
+          "2021-Q1": 1593350131465.0,
+          "2021-Q2": 11863537045264.0,
+          "2021-Q3": -162134811093.0,
+          "2021-Q4": 14171404896797.0,
+          "2022-Q1": 8387007986583.0,
+          "2022-Q2": -6092405256675.0,
+          "2022-Q3": 4457600150505.0,
+          "2022-Q4": 5525433796094.0,
+          "2023-Q1": -1102980128050.0,
+          "2023-Q2": 4531338045226.0,
+          "2023-Q3": 633011285055.0,
+          "2023-Q4": 4581661574795.0,
+          "2024-Q1": 748630390745.0,
+          "2024-Q2": 2500002958156.0,
+          "2024-Q3": 264607405102.0,
+          "2024-Q4": 3095079901212.0,
+          "2025-Q1": -2777940446480.0,
+          "2025-Q2": 3285102529955.0,
+          "2025-Q3": 8294398995676.0,
+          "2025-Q4": 8564297977440.0,
+          "2026-Q1": 6816755450021.0,
+          "2026-Q2": 5824941667264.0,
+          "2026-Q3": 8294632187118.0,
+          "item_id": "net_cash_from_operating_activities"
+        },
+        {
+          "id": "CF_PROFIT_BEFORE_TAX",
+          "item": "Lợi nhuận trước thuế",
+          "order": 5,
+          "level": 2,
+          "unit": "VNĐ",
+          "line_code": "01",
+          "2013-Q1": 572218567611.0,
+          "2013-Q2": 599329395099.0,
+          "2013-Q3": 597978454091.0,
+          "2013-Q4": 624906992751.0,
+          "2014-Q1": 1070843098197.0,
+          "2014-Q2": 1086586698582.0,
+          "2014-Q3": 1024678282379.0,
+          "2014-Q4": 587006103005.0,
+          "2015-Q1": 738485384068.0,
+          "2015-Q2": 1407764434588.0,
+          "2015-Q3": 1160633509273.0,
+          "2015-Q4": 682848761927.0,
+          "2016-Q1": 1211372613286.0,
+          "2016-Q2": 2381777336224.0,
+          "2016-Q3": 1855716288705.0,
+          "2016-Q4": 2252940497691.0,
+          "2017-Q1": 2242908787766.0,
+          "2017-Q2": 1807855656986.0,
+          "2017-Q3": 2487911010740.0,
+          "2017-Q4": 2749694287204.0,
+          "2018-Q1": 2608439205997.0,
+          "2018-Q2": 2577218001099.0,
+          "2018-Q3": 2848086063843.0,
+          "2018-Q4": 2037329601363.0,
+          "2019-Q1": 2170940228673.0,
+          "2019-Q2": 2479812592590.0,
+          "2019-Q3": 2160914730482.0,
+          "2019-Q4": 2284996658014.0,
+          "2020-Q1": 2657091220016.0,
+          "2020-Q2": 3095721382125.0,
+          "2020-Q3": 4271871636028.0,
+          "2020-Q4": 5330249297734.0,
+          "2021-Q1": 7690213194491.0,
+          "2021-Q2": 10349452188126.0,
+          "2021-Q3": 10978756069697.0,
+          "2021-Q4": 8038356261876.0,
+          "2022-Q1": 8922103855907.0,
+          "2022-Q2": 4379340489328.0,
+          "2022-Q3": -1299955296196.0,
+          "2022-Q4": -2078547921755.0,
+          "2023-Q1": 532042789767.0,
+          "2023-Q2": 1701886953766.0,
+          "2023-Q3": 2174230121892.0,
+          "2023-Q4": 3384568877748.0,
+          "2024-Q1": 3261215356873.0,
+          "2024-Q2": 3733225669765.0,
+          "2024-Q3": 3412385133844.0,
+          "2024-Q4": 3286676100696.0,
+          "2025-Q1": 3839765349020.0,
+          "2025-Q2": 4972383493663.0,
+          "2025-Q3": 4628313172434.0,
+          "2025-Q4": 4600129962763.0,
+          "2026-Q1": 10762183839545.0,
+          "2026-Q2": 7184684207426.0,
+          "2026-Q3": 9108749304090.0,
+          "item_id": null
+        },
+        {
+          "id": "CF_DEPRECIATION_AND_AMORTISATION",
+          "item": "Khấu hao TSCĐ và BĐSĐT",
+          "order": 6,
+          "level": 2,
+          "unit": "VNĐ",
+          "line_code": "02",
+          "2013-Q1": 151633777795.0,
+          "2013-Q2": 153612281709.0,
+          "2013-Q3": 164500424985.0,
+          "2013-Q4": 251887298783.0,
+          "2014-Q1": 268657879041.0,
+          "2014-Q2": 274592206614.0,
+          "2014-Q3": 279038374027.0,
+          "2014-Q4": 285065957456.0,
+          "2015-Q1": 285202533263.0,
+          "2015-Q2": 301511273280.0,
+          "2015-Q3": 296302507223.0,
+          "2015-Q4": 398368348918.0,
+          "2016-Q1": 353668480131.0,
+          "2016-Q2": 432200432622.0,
+          "2016-Q3": 420410354185.0,
+          "2016-Q4": 447982118359.0,
+          "2017-Q1": 472087077057.0,
+          "2017-Q2": 484745011931.0,
+          "2017-Q3": 496694475864.0,
+          "2017-Q4": 561515828809.0,
+          "2018-Q1": 556108322687.0,
+          "2018-Q2": 565345326990.0,
+          "2018-Q3": 584779140921.0,
+          "2018-Q4": 577870811942.0,
+          "2019-Q1": 583138700857.0,
+          "2019-Q2": 599784384579.0,
+          "2019-Q3": 651891904577.0,
+          "2019-Q4": 803343483855.0,
+          "2020-Q1": 1091959044244.0,
+          "2020-Q2": 1138885194120.0,
+          "2020-Q3": 1181347918547.0,
+          "2020-Q4": 1386472041189.0,
+          "2021-Q1": 1454908359540.0,
+          "2021-Q2": 1510499865787.0,
+          "2021-Q3": 1554456246725.0,
+          "2021-Q4": 1566782572400.0,
+          "2022-Q1": 1677611364569.0,
+          "2022-Q2": 1680124524495.0,
+          "2022-Q3": 1733981580676.0,
+          "2022-Q4": 1667744630842.0,
+          "2023-Q1": 1648185800262.0,
+          "2023-Q2": 1662354940325.0,
+          "2023-Q3": 1721774737926.0,
+          "2023-Q4": 1741718002188.0,
+          "2024-Q1": 1721816264528.0,
+          "2024-Q2": 1729640974153.0,
+          "2024-Q3": 1771185761423.0,
+          "2024-Q4": 1693028331093.0,
+          "2025-Q1": 1801603135468.0,
+          "2025-Q2": 1617247528510.0,
+          "2025-Q3": 2169156032825.0,
+          "2025-Q4": 2882676563353.0,
+          "2026-Q1": 2854213903270.0,
+          "2026-Q2": 2851263156834.0,
+          "2026-Q3": 3063154901470.0,
+          "item_id": null
+        }
+      ]
+    }
+  },
+  "raw_latest_ratios": {}
+}

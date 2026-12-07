@@ -1,0 +1,23 @@
+test_all_three_labels (tests.test_phobert_rss_evaluation.RSSAnnotationEvaluationTests.test_all_three_labels) ... ok
+test_blank_rejected (tests.test_phobert_rss_evaluation.RSSAnnotationEvaluationTests.test_blank_rejected) ... ok
+test_changed_title_rejected (tests.test_phobert_rss_evaluation.RSSAnnotationEvaluationTests.test_changed_title_rejected) ... ok
+test_duplicate_id_rejected (tests.test_phobert_rss_evaluation.RSSAnnotationEvaluationTests.test_duplicate_id_rejected) ... ok
+test_invalid_rejected (tests.test_phobert_rss_evaluation.RSSAnnotationEvaluationTests.test_invalid_rejected) ... ok
+test_metrics_names_and_confusion_orientation (tests.test_phobert_rss_evaluation.RSSAnnotationEvaluationTests.test_metrics_names_and_confusion_orientation) ... ok
+test_missing_class_support_reported_not_imputed (tests.test_phobert_rss_evaluation.RSSAnnotationEvaluationTests.test_missing_class_support_reported_not_imputed) ... ok
+test_missing_id_rejected (tests.test_phobert_rss_evaluation.RSSAnnotationEvaluationTests.test_missing_id_rejected) ... ok
+test_resolved_review_note_allowed (tests.test_phobert_rss_evaluation.RSSAnnotationEvaluationTests.test_resolved_review_note_allowed) ... ok
+test_unknown_id_rejected (tests.test_phobert_rss_evaluation.RSSAnnotationEvaluationTests.test_unknown_id_rejected) ... ok
+test_unresolved_review_rejected (tests.test_phobert_rss_evaluation.RSSAnnotationEvaluationTests.test_unresolved_review_rejected) ... ok
+test_valid_neutral_zero_mapping (tests.test_phobert_rss_evaluation.RSSAnnotationEvaluationTests.test_valid_neutral_zero_mapping) ... ok
+test_empty_clean_input_never_calls_tokenizer (tests.test_phobert_preprocessing.PreprocessingTests.test_empty_clean_input_never_calls_tokenizer) ... ok
+test_file_change_changes_singleton (tests.test_phobert_preprocessing.PreprocessingTests.test_file_change_changes_singleton) ... ok
+test_notebook_clean_order (tests.test_phobert_preprocessing.PreprocessingTests.test_notebook_clean_order) ... ok
+test_pipeline_switch_changes_singleton (tests.test_phobert_preprocessing.PreprocessingTests.test_pipeline_switch_changes_singleton) ... ok
+test_segmentation_preserves_generated_underscores (tests.test_phobert_preprocessing.PreprocessingTests.test_segmentation_preserves_generated_underscores) ... ok
+test_unicode_and_empty (tests.test_phobert_preprocessing.PreprocessingTests.test_unicode_and_empty) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 2.883s
+
+OK

@@ -1,0 +1,507 @@
+2026-12-01 03:50:40,032 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:40,058 | INFO | ai_routes | Đã đăng ký AI routes
+test_accepts_entire_work_early_without_any_frontend_callback (test_analysis_jobs.AnalysisJobTests.test_accepts_entire_work_early_without_any_frontend_callback) ... 2026-12-01 03:50:40,230 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:40,260 | INFO | services.analysis_jobs | analysis_job registered id=d22227e8f1344ff6aec3f12a830ca241 symbol=HPG request_id=edd15e3c77d1
+2026-12-01 03:50:40,267 | INFO | services.analysis_jobs | analysis_job start id=d22227e8f1344ff6aec3f12a830ca241 symbol=HPG request_id=edd15e3c77d1
+2026-12-01 03:50:40,272 | INFO | app | stock_request id=edd15e3c77d1 pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.031
+2026-12-01 03:50:40,281 | INFO | services.analysis_jobs | analysis_job phase id=d22227e8f1344ff6aec3f12a830ca241 symbol=HPG phase=technical status=complete
+2026-12-01 03:50:40,302 | INFO | services.analysis_jobs | analysis_job finish id=d22227e8f1344ff6aec3f12a830ca241 symbol=HPG state=complete
+ok
+test_completed_job_survives_a_new_app_instance (test_analysis_jobs.AnalysisJobTests.test_completed_job_survives_a_new_app_instance) ... 2026-12-01 03:50:40,361 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:40,390 | INFO | services.analysis_jobs | analysis_job registered id=1a2ca182110b446aa27aaae239505144 symbol=HPG request_id=dcb5c3048c86
+2026-12-01 03:50:40,394 | INFO | services.analysis_jobs | analysis_job start id=1a2ca182110b446aa27aaae239505144 symbol=HPG request_id=dcb5c3048c86
+2026-12-01 03:50:40,404 | INFO | services.analysis_jobs | analysis_job phase id=1a2ca182110b446aa27aaae239505144 symbol=HPG phase=technical status=complete
+2026-12-01 03:50:40,419 | INFO | app | stock_request id=dcb5c3048c86 pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.049
+2026-12-01 03:50:40,427 | INFO | services.analysis_jobs | analysis_job finish id=1a2ca182110b446aa27aaae239505144 symbol=HPG state=complete
+2026-12-01 03:50:40,443 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_existing_live_owner_is_not_interrupted (test_analysis_jobs.AnalysisJobTests.test_existing_live_owner_is_not_interrupted) ... 2026-12-01 03:50:40,507 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:40,549 | INFO | services.analysis_jobs | analysis_job registered id=e7ad1618de4d4a18956eba1b54c2e9c3 symbol=HPG request_id=49691e7408dc
+2026-12-01 03:50:40,554 | INFO | services.analysis_jobs | analysis_job start id=e7ad1618de4d4a18956eba1b54c2e9c3 symbol=HPG request_id=49691e7408dc
+2026-12-01 03:50:40,563 | INFO | app | stock_request id=49691e7408dc pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.047
+2026-12-01 03:50:40,577 | INFO | services.analysis_jobs | analysis_job phase id=e7ad1618de4d4a18956eba1b54c2e9c3 symbol=HPG phase=technical status=complete
+2026-12-01 03:50:40,680 | INFO | services.analysis_jobs | analysis_job finish id=e7ad1618de4d4a18956eba1b54c2e9c3 symbol=HPG state=complete
+ok
+test_failed_refresh_does_not_replace_good_finance_with_null (test_analysis_jobs.AnalysisJobTests.test_failed_refresh_does_not_replace_good_finance_with_null) ... 2026-12-01 03:50:40,745 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:40,778 | INFO | services.analysis_jobs | analysis_job registered id=daad733669fc452b836a8820b4c8e167 symbol=HPG request_id=b0cd6cc1399a
+2026-12-01 03:50:40,783 | INFO | services.analysis_jobs | analysis_job start id=daad733669fc452b836a8820b4c8e167 symbol=HPG request_id=b0cd6cc1399a
+2026-12-01 03:50:40,791 | INFO | app | stock_request id=b0cd6cc1399a pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.036
+2026-12-01 03:50:40,810 | INFO | services.analysis_jobs | analysis_job phase id=daad733669fc452b836a8820b4c8e167 symbol=HPG phase=technical status=complete
+2026-12-01 03:50:40,821 | INFO | services.analysis_jobs | analysis_job finish id=daad733669fc452b836a8820b4c8e167 symbol=HPG state=complete
+2026-12-01 03:50:40,838 | INFO | services.analysis_jobs | analysis_job registered id=4b2abf32a5884fb0852beca0000a4637 symbol=HPG request_id=a5eb57b3e68c
+2026-12-01 03:50:40,841 | INFO | services.analysis_jobs | analysis_job start id=4b2abf32a5884fb0852beca0000a4637 symbol=HPG request_id=a5eb57b3e68c
+2026-12-01 03:50:40,854 | INFO | services.analysis_jobs | analysis_job phase id=4b2abf32a5884fb0852beca0000a4637 symbol=HPG phase=technical status=complete
+2026-12-01 03:50:40,868 | INFO | app | stock_request id=a5eb57b3e68c pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.037
+2026-12-01 03:50:40,882 | INFO | services.analysis_jobs | analysis_job finish id=4b2abf32a5884fb0852beca0000a4637 symbol=HPG state=partial
+ok
+test_fresh_job_bypasses_old_ram_but_shares_gateway_request_cache (test_analysis_jobs.AnalysisJobTests.test_fresh_job_bypasses_old_ram_but_shares_gateway_request_cache) ... 2026-12-01 03:50:40,948 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_hpg_acb_and_chart_parameters_are_isolated_and_serialized (test_analysis_jobs.AnalysisJobTests.test_hpg_acb_and_chart_parameters_are_isolated_and_serialized) ... 2026-12-01 03:50:41,113 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:41,148 | INFO | services.analysis_jobs | analysis_job registered id=90f08b470c2e42118af76cad441427f1 symbol=HPG request_id=bfb98f27aa9c
+2026-12-01 03:50:41,154 | INFO | services.analysis_jobs | analysis_job start id=90f08b470c2e42118af76cad441427f1 symbol=HPG request_id=bfb98f27aa9c
+2026-12-01 03:50:41,169 | INFO | app | stock_request id=bfb98f27aa9c pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.042
+2026-12-01 03:50:41,175 | INFO | services.analysis_jobs | analysis_job registered id=b903e55d8f2a450cb9cfcca2fdabe560 symbol=ACB request_id=5f4801cebedc
+2026-12-01 03:50:41,181 | INFO | services.analysis_jobs | analysis_job phase id=90f08b470c2e42118af76cad441427f1 symbol=HPG phase=technical status=complete
+2026-12-01 03:50:41,199 | INFO | app | stock_request id=5f4801cebedc pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.029
+2026-12-01 03:50:41,206 | INFO | services.analysis_jobs | analysis_job registered id=cf43fc606c8340a48cba9b023d6224f0 symbol=HPG request_id=e0ab8803db13
+2026-12-01 03:50:41,225 | INFO | app | stock_request id=e0ab8803db13 pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.025
+2026-12-01 03:50:41,342 | INFO | services.analysis_jobs | analysis_job finish id=90f08b470c2e42118af76cad441427f1 symbol=HPG state=complete
+2026-12-01 03:50:41,347 | INFO | services.analysis_jobs | analysis_job start id=b903e55d8f2a450cb9cfcca2fdabe560 symbol=ACB request_id=5f4801cebedc
+2026-12-01 03:50:41,365 | INFO | services.analysis_jobs | analysis_job phase id=b903e55d8f2a450cb9cfcca2fdabe560 symbol=ACB phase=technical status=complete
+2026-12-01 03:50:41,392 | INFO | services.analysis_jobs | analysis_job finish id=b903e55d8f2a450cb9cfcca2fdabe560 symbol=ACB state=complete
+2026-12-01 03:50:41,397 | INFO | services.analysis_jobs | analysis_job start id=cf43fc606c8340a48cba9b023d6224f0 symbol=HPG request_id=e0ab8803db13
+2026-12-01 03:50:41,413 | INFO | services.analysis_jobs | analysis_job phase id=cf43fc606c8340a48cba9b023d6224f0 symbol=HPG phase=technical status=complete
+2026-12-01 03:50:41,439 | INFO | services.analysis_jobs | analysis_job finish id=cf43fc606c8340a48cba9b023d6224f0 symbol=HPG state=complete
+ok
+test_legacy_ram_cache_contract_remains_unchanged (test_analysis_jobs.AnalysisJobTests.test_legacy_ram_cache_contract_remains_unchanged) ... 2026-12-01 03:50:41,490 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:41,523 | INFO | fundamental | Dùng cache ratio HPG period=year
+ok
+test_missing_score_cannot_replace_last_good_result (test_analysis_jobs.AnalysisJobTests.test_missing_score_cannot_replace_last_good_result) ... 2026-12-01 03:50:41,564 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:41,591 | INFO | services.analysis_jobs | analysis_job registered id=01936f068c484b7bbb57cdcf41d3cc23 symbol=HPG request_id=42b7bdc97956
+2026-12-01 03:50:41,595 | INFO | app | stock_request id=42b7bdc97956 pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.023
+2026-12-01 03:50:41,605 | INFO | services.analysis_jobs | analysis_job start id=01936f068c484b7bbb57cdcf41d3cc23 symbol=HPG request_id=42b7bdc97956
+2026-12-01 03:50:41,610 | INFO | services.analysis_jobs | analysis_job phase id=01936f068c484b7bbb57cdcf41d3cc23 symbol=HPG phase=technical status=complete
+2026-12-01 03:50:41,621 | INFO | services.analysis_jobs | analysis_job finish id=01936f068c484b7bbb57cdcf41d3cc23 symbol=HPG state=complete
+2026-12-01 03:50:41,661 | INFO | services.analysis_jobs | analysis_job registered id=7319f6c4ad2448d48f6f70d9be30cd84 symbol=HPG request_id=ca4293c1b02f
+2026-12-01 03:50:41,666 | INFO | services.analysis_jobs | analysis_job start id=7319f6c4ad2448d48f6f70d9be30cd84 symbol=HPG request_id=ca4293c1b02f
+2026-12-01 03:50:41,684 | INFO | app | stock_request id=ca4293c1b02f pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.034
+2026-12-01 03:50:41,697 | INFO | services.analysis_jobs | analysis_job phase id=7319f6c4ad2448d48f6f70d9be30cd84 symbol=HPG phase=technical status=complete
+2026-12-01 03:50:41,714 | INFO | services.analysis_jobs | analysis_job finish id=7319f6c4ad2448d48f6f70d9be30cd84 symbol=HPG state=partial
+ok
+test_parameter_validation_and_unknown_job (test_analysis_jobs.AnalysisJobTests.test_parameter_validation_and_unknown_job) ... 2026-12-01 03:50:41,759 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:41,782 | INFO | app | stock_request id=ee04efe5510d pid=22116 method=POST path=/api/analysis-jobs status=400 seconds=0.014
+2026-12-01 03:50:41,785 | INFO | app | stock_request id=77f34edb4538 pid=22116 method=POST path=/api/analysis-jobs status=400 seconds=0.003
+2026-12-01 03:50:41,792 | INFO | app | stock_request id=d8261737c5cb pid=22116 method=GET path=/api/analysis-jobs/no-such-job status=404 seconds=0.006
+ok
+test_queue_after_restart_is_not_misreported_as_interrupted (test_analysis_jobs.AnalysisJobTests.test_queue_after_restart_is_not_misreported_as_interrupted) ... 2026-12-01 03:50:41,831 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:41,853 | INFO | services.analysis_jobs | analysis_job registered id=30f82a8736f249eca7d2b427d1a87d11 symbol=HPG request_id=None
+2026-12-01 03:50:41,862 | INFO | services.analysis_jobs | analysis_job start id=30f82a8736f249eca7d2b427d1a87d11 symbol=HPG request_id=None
+2026-12-01 03:50:41,883 | INFO | services.analysis_jobs | analysis_job phase id=30f82a8736f249eca7d2b427d1a87d11 symbol=HPG phase=technical status=complete
+2026-12-01 03:50:41,894 | INFO | services.analysis_jobs | analysis_job finish id=30f82a8736f249eca7d2b427d1a87d11 symbol=HPG state=complete
+ok
+test_reading_progress_and_restoring_complete_never_reanalyzes (test_analysis_jobs.AnalysisJobTests.test_reading_progress_and_restoring_complete_never_reanalyzes) ... 2026-12-01 03:50:41,950 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:41,981 | INFO | services.analysis_jobs | analysis_job registered id=17597f814fa64ea787247717e1bf4548 symbol=HPG request_id=22ba65146e1d
+2026-12-01 03:50:41,985 | INFO | services.analysis_jobs | analysis_job start id=17597f814fa64ea787247717e1bf4548 symbol=HPG request_id=22ba65146e1d
+2026-12-01 03:50:41,994 | INFO | app | stock_request id=22ba65146e1d pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.035
+2026-12-01 03:50:42,007 | INFO | services.analysis_jobs | analysis_job phase id=17597f814fa64ea787247717e1bf4548 symbol=HPG phase=technical status=complete
+2026-12-01 03:50:42,015 | INFO | services.analysis_jobs | analysis_job finish id=17597f814fa64ea787247717e1bf4548 symbol=HPG state=complete
+2026-12-01 03:50:42,037 | INFO | app | stock_request id=3ea611c0097d pid=22116 method=GET path=/api/analysis-jobs/17597f814fa64ea787247717e1bf4548 status=200 seconds=0.007
+2026-12-01 03:50:42,051 | INFO | app | stock_request id=7be761bfe91d pid=22116 method=GET path=/api/analysis-jobs/17597f814fa64ea787247717e1bf4548 status=200 seconds=0.006
+2026-12-01 03:50:42,066 | INFO | app | stock_request id=241e015b4015 pid=22116 method=GET path=/api/analysis-jobs/17597f814fa64ea787247717e1bf4548 status=200 seconds=0.006
+2026-12-01 03:50:42,088 | INFO | app | stock_request id=bae917558102 pid=22116 method=GET path=/api/analysis-jobs/17597f814fa64ea787247717e1bf4548 status=200 seconds=0.009
+2026-12-01 03:50:42,104 | INFO | app | stock_request id=eb65f1e8a066 pid=22116 method=GET path=/api/analysis-jobs/17597f814fa64ea787247717e1bf4548 status=200 seconds=0.007
+2026-12-01 03:50:42,122 | INFO | app | stock_request id=6666b4e882ba pid=22116 method=GET path=/api/analysis-jobs/17597f814fa64ea787247717e1bf4548 status=200 seconds=0.010
+2026-12-01 03:50:42,138 | INFO | app | stock_request id=60b0668139e8 pid=22116 method=GET path=/api/analysis-jobs/17597f814fa64ea787247717e1bf4548 status=200 seconds=0.007
+2026-12-01 03:50:42,158 | INFO | app | stock_request id=8a2c85a14f65 pid=22116 method=GET path=/api/analysis-jobs/17597f814fa64ea787247717e1bf4548 status=200 seconds=0.008
+2026-12-01 03:50:42,182 | INFO | app | stock_request id=59b8c5e331be pid=22116 method=POST path=/api/analysis-jobs status=200 seconds=0.024
+ok
+test_real_restart_recovery_requires_exclusive_worker_lock (test_analysis_jobs.AnalysisJobTests.test_real_restart_recovery_requires_exclusive_worker_lock) ... 2026-12-01 03:50:42,221 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:42,241 | INFO | services.analysis_jobs | analysis_job registered id=9a6a451c1a734b5a81444ffa8ba448ae symbol=HPG request_id=None
+2026-12-01 03:50:42,249 | WARNING | services.analysis_jobs | analysis_job interrupted id=9a6a451c1a734b5a81444ffa8ba448ae previous_owner=dead-process
+ok
+test_recent_and_period_metadata (test_analysis_jobs.AnalysisJobTests.test_recent_and_period_metadata) ... 2026-12-01 03:50:42,297 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:42,326 | INFO | services.analysis_jobs | analysis_job registered id=481cbd15cc3b49ce87b35eeef95049c6 symbol=HPG request_id=a49f30152ae7
+2026-12-01 03:50:42,330 | INFO | app | stock_request id=a49f30152ae7 pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.023
+2026-12-01 03:50:42,337 | INFO | services.analysis_jobs | analysis_job start id=481cbd15cc3b49ce87b35eeef95049c6 symbol=HPG request_id=a49f30152ae7
+2026-12-01 03:50:42,342 | INFO | services.analysis_jobs | analysis_job phase id=481cbd15cc3b49ce87b35eeef95049c6 symbol=HPG phase=technical status=complete
+2026-12-01 03:50:42,350 | INFO | services.analysis_jobs | analysis_job finish id=481cbd15cc3b49ce87b35eeef95049c6 symbol=HPG state=complete
+2026-12-01 03:50:42,373 | INFO | app | stock_request id=a90d34bf6984 pid=22116 method=GET path=/api/analysis-jobs/recent status=200 seconds=0.003
+ok
+test_refresh_is_explicit_and_keeps_previous_good_result (test_analysis_jobs.AnalysisJobTests.test_refresh_is_explicit_and_keeps_previous_good_result) ... 2026-12-01 03:50:42,407 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:42,449 | INFO | services.analysis_jobs | analysis_job registered id=d11a23c0232241229afe72c659640117 symbol=HPG request_id=f1eb8c8780a9
+2026-12-01 03:50:42,455 | INFO | services.analysis_jobs | analysis_job start id=d11a23c0232241229afe72c659640117 symbol=HPG request_id=f1eb8c8780a9
+2026-12-01 03:50:42,461 | INFO | services.analysis_jobs | analysis_job phase id=d11a23c0232241229afe72c659640117 symbol=HPG phase=technical status=complete
+2026-12-01 03:50:42,478 | INFO | app | stock_request id=f1eb8c8780a9 pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.061
+2026-12-01 03:50:42,493 | INFO | services.analysis_jobs | analysis_job finish id=d11a23c0232241229afe72c659640117 symbol=HPG state=complete
+2026-12-01 03:50:42,511 | INFO | services.analysis_jobs | analysis_job registered id=e5b006f533ed4b93b98ce5cb3c7b6eed symbol=HPG request_id=58d601b24c62
+2026-12-01 03:50:42,517 | INFO | services.analysis_jobs | analysis_job start id=e5b006f533ed4b93b98ce5cb3c7b6eed symbol=HPG request_id=58d601b24c62
+2026-12-01 03:50:42,526 | INFO | services.analysis_jobs | analysis_job phase id=e5b006f533ed4b93b98ce5cb3c7b6eed symbol=HPG phase=technical status=complete
+2026-12-01 03:50:42,538 | INFO | app | stock_request id=58d601b24c62 pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.036
+2026-12-01 03:50:42,561 | INFO | services.analysis_jobs | analysis_job finish id=e5b006f533ed4b93b98ce5cb3c7b6eed symbol=HPG state=complete
+ok
+test_status_read_recovers_dead_owner_without_starting_source_work (test_analysis_jobs.AnalysisJobTests.test_status_read_recovers_dead_owner_without_starting_source_work) ... 2026-12-01 03:50:42,636 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:42,662 | INFO | services.analysis_jobs | analysis_job registered id=4d2afc6170a34a42a32cb913f6d07f87 symbol=HPG request_id=None
+2026-12-01 03:50:42,681 | INFO | app | stock_request id=ed30d8a8a50f pid=22116 method=GET path=/api/analysis-jobs/4d2afc6170a34a42a32cb913f6d07f87 status=200 seconds=0.013
+ok
+test_two_tabs_and_repeated_presses_share_the_active_job (test_analysis_jobs.AnalysisJobTests.test_two_tabs_and_repeated_presses_share_the_active_job) ... 2026-12-01 03:50:42,733 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:42,783 | INFO | services.analysis_jobs | analysis_job registered id=6994bcc863794680987d43c33c4e4306 symbol=HPG request_id=41a5953d68b7
+2026-12-01 03:50:42,805 | INFO | app | stock_request id=e14dfe7e4906 pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.057
+2026-12-01 03:50:42,814 | INFO | app | stock_request id=b859a0092c38 pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.008
+2026-12-01 03:50:42,822 | INFO | app | stock_request id=0e571d396deb pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.074
+2026-12-01 03:50:42,825 | INFO | app | stock_request id=0217bdac9fdf pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.010
+2026-12-01 03:50:42,834 | INFO | services.analysis_jobs | analysis_job start id=6994bcc863794680987d43c33c4e4306 symbol=HPG request_id=41a5953d68b7
+2026-12-01 03:50:42,847 | INFO | app | stock_request id=41a5953d68b7 pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.100
+2026-12-01 03:50:42,847 | INFO | services.analysis_jobs | analysis_job phase id=6994bcc863794680987d43c33c4e4306 symbol=HPG phase=technical status=complete
+2026-12-01 03:50:42,869 | INFO | app | stock_request id=d91ac23a8d04 pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.124
+2026-12-01 03:50:42,883 | INFO | services.analysis_jobs | analysis_job finish id=6994bcc863794680987d43c33c4e4306 symbol=HPG state=complete
+ok
+test_validation_source_failure_is_saved_with_upstream_status (test_analysis_jobs.AnalysisJobTests.test_validation_source_failure_is_saved_with_upstream_status) ... 2026-12-01 03:50:42,936 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:42,972 | INFO | services.analysis_jobs | analysis_job registered id=b7b631fac80b427ba19551a45ca543cd symbol=HPG request_id=cda4e368a3d7
+2026-12-01 03:50:42,981 | INFO | app | stock_request id=cda4e368a3d7 pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.035
+2026-12-01 03:50:42,994 | INFO | services.analysis_jobs | analysis_job start id=b7b631fac80b427ba19551a45ca543cd symbol=HPG request_id=cda4e368a3d7
+ok
+test_worker_exception_preserves_price_and_ends_the_job (test_analysis_jobs.AnalysisJobTests.test_worker_exception_preserves_price_and_ends_the_job) ... 2026-12-01 03:50:43,099 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:43,143 | INFO | services.analysis_jobs | analysis_job registered id=3a54ae19931b4302ade177ce57990efe symbol=HPG request_id=e6ec9a1a76ce
+2026-12-01 03:50:43,149 | INFO | services.analysis_jobs | analysis_job start id=3a54ae19931b4302ade177ce57990efe symbol=HPG request_id=e6ec9a1a76ce
+2026-12-01 03:50:43,162 | INFO | app | stock_request id=e6ec9a1a76ce pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.046
+2026-12-01 03:50:43,186 | INFO | services.analysis_jobs | analysis_job phase id=3a54ae19931b4302ade177ce57990efe symbol=HPG phase=technical status=complete
+2026-12-01 03:50:43,190 | ERROR | services.analysis_jobs | analysis_job failed id=3a54ae19931b4302ade177ce57990efe symbol=HPG type=TimeoutError
+ok
+test_worker_uses_request_flask_cache_context (test_analysis_jobs.AnalysisJobTests.test_worker_uses_request_flask_cache_context) ... 2026-12-01 03:50:43,262 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:43,293 | INFO | services.analysis_jobs | analysis_job registered id=0db4b9ea085c4235934b119928eec7fd symbol=HPG request_id=f15f72d65868
+2026-12-01 03:50:43,298 | INFO | services.analysis_jobs | analysis_job start id=0db4b9ea085c4235934b119928eec7fd symbol=HPG request_id=f15f72d65868
+2026-12-01 03:50:43,303 | INFO | app | stock_request id=f15f72d65868 pid=22116 method=POST path=/api/analysis-jobs status=202 seconds=0.032
+2026-12-01 03:50:43,330 | INFO | services.analysis_jobs | analysis_job phase id=0db4b9ea085c4235934b119928eec7fd symbol=HPG phase=technical status=complete
+2026-12-01 03:50:43,348 | INFO | services.analysis_jobs | analysis_job finish id=0db4b9ea085c4235934b119928eec7fd symbol=HPG state=complete
+ok
+test_balance_gross_net_allowance_distinct (test_bank_vas_ids.BankVAS.test_balance_gross_net_allowance_distinct) ... ok
+test_explicit_cff_does_not_alias_net_cash_change (test_bank_vas_ids.BankVAS.test_explicit_cff_does_not_alias_net_cash_change) ... ok
+test_income_preserves_negative_expense_period_and_unit (test_bank_vas_ids.BankVAS.test_income_preserves_negative_expense_period_and_unit) ... ok
+test_legacy_ids_still_work_and_source_id_preserved (test_bank_vas_ids.BankVAS.test_legacy_ids_still_work_and_source_id_preserved) ... ok
+test_changed_model_reanalyzes_without_duplicate_alert (test_cafef_news.CafeFTests.test_changed_model_reanalyzes_without_duplicate_alert) ... ok
+test_duplicate_url (test_cafef_news.CafeFTests.test_duplicate_url) ... ok
+test_invalid_rss (test_cafef_news.CafeFTests.test_invalid_rss) ... ok
+test_missing_date_is_rejected_not_invented (test_cafef_news.CafeFTests.test_missing_date_is_rejected_not_invented) ... ok
+test_missing_summary (test_cafef_news.CafeFTests.test_missing_summary) ... ok
+test_no_holdings_no_fetch (test_cafef_news.CafeFTests.test_no_holdings_no_fetch) ... ok
+test_no_related_article_no_inference (test_cafef_news.CafeFTests.test_no_related_article_no_inference) ... ok
+test_normalization_timezone_html_and_link (test_cafef_news.CafeFTests.test_normalization_timezone_html_and_link) ... ok
+test_portfolio_filter_reuse_impact_alerts_and_endpoints (test_cafef_news.CafeFTests.test_portfolio_filter_reuse_impact_alerts_and_endpoints) ... 2026-12-01 03:50:43,916 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_scheduler_reuses_existing_scheduler (test_cafef_news.CafeFTests.test_scheduler_reuses_existing_scheduler) ... ok
+test_timeout_and_recovery (test_cafef_news.CafeFTests.test_timeout_and_recovery) ... ok
+test_add_remove_reindexes_saved_articles_without_network (test_cafef_news.PortfolioRSSRegression.test_add_remove_reindexes_saved_articles_without_network) ... ok
+test_changed_model_reanalyzes_without_duplicate_alert (test_cafef_news.PortfolioRSSRegression.test_changed_model_reanalyzes_without_duplicate_alert) ... ok
+test_duplicate_url (test_cafef_news.PortfolioRSSRegression.test_duplicate_url) ... ok
+test_each_configured_feed_once (test_cafef_news.PortfolioRSSRegression.test_each_configured_feed_once) ... ok
+test_invalid_rss (test_cafef_news.PortfolioRSSRegression.test_invalid_rss) ... ok
+test_missing_date_is_rejected_not_invented (test_cafef_news.PortfolioRSSRegression.test_missing_date_is_rejected_not_invented) ... ok
+test_missing_summary (test_cafef_news.PortfolioRSSRegression.test_missing_summary) ... ok
+test_multiple_tickers_canonical_duplicates_and_inference_failure (test_cafef_news.PortfolioRSSRegression.test_multiple_tickers_canonical_duplicates_and_inference_failure) ... 2026-12-01 03:50:45,003 | WARNING | services.portfolio_news_service | News inference failed type=RuntimeError
+ok
+test_no_holdings_no_fetch (test_cafef_news.PortfolioRSSRegression.test_no_holdings_no_fetch) ... ok
+test_no_related_article_no_inference (test_cafef_news.PortfolioRSSRegression.test_no_related_article_no_inference) ... ok
+test_normalization_timezone_html_and_link (test_cafef_news.PortfolioRSSRegression.test_normalization_timezone_html_and_link) ... ok
+test_portfolio_filter_reuse_impact_alerts_and_endpoints (test_cafef_news.PortfolioRSSRegression.test_portfolio_filter_reuse_impact_alerts_and_endpoints) ... 2026-12-01 03:50:45,334 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_scheduler_reuses_existing_scheduler (test_cafef_news.PortfolioRSSRegression.test_scheduler_reuses_existing_scheduler) ... ok
+test_ticker_boundaries (test_cafef_news.PortfolioRSSRegression.test_ticker_boundaries) ... ok
+test_timeout_and_recovery (test_cafef_news.PortfolioRSSRegression.test_timeout_and_recovery) ... ok
+test_statement_method_mapping (test_community_income_provider_priority_v1.StatementRoutingTests.test_statement_method_mapping) ... ok
+test_portfolio_upsert (test_database_watchlist.DatabaseTests.test_portfolio_upsert) ... ok
+test_watchlist_crud (test_database_watchlist.DatabaseTests.test_watchlist_crud) ... ok
+test_derived_financial_metrics (test_derived_metrics.TestDerivedMetrics.test_derived_financial_metrics) ... ok
+test_ratio_rows_percent_and_explicit_annual_period (test_fhsc_finance_contract.FHSCFinanceTests.test_ratio_rows_percent_and_explicit_annual_period) ... ok
+test_request_cache_reuses_tables_and_isolates_requests (test_fhsc_finance_contract.FHSCFinanceTests.test_request_cache_reuses_tables_and_isolates_requests) ... ok
+test_all_symbols_route_and_units (test_fhsc_market.FHSCMarketTests.test_all_symbols_route_and_units) ... ok
+test_backend_errors_have_no_chart (test_fhsc_market.FHSCMarketTests.test_backend_errors_have_no_chart) ... ok
+test_empty_and_invalid (test_fhsc_market.FHSCMarketTests.test_empty_and_invalid) ... ok
+test_errors_are_distinct_and_redacted (test_fhsc_market.FHSCMarketTests.test_errors_are_distinct_and_redacted) ... 2026-12-01 03:50:45,979 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=CredentialError upstream_status=None
+2026-12-01 03:50:45,981 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=AuthError upstream_status=None
+2026-12-01 03:50:45,983 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=RateLimitError upstream_status=None
+2026-12-01 03:50:45,985 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=RuntimeError upstream_status=None
+ok
+test_fhsc_profile_validation (test_fhsc_market.FHSCMarketTests.test_fhsc_profile_validation) ... ok
+test_technical_scope_skips_financial_fetch (test_fhsc_market.FHSCMarketTests.test_technical_scope_skips_financial_fetch) ... 2026-12-01 03:50:46,030 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:46,050 | INFO | app | stock_request id=37298a76f130 pid=22116 method=GET path=/api/analysis-data/HPG status=200 seconds=0.004
+ok
+test_analysis_has_relative_strength (test_five_day_analyzer.FiveDayAnalyzerTests.test_analysis_has_relative_strength) ... ok
+test_configured_v6_source (test_fundamental_transport_fallback.FundamentalV6Tests.test_configured_v6_source) ... ok
+test_duplicate_reporting_periods_are_rejected (test_fundamental_transport_fallback.FundamentalV6Tests.test_duplicate_reporting_periods_are_rejected) ... ok
+test_unconfigured_no_network (test_fundamental_transport_fallback.FundamentalV6Tests.test_unconfigured_no_network) ... 2026-12-01 03:50:46,392 | INFO | services.fundamental_data_service | Fundamental provider not configured
+ok
+test_corrupted_metadata_safe (test_intelligence_v6.IntelligenceTests.test_corrupted_metadata_safe) ... 2026-12-01 03:50:46,434 | WARNING | ai.sentiment.predictor | Sentiment load failed type=JSONDecodeError
+ok
+test_duplicate_pipeline_and_alert (test_intelligence_v6.IntelligenceTests.test_duplicate_pipeline_and_alert) ... ok
+test_empty_news (test_intelligence_v6.IntelligenceTests.test_empty_news) ... ok
+test_endpoints_and_pnl (test_intelligence_v6.IntelligenceTests.test_endpoints_and_pnl) ... 2026-12-01 03:50:46,911 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_explicit_label_mapping (test_intelligence_v6.IntelligenceTests.test_explicit_label_mapping) ... ok
+test_idempotent_migration_preserves_holdings (test_intelligence_v6.IntelligenceTests.test_idempotent_migration_preserves_holdings) ... ok
+test_impact_decay (test_intelligence_v6.IntelligenceTests.test_impact_decay) ... ok
+test_market_schema_and_duplicates (test_intelligence_v6.IntelligenceTests.test_market_schema_and_duplicates) ... ok
+test_market_v6_routing (test_intelligence_v6.IntelligenceTests.test_market_v6_routing) ... ok
+test_matcher_boundary_aliases (test_intelligence_v6.IntelligenceTests.test_matcher_boundary_aliases) ... ok
+test_missing_model_safe (test_intelligence_v6.IntelligenceTests.test_missing_model_safe) ... ok
+test_no_architecture_guess (test_intelligence_v6.IntelligenceTests.test_no_architecture_guess) ... ok
+test_provider_unavailable (test_intelligence_v6.IntelligenceTests.test_provider_unavailable) ... ok
+test_missing_dependency_message_is_actionable (test_manual_sentiment.ManualSentimentTests.test_missing_dependency_message_is_actionable) ... 2026-12-01 03:50:47,437 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_missing_model_safe (test_manual_sentiment.ManualSentimentTests.test_missing_model_safe) ... 2026-12-01 03:50:47,486 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_reuses_predictor_preserves_input_and_vietnamese_label (test_manual_sentiment.ManualSentimentTests.test_reuses_predictor_preserves_input_and_vietnamese_label) ... 2026-12-01 03:50:47,538 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_validation_does_not_load_model (test_manual_sentiment.ManualSentimentTests.test_validation_does_not_load_model) ... 2026-12-01 03:50:47,590 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_cache_separated_by_source (test_missing_financial_data.MissingFinancialTests.test_cache_separated_by_source) ... ok
+test_empty_components_have_no_score_or_final_grade (test_missing_financial_data.MissingFinancialTests.test_empty_components_have_no_score_or_final_grade) ... ok
+test_empty_fetch_does_not_poison_cache (test_missing_financial_data.MissingFinancialTests.test_empty_fetch_does_not_poison_cache) ... ok
+test_legacy_summary_does_not_grade_missing_as_d (test_missing_financial_data.MissingFinancialTests.test_legacy_summary_does_not_grade_missing_as_d) ... ok
+test_zero_observation_is_not_missing (test_missing_financial_data.MissingFinancialTests.test_zero_observation_is_not_missing) ... ok
+test_complete_cache_avoids_loading_weights_on_refresh (test_multi_source_news.MultiSourceNewsTests.test_complete_cache_avoids_loading_weights_on_refresh) ... ok
+test_conservative_cross_source_dedup_and_provenance (test_multi_source_news.MultiSourceNewsTests.test_conservative_cross_source_dedup_and_provenance) ... ok
+test_empty_portfolio_collects_catalog_without_model (test_multi_source_news.MultiSourceNewsTests.test_empty_portfolio_collects_catalog_without_model) ... ok
+test_etag_last_modified_survive_new_provider_and_304 (test_multi_source_news.MultiSourceNewsTests.test_etag_last_modified_survive_new_provider_and_304) ... ok
+test_expired_scheduler_heartbeat_does_not_advertise_next_run (test_multi_source_news.MultiSourceNewsTests.test_expired_scheduler_heartbeat_does_not_advertise_next_run) ... ok
+test_feed_url_change_does_not_reuse_old_etag (test_multi_source_news.MultiSourceNewsTests.test_feed_url_change_does_not_reuse_old_etag) ... ok
+test_file_lock_is_exclusive_across_processes (test_multi_source_news.MultiSourceNewsTests.test_file_lock_is_exclusive_across_processes) ... ok
+test_financial_signs_are_not_erased_during_duplicate_matching (test_multi_source_news.MultiSourceNewsTests.test_financial_signs_are_not_erased_during_duplicate_matching) ... ok
+test_five_company_aliases_and_boundaries (test_multi_source_news.MultiSourceNewsTests.test_five_company_aliases_and_boundaries) ... ok
+test_manual_while_another_process_owns_collection_is_busy (test_multi_source_news.MultiSourceNewsTests.test_manual_while_another_process_owns_collection_is_busy) ... ok
+test_original_title_multisymbol_saved_catalog_and_model_failure (test_multi_source_news.MultiSourceNewsTests.test_original_title_multisymbol_saved_catalog_and_model_failure) ... 2026-12-01 03:50:48,688 | WARNING | services.portfolio_news_service | News inference failed type=RuntimeError
+ok
+test_partial_source_keeps_success_and_persists_state (test_multi_source_news.MultiSourceNewsTests.test_partial_source_keeps_success_and_persists_state) ... ok
+test_predict_batch_preserves_order_empty_cleaning_and_inference_mode (test_multi_source_news.MultiSourceNewsTests.test_predict_batch_preserves_order_empty_cleaning_and_inference_mode) ... ok
+test_reloader_parent_skips_scheduler_child_deduplicates_start (test_multi_source_news.MultiSourceNewsTests.test_reloader_parent_skips_scheduler_child_deduplicates_start) ... ok
+test_retry_after_http_date_does_not_retry_before_allowed_time (test_multi_source_news.MultiSourceNewsTests.test_retry_after_http_date_does_not_retry_before_allowed_time) ... ok
+test_retry_limit_and_no_retry_for_403 (test_multi_source_news.MultiSourceNewsTests.test_retry_limit_and_no_retry_for_403) ... ok
+test_saved_model_version_reads_after_restart_without_loading_weights (test_multi_source_news.MultiSourceNewsTests.test_saved_model_version_reads_after_restart_without_loading_weights) ... ok
+test_scheduler_repeats_without_overlapping_job (test_multi_source_news.MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job) ... 2026-12-01 03:50:51,551 | INFO | apscheduler.scheduler | Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-01 03:50:51,552 | INFO | apscheduler.scheduler | Added job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda>" to job store "default"
+2026-12-01 03:50:51,552 | INFO | apscheduler.scheduler | Scheduler started
+2026-12-01 03:50:51,552 | INFO | apscheduler.executors.default | Running job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-01 03:50:51 +07)" (scheduled at 2026-12-01 03:50:51.551331+07:00)
+2026-12-01 03:50:51,552 | INFO | apscheduler.executors.default | Job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-01 03:50:51 +07)" executed successfully
+2026-12-01 03:50:51,558 | INFO | services.news_scheduler | RSS scheduler leader pid=22116 interval=0.2s
+2026-12-01 03:50:51,762 | INFO | apscheduler.executors.default | Running job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-01 03:50:51 +07)" (scheduled at 2026-12-01 03:50:51.751331+07:00)
+2026-12-01 03:50:51,762 | INFO | apscheduler.executors.default | Job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-01 03:50:51 +07)" executed successfully
+2026-12-01 03:50:51,965 | INFO | apscheduler.executors.default | Running job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-01 03:50:52 +07)" (scheduled at 2026-12-01 03:50:51.951331+07:00)
+2026-12-01 03:50:51,965 | INFO | apscheduler.executors.default | Job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-01 03:50:52 +07)" executed successfully
+2026-12-01 03:50:51,972 | INFO | apscheduler.scheduler | Paused scheduler job processing
+2026-12-01 03:50:51,972 | INFO | apscheduler.scheduler | Scheduler has been shut down
+ok
+test_sqlite_collection_lock_between_connections_and_recovery (test_multi_source_news.MultiSourceNewsTests.test_sqlite_collection_lock_between_connections_and_recovery) ... ok
+test_verified_urls_once_and_timezone (test_multi_source_news.MultiSourceNewsTests.test_verified_urls_once_and_timezone) ... ok
+test_ambiguous_models_require_configuration (test_ollama_model_selection.ModelSelectionTests.test_ambiguous_models_require_configuration) ... ok
+test_explicit_model_is_preserved (test_ollama_model_selection.ModelSelectionTests.test_explicit_model_is_preserved) ... ok
+test_read_timeout_explains_slow_model (test_ollama_model_selection.ModelSelectionTests.test_read_timeout_explains_slow_model) ... 2026-12-01 03:50:52,114 | INFO | agent.ollama_client | Gửi request Ollama chat, attempt=1, model=installed
+2026-12-01 03:50:52,114 | WARNING | agent.ollama_client | Ollama timeout ở lần 1/1
+ok
+test_single_installed_model_used_when_default_missing (test_ollama_model_selection.ModelSelectionTests.test_single_installed_model_used_when_default_missing) ... 2026-12-01 03:50:52,115 | INFO | agent.ollama_client | Dùng model Ollama duy nhất đã cài: glm-4.7-flash:latest
+ok
+test_empty_clean_input_never_calls_tokenizer (test_phobert_preprocessing.PreprocessingTests.test_empty_clean_input_never_calls_tokenizer) ... ok
+test_file_change_changes_singleton (test_phobert_preprocessing.PreprocessingTests.test_file_change_changes_singleton) ... ok
+test_notebook_clean_order (test_phobert_preprocessing.PreprocessingTests.test_notebook_clean_order) ... ok
+test_pipeline_switch_changes_singleton (test_phobert_preprocessing.PreprocessingTests.test_pipeline_switch_changes_singleton) ... ok
+test_segmentation_preserves_generated_underscores (test_phobert_preprocessing.PreprocessingTests.test_segmentation_preserves_generated_underscores) ... ok
+test_unicode_and_empty (test_phobert_preprocessing.PreprocessingTests.test_unicode_and_empty) ... ok
+test_add_new_code_prices_without_scores_or_financials (test_price_snapshot_history.PriceSnapshotTests.test_add_new_code_prices_without_scores_or_financials) ... 2026-12-01 03:50:52,165 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_automatic_route_saves_full_analysis_and_history_endpoint (test_price_snapshot_history.PriceSnapshotTests.test_automatic_route_saves_full_analysis_and_history_endpoint) ... 2026-12-01 03:50:52,712 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:53,167 | INFO | app | stock_request id=dd82b80df3a3 pid=22116 method=GET path=/api/analysis-data/SSI status=200 seconds=0.443
+ok
+test_average_independent_of_missing_benchmarks (test_price_snapshot_history.PriceSnapshotTests.test_average_independent_of_missing_benchmarks) ... 2026-12-01 03:50:53,219 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_client_cannot_fabricate_analysis_scores_on_add (test_price_snapshot_history.PriceSnapshotTests.test_client_cannot_fabricate_analysis_scores_on_add) ... 2026-12-01 03:50:53,272 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_concurrent_price_requests_reuse_one_fetch (test_price_snapshot_history.PriceSnapshotTests.test_concurrent_price_requests_reuse_one_fetch) ... 2026-12-01 03:50:53,711 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_exact_benchmark_endpoints_not_older_common_window (test_price_snapshot_history.PriceSnapshotTests.test_exact_benchmark_endpoints_not_older_common_window) ... 2026-12-01 03:50:53,929 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_five_prices_average_but_need_six_for_return (test_price_snapshot_history.PriceSnapshotTests.test_five_prices_average_but_need_six_for_return) ... 2026-12-01 03:50:53,986 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_history_exposes_legacy_snapshots_without_changing_dates (test_price_snapshot_history.PriceSnapshotTests.test_history_exposes_legacy_snapshots_without_changing_dates) ... 2026-12-01 03:50:54,037 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_incomplete_finance_does_not_overwrite_valid_score (test_price_snapshot_history.PriceSnapshotTests.test_incomplete_finance_does_not_overwrite_valid_score) ... 2026-12-01 03:50:54,113 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_mixed_price_basis_does_not_compute_false_return (test_price_snapshot_history.PriceSnapshotTests.test_mixed_price_basis_does_not_compute_false_return) ... 2026-12-01 03:50:54,771 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_no_same_day_unconfirmed_score (test_price_snapshot_history.PriceSnapshotTests.test_no_same_day_unconfirmed_score) ... 2026-12-01 03:50:54,822 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_price_only_monitor_does_not_invent_watch_signal (test_price_snapshot_history.PriceSnapshotTests.test_price_only_monitor_does_not_invent_watch_signal) ... 2026-12-01 03:50:55,000 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_real_analysis_saves_only_actual_date_and_preserves_revisions (test_price_snapshot_history.PriceSnapshotTests.test_real_analysis_saves_only_actual_date_and_preserves_revisions) ... 2026-12-01 03:50:55,538 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_repeat_refresh_upserts_and_db_cache_survives_new_app (test_price_snapshot_history.PriceSnapshotTests.test_repeat_refresh_upserts_and_db_cache_survives_new_app) ... 2026-12-01 03:50:56,305 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:57,224 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_source_change_invalidates_price_refresh_cache (test_price_snapshot_history.PriceSnapshotTests.test_source_change_invalidates_price_refresh_cache) ... 2026-12-01 03:50:57,380 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_source_failure_preserves_saved_prices_and_other_symbols (test_price_snapshot_history.PriceSnapshotTests.test_source_failure_preserves_saved_prices_and_other_symbols) ... 2026-12-01 03:50:57,599 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:58,196 | WARNING | services.price_history_refresh | Price refresh failed symbol=SSI type=TimeoutError
+ok
+test_technical_only_does_not_create_final_score (test_price_snapshot_history.PriceSnapshotTests.test_technical_only_does_not_create_final_score) ... 2026-12-01 03:50:58,460 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_unsorted_duplicate_zero_and_missing (test_price_snapshot_history.PriceSnapshotTests.test_unsorted_duplicate_zero_and_missing) ... 2026-12-01 03:50:58,691 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_weekend_and_unconfirmed_today (test_price_snapshot_history.PriceSnapshotTests.test_weekend_and_unconfirmed_today) ... 2026-12-01 03:50:58,739 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_direct_parent_equity_preferred_and_no_treasury_double_subtraction (test_quarterly_display_valuation.QuarterlyComputedTests.test_direct_parent_equity_preferred_and_no_treasury_double_subtraction) ... ok
+test_eps_nonpositive_not_usable_for_pe (test_quarterly_display_valuation.QuarterlyComputedTests.test_eps_nonpositive_not_usable_for_pe) ... ok
+test_general_symbol_same_rules (test_quarterly_display_valuation.QuarterlyComputedTests.test_general_symbol_same_rules) ... ok
+test_historical_price_last_trading_day_and_retrospective (test_quarterly_display_valuation.QuarterlyComputedTests.test_historical_price_last_trading_day_and_retrospective) ... ok
+test_missing_deductions_not_assumed_zero (test_quarterly_display_valuation.QuarterlyComputedTests.test_missing_deductions_not_assumed_zero) ... ok
+test_missing_equity_does_not_remove_eps_or_pe (test_quarterly_display_valuation.QuarterlyComputedTests.test_missing_equity_does_not_remove_eps_or_pe) ... ok
+test_missing_profit_does_not_remove_pb (test_quarterly_display_valuation.QuarterlyComputedTests.test_missing_profit_does_not_remove_pb) ... ok
+test_nonpositive_bvps (test_quarterly_display_valuation.QuarterlyComputedTests.test_nonpositive_bvps) ... ok
+test_price_units_and_missing_price (test_quarterly_display_valuation.QuarterlyComputedTests.test_price_units_and_missing_price) ... ok
+test_pvd_exact_input_arithmetic (test_quarterly_display_valuation.QuarterlyComputedTests.test_pvd_exact_input_arithmetic) ... ok
+test_empty_quarter_never_falls_back_to_year (test_quarterly_valuation.QuarterlyValuationTests.test_empty_quarter_never_falls_back_to_year) ... ok
+test_endpoint_replay_preserves_scoring_and_annual_contract (test_quarterly_valuation.QuarterlyValuationTests.test_endpoint_replay_preserves_scoring_and_annual_contract) ... 2026-12-01 03:50:58,799 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:50:58,879 | INFO | fundamental | Chuẩn hoá bảng income từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 55 dòng, 23 cột
+2026-12-01 03:50:58,996 | INFO | fundamental | Chuẩn hoá bảng balance từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 22 dòng, 106 cột
+2026-12-01 03:50:59,138 | INFO | fundamental | Chuẩn hoá bảng cash_flow từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 55 dòng, 46 cột
+2026-12-01 03:51:00,407 | INFO | app | stock_request id=c7ace515c4e1 pid=22116 method=GET path=/api/analysis-data/PVD status=200 seconds=1.600
+ok
+test_gateway_request_cache_separates_quarter_and_year (test_quarterly_valuation.QuarterlyValuationTests.test_gateway_request_cache_separates_quarter_and_year) ... ok
+test_period_sort_and_missing_values (test_quarterly_valuation.QuarterlyValuationTests.test_period_sort_and_missing_values) ... ok
+test_negative_setup (test_recommendation.RecommendationTests.test_negative_setup) ... ok
+test_positive_setup (test_recommendation.RecommendationTests.test_positive_setup) ... ok
+test_safe_derived_metrics_preserves_structure (test_safe_derived_metrics.TestSafeDerivedMetrics.test_safe_derived_metrics_preserves_structure) ... ok
+test_bank_uses_bank_profile (test_scoring_engine.ScoringEngineTest.test_bank_uses_bank_profile) ... ok
+test_component_scores_are_bounded (test_scoring_engine.ScoringEngineTest.test_component_scores_are_bounded) ... ok
+test_full_score_is_explainable (test_scoring_engine.ScoringEngineTest.test_full_score_is_explainable) ... ok
+test_negative_eps_fails_hard_filter (test_scoring_engine.ScoringEngineTest.test_negative_eps_fails_hard_filter) ... ok
+test_flat_is_zero_not_missing (test_session_price_change.SessionPriceChangeTests.test_flat_is_zero_not_missing) ... ok
+test_friday_to_monday_increase (test_session_price_change.SessionPriceChangeTests.test_friday_to_monday_increase) ... ok
+test_invalid_previous_close_cannot_divide_by_zero (test_session_price_change.SessionPriceChangeTests.test_invalid_previous_close_cannot_divide_by_zero) ... ok
+test_missing_previous_is_null (test_session_price_change.SessionPriceChangeTests.test_missing_previous_is_null) ... ok
+test_negative_change (test_session_price_change.SessionPriceChangeTests.test_negative_change) ... ok
+test_positive_change_and_bearish_ema_are_independent (test_session_price_change.SessionPriceChangeTests.test_positive_change_and_bearish_ema_are_independent) ... C:\Users\ASUS-PRO\.venv\Lib\site-packages\pandas_ta\utils\_time.py:91: Pandas4Warning: Timestamp.dayofyear is deprecated and will be removed in a future version. Use Timestamp.day_of_year instead.
+  doy = f"Day {today.dayofyear}/365 ({100 * round(today.dayofyear/365, 2):.2f}%)"
+C:\Users\ASUS-PRO\.venv\Lib\site-packages\pandas_ta\core.py:19: Pandas4Warning: The 'mode.copy_on_write' option is deprecated. Copy-on-Write can no longer be disabled (it is always enabled with pandas >= 3.0), and setting the option has no impact. This option will be removed in pandas 4.0.
+  pd_options.mode.copy_on_write = True
+C:\Users\ASUS-PRO\.venv\Lib\site-packages\pandas_ta\utils\_time.py:91: Pandas4Warning: Timestamp.dayofyear is deprecated and will be removed in a future version. Use Timestamp.day_of_year instead.
+  doy = f"Day {today.dayofyear}/365 ({100 * round(today.dayofyear/365, 2):.2f}%)"
+ok
+test_red_candle_can_have_positive_session_change (test_session_price_change.SessionPriceChangeTests.test_red_candle_can_have_positive_session_change) ... ok
+test_stale_latest_keeps_its_actual_date (test_session_price_change.SessionPriceChangeTests.test_stale_latest_keeps_its_actual_date) ... ok
+test_timezone_sort_and_duplicate_session (test_session_price_change.SessionPriceChangeTests.test_timezone_sort_and_duplicate_session) ... ok
+test_units_are_explicit (test_session_price_change.SessionPriceChangeTests.test_units_are_explicit) ... ok
+test_analysis_exposes_notice_without_changing_validation_contract (test_source_maintenance.MaintenanceNoticeTests.test_analysis_exposes_notice_without_changing_validation_contract) ... 2026-12-01 03:51:01,078 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:51:01,088 | WARNING | services.symbol_validation_service | symbol_validation id=055a7704b782 symbol=HPG stage=reference/profile error=RuntimeError upstream_status=503
+2026-12-01 03:51:01,089 | INFO | app | stock_request id=055a7704b782 pid=22116 method=GET path=/api/analysis-data/HPG status=503 seconds=0.003
+ok
+test_notice_window_comes_from_provider_not_a_hardcoded_schedule (test_source_maintenance.MaintenanceNoticeTests.test_notice_window_comes_from_provider_not_a_hardcoded_schedule) ... ok
+test_price_error_keeps_maintenance_reason_and_missing_data (test_source_maintenance.MaintenanceNoticeTests.test_price_error_keeps_maintenance_reason_and_missing_data) ... 2026-12-01 03:51:01,093 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=RuntimeError upstream_status=503
+ok
+test_screener_surfaces_notice_and_does_not_persist_failed_run (test_source_maintenance.MaintenanceNoticeTests.test_screener_surfaces_notice_and_does_not_persist_failed_run) ... ok
+test_unrelated_503_and_auth_failure_do_not_become_maintenance (test_source_maintenance.MaintenanceNoticeTests.test_unrelated_503_and_auth_failure_do_not_become_maintenance) ... ok
+test_wrapped_notice_does_not_echo_raw_secrets_or_invalid_times (test_source_maintenance.MaintenanceNoticeTests.test_wrapped_notice_does_not_echo_raw_secrets_or_invalid_times) ... ok
+test_empty_financial_cache_does_not_hide_source_recovery (test_stock_flow_isolation.StockIsolationTests.test_empty_financial_cache_does_not_hide_source_recovery) ... 2026-12-01 03:51:01,099 | INFO | batch_collect | Dùng cache fundamental cho HPG
+ok
+test_partial_errors_are_visible_and_all_errors_keep_previous_result (test_stock_flow_isolation.StockIsolationTests.test_partial_errors_are_visible_and_all_errors_keep_previous_result) ... ok
+test_price_errors_return_structured_status_without_fake_numbers (test_stock_flow_isolation.StockIsolationTests.test_price_errors_return_structured_status_without_fake_numbers) ... 2026-12-01 03:51:01,151 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:51:01,163 | INFO | app | stock_request id=70a0a9783aaa pid=22116 method=GET path=/api/analysis-data/HPG status=502 seconds=0.003
+2026-12-01 03:51:01,166 | INFO | app | stock_request id=d454a0fc5249 pid=22116 method=GET path=/api/analysis-data/HPG status=502 seconds=0.002
+2026-12-01 03:51:01,169 | INFO | app | stock_request id=80e6b2752fce pid=22116 method=GET path=/api/analysis-data/HPG status=502 seconds=0.002
+ok
+test_stock_routes_work_with_ml_imports_blocked (test_stock_flow_isolation.StockIsolationTests.test_stock_routes_work_with_ml_imports_blocked) ... ok
+test_wrong_sdk_is_not_reported_as_fhsc_outage (test_stock_flow_isolation.StockIsolationTests.test_wrong_sdk_is_not_reported_as_fhsc_outage) ... 2026-12-01 03:51:02,155 | WARNING | app | Stock runtime incompatible: {'vnstock': '4.0.7', 'vnstock-oapi': '0.1.2'}
+2026-12-01 03:51:02,190 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:51:02,200 | INFO | app | stock_request id=bef99ff4c562 pid=22116 method=GET path=/api/analysis-data/HPG status=503 seconds=0.000
+2026-12-01 03:51:02,200 | INFO | app | stock_request id=63047b7d0474 pid=22116 method=POST path=/api/screener/run status=503 seconds=0.000
+ok
+test_financial_gateway_retains_wrapped_status_in_request (test_stock_source_diagnostics.StockSourceDiagnosticsTests.test_financial_gateway_retains_wrapped_status_in_request) ... 2026-12-01 03:51:02,202 | WARNING | services.fundamental_data_service | Fundamental unavailable id=None symbol=HPG table=ratio period=year error=RuntimeError upstream_status=503
+ok
+test_market_outage_keeps_original_status_without_secret (test_stock_source_diagnostics.StockSourceDiagnosticsTests.test_market_outage_keeps_original_status_without_secret) ... 2026-12-01 03:51:02,245 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:51:02,258 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=RuntimeError upstream_status=503
+2026-12-01 03:51:02,258 | INFO | app | stock_request id=8ede4e61ba64 pid=22116 method=GET path=/api/analysis-data/HPG status=502 seconds=0.004
+ok
+test_raw_finance_failure_is_not_reported_as_success (test_stock_source_diagnostics.StockSourceDiagnosticsTests.test_raw_finance_failure_is_not_reported_as_success) ... 2026-12-01 03:51:02,301 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:51:02,312 | INFO | app | stock_request id=806bbf98dc23 pid=22116 method=GET path=/api/raw-analysis/HPG status=502 seconds=0.001
+ok
+test_raw_finance_preserves_valid_partial_balance_and_zero (test_stock_source_diagnostics.StockSourceDiagnosticsTests.test_raw_finance_preserves_valid_partial_balance_and_zero) ... 2026-12-01 03:51:02,358 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:51:02,368 | INFO | app | stock_request id=212998638c8a pid=22116 method=GET path=/api/raw-analysis/HPG status=200 seconds=0.001
+ok
+test_reference_outage_is_not_a_nonexistent_symbol (test_stock_source_diagnostics.StockSourceDiagnosticsTests.test_reference_outage_is_not_a_nonexistent_symbol) ... 2026-12-01 03:51:02,371 | WARNING | services.symbol_validation_service | symbol_validation id=None symbol=HPG stage=reference/profile error=RuntimeError upstream_status=503
+2026-12-01 03:51:02,409 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:51:02,420 | WARNING | services.symbol_validation_service | symbol_validation id=d65d9ac340b8 symbol=HPG stage=reference/profile error=RuntimeError upstream_status=503
+2026-12-01 03:51:02,420 | INFO | app | stock_request id=d65d9ac340b8 pid=22116 method=GET path=/api/analysis-data/HPG status=503 seconds=0.003
+ok
+test_runtime_is_reported_by_serving_process_and_local_only (test_stock_source_diagnostics.StockSourceDiagnosticsTests.test_runtime_is_reported_by_serving_process_and_local_only) ... 2026-12-01 03:51:02,460 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_status_from_v6_wrapper_and_oapi_cause (test_stock_source_diagnostics.StockSourceDiagnosticsTests.test_status_from_v6_wrapper_and_oapi_cause) ... ok
+test_dnse_reference_shape (test_symbol_reference_fallback.ReferenceV6Tests.test_dnse_reference_shape) ... ok
+test_unavailable_preserves_error (test_symbol_reference_fallback.ReferenceV6Tests.test_unavailable_preserves_error) ... 2026-12-01 03:51:02,475 | WARNING | services.symbol_validation_service | symbol_validation id=None symbol=ACB stage=reference/profile error=RuntimeError upstream_status=None
+ok
+test_new_interpreters_read_persistent_reviewed_inputs (test_valuation_registry_restart.RegistryRestartTests.test_new_interpreters_read_persistent_reviewed_inputs) ... ok
+test_persistent_hpg_flask_endpoint (test_valuation_registry_restart.RegistryRestartTests.test_persistent_hpg_flask_endpoint) ... 2026-12-01 03:51:03,599 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:51:04,946 | INFO | app | stock_request id=dd9cb4f73402 pid=22116 method=GET path=/api/analysis-data/HPG status=200 seconds=1.338
+ok
+test_503_cannot_be_reported_as_missing_source_field (test_valuation_source_status.SourceStatusTests.test_503_cannot_be_reported_as_missing_source_field) ... ok
+test_gateway_503_not_cached_then_success_then_cache (test_valuation_source_status.SourceStatusTests.test_gateway_503_not_cached_then_success_then_cache) ... 2026-12-01 03:51:04,951 | WARNING | services.fundamental_data_service | Fundamental unavailable id=None symbol=HPG table=income period=quarter error=SourceError upstream_status=503
+ok
+test_official_hpg_fixture_endpoint_not_live_api (test_valuation_source_status.SourceStatusTests.test_official_hpg_fixture_endpoint_not_live_api) ... 2026-12-01 03:51:04,995 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:51:06,410 | INFO | app | stock_request id=cd492a80350a pid=22116 method=GET path=/api/analysis-data/HPG status=200 seconds=1.408
+ok
+test_gateway_cache_separates_symbol_and_period (test_valuation_statement_inputs.SourceInputsTests.test_gateway_cache_separates_symbol_and_period) ... ok
+test_general_gateway_inputs_and_precision (test_valuation_statement_inputs.SourceInputsTests.test_general_gateway_inputs_and_precision) ... ok
+test_hpg_endpoint_recorded_summary_and_incomplete_source (test_valuation_statement_inputs.SourceInputsTests.test_hpg_endpoint_recorded_summary_and_incomplete_source) ... 2026-12-01 03:51:06,460 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:51:07,705 | INFO | app | stock_request id=936cc0e5d488 pid=22116 method=GET path=/api/analysis-data/HPG status=200 seconds=1.237
+ok
+test_missing_income_metadata_does_not_remove_valid_balance (test_valuation_statement_inputs.SourceInputsTests.test_missing_income_metadata_does_not_remove_valid_balance) ... ok
+test_missing_quarter_keeps_pb (test_valuation_statement_inputs.SourceInputsTests.test_missing_quarter_keeps_pb) ... ok
+test_negative_eps_visible_but_pe_missing (test_valuation_statement_inputs.SourceInputsTests.test_negative_eps_visible_but_pe_missing) ... ok
+test_no_cross_symbol_record (test_valuation_statement_inputs.SourceInputsTests.test_no_cross_symbol_record) ... ok
+test_share_change_uses_end_count_and_estimate (test_valuation_statement_inputs.SourceInputsTests.test_share_change_uses_end_count_and_estimate) ... ok
+test_unknown_scope_basis_or_units_not_inferred (test_valuation_statement_inputs.SourceInputsTests.test_unknown_scope_basis_or_units_not_inferred) ... ok
+test_ytd_subtraction_and_missing_predecessor (test_valuation_statement_inputs.SourceInputsTests.test_ytd_subtraction_and_missing_predecessor) ... ok
+test_four_quarters_and_zero_profit_are_valid (test_valuation_ttm_display.TTMDisplayTests.test_four_quarters_and_zero_profit_are_valid) ... ok
+test_missing_evidence_file_returns_unavailable (test_valuation_ttm_display.TTMDisplayTests.test_missing_evidence_file_returns_unavailable) ... ok
+test_missing_shares_zero_and_missing_profit (test_valuation_ttm_display.TTMDisplayTests.test_missing_shares_zero_and_missing_profit) ... ok
+test_no_cross_period_or_cross_symbol_fallback (test_valuation_ttm_display.TTMDisplayTests.test_no_cross_period_or_cross_symbol_fallback) ... ok
+test_pvd_reviewed_inputs_compute_not_hardcoded_eps (test_valuation_ttm_display.TTMDisplayTests.test_pvd_reviewed_inputs_compute_not_hardcoded_eps) ... ok
+test_verified_ttm_has_priority_only_with_confirmed_definition (test_valuation_ttm_display.TTMDisplayTests.test_verified_ttm_has_priority_only_with_confirmed_definition) ... ok
+test_explicit_null_not_replaced_or_older_period_used (test_yoy_period_regression.YoYPeriodTests.test_explicit_null_not_replaced_or_older_period_used) ... ok
+test_legacy_recompute_exact_year_quarter (test_yoy_period_regression.YoYPeriodTests.test_legacy_recompute_exact_year_quarter) ... ok
+test_missing_or_zero_base (test_yoy_period_regression.YoYPeriodTests.test_missing_or_zero_base) ... ok
+test_negative_base_comment_and_score_use_same_period (test_yoy_period_regression.YoYPeriodTests.test_negative_base_comment_and_score_use_same_period) ... ok
+test_negative_base_uses_absolute_denominator (test_yoy_period_regression.YoYPeriodTests.test_negative_base_uses_absolute_denominator) ... ok
+test_pvd_endpoint_replay (test_yoy_period_regression.YoYPeriodTests.test_pvd_endpoint_replay) ... 2026-12-01 03:51:07,792 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:51:07,882 | INFO | fundamental | Chuẩn hoá bảng income từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 55 dòng, 23 cột
+2026-12-01 03:51:08,007 | INFO | fundamental | Chuẩn hoá bảng balance từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 22 dòng, 106 cột
+2026-12-01 03:51:08,160 | INFO | fundamental | Chuẩn hoá bảng cash_flow từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 55 dòng, 46 cột
+2026-12-01 03:51:09,357 | INFO | app | stock_request id=fd2e715b34aa pid=22116 method=GET path=/api/analysis-data/PVD status=200 seconds=1.555
+ok
+test_truncated_unordered_history_preserves_full_history_yoy (test_yoy_period_regression.YoYPeriodTests.test_truncated_unordered_history_preserves_full_history_yoy) ... ok
+test_zero_valid (test_yoy_period_regression.YoYPeriodTests.test_zero_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 216 tests in 29.171s
+
+OK
+PASS | Analysis bank balance UI contract v1
+BANK -> bank-specific balance table
+REGULAR -> existing generic balance panel preserved
+PASS | Analysis bank cash flow UI contract v1
+BANK -> CFO/CFI/reconciled CFF/net cash change/loan-deposit flows
+BANK -> no conventional FCF field or CFO-Net Income metric
+BANK -> disclaimer about not calculating FCF is allowed
+REGULAR -> existing generic cash-flow presentation preserved
+PASS | Analysis bank income UI contract v1
+BANK -> TOI/NII/PPOP/Provision/PBT/PAT table
+REGULAR -> existing Revenue/Gross Profit/Net Income table
+PASS | Analysis bank score/ratio consistency v1
+BANK Fundamental tab -> bank scoring component
+BANK Overview P/E/ROE -> bank_metrics current period
+BANK Overview Fundamental Score -> scoring component
+REGULAR fallback -> legacy fundamental score/ratios preserved
+PASS | analysis entry UX v1
+/analysis -> restore last symbol or neutral landing
+default FPT -> REMOVED
+loading copy -> single generic line
+loading hidden state -> FIXED
+success status -> separate price/financial completion
+durable registration -> both stages owned by backend; legacy API retained
+PASS | analysis template syntax regression v1
+/analysis -> HTTP 200
+/analysis/HPG -> HTTP 200
+Jinja symbol input -> valid
+PASS | screener filter builder v1
+client-side only = YES
+score filters = Final/Fundamental/Valuation/Technical/Safety
+RS filters = 1D/1W/1M
+eligible-only = YES
+server scoring / ranking / DB = UNCHANGED
+PASS | screener incremental comparison UX v1
+successful run -> pending ticker chips cleared
+new ticker run -> existing result universe preserved
+combined universe -> server reranks consistently
+failed incremental run -> previous table preserved
+new comparison button -> client-side reset only
+backend API / scoring / ranking rules / DB = UNCHANGED
+PASS | screener phase 5.5.4 + 5.5.5
+Quick Select presets = Quality / Momentum / Value / Strong Candidates
+Sorting = Server Rank + score + RS + symbol
+client-side only = YES
+server rank / scoring / DB / Recommendation = UNCHANGED

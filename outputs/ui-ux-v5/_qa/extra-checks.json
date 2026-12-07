@@ -1,0 +1,27 @@
+[
+  {
+    "name": "ready",
+    "text": "Ollama · Có mô hình",
+    "class": "is-ready",
+    "dot": "rgb(52, 211, 153)"
+  },
+  {
+    "name": "missing",
+    "text": "Ollama · Chưa có mô hình",
+    "class": "is-missing",
+    "dot": "rgb(251, 191, 36)"
+  },
+  {
+    "name": "offline",
+    "text": "Ollama · Chưa kết nối",
+    "class": "is-offline",
+    "dot": "rgb(248, 113, 113)"
+  },
+  {
+    "keyboard": {
+      "tab": "technical",
+      "range": "60",
+      "mode": "quarter"
+    }
+  }
+]

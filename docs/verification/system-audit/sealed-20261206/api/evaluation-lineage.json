@@ -1,0 +1,190 @@
+{
+  "searched_roots": [
+    "model_prepare",
+    "ai",
+    "tests",
+    "scripts",
+    "docs"
+  ],
+  "candidates": [
+    {
+      "path": "docs\\verification\\manual-sentiment-parity.json",
+      "tags": [
+        "parity"
+      ],
+      "bytes": 1034,
+      "type": "test/code fixture or saved audit; must not assume independent labels"
+    },
+    {
+      "path": "docs\\verification\\phobert-new\\checkpoint-preflight.json",
+      "tags": [
+        "checkpoint"
+      ],
+      "bytes": 536,
+      "type": "test/code fixture or saved audit; must not assume independent labels"
+    },
+    {
+      "path": "docs\\verification\\phobert-new\\portfolio-real-checkpoint.png",
+      "tags": [
+        "checkpoint"
+      ],
+      "bytes": 37621,
+      "type": "test/code fixture or saved audit; must not assume independent labels"
+    },
+    {
+      "path": "docs\\verification\\system-audit\\screener\\latest.json",
+      "tags": [
+        "test"
+      ],
+      "bytes": 18709,
+      "type": "test/code fixture or saved audit; must not assume independent labels"
+    },
+    {
+      "path": "docs\\verification\\system-audit\\fixes-20261203\\api\\phobert-evaluation-audit.json",
+      "tags": [
+        "evaluation"
+      ],
+      "bytes": 20016,
+      "type": "test/code fixture or saved audit; must not assume independent labels"
+    },
+    {
+      "path": "docs\\verification\\system-audit\\fixes-20261203\\screener\\latest.json",
+      "tags": [
+        "test"
+      ],
+      "bytes": 18709,
+      "type": "test/code fixture or saved audit; must not assume independent labels"
+    }
+  ],
+  "notebooks": [
+    {
+      "path": "model_prepare\\2_0_model_prototyping_ipynb.ipynb",
+      "sha256": "e30627bb044767827747f9b0ef1f7e555ee4e81aa35d022971e998e52f8d7c2d",
+      "cells": [
+        {
+          "cell": 1,
+          "source": "# **Import các thư viện cần thiết**\n# Note: pandas, pyarrow, and datasets should already be imported from previous cell\n# This ensures they're loaded before Synapse ML hooks interfere\n\n# Re-import to ensure they're in namespace (already loaded in previous cell)\nimport pandas as pd\nimport numpy as np\nimport pyarrow as pa\nfrom datasets import Dataset\n\n# Import other libraries\nimport torch\nimport re, nltk\nfrom nltk.corpus import stopwords\nfrom nltk.tokenize import word_tokenize\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import accuracy_score, confusion_matrix, classification_report\nimport seaborn as sns\nimport matplotlib.pyplot as plt\nfrom torch.utils.data import TensorDataset, DataLoader\nimport torch.nn as nn\nfrom transformers import (\n    AutoTokenizer,\n    AutoModelForSequenceClassification,\n    Trainer, TrainingArguments\n)\nnltk.download('punkt', quiet=True)\n# punkt_tab removed for Microsoft Fabric compatibility\nfrom tqdm import tqdm",
+          "outputs": [
+            "[nltk_data] Downloading package punkt_tab to /root/nltk_data...\n[nltk_data]   Unzipping tokenizers/punkt_tab.zip.\n"
+          ]
+        },
+        {
+          "cell": 4,
+          "source": "df = pd.read_csv(\"final_dataset.csv\")",
+          "outputs": []
+        },
+        {
+          "cell": 10,
+          "source": "train_df, test_df = train_test_split(df, test_size = 0.2, stratify = df[label_col], random_state = 42)",
+          "outputs": []
+        },
+        {
+          "cell": 16,
+          "source": "predictions_train = trainer.predict(train_dataset)\ny_pred_train = predictions_train.predictions.argmax(-1)\ny_true_train = train_dataset[\"labels\"]\n\nprint(\"Accuracy trên tập train:\", accuracy_score(y_true_train, y_pred_train))\nprint(\"\\nClassification trên tập train:\\n\", classification_report(y_true_train, y_pred_train, target_names=[\"positive\", \"neutral\", \"negative\"]))\n\ncm_train = confusion_matrix(y_true_train, y_pred_train)\nsns.heatmap(cm_train, annot=True, fmt=\"d\",\n            xticklabels=[\"positive\",\"neutral\",\"negative\"],\n            yticklabels=[\"positive\",\"neutral\",\"negative\"],\n            cmap=\"Blues\")\nplt.xlabel(\"Predicted\")\nplt.ylabel(\"True\")\nplt.title(\"Confusion Matrix trên tập train\")\nplt.show()",
+          "outputs": [
+            {
+              "display_mime_types": [
+                "text/html",
+                "text/plain"
+              ],
+              "text_plain": [
+                "<IPython.core.display.HTML object>"
+              ]
+            },
+            "Accuracy trên tập train: 0.9924015944195317\n\nClassification trên tập train:\n               precision    recall  f1-score   support\n\n    positive       0.99      0.99      0.99      1632\n     neutral       0.99      0.99      0.99      3584\n    negative       1.00      0.99      0.99      2812\n\n    accuracy                           0.99      8028\n   macro avg       0.99      0.99      0.99      8028\nweighted avg       0.99      0.99      0.99      8028\n\n",
+            {
+              "display_mime_types": [
+                "image/png",
+                "text/plain"
+              ],
+              "text_plain": [
+                "<Figure size 640x480 with 2 Axes>"
+              ]
+            }
+          ]
+        },
+        {
+          "cell": 17,
+          "source": "predictions_test = trainer.predict(test_dataset)\ny_pred_test = predictions_test.predictions.argmax(-1)\ny_true_test = test_dataset[\"labels\"]\n\nprint(\"Accuracy trên tập test:\", accuracy_score(y_true_test, y_pred_test))\nprint(\"\\nClassification trên tập test:\\n\", classification_report(y_true_test, y_pred_test, target_names=[\"positive\", \"neutral\", \"negative\"]))\n\ncm_train = confusion_matrix(y_true_test, y_pred_test)\nsns.heatmap(cm_train, annot=True, fmt=\"d\",\n            xticklabels=[\"positive\",\"neutral\",\"negative\"],\n            yticklabels=[\"positive\",\"neutral\",\"negative\"],\n            cmap=\"Blues\")\nplt.xlabel(\"Predicted\")\nplt.ylabel(\"True\")\nplt.title(\"Confusion Matrix trên tập test\")\nplt.show()",
+          "outputs": [
+            {
+              "display_mime_types": [
+                "text/html",
+                "text/plain"
+              ],
+              "text_plain": [
+                "<IPython.core.display.HTML object>"
+              ]
+            },
+            "Accuracy trên tập test: 0.974601593625498\n\nClassification trên tập test:\n               precision    recall  f1-score   support\n\n    positive       0.98      0.96      0.97       408\n     neutral       0.97      0.98      0.97       896\n    negative       0.98      0.98      0.98       704\n\n    accuracy                           0.97      2008\n   macro avg       0.98      0.97      0.97      2008\nweighted avg       0.97      0.97      0.97      2008\n\n",
+            {
+              "display_mime_types": [
+                "image/png",
+                "text/plain"
+              ],
+              "text_plain": [
+                "<Figure size 640x480 with 2 Axes>"
+              ]
+            }
+          ]
+        },
+        {
+          "cell": 18,
+          "source": "torch.save(model.state_dict(), \"/content/drive/MyDrive/Model_save/phobert_finetuned.pth\")",
+          "outputs": []
+        }
+      ]
+    },
+    {
+      "path": "model_prepare\\text_preprocessing_eda.ipynb",
+      "sha256": "451a9f06ec88d4c5104cc230d16c193e5376af57120ef901aa736992fb0e6a0f",
+      "cells": [
+        {
+          "cell": 4,
+          "source": "if not DATA_PATH.is_file():\n    raise FileNotFoundError(f\"Không tìm thấy {DATA_PATH}. Hãy sửa DATA_PATH hoặc đặt CSV cạnh notebook.\")\n\ntry:\n    raw = pd.read_csv(DATA_PATH, encoding=\"utf-8-sig\", dtype={\"text\": \"string\", \"label\": \"string\"}, low_memory=False)\nexcept UnicodeDecodeError as exc:\n    raise ValueError(\n        \"raw_dataset.csv không phải UTF-8. Cần bản nguồn còn nguyên dấu, lưu thành CSV UTF-8. \"\n        \"Chữ đã bị thay bằng '?' không thể khôi phục chính xác bằng đổi encoding.\"\n    ) from exc\nraw.columns = raw.columns.str.strip()\nrequired = {\"text\", \"label\"}\nif not required.issubset(raw.columns):\n    raise ValueError(f\"Thiếu cột {required - set(raw.columns)}. Cột hiện có: {list(raw.columns)}\")\n\nraw = raw[[\"text\", \"label\"]].copy()\n# Phát hiện dấu hỏi nằm giữa các chữ và ký tự thay thế Unicode.\ndamaged = raw[\"text\"].fillna(\"\").str.contains(r\"(?u)[^\\W\\d_]\\?+[^\\W\\d_]|\\ufffd\", regex=True)\nif damaged.any():\n    raise ValueError(\n        f\"Có {int(damaged.sum())} dòng có dấu hiệu mất ký tự. \"\n        \"Cần bản nguồn còn nguyên dấu trước khi làm sạch.\"\n    )\n\nraw[\"label\"] = raw[\"label\"].str.strip()\nraw.insert(0, \"source_row\", np.arange(2, len(raw) + 2))  # Dòng trong CSV (header là dòng 1).\n\nprint(f\"Số bản ghi: {len(raw):,} | Số cột dữ liệu: 2\")\nprint(\"Các nhãn tìm thấy:\", sorted(raw[\"label\"].dropna().unique().tolist()))\ndisplay(raw.head(6))",
+          "outputs": []
+        }
+      ]
+    }
+  ],
+  "external_rechecks": [
+    {
+      "path": "D:\\Sentiment VietNam\\final_dataset.csv",
+      "sha256": "24fdb2fb04b4a7552bbdd0f5ba317137c0c2e14b278fd1866568b30f6b6e4fdf",
+      "same_as_previous": true
+    },
+    {
+      "path": "D:\\Sentiment VietNam\\2_0_model_prototyping_ipynb.ipynb",
+      "sha256": "7afb941f6840321d7ed3e0f4e05eeb3526b9c031d4f6d3177a8b571918724a27",
+      "same_as_previous": true
+    },
+    {
+      "path": "D:\\Sentiment VietNam\\phobert_finetuned.pth",
+      "sha256": "2d6a8fa589d4f44d982a622a297a88ae19b0def286433d1f2440962ff01e9bd3",
+      "same_as_previous": true
+    }
+  ],
+  "assets_sha256": {
+    "added_tokens.json": "956163bbe8b0625fcc779207447308285eab218ffe0551d3e0deeae5538da326",
+    "bpe.codes": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8",
+    "config.json": "19277b263a2eb4afbd24fd1a5141f9442e6591a605d2bc4f715d67867b557208",
+    "special_tokens_map.json": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+    "tokenizer_config.json": "1ab8f3d8190e83c58f68a33888cb62e8e535e99c33383f4c4e0e8531abb08051",
+    "vocab.txt": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777"
+  },
+  "independent_test_confirmed": false,
+  "n_test": null,
+  "per_class_metrics": null,
+  "macro_f1": null,
+  "confusion_matrix": null,
+  "deduplication_performed": false,
+  "reason": "No immutable train/validation/test IDs or dataset hashes tied to deployed checkpoint; do not re-split dataset and call it independent.",
+  "old_test_figures": [
+    {
+      "file": "old-test-plot-cell17-2.png",
+      "cell": 17,
+      "source": "predictions_test = trainer.predict(test_dataset)\ny_pred_test = predictions_test.predictions.argmax(-1)\ny_true_test = test_dataset[\"labels\"]\n\nprint(\"Accuracy trên tập test:\", accuracy_score(y_true_test, y_pred_test))\nprint(\"\\nClassification trên tập test:\\n\", classification_report(y_true_test, y_pred_test, target_names=[\"positive\", \"neutral\", \"negative\"]))\n\ncm_train = confusion_matrix(y_true_test, y_pred_test)\nsns.heatmap(cm_train, annot=True, fmt=\"d\",\n            xticklabels=[\"positive\",\"neutral\",\"negative\"],\n            yticklabels=[\"positive\",\"neutral\",\"negative\"],\n            cmap=\"Blues\")\nplt.xlabel(\"Predicted\")\nplt.ylabel(\"True\")\nplt.title(\"Confusion Matrix trên tập test\")\nplt.show()",
+      "checkpoint_verified": false
+    }
+  ]
+}

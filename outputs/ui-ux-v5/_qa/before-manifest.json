@@ -1,0 +1,2288 @@
+{
+  "phase": "before",
+  "images": [
+    {
+      "file": "desktop/01-dashboard.png",
+      "page": "/",
+      "note": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "http://127.0.0.1:5014/",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "desktop/02-screener.png",
+      "page": "/screener",
+      "note": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "http://127.0.0.1:5014/screener",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "desktop/03-analysis-overview.png",
+      "page": "/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#overview",
+      "note": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#overview",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "desktop/04-watchlist.png",
+      "page": "/watchlist",
+      "note": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "http://127.0.0.1:5014/watchlist",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "desktop/05-portfolio.png",
+      "page": "/portfolio",
+      "note": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "http://127.0.0.1:5014/portfolio",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "desktop/06-reports.png",
+      "page": "/ai-reports",
+      "note": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "http://127.0.0.1:5014/ai-reports",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "desktop/07-news.png",
+      "page": "/news",
+      "note": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "http://127.0.0.1:5014/news",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "desktop/08-settings.png",
+      "page": "/settings",
+      "note": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "http://127.0.0.1:5014/settings",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "desktop/09-analysis-technical.png",
+      "page": "technical",
+      "note": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#technical",
+      "scroll": {
+        "x": 0,
+        "y": 473
+      }
+    },
+    {
+      "file": "desktop/10a-analysis-fundamental-quarter.png",
+      "page": "fundamental",
+      "note": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "scroll": {
+        "x": 0,
+        "y": 601
+      }
+    },
+    {
+      "file": "desktop/10b-analysis-fundamental-year.png",
+      "page": "year",
+      "note": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "scroll": {
+        "x": 0,
+        "y": 601
+      }
+    },
+    {
+      "file": "desktop/11-analysis-five-sessions.png",
+      "page": "monitor",
+      "note": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#monitor",
+      "scroll": {
+        "x": 0,
+        "y": 369
+      }
+    },
+    {
+      "file": "desktop/12a-chat-open.png",
+      "page": "Chat open",
+      "note": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "desktop/12b-chat-answer.png",
+      "page": "Chat answer",
+      "note": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "desktop/15a-return-watchlist-before.png",
+      "page": "Return before",
+      "note": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "http://127.0.0.1:5014/watchlist",
+      "scroll": {
+        "x": 0,
+        "y": 147
+      }
+    },
+    {
+      "file": "desktop/15b-return-analysis.png",
+      "page": "Return analysis",
+      "note": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?from=watchlist&chart_days=90&job=6102659202a041488b018a4a984c1783",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "desktop/15c-return-watchlist-after.png",
+      "page": "Return after",
+      "note": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "http://127.0.0.1:5014/watchlist",
+      "scroll": {
+        "x": 0,
+        "y": 147
+      }
+    },
+    {
+      "file": "desktop/20a-technical-same-scroll.png",
+      "page": "technical fixed scroll",
+      "note": "Same scrollY=473",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#technical",
+      "scroll": {
+        "x": 0,
+        "y": 473
+      }
+    },
+    {
+      "file": "desktop/20b-quarter-same-scroll.png",
+      "page": "fundamental fixed scroll",
+      "note": "Same scrollY=601",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "scroll": {
+        "x": 0,
+        "y": 601
+      }
+    },
+    {
+      "file": "desktop/20c-year-same-scroll.png",
+      "page": "fundamental fixed scroll",
+      "note": "Same scrollY=601",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "scroll": {
+        "x": 0,
+        "y": 601
+      }
+    },
+    {
+      "file": "desktop/20d-monitor-same-scroll.png",
+      "page": "monitor fixed scroll",
+      "note": "Same scrollY=369",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#monitor",
+      "scroll": {
+        "x": 0,
+        "y": 369
+      }
+    },
+    {
+      "file": "mobile/01-dashboard.png",
+      "page": "/",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "mobile/01a-dashboard-portfolio.png",
+      "page": "/ detail",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/",
+      "scroll": {
+        "x": 0,
+        "y": 645
+      }
+    },
+    {
+      "file": "mobile/02-screener.png",
+      "page": "/screener",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/screener",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "mobile/02a-screener-results.png",
+      "page": "/screener detail",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/screener",
+      "scroll": {
+        "x": 0,
+        "y": 52
+      }
+    },
+    {
+      "file": "mobile/03-analysis-overview.png",
+      "page": "/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#overview",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#overview",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "mobile/03a-analysis-overview-details.png",
+      "page": "/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#overview detail",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#overview",
+      "scroll": {
+        "x": 0,
+        "y": 395
+      }
+    },
+    {
+      "file": "mobile/04-watchlist.png",
+      "page": "/watchlist",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/watchlist",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "mobile/05-portfolio.png",
+      "page": "/portfolio",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/portfolio",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "mobile/06-reports.png",
+      "page": "/ai-reports",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/ai-reports",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "mobile/07-news.png",
+      "page": "/news",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/news",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "mobile/07a-news-articles.png",
+      "page": "/news detail",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/news",
+      "scroll": {
+        "x": 0,
+        "y": 264
+      }
+    },
+    {
+      "file": "mobile/08-settings.png",
+      "page": "/settings",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/settings",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "mobile/08a-settings-lower.png",
+      "page": "/settings detail",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/settings",
+      "scroll": {
+        "x": 0,
+        "y": 435
+      }
+    },
+    {
+      "file": "mobile/09-analysis-technical.png",
+      "page": "technical",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#technical",
+      "scroll": {
+        "x": 0,
+        "y": 690
+      }
+    },
+    {
+      "file": "mobile/09a-analysis-technical-last.png",
+      "page": "technical all",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#technical",
+      "scroll": {
+        "x": 0,
+        "y": 690
+      }
+    },
+    {
+      "file": "mobile/10a-analysis-fundamental-quarter.png",
+      "page": "fundamental",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "scroll": {
+        "x": 0,
+        "y": 819
+      }
+    },
+    {
+      "file": "mobile/10a2-analysis-quarter-values.png",
+      "page": "quarter values",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "scroll": {
+        "x": 0,
+        "y": 1005
+      }
+    },
+    {
+      "file": "mobile/10b-analysis-fundamental-year.png",
+      "page": "year",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "scroll": {
+        "x": 0,
+        "y": 819
+      }
+    },
+    {
+      "file": "mobile/10b2-analysis-year-values.png",
+      "page": "year values",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "scroll": {
+        "x": 0,
+        "y": 967
+      }
+    },
+    {
+      "file": "mobile/11-analysis-five-sessions.png",
+      "page": "monitor",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#monitor",
+      "scroll": {
+        "x": 0,
+        "y": 690
+      }
+    },
+    {
+      "file": "mobile/12a-chat-open.png",
+      "page": "Chat open",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "mobile/12b-chat-answer.png",
+      "page": "Chat answer",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "mobile/13-navigation-open.png",
+      "page": "Mobile menu",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "scroll": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "file": "mobile/14a-watchlist-first-columns.png",
+      "page": "Watchlist first",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/watchlist",
+      "scroll": {
+        "x": 0,
+        "y": 348
+      }
+    },
+    {
+      "file": "mobile/14b-watchlist-last-columns.png",
+      "page": "Watchlist last",
+      "note": "",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/watchlist",
+      "scroll": {
+        "x": 0,
+        "y": 348
+      }
+    },
+    {
+      "file": "mobile/20a-technical-same-scroll.png",
+      "page": "technical fixed scroll",
+      "note": "Same scrollY=690",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#technical",
+      "scroll": {
+        "x": 0,
+        "y": 690
+      }
+    },
+    {
+      "file": "mobile/20b-quarter-same-scroll.png",
+      "page": "fundamental fixed scroll",
+      "note": "Same scrollY=819",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "scroll": {
+        "x": 0,
+        "y": 819
+      }
+    },
+    {
+      "file": "mobile/20c-year-same-scroll.png",
+      "page": "fundamental fixed scroll",
+      "note": "Same scrollY=819",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+      "scroll": {
+        "x": 0,
+        "y": 819
+      }
+    },
+    {
+      "file": "mobile/20d-monitor-same-scroll.png",
+      "page": "monitor fixed scroll",
+      "note": "Same scrollY=690",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "http://127.0.0.1:5014/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#monitor",
+      "scroll": {
+        "x": 0,
+        "y": 690
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "kind": "desktop",
+      "page": "01-dashboard",
+      "tiny": [
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Không gian cá nhân · v3",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Phiên 4/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "status-pill positive",
+          "text": "Tích cực",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "status-pill positive",
+          "text": "Tích cực",
+          "font": "11px"
+        }
+      ],
+      "h1": 1,
+      "body": 1432,
+      "search": {
+        "x": 1062.78125,
+        "y": 8.5,
+        "w": 260,
+        "h": 46,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1338.78125,
+        "y": 9.5,
+        "w": 69.21875,
+        "h": 44,
+        "font": "13px",
+        "pad": "8px 12px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "center"
+      },
+      "header": {
+        "x": 232,
+        "y": 0,
+        "w": 1200,
+        "h": 64,
+        "font": "14px",
+        "pad": "8px 24px",
+        "gap": "16px",
+        "grid": "none",
+        "align": "start"
+      },
+      "lead": {
+        "x": 256,
+        "y": 168.1875,
+        "w": 1152,
+        "h": 508.078125,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "16px",
+        "grid": "757.328px 378.656px",
+        "align": "start"
+      },
+      "research": {
+        "x": 256,
+        "y": 696.265625,
+        "w": 1152,
+        "h": 302.6875,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "16px",
+        "grid": "624.797px 511.188px",
+        "align": "start"
+      },
+      "quote": null,
+      "row": null
+    },
+    {
+      "kind": "desktop",
+      "page": "02-screener",
+      "tiny": [
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Không gian cá nhân · v3",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": null,
+          "text": "Tổng điểm ≥",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": null,
+          "text": "Cơ bản ≥",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": null,
+          "text": "Định giá ≥",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": null,
+          "text": "Kỹ thuật ≥",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": null,
+          "text": "An toàn ≥",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": null,
+          "text": "RS 1D ≥",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": null,
+          "text": "RS 1W ≥",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": null,
+          "text": "RS 1M ≥",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "score-pill",
+          "text": "B",
+          "font": "11px"
+        }
+      ],
+      "h1": 1,
+      "body": 1440,
+      "search": {
+        "x": 1070.78125,
+        "y": 8.5,
+        "w": 260,
+        "h": 46,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1346.78125,
+        "y": 9.5,
+        "w": 69.21875,
+        "h": 44,
+        "font": "13px",
+        "pad": "8px 12px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "center"
+      },
+      "header": {
+        "x": 232,
+        "y": 0,
+        "w": 1208,
+        "h": 64,
+        "font": "14px",
+        "pad": "8px 24px",
+        "gap": "16px",
+        "grid": "none",
+        "align": "start"
+      },
+      "lead": null,
+      "research": null,
+      "quote": null,
+      "row": {
+        "x": 280,
+        "y": 552.421875,
+        "w": 1112,
+        "h": 57,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "start"
+      }
+    },
+    {
+      "kind": "desktop",
+      "page": "03-analysis-overview",
+      "tiny": [
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Không gian cá nhân · v3",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Đã hoàn tất · 3/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Đã hoàn tất · 3/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Đã hoàn tất · 2/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Đã hoàn tất · 1/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Đã hoàn tất · 30/11/2026",
+          "font": "11px"
+        }
+      ],
+      "h1": 1,
+      "body": 1432,
+      "search": {
+        "x": 1062.78125,
+        "y": 8.5,
+        "w": 260,
+        "h": 46,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1338.78125,
+        "y": 9.5,
+        "w": 69.21875,
+        "h": 44,
+        "font": "13px",
+        "pad": "8px 12px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "center"
+      },
+      "header": {
+        "x": 232,
+        "y": 0,
+        "w": 1200,
+        "h": 64,
+        "font": "14px",
+        "pad": "8px 24px",
+        "gap": "16px",
+        "grid": "none",
+        "align": "start"
+      },
+      "lead": null,
+      "research": null,
+      "quote": {
+        "x": 256,
+        "y": 88,
+        "w": 1152,
+        "h": 192.375,
+        "font": "14px",
+        "pad": "16px 24px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "start"
+      },
+      "row": null
+    },
+    {
+      "kind": "desktop",
+      "page": "04-watchlist",
+      "tiny": [
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Không gian cá nhân · v3",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "nghìn đồng/cp",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta ",
+          "text": "Phiên 4/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "watch-grade",
+          "text": "B",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "Phiên 4/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "nghìn đồng/cp",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta ",
+          "text": "Phiên 4/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "watch-grade",
+          "text": "D",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "Phiên 4/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "nghìn đồng/cp",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta ",
+          "text": "Phiên 4/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "watch-grade",
+          "text": "B",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "Phiên 4/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "nghìn đồng/cp",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta ",
+          "text": "Phiên 4/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "watch-grade",
+          "text": "C",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "Phiên 4/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "nghìn đồng/cp",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta stale-label",
+          "text": "Tín hiệu cũ · 20/11/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "watch-grade",
+          "text": "C",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "Phiên 20/11/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "nghìn đồng/cp",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta stale-label",
+          "text": "Tín hiệu cũ · 20/11/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "watch-grade",
+          "text": "D",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "Phiên 20/11/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "nghìn đồng/cp",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta stale-label",
+          "text": "Tín hiệu cũ · 20/11/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "watch-grade",
+          "text": "C",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "Phiên 20/11/2026",
+          "font": "11px"
+        }
+      ],
+      "h1": 1,
+      "body": 1432,
+      "search": {
+        "x": 1062.78125,
+        "y": 8.5,
+        "w": 260,
+        "h": 46,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1338.78125,
+        "y": 9.5,
+        "w": 69.21875,
+        "h": 44,
+        "font": "13px",
+        "pad": "8px 12px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "center"
+      },
+      "header": {
+        "x": 232,
+        "y": 0,
+        "w": 1200,
+        "h": 64,
+        "font": "14px",
+        "pad": "8px 24px",
+        "gap": "16px",
+        "grid": "none",
+        "align": "start"
+      },
+      "lead": null,
+      "research": null,
+      "quote": null,
+      "row": null
+    },
+    {
+      "kind": "desktop",
+      "page": "05-portfolio",
+      "tiny": [
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Không gian cá nhân · v3",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "status-pill positive",
+          "text": "Tích cực",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "status-pill positive",
+          "text": "Tích cực",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "status-pill ",
+          "text": "Trung tính",
+          "font": "11px"
+        }
+      ],
+      "h1": 1,
+      "body": 1432,
+      "search": {
+        "x": 1062.78125,
+        "y": 8.5,
+        "w": 260,
+        "h": 46,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1338.78125,
+        "y": 9.5,
+        "w": 69.21875,
+        "h": 44,
+        "font": "13px",
+        "pad": "8px 12px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "center"
+      },
+      "header": {
+        "x": 232,
+        "y": 0,
+        "w": 1200,
+        "h": 64,
+        "font": "14px",
+        "pad": "8px 24px",
+        "gap": "16px",
+        "grid": "none",
+        "align": "start"
+      },
+      "lead": null,
+      "research": null,
+      "quote": null,
+      "row": null
+    },
+    {
+      "kind": "desktop",
+      "page": "06-reports",
+      "tiny": [
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Không gian cá nhân · v3",
+          "font": "11px"
+        }
+      ],
+      "h1": 1,
+      "body": 1432,
+      "search": {
+        "x": 1062.78125,
+        "y": 8.5,
+        "w": 260,
+        "h": 46,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1338.78125,
+        "y": 9.5,
+        "w": 69.21875,
+        "h": 44,
+        "font": "13px",
+        "pad": "8px 12px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "center"
+      },
+      "header": {
+        "x": 232,
+        "y": 0,
+        "w": 1200,
+        "h": 64,
+        "font": "14px",
+        "pad": "8px 24px",
+        "gap": "16px",
+        "grid": "none",
+        "align": "start"
+      },
+      "lead": null,
+      "research": null,
+      "quote": null,
+      "row": null
+    },
+    {
+      "kind": "desktop",
+      "page": "07-news",
+      "tiny": [
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Không gian cá nhân · v3",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "status-pill positive",
+          "text": "Tích cực",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "status-pill positive",
+          "text": "Tích cực",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "status-pill ",
+          "text": "Trung tính",
+          "font": "11px"
+        }
+      ],
+      "h1": 1,
+      "body": 1432,
+      "search": {
+        "x": 1062.78125,
+        "y": 8.5,
+        "w": 260,
+        "h": 46,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1338.78125,
+        "y": 9.5,
+        "w": 69.21875,
+        "h": 44,
+        "font": "13px",
+        "pad": "8px 12px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "center"
+      },
+      "header": {
+        "x": 232,
+        "y": 0,
+        "w": 1200,
+        "h": 64,
+        "font": "14px",
+        "pad": "8px 24px",
+        "gap": "16px",
+        "grid": "none",
+        "align": "start"
+      },
+      "lead": null,
+      "research": null,
+      "quote": null,
+      "row": null
+    },
+    {
+      "kind": "desktop",
+      "page": "08-settings",
+      "tiny": [
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Không gian cá nhân · v3",
+          "font": "11px"
+        }
+      ],
+      "h1": 1,
+      "body": 1440,
+      "search": {
+        "x": 1070.78125,
+        "y": 8.5,
+        "w": 260,
+        "h": 46,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1346.78125,
+        "y": 9.5,
+        "w": 69.21875,
+        "h": 44,
+        "font": "13px",
+        "pad": "8px 12px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "center"
+      },
+      "header": {
+        "x": 232,
+        "y": 0,
+        "w": 1208,
+        "h": 64,
+        "font": "14px",
+        "pad": "8px 24px",
+        "gap": "16px",
+        "grid": "none",
+        "align": "start"
+      },
+      "lead": null,
+      "research": null,
+      "quote": null,
+      "row": null
+    },
+    {
+      "kind": "mobile",
+      "page": "01-dashboard",
+      "tiny": [
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Không gian cá nhân · v3",
+          "font": "11px"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "chat-bubble",
+          "text": "Chat AI",
+          "font": "0px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Phiên 4/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "status-pill positive",
+          "text": "Tích cực",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "status-pill positive",
+          "text": "Tích cực",
+          "font": "11px"
+        }
+      ],
+      "h1": 1,
+      "body": 382,
+      "search": {
+        "x": 68,
+        "y": 8.5,
+        "w": 246,
+        "h": 46,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "start"
+      },
+      "chat": {
+        "x": 322,
+        "y": 9.5,
+        "w": 44,
+        "h": 44,
+        "font": "0px",
+        "pad": "8px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "center"
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 382,
+        "h": 64,
+        "font": "14px",
+        "pad": "8px 16px",
+        "gap": "8px",
+        "grid": "none",
+        "align": "start"
+      },
+      "lead": {
+        "x": 16,
+        "y": 204.1875,
+        "w": 350,
+        "h": 942.46875,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "16px",
+        "grid": "350px",
+        "align": "start"
+      },
+      "research": {
+        "x": 16,
+        "y": 1162.65625,
+        "w": 350,
+        "h": 578.703125,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "16px",
+        "grid": "350px",
+        "align": "start"
+      },
+      "quote": null,
+      "row": null
+    },
+    {
+      "kind": "mobile",
+      "page": "02-screener",
+      "tiny": [
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Không gian cá nhân · v3",
+          "font": "11px"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "chat-bubble",
+          "text": "Chat AI",
+          "font": "0px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": null,
+          "text": "Tổng điểm ≥",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": null,
+          "text": "Cơ bản ≥",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": null,
+          "text": "Định giá ≥",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": null,
+          "text": "Kỹ thuật ≥",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": null,
+          "text": "An toàn ≥",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": null,
+          "text": "RS 1D ≥",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": null,
+          "text": "RS 1W ≥",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": null,
+          "text": "RS 1M ≥",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "score-pill",
+          "text": "B",
+          "font": "11px"
+        }
+      ],
+      "h1": 1,
+      "body": 382,
+      "search": {
+        "x": 68,
+        "y": 8.5,
+        "w": 246,
+        "h": 46,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "start"
+      },
+      "chat": {
+        "x": 322,
+        "y": 9.5,
+        "w": 44,
+        "h": 44,
+        "font": "0px",
+        "pad": "8px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "center"
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 382,
+        "h": 64,
+        "font": "14px",
+        "pad": "8px 16px",
+        "gap": "8px",
+        "grid": "none",
+        "align": "start"
+      },
+      "lead": null,
+      "research": null,
+      "quote": null,
+      "row": {
+        "x": 32,
+        "y": 778.921875,
+        "w": 1000,
+        "h": 61,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "start"
+      }
+    },
+    {
+      "kind": "mobile",
+      "page": "03-analysis-overview",
+      "tiny": [
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Không gian cá nhân · v3",
+          "font": "11px"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "chat-bubble",
+          "text": "Chat AI",
+          "font": "0px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Đã hoàn tất · 3/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Đã hoàn tất · 3/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Đã hoàn tất · 2/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Đã hoàn tất · 1/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Đã hoàn tất · 30/11/2026",
+          "font": "11px"
+        }
+      ],
+      "h1": 1,
+      "body": 382,
+      "search": {
+        "x": 68,
+        "y": 8.5,
+        "w": 246,
+        "h": 46,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "start"
+      },
+      "chat": {
+        "x": 322,
+        "y": 9.5,
+        "w": 44,
+        "h": 44,
+        "font": "0px",
+        "pad": "8px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "center"
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 382,
+        "h": 64,
+        "font": "14px",
+        "pad": "8px 16px",
+        "gap": "8px",
+        "grid": "none",
+        "align": "start"
+      },
+      "lead": null,
+      "research": null,
+      "quote": {
+        "x": 16,
+        "y": 80,
+        "w": 350,
+        "h": 308.875,
+        "font": "14px",
+        "pad": "16px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "start"
+      },
+      "row": null
+    },
+    {
+      "kind": "mobile",
+      "page": "04-watchlist",
+      "tiny": [
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Không gian cá nhân · v3",
+          "font": "11px"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "chat-bubble",
+          "text": "Chat AI",
+          "font": "0px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "nghìn đồng/cp",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta ",
+          "text": "Phiên 4/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "watch-grade",
+          "text": "B",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "Phiên 4/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "nghìn đồng/cp",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta ",
+          "text": "Phiên 4/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "watch-grade",
+          "text": "D",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "Phiên 4/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "nghìn đồng/cp",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta ",
+          "text": "Phiên 4/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "watch-grade",
+          "text": "B",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "Phiên 4/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "nghìn đồng/cp",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta ",
+          "text": "Phiên 4/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "watch-grade",
+          "text": "C",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "Phiên 4/12/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "nghìn đồng/cp",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta stale-label",
+          "text": "Tín hiệu cũ · 20/11/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "watch-grade",
+          "text": "C",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "Phiên 20/11/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "nghìn đồng/cp",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta stale-label",
+          "text": "Tín hiệu cũ · 20/11/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "watch-grade",
+          "text": "D",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "Phiên 20/11/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "nghìn đồng/cp",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta stale-label",
+          "text": "Tín hiệu cũ · 20/11/2026",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "watch-grade",
+          "text": "C",
+          "font": "11px"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "section-meta",
+          "text": "Phiên 20/11/2026",
+          "font": "11px"
+        }
+      ],
+      "h1": 1,
+      "body": 382,
+      "search": {
+        "x": 68,
+        "y": 8.5,
+        "w": 246,
+        "h": 46,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "start"
+      },
+      "chat": {
+        "x": 322,
+        "y": 9.5,
+        "w": 44,
+        "h": 44,
+        "font": "0px",
+        "pad": "8px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "center"
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 382,
+        "h": 64,
+        "font": "14px",
+        "pad": "8px 16px",
+        "gap": "8px",
+        "grid": "none",
+        "align": "start"
+      },
+      "lead": null,
+      "research": null,
+      "quote": null,
+      "row": null
+    },
+    {
+      "kind": "mobile",
+      "page": "05-portfolio",
+      "tiny": [
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Không gian cá nhân · v3",
+          "font": "11px"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "chat-bubble",
+          "text": "Chat AI",
+          "font": "0px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "status-pill positive",
+          "text": "Tích cực",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "status-pill positive",
+          "text": "Tích cực",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "status-pill ",
+          "text": "Trung tính",
+          "font": "11px"
+        }
+      ],
+      "h1": 1,
+      "body": 382,
+      "search": {
+        "x": 68,
+        "y": 8.5,
+        "w": 246,
+        "h": 46,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "start"
+      },
+      "chat": {
+        "x": 322,
+        "y": 9.5,
+        "w": 44,
+        "h": 44,
+        "font": "0px",
+        "pad": "8px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "center"
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 382,
+        "h": 64,
+        "font": "14px",
+        "pad": "8px 16px",
+        "gap": "8px",
+        "grid": "none",
+        "align": "start"
+      },
+      "lead": null,
+      "research": null,
+      "quote": null,
+      "row": null
+    },
+    {
+      "kind": "mobile",
+      "page": "06-reports",
+      "tiny": [
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Không gian cá nhân · v3",
+          "font": "11px"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "chat-bubble",
+          "text": "Chat AI",
+          "font": "0px"
+        }
+      ],
+      "h1": 1,
+      "body": 382,
+      "search": {
+        "x": 68,
+        "y": 8.5,
+        "w": 246,
+        "h": 46,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "start"
+      },
+      "chat": {
+        "x": 322,
+        "y": 9.5,
+        "w": 44,
+        "h": 44,
+        "font": "0px",
+        "pad": "8px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "center"
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 382,
+        "h": 64,
+        "font": "14px",
+        "pad": "8px 16px",
+        "gap": "8px",
+        "grid": "none",
+        "align": "start"
+      },
+      "lead": null,
+      "research": null,
+      "quote": null,
+      "row": null
+    },
+    {
+      "kind": "mobile",
+      "page": "07-news",
+      "tiny": [
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Không gian cá nhân · v3",
+          "font": "11px"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "chat-bubble",
+          "text": "Chat AI",
+          "font": "0px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "status-pill positive",
+          "text": "Tích cực",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "status-pill positive",
+          "text": "Tích cực",
+          "font": "11px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "status-pill ",
+          "text": "Trung tính",
+          "font": "11px"
+        }
+      ],
+      "h1": 1,
+      "body": 382,
+      "search": {
+        "x": 68,
+        "y": 8.5,
+        "w": 246,
+        "h": 46,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "start"
+      },
+      "chat": {
+        "x": 322,
+        "y": 9.5,
+        "w": 44,
+        "h": 44,
+        "font": "0px",
+        "pad": "8px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "center"
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 382,
+        "h": 64,
+        "font": "14px",
+        "pad": "8px 16px",
+        "gap": "8px",
+        "grid": "none",
+        "align": "start"
+      },
+      "lead": null,
+      "research": null,
+      "quote": null,
+      "row": null
+    },
+    {
+      "kind": "mobile",
+      "page": "08-settings",
+      "tiny": [
+        {
+          "tag": "SMALL",
+          "cls": null,
+          "text": "Không gian cá nhân · v3",
+          "font": "11px"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "chat-bubble",
+          "text": "Chat AI",
+          "font": "0px"
+        }
+      ],
+      "h1": 1,
+      "body": 382,
+      "search": {
+        "x": 68,
+        "y": 8.5,
+        "w": 246,
+        "h": 46,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "start"
+      },
+      "chat": {
+        "x": 322,
+        "y": 9.5,
+        "w": 44,
+        "h": 44,
+        "font": "0px",
+        "pad": "8px",
+        "gap": "normal",
+        "grid": "none",
+        "align": "center"
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 382,
+        "h": 64,
+        "font": "14px",
+        "pad": "8px 16px",
+        "gap": "8px",
+        "grid": "none",
+        "align": "start"
+      },
+      "lead": null,
+      "research": null,
+      "quote": null,
+      "row": null
+    }
+  ],
+  "events": [
+    {
+      "kind": "desktop",
+      "chat": "RSI của PVD thay đổi thế nào so với phiên trước?\nMình tìm thấy RSI(14) của PVD ở phiên 01/12/2026: 50,74, thuộc vùng trung tính; giảm 2,68 so với 53,42 ở phiên 30/11/2026.\nPVD · 5 phiên\nXem PVD phiên 2026-12-01"
+    },
+    {
+      "kind": "desktop",
+      "returnBefore": {
+        "filter": "",
+        "sort": "symbol",
+        "y": 147
+      },
+      "returnAfter": {
+        "filter": "",
+        "sort": "symbol",
+        "y": 147
+      }
+    },
+    {
+      "kind": "mobile",
+      "chat": "RSI của PVD thay đổi thế nào so với phiên trước?\nMình tìm thấy RSI(14) của PVD ở phiên 01/12/2026: 50,74, thuộc vùng trung tính; giảm 2,68 so với 53,42 ở phiên 30/11/2026.\nPVD · 5 phiên\nXem PVD phiên 2026-12-01"
+    }
+  ],
+  "errors": [],
+  "browser": "Edg/158.0.4370.61"
+}

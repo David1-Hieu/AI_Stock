@@ -1,0 +1,5 @@
+2026-11-25 23:41:56,482 | INFO | ai_routes | Đã đăng ký AI routes
+2026-11-25 23:41:56,635 | INFO | ai_routes | Đã đăng ký AI routes
+2026-11-25 23:42:10,415 | INFO | ai.sentiment.predictor | Sentiment loaded device=cpu version=bca317a3c2c2
+2026-11-25 23:42:18,621 | INFO | ai.sentiment.predictor | Sentiment loaded device=cpu version=57c3556e8e69
+PASS new checkpoint: notebook clean parity, labeled samples both modes, reference logits/API parity, real portfolio model, cache mode isolation, empty cleaned input

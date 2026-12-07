@@ -1,0 +1,86 @@
+AI STOCK — MỐC TIẾP TỤC PHIÊN SAU
+Lưu lúc: 2026-11-26T01:59:34+07:00 (giờ Việt Nam)
+Người dùng yêu cầu lưu tiến độ và sẽ quay lại kiểm thử sau. Dừng công việc sau khi lưu mốc này.
+
+1. REPO VÀ WEBSITE THỰC TẾ
+Repo đang phục vụ website: D:\Graduate project\Graduate project
+Đường dẫn workspace khai báo cũ D:\Graduate project\Stock_project-main - Copy không tồn tại. Luôn kiểm tra lại đường dẫn thực tế trước khi làm.
+Website người dùng xác nhận: http://127.0.0.1:5000/analysis/HPG
+Screener: http://127.0.0.1:5000/screener
+Flask phục vụ cả frontend Jinja/static và API cùng origin.
+Python chuẩn: C:\Users\ASUS-PRO\.venv\Scripts\python.exe
+Python executable của handler: 3.12.10. Vnstock 6.0.1, vnstock-oapi 0.1.2.
+Môi trường venv trong repo còn Vnstock 4.0.7, không dùng để chạy luồng stock v6.
+Lệnh khởi động:
+& "D:\Graduate project\Graduate project\run.ps1"
+run.ps1 tự chọn shared venv, kiểm tra runtime, dùng Flask --no-reload, log UTF-8 và từ chối chạy khi cổng 5000 đã có listener.
+PID lần cuối được kiểm chứng: handler/listener 26400, launcher 4084. Đây là thông tin lịch sử; phải kiểm tra lại PID ở phiên sau.
+Không khởi động thêm nếu website đã chạy. Đối chiếu cả netstat và response /api/diagnostics/runtime; Get-NetTCPConnection từng bỏ sót một listener.
+
+2. NGUYÊN NHÂN 503 ĐÃ XÁC MINH
+Lúc khoảng 01:52 ngày 26/11/2026, body JSON FHSC trả:
+error_code = "503"
+message = "Hệ thống đang nâng cấp, vui lòng quay trở lại trong khung giờ 06h00 - 23h59. Chúng tôi đang nỗ lực đem lại trải nghiệm tốt hơn cho bạn."
+Profile HPG, giá HPG và tỷ số năm HPG đều trả cùng body. Không chỉ suy nguyên nhân từ status HTTP.
+Đây là thông báo bảo trì/nâng cấp và khung giờ do nguồn trả; chưa xác nhận gọi sau 06:00 sẽ thành công. Không kết luận key đúng hoặc sai từ body bảo trì này.
+Các endpoint đã quan sát:
+/market/stocks/HPG/profile
+/market/quotes/stocks/HPG/history
+/market/company-financial/analysis
+Các bảng KQKD/cân đối/dòng tiền cũng đã nhận 503 trong lượt trước.
+Giá/BCTC có interface tải độc lập với profile nhưng đều lỗi nguồn ở thời điểm thử. Không bỏ validation rồi nhận mã bất kỳ là hợp lệ.
+
+3. CÁC SỬA ĐỔI HIỆN CÓ
+- services/source_diagnostics.py: đọc http_status qua context/cause của SDK; nhận diện notice bảo trì và trích khung giờ động, không xuất raw exception/credential.
+- services/symbol_validation_service.py: giữ REFERENCE_UNAVAILABLE, exists chưa biết khi nguồn lỗi; chuyển source_notice an toàn vào JSON và UI.
+- services/market_data_service.py: MarketDataError giữ upstream_status/source_notice; market_source_maintenance cho thông báo bảo trì thực.
+- services/fundamental_data_service.py: giữ notice/status của từng bảng trong g.financial_errors và fetch metadata, giữ cache theo request.
+- services/screener_service.py: giữ lỗi từng mã, cảnh báo bảo trì hiện qua data_warnings; không lưu đè lượt toàn bộ unavailable.
+- routes/features.py: JSON giữ upstream status/notice; raw fundamental toàn bộ lỗi trả 502 thay vì báo success với bảng rỗng, vẫn giữ phần dữ liệu hợp lệ và số 0.
+- app.py: X-Request-ID, log thời gian/PID và /api/diagnostics/runtime chỉ localhost. Không nạp model để kiểm tra runtime.
+- run.ps1: môi trường đúng, không reloader, guard cổng 5000. Đã thử guard với cả hai listener cũ 44264 và 46972; dừng đúng hai Flask đó, không dừng terminal VS Code.
+- static/js/analysis_page.js: lỗi không còn giữ nhãn đang tải giá; full error không khẳng định đã có kỹ thuật khi chưa có.
+- static/js/screener_page.js: lượt unavailable ghi không được lưu.
+- tests/test_stock_source_diagnostics.py: 7 ca hồi quy từ lượt trước.
+- tests/test_source_maintenance.py: 6 ca mới cho notice/khung giờ động, 503 thường và 401, cause/cycle/redaction/giờ sai, API validation, giá và screener.
+Giữ các sửa đổi khác đang có. Working tree có nhiều thay đổi chưa commit; không reset/checkout đè hoặc rollback toàn bộ.
+
+4. KẾT QUẢ KIỂM THỬ ĐÃ ĐẠT / CÒN CHẶN
+148 unittest đạt, 38.793 giây trong lượt cuối:
+C:\Users\ASUS-PRO\.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_*.py' -v
+UI thật sau restart:
+- Bộ lọc HPG force_refresh=true: HTTP 200 nhưng data_status=unavailable, 9.66 giây, 6 request FHSC lỗi 503. Cảnh báo khung giờ hiện rõ; nút bật lại; không lưu đè.
+- Phân tích HPG: HTTP 503, REFERENCE_UNAVAILABLE, upstream_status=503, source_notice.kind=maintenance; UI hiển thị bảo trì và 06:00–23:59. Giá N/A, không nến mẫu.
+- Bấm làm mới: thử lại đúng technical scope; không kẹt nút. Full chưa khởi chạy vì mã chưa xác thực.
+- Không có JavaScript exception; HTTP 503 và favicon 404 có trong Console.
+- RS có trên một số dòng screener là snapshot DB đã lưu, không phải dữ liệu FHSC mới.
+Lượt trước đã chạy UI integration với payload stock phát lại và PhoBERT thật/sau đó lỗi model mô phỏng: Bộ lọc một phần, kết quả gần nhất, lọc nhanh/nâng cao, sort, technical trước full tự động, đổi mã nhanh, retry tài chính giữ chart, giá 429 vẫn gọi cơ bản. Không gọi các kết quả này là FHSC live thành công.
+PhoBERT mới đã trả HTTP 200 trên chính website, nhãn Trung tính. Giữ nguyên model/pipeline, không rollback.
+Checkpoint: ai/sentiment/models/phobert_finetuned/phobert_finetuned.pth
+SHA-256: 1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9
+Pipeline hiện giữ clean_text_v1, word_segmentation=false theo cấu hình đã đối chiếu; không tự bật underthesea khi chưa có căn cứ training mới.
+Còn CHƯA ĐẠT: lượt giá/BCTC thật trả thành công, chart HPG và Quý/Năm được kiểm chứng bằng payload FHSC mới. Lần sau ưu tiên phần này.
+
+5. BƯỚC TIẾP THEO KHI NGƯỜI DÙNG QUAY LẠI
+1) Đọc AGENTS.md, mốc này, git status/diff; xác nhận repo và đúng runtime đang phục vụ URL.
+2) Thử lại theo khung FHSC thông báo, từ 06:00. Giữ key ở backend, không in hoặc yêu cầu người dùng gửi qua chat.
+3) Chạy tuần tự qua UI: Screener một mã HPG với làm mới, rồi Phân tích HPG bằng nút Phân tích. Ghi request-ID, status, response, số request/thời gian thực. Đừng chồng lượt trên cùng tài khoản.
+4) Nếu nguồn hoạt động: xác nhận nến/khối lượng hiển thị trước; full cơ bản tự khởi chạy từ nút Phân tích trước khi mở tab, không tạo request trùng khi mở tab/bấm nhiều lần.
+5) Thử nhóm nhỏ ACB,HPG,PVD; phân biệt kết quả một phần và lỗi nguồn; không coi null là 0. Đối chiếu endpoint và UI.
+6) Kiểm tra Quý/Năm, đổi mã nhanh, thử lại phần cơ bản sau lỗi và giữ chart khi đã có giá. Giữ định giá/YoY/scorer.
+7) Nếu profile vẫn lỗi, kiểm tra giá/BCTC qua interface độc lập được hỗ trợ; tách lỗi nguồn với thiếu field và mã không tồn tại. Đọc body lỗi an toàn, không chỉ đọc status.
+8) Chạy test phù hợp với lỗi mới; phân biệt rõ live, cache DB/RAM và replay trong báo cáo.
+Các giá PVD 16.200 đồng ngày 20/11/2026, EPS 975.424..., PE 16.608..., PB 0.874... là bộ đối chiếu/fixture tại ngày đó; không ép dữ liệu live ngày mới phải khớp số cũ. Nhánh năm PVD FHSC 15.17/0.94/1868 là số đã đối chiếu trước. Không thay công thức hoặc hard-code để ép khớp.
+
+6. TÀI LIỆU / BẰNG CHỨNG ĐỂ ĐỌC TIẾP
+- docs/fhsc_maintenance_diagnosis.html: kết luận cập nhật và ảnh UI sau sửa.
+- docs/user_url_stock_verification.html: số đo/trace lượt trước, có link cập nhật đầu tài liệu.
+- docs/verification/user-url/503-response-inspection.json: body fields/headers/hash của thông báo FHSC, không chứa key.
+- docs/verification/user-url/maintenance-network.json: Network và UI thật sau sửa.
+- docs/verification/user-url/maintenance-analysis.png
+- docs/verification/user-url/maintenance-screener.png
+- docs/verification/fhsc-maintenance/runtime.json
+- docs/verification/fhsc-maintenance/tests.txt
+- scripts/verify_user_url_live.py: browser chỉ gọi server thật, không route mocking.
+- scripts/verify_stock_flow_repair.py: UI với stock replay, PhoBERT thật và lỗi mô phỏng; không phải kiểm chứng dữ liệu FHSC live.
+Playwright QA hiện nằm ở TEMP/ai-stock-browser-qa, dùng PYTHONPATH khi chạy script browser. Không coi đó là dependency sản phẩm đã cài mặc định.

@@ -1,0 +1,21 @@
+templates\dashboard.html
+  FAIL 19 :7 dash "—" in copy | fix: A comma, a colon, a full stop or parentheses; never a dash
+  FAIL 26a :1 no :focus-visible styling anywhere | fix: A focus ring at 3:1 or better, instant
+  FAIL 34 :1 no overflow-x: clip on html and body | fix: overflow-x: clip on both html and body
+  REFLEX 26b :1 no :active styling anywhere | fix: All eight states; guard: not a form control, no aria-disabled anywhere
+  REFLEX 26b :1 no :disabled styling anywhere
+templates\screener.html
+  FAIL 26a :1 no :focus-visible styling anywhere
+  FAIL 34 :1 no overflow-x: clip on html and body
+  REFLEX 26b :1 no :active styling anywhere
+  REFLEX 26b :1 no :disabled styling anywhere
+templates\stock_analysis.html
+  FAIL 26a :1 no :focus-visible styling anywhere
+  FAIL 34 :1 no overflow-x: clip on html and body
+  REFLEX 26b :1 no :active styling anywhere
+  REFLEX 26b :1 no :disabled styling anywhere
+  WARN F2 :23 three-period ellipsis in prose x1 | fix: Use a true ellipsis character (…)
+static\css\research_workspace.css
+  FAIL 39a :142 disabled via opacity alone on body:is([data-page="dashboard"],[data-page="screener"],[data-page="analysis"]) button:dis… | fix: Three disabled channels: fill, ink and cursor, plus the disabled attribute
+sloplint: 8 FAIL, 6 REFLEX, 1 WARN across 4 file(s) and 3 URL(s).
+render tier not run: no puppeteer-core found locally, globally or via HALLMARK_PUPPETEER

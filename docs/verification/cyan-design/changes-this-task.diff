@@ -1,0 +1,136 @@
+--- templates\base.html before
++++ templates\base.html after
+@@ -10,11 +10,12 @@
+ <link rel="stylesheet" href="{{ url_for('static', filename='css/intelligence.css') }}">
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/workspace.css') }}">
+   {% block page_styles %}{% endblock %}
++  <link rel="stylesheet" href="{{ url_for('static', filename='css/cyan_workspace.css') }}">
+ </head>
+ <body data-page="{{ page or '' }}" data-symbol="{{ symbol or '' }}">
+   {% include 'components/sidebar.html' %}
+   {% set page_names={'dashboard':'Tổng quan','screener':'Bộ lọc cổ phiếu','analysis':'Phân tích cổ phiếu','watchlist':'Danh sách theo dõi','portfolio':'Danh mục đầu tư','ai_reports':'Báo cáo & tín hiệu','settings':'Cài đặt'} %}
+-  <header class="workspace-header"><button id="navToggle" class="button secondary" aria-controls="sidebar" aria-expanded="true" aria-label="Thu gọn điều hướng">☰</button><div class="breadcrumb"><span>Không gian đầu tư /</span><strong>{{ page_names.get(page,title) }}</strong></div><form id="globalSearch" class="global-search" role="search"><label class="sr-only" for="globalSymbol">Tìm mã cổ phiếu</label><input id="globalSymbol" placeholder="Tìm mã cổ phiếu…" maxlength="3" autocomplete="off" pattern="[A-Za-z]{3}" required><button aria-label="Phân tích mã cổ phiếu">⌕</button></form></header>
++  <header class="workspace-header"><button id="navToggle" class="button secondary" aria-controls="sidebar" aria-expanded="true" aria-label="Thu gọn điều hướng">☰</button>{% if page == "dashboard" %}<h1 class="workspace-title">Tổng quan thị trường</h1>{% else %}<div class="breadcrumb"><span>Không gian đầu tư /</span><strong>{{ page_names.get(page,title) }}</strong></div>{% endif %}{% if demo_mode %}<details class="demo-disclosure"><summary>Bản demo</summary><div>Dữ liệu giá và BCTC đã lưu; vị thế là giả lập. Không kết nối FHSC, Ollama hoặc PhoBERT. Thao tác thêm/xóa chỉ lưu trên trình duyệt.</div></details>{% endif %}<form id="globalSearch" class="global-search" role="search"><label class="sr-only" for="globalSymbol">Tìm mã cổ phiếu</label><input id="globalSymbol" placeholder="Tìm mã cổ phiếu…" maxlength="3" autocomplete="off" pattern="[A-Za-z]{3}" required><button aria-label="Phân tích mã cổ phiếu">⌕</button></form></header>
+   <button id="navBackdrop" class="nav-backdrop" aria-label="Đóng điều hướng" hidden></button>
+   <main class="page-shell">
+     {% block content %}{% endblock %}
+--- templates\dashboard.html before
++++ templates\dashboard.html after
+@@ -1,7 +1,7 @@
+ {% extends 'base.html' %}
+ {% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard_overview.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/research_workspace.css') }}">{% endblock %}
+ {% block content %}
+-<section class="page-heading"><div><h1>Tổng quan thị trường</h1><p>Giá cuối phiên, danh mục và tín hiệu đã lưu</p></div><button id="runMonitor" class="button secondary">Cập nhật cuối phiên</button></section>
++<section class="page-heading"><p>Giá cuối phiên · Danh mục và tín hiệu đã lưu</p><button id="runMonitor" class="button secondary">Cập nhật cuối phiên</button></section>
+ <div id="dashboardStatus" role="status"></div>
+ <div class="dashboard-lead">
+ <section class="panel dashboard-market"><div class="market-quote-head"><div class="market-main-quote"><h2>VNINDEX</h2><strong id="vnindexValue">—</strong><span class="quote-unit">điểm</span><small id="vnindexDate">Đang tải…</small></div><div class="market-secondary-quote"><span>VN30</span><strong id="vn30Value">—</strong><small id="vn30Date">Đang tải…</small></div></div><p class="section-meta">Giá đóng cửa trong 30 phiên đã lưu gần nhất</p><div id="marketChart" class="chart-container"></div></section>
+--- templates\stock_analysis.html before
++++ templates\stock_analysis.html after
+@@ -2,14 +2,18 @@
+ {% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/research_workspace.css') }}">{% endblock %}
+ {% block content %}
+ <section class="analysis-workbench-head">
+- <div class="analysis-instrument-line"><div class="analysis-identity"><h1><span class="analysis-title-label">Phân tích cổ phiếu</span>{% if symbol %}<span class="analysis-symbol-title">{{ symbol }}</span>{% endif %}</h1><div id="analysisQuote" class="analysis-quote" aria-live="polite">{% if symbol %}<span class="subtle">Đang tải giá…</span>{% else %}<span class="subtle">Chọn mã để xem giá và ngày phiên</span>{% endif %}</div></div>
+- <form id="analysisSymbolForm" class="analysis-symbol-form"><label for="analysisSymbolInput">Mã cổ phiếu</label><div class="analysis-symbol-controls"><input id="analysisSymbolInput" value="{{ symbol or '' }}" placeholder="Nhập mã cổ phiếu..." maxlength="12" autocomplete="off" spellcheck="false" aria-label="Mã cổ phiếu"><button class="button" type="submit">Phân tích</button></div></form></div>
++ <div class="analysis-instrument-line"><div class="analysis-identity"><h1><span class="analysis-title-label">Phân tích cổ phiếu</span>{% if symbol %}<span class="analysis-symbol-title">{{ symbol }}</span>{% endif %}</h1><div id="analysisQuote" class="analysis-quote" aria-live="polite">{% if symbol %}<span class="subtle">Đang tải giá…</span>{% else %}<span class="subtle">Nhập mã để xem giá, biểu đồ và phân tích cơ bản.</span>{% endif %}</div></div>
++ <form id="analysisSymbolForm" class="analysis-symbol-form"><label for="analysisSymbolInput">Mã cổ phiếu</label><div class="analysis-symbol-controls"><input id="analysisSymbolInput" value="{{ symbol or '' }}" placeholder="Ví dụ: ACB" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Mã cổ phiếu"><button class="button" type="submit">Phân tích</button></div></form></div>
+  {% if symbol %}<div class="analysis-utility-row"><span class="subtle">Dữ liệu cuối phiên; giá theo đơn vị nguồn</span><div class="button-row"><button id="addCurrentWatch" type="button" class="button secondary">Theo dõi</button><a class="button secondary" href="/portfolio?symbol={{ symbol|urlencode }}">Thêm vị thế</a><button id="refreshAnalysis" type="button" class="button secondary">Làm mới dữ liệu</button></div></div>{% endif %}
+ </section>
+ <div id="analysisStatus" class="analysis-status" hidden></div>
+-<div id="scoreStrip" class="metric-grid analysis-score-strip"></div>
++  <div id="analysisLoading" class="analysis-loading" hidden>
++    <div class="loading-spinner"></div>
++    <strong id="analysisLoadingText">Đang tải dữ liệu...</strong>
++  </div>
++<div id="scoreStrip" class="metric-grid analysis-score-strip" hidden></div>
+ 
+-<section class="panel analysis-main-panel">
++<section class="panel analysis-main-panel" hidden>
+   <div class="tabbar analysis-tabbar" role="tablist">
+     <button class="tab active" data-tab="overview" type="button">Tổng quan</button>
+     <button class="tab" data-tab="technical" type="button">Phân tích kỹ thuật</button>
+@@ -18,10 +22,7 @@
+     <button class="tab" data-tab="ai" type="button">Nhận định AI</button>
+   </div>
+ 
+-  <div id="analysisLoading" class="analysis-loading" hidden>
+-    <div class="loading-spinner"></div>
+-    <strong id="analysisLoadingText">Đang tải dữ liệu...</strong>
+-  </div>
++
+ 
+   <div id="tab-overview" class="tab-content active"></div>
+   <div id="tab-technical" class="tab-content"></div>
+@@ -29,8 +30,8 @@
+   <div id="tab-monitor" class="tab-content"></div>
+   <div id="tab-ai" class="tab-content"></div><p class="context-note">Nhận định AI sử dụng dữ liệu kỹ thuật và cơ bản được tải cho mã này. Phân tích cảm xúc tin được cung cấp riêng bên dưới.</p>
+ </section>
+-<section class="panel" id="manualSentiment">
+-  <h2>Phân tích cảm xúc tin tài chính</h2>
++<details class="panel sentiment-disclosure" id="manualSentiment">
++  <summary>Phân tích cảm xúc tin tài chính · PhoBERT</summary>
+   <p class="context-note">Nhập tiêu đề hoặc đoạn tin tiếng Việt. PhoBERT được huấn luyện trên tiêu đề và đọc tối đa 256 token; kết quả không phải dự báo giá.</p>
+   <form id="sentimentForm">
+     <label for="sentimentText">Nội dung tin</label>
+@@ -39,7 +40,7 @@
+   </form>
+   <p id="sentimentStatus" role="status"></p>
+   <div id="sentimentResult" aria-live="polite" hidden></div>
+-</section>
++</details>
+ {% endblock %}
+ {% block scripts %}
+ <script>window.CURRENT_SYMBOL={{ symbol|tojson }};</script>
+--- static\js\analysis_page.js before
++++ static\js\analysis_page.js after
+@@ -420,6 +420,8 @@
+         ['An toàn',row.risk_score,components.fundamental?.available===false?'Đánh giá một phần; thiếu dữ liệu tài chính':'Cao = an toàn hơn'],
+       ];
+       if($('analysisQuote')) $('analysisQuote').innerHTML=`<strong class="instrument-price">${num(t.last_price,2)}</strong><div class="instrument-session"><span>nghìn đồng/cp</span><time datetime="${esc(t.last_date||'')}">Phiên ${esc(t.last_date?StockApp.formatDate(t.last_date):'chưa có dữ liệu')}</time></div>${pill(t.trend||'Chưa có xu hướng',trendTone(t.trend))}`;
++      $('scoreStrip').hidden=false;
++      document.querySelector('.analysis-main-panel').hidden=false;
+       $('scoreStrip').innerHTML=componentScores.map(([label,value,help])=>metricCard(label,value==null?(bundle.scope==='technical'?'Đang tải':'N/A'):num(value,1),help,scoreTone(value))).join('');
+ 
+       $('tab-overview').innerHTML=renderOverview(t,f,row,m);
+--- static\js\dashboard_page.js before
++++ static\js\dashboard_page.js after
+@@ -1,14 +1,14 @@
+ (()=>{const A=StockApp,E=A.escape,$=id=>document.getElementById(id);
+-async function summary(){A.loading($('topStocks'));A.loading($('recentRecommendations'));try{const r=await A.api('/api/dashboard/summary');if(!r.success)throw Error('summary');const b=r.benchmarks||{};for(const [key,id] of [['VNINDEX','vnindex'],['VN30','vn30']]){$(id+'Value').textContent=A.num(b[key]?.close);$(id+'Date').textContent=b[key]?.trade_date?'Phiên '+A.formatDate(b[key].trade_date):'Chưa có dữ liệu phiên';}$('watchCount').textContent=A.num(r.watchlist_count,0);$('portfolioCount').textContent=A.num(r.portfolio_count,0);const rows=r.top_stocks||[];$('screeningUpdated').textContent=r.screening_generated_at?'Kết quả đã lưu · Phân tích lúc '+new Date(r.screening_generated_at).toLocaleString('vi-VN'):'Kết quả đã lưu · Chưa có thời điểm cập nhật';$('topStocks').removeAttribute('aria-busy');if(!rows.length)A.empty($('topStocks'),'Chưa có kết quả sàng lọc','Chạy bộ lọc để tìm cổ phiếu phù hợp.','/screener','Mở bộ lọc');else $('topStocks').innerHTML=`<div class="table-wrap"><table class="research-table"><thead><tr><th>Mã</th><th>Cơ bản</th><th>Kỹ thuật</th><th>Tổng điểm</th><th>Hạng</th></tr></thead><tbody>${rows.map(x=>`<tr><td><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a></td><td>${A.num(x.fundamental_score,1)}</td><td>${A.num(x.technical_score,1)}</td><td>${A.score(x.final_score??x.screening_score)}</td><td>${E(x.grade||'—')}</td></tr>`).join('')}</tbody></table></div>`;const recs=r.recent_recommendations||[];$('recentRecommendations').removeAttribute('aria-busy');if(recs.length)$('recentRecommendations').innerHTML=recs.map(A.recommendationCard).join('');else A.empty($('recentRecommendations'),'Chưa có tín hiệu','Cần dữ liệu các phiên chung của cổ phiếu và chỉ số để phân tích.');$('dashboardStatus').replaceChildren();}catch(e){console.error(e);A.failure($('topStocks'),summary);A.failure($('recentRecommendations'),summary);$('vnindexDate').textContent=$('vn30Date').textContent='Chưa thể kiểm tra phiên mới nhất';}}
++async function summary(){A.loading($('topStocks'));A.loading($('recentRecommendations'));try{const r=await A.api('/api/dashboard/summary');if(!r.success)throw Error('summary');const b=r.benchmarks||{};for(const [key,id] of [['VNINDEX','vnindex'],['VN30','vn30']]){$(id+'Value').textContent=A.num(b[key]?.close);$(id+'Date').textContent=b[key]?.trade_date?'Phiên '+A.formatDate(b[key].trade_date):'Chưa có dữ liệu phiên';}$('watchCount').textContent=A.num(r.watchlist_count,0);$('portfolioCount').textContent=A.num(r.portfolio_count,0);const rows=r.top_stocks||[];$('screeningUpdated').textContent=r.screening_generated_at?'Kết quả đã lưu · Phân tích lúc '+new Date(r.screening_generated_at).toLocaleString('vi-VN'):'Kết quả đã lưu · Chưa có thời điểm cập nhật';$('topStocks').removeAttribute('aria-busy');if(!rows.length)A.empty($('topStocks'),'Chưa có kết quả sàng lọc','Chạy bộ lọc để tìm cổ phiếu phù hợp.','/screener','Mở bộ lọc');else $('topStocks').innerHTML=`<div class="table-wrap"><table class="research-table"><thead><tr><th>Mã</th><th>Cơ bản</th><th>Kỹ thuật</th><th>Tổng điểm</th><th>Hạng</th></tr></thead><tbody>${rows.map(x=>`<tr><td><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a></td><td>${A.num(x.fundamental_score,1)}</td><td>${A.num(x.technical_score,1)}</td><td>${A.score(x.final_score??x.screening_score)}</td><td>${E(x.grade||'—')}</td></tr>`).join('')}</tbody></table></div>`;const recs=r.recent_recommendations||[];$('recentRecommendations').removeAttribute('aria-busy');if(recs.length)$('recentRecommendations').innerHTML=`<div class="table-wrap"><table class="dashboard-signal-table"><thead><tr><th>Mã</th><th>Tín hiệu</th><th>Nội dung / phiên</th></tr></thead><tbody>${recs.slice(0,4).map(x=>{const v=x.payload||{};return `<tr><td><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a></td><td>${A.badge(v.system_action||x.action)}</td><td>${E((v.risks||[])[0]||(v.signals||[])[0]||'Chưa có diễn giải bổ sung.')}<small>${A.formatDate(x.analysis_date)} · Quy tắc hệ thống</small></td></tr>`;}).join('')}</tbody></table></div>`;else A.empty($('recentRecommendations'),'Chưa có tín hiệu','Cần dữ liệu các phiên chung của cổ phiếu và chỉ số để phân tích.');$('dashboardStatus').replaceChildren();}catch(e){console.error(e);A.failure($('topStocks'),summary);A.failure($('recentRecommendations'),summary);$('vnindexDate').textContent=$('vn30Date').textContent='Chưa thể kiểm tra phiên mới nhất';}}
+ async function portfolio(){A.loading($('dashboardAllocation'));try{const r=await A.api('/api/portfolio');if(!r.success)throw Error('portfolio');A.summary(r.data||[]);A.allocation($('dashboardAllocation'),r.data||[]);}catch(e){console.error(e);$('portfolioCoverage').textContent='Không tải được dữ liệu danh mục.';A.failure($('dashboardAllocation'),portfolio);}}
+ async function watch(){A.loading($('dashboardWatchlist'));try{const r=await A.api('/api/watchlist');if(!r.success)throw Error('watchlist');const rows=r.data||[];$('dashboardWatchlist').removeAttribute('aria-busy');if(!rows.length)return A.empty($('dashboardWatchlist'),'Chưa có mã theo dõi','Lưu cổ phiếu quan tâm để theo dõi giá và tín hiệu.','/watchlist','Thêm mã theo dõi');$('dashboardWatchlist').innerHTML=`<div class="table-wrap"><table><thead><tr><th>Mã</th><th>Giá gần nhất</th><th>Phiên</th><th>Tổng điểm</th><th>Tín hiệu đã lưu</th></tr></thead><tbody>${rows.slice(0,6).map(x=>`<tr><td><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a></td><td>${A.num(x.latest_snapshot?.close)}</td><td>${A.formatDate(x.latest_snapshot?.trade_date)}</td><td>${A.score(x.latest_snapshot?.final_score)}</td><td>${A.badge(x.latest_recommendation?.payload?.system_action)}</td></tr>`).join('')}</tbody></table></div>`;}catch(e){console.error(e);A.failure($('dashboardWatchlist'),watch);}}
+ async function chart(){const el=$('marketChart');el._dashboardResize?.disconnect();A.loading(el);try{const r=await A.api('/api/monitor/VNINDEX/history?limit=30');const rows=(r.data||[]).filter(x=>x.close!=null&&Number.isFinite(Number(x.close))).sort((a,b)=>String(a.trade_date).localeCompare(String(b.trade_date)));if(rows.length<2)return A.empty(el,'Chưa đủ lịch sử chỉ số','Cập nhật cuối phiên để lưu dữ liệu thị trường.');const values=rows.map(x=>Number(x.close)),lo=Math.min(...values),hi=Math.max(...values),span=hi-lo||1;
+ function draw(){
+  const width=Math.max(280,el.clientWidth),height=width<500?248:316,right=width-12,top=20,bottom=height-20;
+  const points=rows.map((x,i)=>[56+i/(rows.length-1)*(right-56),bottom-(Number(x.close)-lo)/span*(bottom-top)]);
+- const grid=[0,.5,1].map(f=>{const y=bottom-f*(bottom-top);return `<line class="market-grid-line" x1="56" y1="${y}" x2="${right}" y2="${y}"/><text x="0" y="${y+4}">${A.num(lo+(hi-lo)*f,0)}</text>`;}).join('');
++ const grid=[0,.25,.5,.75,1].map(f=>{const y=bottom-f*(bottom-top);return `<line class="market-grid-line" x1="56" y1="${y}" x2="${right}" y2="${y}"/><text x="0" y="${y+4}">${A.num(lo+(hi-lo)*f,0)}</text>`;}).join('');
+  el.removeAttribute('aria-busy');
+- el.innerHTML=`<svg viewBox="0 0 ${width} ${height}" class="dashboard-chart" role="img" aria-label="VNINDEX từ ${E(rows[0].trade_date)} đến ${E(rows.at(-1).trade_date)}"><title>VNINDEX, điểm đóng cửa trong ${rows.length} phiên đã lưu</title>${grid}<polyline class="market-series" vector-effect="non-scaling-stroke" points="${points.map(p=>p.join(',')).join(' ')}"/>${points.map((pt,i)=>`<circle class="market-point" cx="${pt[0]}" cy="${pt[1]}" r="5" tabindex="0" aria-label="${E(A.formatDate(rows[i].trade_date))}: ${E(A.num(rows[i].close))} điểm"><title>${E(A.formatDate(rows[i].trade_date))}: ${A.num(rows[i].close)} điểm</title></circle>`).join('')}</svg><div class="chart-date-range"><span>${A.formatDate(rows[0].trade_date)}</span><span>${A.formatDate(rows.at(-1).trade_date)}</span></div><p class="chart-source">${rows.length} điểm đóng cửa đã lưu; trục dọc từ ${A.num(lo,0)} đến ${A.num(hi,0)} điểm</p>`;
++ el.innerHTML=`<svg viewBox="0 0 ${width} ${height}" class="dashboard-chart" role="img" aria-label="VNINDEX từ ${E(rows[0].trade_date)} đến ${E(rows.at(-1).trade_date)}"><title>VNINDEX, điểm đóng cửa trong ${rows.length} phiên đã lưu</title>${grid}<polygon class="market-area" points="56,${bottom} ${points.map(p=>p.join(',')).join(' ')} ${right},${bottom}"/><polyline class="market-series" vector-effect="non-scaling-stroke" points="${points.map(p=>p.join(',')).join(' ')}"/>${points.map((pt,i)=>`<circle class="market-point" cx="${pt[0]}" cy="${pt[1]}" r="5" tabindex="0" aria-label="${E(A.formatDate(rows[i].trade_date))}: ${E(A.num(rows[i].close))} điểm"><title>${E(A.formatDate(rows[i].trade_date))}: ${A.num(rows[i].close)} điểm</title></circle>`).join('')}</svg><div class="chart-date-range"><span>${A.formatDate(rows[0].trade_date)}</span><span>${A.formatDate(rows.at(-1).trade_date)}</span></div><p class="chart-source">${rows.length} điểm đóng cửa đã lưu; trục dọc từ ${A.num(lo,0)} đến ${A.num(hi,0)} điểm</p>`;
+ }
+ el._dashboardResize?.disconnect();draw();
+ let lastWidth=el.clientWidth;
+--- static\js\shell.js before
++++ static\js\shell.js after
+@@ -1,9 +1,9 @@
+ (()=>{const toggle=document.getElementById('navToggle'),sidebar=document.getElementById('sidebar'),backdrop=document.getElementById('navBackdrop');const mobile=matchMedia('(max-width: 800px)');let compact=false;try{compact=localStorage.getItem('ai-stock-compact')==='true';}catch(_){}
+ function reset(){document.body.classList.toggle('nav-compact',!mobile.matches&&compact);sidebar.classList.remove('is-open');backdrop.hidden=true;sidebar.inert=mobile.matches;toggle.setAttribute('aria-expanded',String(!mobile.matches&&!compact));}reset();mobile.addEventListener('change',reset);
+ function close(){sidebar.classList.remove('is-open');backdrop.hidden=true;sidebar.inert=mobile.matches;toggle.setAttribute('aria-expanded','false');toggle.focus();}
+-toggle.addEventListener('click',()=>{if(mobile.matches){const open=!sidebar.classList.contains('is-open');sidebar.classList.toggle('is-open',open);sidebar.inert=!open;backdrop.hidden=!open;toggle.setAttribute('aria-expanded',String(open));if(open)sidebar.querySelector('a').focus();}else{compact=!compact;try{localStorage.setItem('ai-stock-compact',String(compact));}catch(_){}reset();}});backdrop.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!backdrop.hidden)close();if(e.key==='Tab'&&!backdrop.hidden){const links=[...sidebar.querySelectorAll('a')];if(e.shiftKey&&document.activeElement===links[0]){e.preventDefault();links.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===links.at(-1)){e.preventDefault();links[0].focus();}}});
++toggle.addEventListener('click',()=>{if(mobile.matches){const open=!sidebar.classList.contains('is-open');sidebar.classList.toggle('is-open',open);sidebar.inert=!open;backdrop.hidden=!open;toggle.setAttribute('aria-expanded',String(open));if(open)sidebar.querySelector('a').focus();}else{compact=!compact;try{localStorage.setItem('ai-stock-compact',String(compact));}catch(_){}reset();}});backdrop.addEventListener('click',close);sidebar.querySelector('nav').addEventListener('click',e=>{if(mobile.matches&&e.target.closest('a'))close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!backdrop.hidden)close();if(e.key==='Tab'&&!backdrop.hidden){const links=[...sidebar.querySelectorAll('a')];if(e.shiftKey&&document.activeElement===links[0]){e.preventDefault();links.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===links.at(-1)){e.preventDefault();links[0].focus();}}});
+ document.getElementById('globalSearch').addEventListener('submit',e=>{e.preventDefault();const symbol=document.getElementById('globalSymbol').value.trim().toUpperCase();if(/^[A-Z]{3}$/.test(symbol))location.href='/analysis/'+encodeURIComponent(symbol);});
+ (async()=>{let label='Ollama · Không kết nối';try{const r=await fetch('/api/agent/status');const d=await r.json();if(r.ok&&d.online)label='Ollama · Đã kết nối';}catch(e){console.debug(e);}document.querySelectorAll('[data-ollama-status]').forEach(el=>el.textContent=label);})();})();
+ 
+ // Anchor navigation uses the existing portfolio route, with a distinct selected item.
+-(()=>{const sync=()=>{const news=location.pathname==='/portfolio'&&location.hash==='#newsMonitor';for(const a of document.querySelectorAll('.nav-group a')){const active=news?a.getAttribute('href')==='/portfolio#newsMonitor':a.getAttribute('href')===location.pathname||(location.pathname.startsWith('/analysis/')&&a.getAttribute('href')==='/analysis');a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}};addEventListener('hashchange',sync);sync();})();
++(()=>{const sync=()=>{const news=location.pathname.replace(/\/$/,'')==='/portfolio'&&location.hash==='#newsMonitor';for(const a of document.querySelectorAll('.nav-group a')){const active=news?a.getAttribute('href')==='/portfolio#newsMonitor':a.getAttribute('href')===(location.pathname.replace(/\/$/,'')||'/')||(location.pathname.startsWith('/analysis/')&&a.getAttribute('href')==='/analysis');a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}};addEventListener('hashchange',sync);sync();})();
+--- templates\components\sidebar.html before
++++ templates\components\sidebar.html after
+@@ -1,2 +1,3 @@
+-{% set nav_groups=[('Tổng quan',[('dashboard','/','Tổng quan','◫')]),('Nghiên cứu',[('screener','/screener','Bộ lọc cổ phiếu','≡'),('analysis','/analysis','Phân tích cổ phiếu','⌁')]),('Đầu tư',[('watchlist','/watchlist','Danh sách theo dõi','☆'),('portfolio','/portfolio','Danh mục đầu tư','▣')]),('Trí tuệ nhân tạo',[('ai_reports','/ai-reports','Báo cáo & tín hiệu','◇'),('news','/portfolio#newsMonitor','Tin tức & cảm xúc','▤')]),('Hệ thống',[('settings','/settings','Cài đặt','⚙')])] %}
+-<aside id="sidebar" class="sidebar" aria-label="Điều hướng chính"><a class="brand" href="/" aria-label="AI STOCK — Tổng quan"><span class="brand-mark">AI</span><span class="brand-word">STOCK<small>INVESTMENT INTELLIGENCE</small></span></a><nav>{% for group,links in nav_groups %}<div class="nav-group"><p>{{ group }}</p>{% for key,href,label,icon in links %}<a href="{{ href }}" title="{{ label }}" aria-label="{{ label }}" class="{{ 'active' if page==key else '' }}" {% if page==key %}aria-current="page"{% endif %}><span class="nav-icon" aria-hidden="true">{{ icon }}</span><span class="nav-label">{{ label }}</span></a>{% endfor %}</div>{% endfor %}</nav><footer><span data-ollama-status>Đang kiểm tra Ollama…</span><small>Không gian cá nhân · v3</small></footer></aside>+{% macro nav_svg(key) %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{% if key == 'dashboard' %}<path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/>{% elif key == 'screener' %}<path d="M3 3h18l-7 8v9l-4-2v-7z"/>{% elif key == 'analysis' %}<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 12V9m3 3V6m3 6V8"/>{% elif key == 'watchlist' %}<path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>{% elif key == 'portfolio' %}<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V3h8v4M3 12h18m-12 0v3h6v-3"/>{% elif key == 'ai_reports' %}<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 17v-5m5 5V7m5 10V10"/>{% elif key == 'news' %}<path d="M7 4h14v17H4a2 2 0 0 1-2-2V8h5m0-4v15M10 8h8m-8 4h8m-8 4h8"/>{% elif key == 'settings' %}<path d="m9 3-1 3-3 1-2 3 2 2-1 3 3 2 2-1 3 2 3-2 2 1 3-2-1-3 2-2-2-3-3-1-1-3z"/><circle cx="12" cy="11" r="3"/>{% endif %}</svg>{% endmacro %}
++{% set nav_groups=[('Tổng quan',[('dashboard','/','Tổng quan','◫')]),('Nghiên cứu',[('screener','/screener','Bộ lọc cổ phiếu','≡'),('analysis','/analysis','Phân tích cổ phiếu','⌁')]),('Đầu tư',[('watchlist','/watchlist','Danh sách theo dõi','☆'),('portfolio','/portfolio','Danh mục đầu tư','▣')]),('Công cụ',[('ai_reports','/ai-reports','Báo cáo & tín hiệu','◇'),('news','/portfolio#newsMonitor','Tin tức & cảm xúc','▤'),('settings','/settings','Cài đặt','⚙')])] %}
++<aside id="sidebar" class="sidebar" aria-label="Điều hướng chính"><a class="brand" href="/" aria-label="AI STOCK — Tổng quan"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-word">AI STOCK</span></a><nav>{% for group,links in nav_groups %}<div class="nav-group"><p>{{ group }}</p>{% for key,href,label,icon in links %}<a href="{{ href }}" title="{{ label }}" aria-label="{{ label }}" class="{{ 'active' if page==key else '' }}" {% if page==key %}aria-current="page"{% endif %}><span class="nav-icon" aria-hidden="true">{{ nav_svg(key) }}</span><span class="nav-label">{{ label }}</span></a>{% endfor %}</div>{% endfor %}</nav><footer><span data-ollama-status>Đang kiểm tra Ollama…</span><small>Không gian cá nhân · v3</small></footer></aside>

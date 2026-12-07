@@ -1,0 +1,99 @@
+{
+  "mode": "real RSS and configured real PhoBERT; temporary DB, test holdings",
+  "refresh": {
+    "alerts_created": 0,
+    "analyzed": 0,
+    "available": true,
+    "duplicates_skipped": 0,
+    "feeds": [
+      {
+        "available": true,
+        "fetched": 50,
+        "normalized": 50,
+        "provider": "cafef_rss",
+        "reason": null,
+        "rss_duplicates": 0,
+        "rss_rejected": 0,
+        "url": "https://cafef.vn/thi-truong-chung-khoan.rss"
+      },
+      {
+        "available": true,
+        "fetched": 50,
+        "normalized": 50,
+        "provider": "cafef_rss",
+        "reason": null,
+        "rss_duplicates": 0,
+        "rss_rejected": 0,
+        "url": "https://cafef.vn/doanh-nghiep.rss"
+      }
+    ],
+    "fetched": 100,
+    "matched": 0,
+    "new_articles": 0,
+    "normalized": 100,
+    "partial": false,
+    "processed": 0,
+    "provider": "cafef_rss",
+    "reason": null,
+    "rejected": 0,
+    "retryable": true,
+    "rss_duplicates": 0,
+    "rss_rejected": 0,
+    "sentiment_available": false
+  },
+  "feed": {
+    "alerts": [],
+    "available": true,
+    "data": [],
+    "distribution": {
+      "negative": 0,
+      "neutral": 0,
+      "positive": 0,
+      "unclassified": 0
+    },
+    "feeds": [
+      {
+        "available": true,
+        "fetched": 50,
+        "normalized": 50,
+        "provider": "cafef_rss",
+        "reason": null,
+        "rss_duplicates": 0,
+        "rss_rejected": 0,
+        "url": "https://cafef.vn/thi-truong-chung-khoan.rss"
+      },
+      {
+        "available": true,
+        "fetched": 50,
+        "normalized": 50,
+        "provider": "cafef_rss",
+        "reason": null,
+        "rss_duplicates": 0,
+        "rss_rejected": 0,
+        "url": "https://cafef.vn/doanh-nghiep.rss"
+      }
+    ],
+    "fetched": 100,
+    "high_impact": [],
+    "last_success_at": "2026-11-24T01:06:56+07:00",
+    "normalized": 100,
+    "partial": false,
+    "provider": "cafef_rss",
+    "reason": null,
+    "retryable": true,
+    "rss_duplicates": 0,
+    "rss_rejected": 0,
+    "sentiment_status": {
+      "available": false,
+      "device": null,
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "loaded": false,
+      "model_version": null,
+      "reason": "not_loaded"
+    }
+  }
+}

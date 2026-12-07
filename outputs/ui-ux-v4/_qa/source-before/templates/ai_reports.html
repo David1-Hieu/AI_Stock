@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-heading"><div><h1>Báo cáo & tín hiệu</h1><p>So sánh tín hiệu đã lưu; mở chi tiết để xem cơ sở và rủi ro.</p></div></section>
+<section class="panel reports-section"><div class="panel-head"><h2>Tín hiệu đã ghi nhận</h2><span id="reportCount" class="section-meta"></span></div><div id="reportList" class="list-stack loading-text">Đang tải…</div><button id="moreReports" class="button secondary" type="button" hidden>Xem thêm tín hiệu</button></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/reports_page.js', v='20261130') }}"></script>{% endblock %}

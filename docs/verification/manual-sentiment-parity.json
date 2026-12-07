@@ -1,0 +1,29 @@
+[
+  {
+    "text": "Doanh nghiệp bị xử phạt do vi phạm công bố thông tin",
+    "dataset_origin": "supplemental smoke input; original final_dataset.csv absent",
+    "ground_truth": null,
+    "reference_prediction": "negative",
+    "web_prediction": "negative",
+    "max_probability_delta": 0.0,
+    "label_vi": "Tiêu cực"
+  },
+  {
+    "text": "Thông báo lịch họp đại hội cổ đông",
+    "dataset_origin": "supplemental smoke input; original final_dataset.csv absent",
+    "ground_truth": null,
+    "reference_prediction": "neutral",
+    "web_prediction": "neutral",
+    "max_probability_delta": 9.313225746154785e-10,
+    "label_vi": "Trung tính"
+  },
+  {
+    "text": "Lợi nhuận doanh nghiệp tăng trưởng mạnh",
+    "dataset_origin": "supplemental smoke input; original final_dataset.csv absent",
+    "ground_truth": null,
+    "reference_prediction": "positive",
+    "web_prediction": "positive",
+    "max_probability_delta": 0.0,
+    "label_vi": "Tích cực"
+  }
+]

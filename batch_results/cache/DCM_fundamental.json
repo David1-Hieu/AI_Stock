@@ -1,0 +1,199 @@
+{
+  "symbol": "DCM",
+  "ratios": [
+    {
+      "year": "2025-Năm",
+      "pe": 8.83,
+      "pb": 1.6,
+      "roe": 18.75,
+      "roa": 11.75,
+      "debt_equity": 0.63,
+      "eps": 3701.95,
+      "net_margin": 24.34
+    },
+    {
+      "year": "2024-Năm",
+      "pe": 13.28,
+      "pb": 1.85,
+      "roe": 14.14,
+      "roa": 9.17,
+      "debt_equity": 0.55,
+      "eps": 2681.64,
+      "net_margin": 18.68
+    },
+    {
+      "year": "2023-Năm",
+      "pe": 15.47,
+      "pb": 1.72,
+      "roe": 10.81,
+      "roa": 7.54,
+      "debt_equity": 0.53,
+      "eps": 2094.62,
+      "net_margin": 16.16
+    },
+    {
+      "year": "2022-Năm",
+      "pe": 3.25,
+      "pb": 1.32,
+      "roe": 47.88,
+      "roa": 34.2,
+      "debt_equity": 0.34,
+      "eps": 8152.54,
+      "net_margin": 35.82
+    }
+  ],
+  "income": [
+    {
+      "period": "2026-Q2",
+      "revenue": 3096350166000.0,
+      "gross_profit": 656733027000.0,
+      "net_income": 327967923000.0,
+      "revenue_growth_yoy": null,
+      "profit_growth_yoy": null,
+      "revenue_formatted": "3.10 nghìn tỷ đ",
+      "gross_profit_formatted": "656.73 tỷ đ",
+      "net_income_formatted": "327.97 tỷ đ"
+    },
+    {
+      "period": "2026-Q1",
+      "revenue": 4627595654000.0,
+      "gross_profit": 1252117149000.0,
+      "net_income": 389453337000.0,
+      "revenue_growth_yoy": null,
+      "profit_growth_yoy": null,
+      "revenue_formatted": "4.63 nghìn tỷ đ",
+      "gross_profit_formatted": "1.25 nghìn tỷ đ",
+      "net_income_formatted": "389.45 tỷ đ"
+    },
+    {
+      "period": "2025-Q4",
+      "revenue": 3572123371000.0,
+      "gross_profit": 885150745000.0,
+      "net_income": 412109779000.0,
+      "revenue_growth_yoy": null,
+      "profit_growth_yoy": null,
+      "revenue_formatted": "3.57 nghìn tỷ đ",
+      "gross_profit_formatted": "885.15 tỷ đ",
+      "net_income_formatted": "412.11 tỷ đ"
+    },
+    {
+      "period": "2025-Q3",
+      "revenue": 6881307712000.0,
+      "gross_profit": 2000742285000.0,
+      "net_income": 1067429042000.0,
+      "revenue_growth_yoy": null,
+      "profit_growth_yoy": null,
+      "revenue_formatted": "6.88 nghìn tỷ đ",
+      "gross_profit_formatted": "2.00 nghìn tỷ đ",
+      "net_income_formatted": "1.07 nghìn tỷ đ"
+    }
+  ],
+  "balance": {
+    "year": "2025",
+    "total_assets": 17643638367886.0,
+    "total_debt": 6849275971125.0,
+    "equity": 10794362396761.0,
+    "cash": 3375267536235.0,
+    "current_assets": 14447094769514.0,
+    "current_liabilities": 5935262101827.0,
+    "total_assets_formatted": "17.64 nghìn tỷ đ",
+    "total_debt_formatted": "6.85 nghìn tỷ đ",
+    "equity_formatted": "10.79 nghìn tỷ đ",
+    "cash_formatted": "3.38 nghìn tỷ đ",
+    "current_assets_formatted": "14.45 nghìn tỷ đ",
+    "current_liabilities_formatted": "5.94 nghìn tỷ đ"
+  },
+  "cash_flow": [
+    {
+      "period": "2026-Q2",
+      "cfo": -1296417271360.0,
+      "cfi": 8063910223.0,
+      "cff": 992137419569.0,
+      "capex": -345366458186.0,
+      "free_cash_flow": -1641783729546.0,
+      "cfo_formatted": "-1.30 nghìn tỷ đ",
+      "cfi_formatted": "8.06 tỷ đ",
+      "cff_formatted": "992.14 tỷ đ",
+      "capex_formatted": "-345.37 tỷ đ",
+      "free_cash_flow_formatted": "-1.64 nghìn tỷ đ"
+    },
+    {
+      "period": "2026-Q1",
+      "cfo": 433614881721.0,
+      "cfi": -287408120450.0,
+      "cff": 315117273898.0,
+      "capex": -44741155963.0,
+      "free_cash_flow": 388873725758.0,
+      "cfo_formatted": "433.61 tỷ đ",
+      "cfi_formatted": "-287.41 tỷ đ",
+      "cff_formatted": "315.12 tỷ đ",
+      "capex_formatted": "-44.74 tỷ đ",
+      "free_cash_flow_formatted": "388.87 tỷ đ"
+    },
+    {
+      "period": "2025-Q4",
+      "cfo": 1241059181458.0,
+      "cfi": 238118060129.0,
+      "cff": 280141224512.0,
+      "capex": -371569829299.0,
+      "free_cash_flow": 869489352159.0,
+      "cfo_formatted": "1.24 nghìn tỷ đ",
+      "cfi_formatted": "238.12 tỷ đ",
+      "cff_formatted": "280.14 tỷ đ",
+      "capex_formatted": "-371.57 tỷ đ",
+      "free_cash_flow_formatted": "869.49 tỷ đ"
+    },
+    {
+      "period": "2025-Q3",
+      "cfo": -3613514994575.0,
+      "cfi": 2528100002066.0,
+      "cff": -850357632556.0,
+      "capex": -172700990160.0,
+      "free_cash_flow": -3786215984735.0,
+      "cfo_formatted": "-3.61 nghìn tỷ đ",
+      "cfi_formatted": "2.53 nghìn tỷ đ",
+      "cff_formatted": "-850.36 tỷ đ",
+      "capex_formatted": "-172.70 tỷ đ",
+      "free_cash_flow_formatted": "-3.79 nghìn tỷ đ"
+    }
+  ],
+  "score": {
+    "score": 53,
+    "grade": "C",
+    "breakdown": {
+      "roe": 20,
+      "pe": 15,
+      "revenue_growth_yoy": 0,
+      "profit_growth_yoy": 0,
+      "debt_equity": 8,
+      "net_margin": 10
+    },
+    "summary_vi": "DCM đạt 53/100 điểm, xếp hạng C - nền tảng cơ bản trung bình. ROE gần nhất khoảng 18.75%. P/E gần nhất khoảng 8.83 lần. Debt/Equity gần nhất khoảng 0.63 lần."
+  },
+  "generated_at": "2026-09-09T10:46:20+07:00",
+  "derived_metrics": {
+    "debt_equity": 0.6345234409750984,
+    "current_ratio": 2.4341123478046365,
+    "net_margin": 10.592081173547733,
+    "gross_margin": 21.2099081754825,
+    "cfo_net_income": -3.952878255596966,
+    "free_cash_flow": -1641783729546.0,
+    "fcf_margin": -53.02319316380575,
+    "revenue_qoq": -33.0894400135505,
+    "profit_qoq": -15.787620276572445,
+    "revenue_yoy": null,
+    "profit_yoy": null
+  },
+  "debt_equity": 0.6345234409750984,
+  "current_ratio": 2.4341123478046365,
+  "net_margin": 10.592081173547733,
+  "gross_margin": 21.2099081754825,
+  "cfo_net_income": -3.952878255596966,
+  "free_cash_flow": -1641783729546.0,
+  "fcf_margin": -53.02319316380575,
+  "revenue_qoq": -33.0894400135505,
+  "profit_qoq": -15.787620276572445,
+  "revenue_yoy": null,
+  "profit_yoy": null,
+  "_cache_used": false
+}

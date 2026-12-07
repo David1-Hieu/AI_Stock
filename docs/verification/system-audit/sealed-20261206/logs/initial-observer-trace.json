@@ -1,0 +1,103 @@
+[
+  {
+    "kind": "torch.load",
+    "pid": 18292,
+    "path": "D:\\Graduate project\\Graduate project\\ai\\sentiment\\models\\phobert_finetuned\\phobert_finetuned.pth",
+    "weights_only": null,
+    "map_location": "cpu"
+  },
+  {
+    "kind": "loaded",
+    "pid": 18292,
+    "status": {
+      "available": true,
+      "loaded": true,
+      "device": "cpu",
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "reason": null,
+      "model_version": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+      "missing_dependency": null,
+      "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+      "preprocessing": "clean_text_v1",
+      "word_segmentation": false,
+      "cache_signature": "cbf4bc289ea854205d0f93b445251019fe39f1dcf9cbd42fe43a566aa87b59ec"
+    },
+    "max_length": 256,
+    "mapping": {
+      "0": "negative",
+      "1": "neutral",
+      "2": "positive"
+    },
+    "tokenizer_class": "PhobertTokenizer",
+    "tokenizer_path": "D:\\Graduate project\\Graduate project\\ai\\sentiment\\models\\phobert_finetuned",
+    "model_training": false
+  },
+  {
+    "kind": "prepare_text",
+    "pid": 18292,
+    "mode": "clean_text_v1",
+    "segment": false,
+    "original": "HPG công bố lợi nhuận quý III tăng trưởng &amp; doanh_thu ổn định!!!",
+    "cleaned": "HPG công bố lợi nhuận quý III tăng trưởng & doanh thu ổn định!",
+    "tokenizer_text": "HPG công bố lợi nhuận quý III tăng trưởng & doanh thu ổn định!",
+    "word_segmentation": false
+  },
+  {
+    "kind": "tokenizer_call",
+    "pid": 18292,
+    "max_length": 256,
+    "padding": true,
+    "truncation": true,
+    "untruncated_lengths": [
+      18
+    ],
+    "input_shape": [
+      1,
+      18
+    ],
+    "actual_nonpadding_lengths": [
+      18
+    ]
+  },
+  {
+    "kind": "prepare_text",
+    "pid": 18292,
+    "mode": "clean_text_v1",
+    "segment": false,
+    "original": "Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. ",
+    "cleaned": "Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp.",
+    "tokenizer_text": "Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp.",
+    "word_segmentation": false
+  },
+  {
+    "kind": "tokenizer_call",
+    "pid": 18292,
+    "max_length": 256,
+    "padding": true,
+    "truncation": true,
+    "untruncated_lengths": [
+      722
+    ],
+    "input_shape": [
+      1,
+      256
+    ],
+    "actual_nonpadding_lengths": [
+      256
+    ]
+  },
+  {
+    "kind": "prepare_text",
+    "pid": 18292,
+    "mode": "clean_text_v1",
+    "segment": false,
+    "original": "<b>​</b>",
+    "cleaned": "",
+    "tokenizer_text": "",
+    "word_segmentation": false
+  }
+]

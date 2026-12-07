@@ -1,0 +1,22 @@
+2026-11-25 23:44:39,342 | INFO | ai_routes | Đã đăng ký AI routes
+2026-11-25 23:46:04,001 | INFO | ai.sentiment.predictor | Sentiment loaded device=cpu version=bca317a3c2c2
+2026-11-25 23:46:04,024 | INFO | ai_routes | Đã đăng ký AI routes
+2026-11-25 23:46:15,236 | INFO | werkzeug | 127.0.0.1 - - [25/Nov/2026 23:46:15] "GET /portfolio HTTP/1.1" 200 -
+2026-11-25 23:46:16,433 | INFO | werkzeug | 127.0.0.1 - - [25/Nov/2026 23:46:16] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-11-25 23:46:16,440 | INFO | werkzeug | 127.0.0.1 - - [25/Nov/2026 23:46:16] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-11-25 23:46:16,453 | INFO | werkzeug | 127.0.0.1 - - [25/Nov/2026 23:46:16] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-11-25 23:46:16,464 | INFO | werkzeug | 127.0.0.1 - - [25/Nov/2026 23:46:16] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-11-25 23:46:16,472 | INFO | werkzeug | 127.0.0.1 - - [25/Nov/2026 23:46:16] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-11-25 23:46:16,479 | INFO | werkzeug | 127.0.0.1 - - [25/Nov/2026 23:46:16] "GET /static/js/news_components.js HTTP/1.1" 200 -
+2026-11-25 23:46:16,489 | INFO | werkzeug | 127.0.0.1 - - [25/Nov/2026 23:46:16] "GET /static/js/portfolio_page.js HTTP/1.1" 200 -
+2026-11-25 23:46:16,912 | INFO | werkzeug | 127.0.0.1 - - [25/Nov/2026 23:46:16] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-11-25 23:46:17,004 | INFO | werkzeug | 127.0.0.1 - - [25/Nov/2026 23:46:17] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-11-25 23:46:17,041 | INFO | werkzeug | 127.0.0.1 - - [25/Nov/2026 23:46:17] "GET /static/css/workspace.css HTTP/1.1" 200 -
+2026-11-25 23:46:17,065 | INFO | werkzeug | 127.0.0.1 - - [25/Nov/2026 23:46:17] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-11-25 23:46:17,071 | INFO | werkzeug | 127.0.0.1 - - [25/Nov/2026 23:46:17] "GET /static/css/cyan_workspace.css?v=20261122-2 HTTP/1.1" 200 -
+2026-11-25 23:46:17,202 | INFO | werkzeug | 127.0.0.1 - - [25/Nov/2026 23:46:17] "GET /api/portfolio/news HTTP/1.1" 200 -
+2026-11-25 23:46:17,223 | INFO | werkzeug | 127.0.0.1 - - [25/Nov/2026 23:46:17] "GET /api/portfolio/news HTTP/1.1" 200 -
+2026-11-25 23:46:17,238 | INFO | werkzeug | 127.0.0.1 - - [25/Nov/2026 23:46:17] "GET /api/portfolio HTTP/1.1" 200 -
+2026-11-25 23:46:17,993 | INFO | werkzeug | 127.0.0.1 - - [25/Nov/2026 23:46:17] "POST /api/portfolio/news/refresh HTTP/1.1" 200 -
+2026-11-25 23:46:18,041 | INFO | werkzeug | 127.0.0.1 - - [25/Nov/2026 23:46:18] "GET /api/portfolio/news HTTP/1.1" 200 -
+PASS manual actual Flask5000 + empty cleaned input; portfolio isolated DB with captured real RSS and actual new checkpoint; no sentiment mocks

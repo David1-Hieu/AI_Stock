@@ -1,0 +1,75 @@
+2026-11-22 20:45:05,279 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-11-22 20:45:05,296 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+............2026-11-22 20:45:06,046 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+............2026-11-22 20:45:06,399 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=CredentialError
+2026-11-22 20:45:06,400 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=AuthError
+2026-11-22 20:45:06,401 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=RateLimitError
+2026-11-22 20:45:06,403 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=RuntimeError
+..2026-11-22 20:45:06,458 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+....2026-11-22 20:45:06,658 | INFO | services.fundamental_data_service | Fundamental provider not configured
+.2026-11-22 20:45:06,715 | WARNING | ai.sentiment.predictor | Sentiment load failed type=JSONDecodeError
+...2026-11-22 20:45:07,012 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+..........2026-11-22 20:45:07,511 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-11-22 20:45:07,561 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-11-22 20:45:07,612 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+........2026-11-22 20:45:07,633 | INFO | agent.ollama_client | G\u1eedi request Ollama chat, attempt=1, model=installed
+2026-11-22 20:45:07,633 | WARNING | agent.ollama_client | Ollama timeout \u1edf l\u1ea7n 1/1
+.2026-11-22 20:45:07,635 | INFO | agent.ollama_client | D�ng model Ollama duy nh\u1ea5t \u0111� c�i: glm-4.7-flash:latest
+..2026-11-22 20:45:07,678 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-11-22 20:45:07,763 | INFO | fundamental | Chu\u1ea9n ho� b\u1ea3ng income t\u1eeb d\u1ea1ng ch\u1ec9 ti�u x k\u1ef3 sang k\u1ef3 x ch\u1ec9 ti�u: 55 d�ng, 23 c\u1ed9t
+2026-11-22 20:45:07,859 | INFO | fundamental | Chu\u1ea9n ho� b\u1ea3ng balance t\u1eeb d\u1ea1ng ch\u1ec9 ti�u x k\u1ef3 sang k\u1ef3 x ch\u1ec9 ti�u: 22 d�ng, 106 c\u1ed9t
+2026-11-22 20:45:07,998 | INFO | fundamental | Chu\u1ea9n ho� b\u1ea3ng cash_flow t\u1eeb d\u1ea1ng ch\u1ec9 ti�u x k\u1ef3 sang k\u1ef3 x ch\u1ec9 ti�u: 55 d�ng, 46 c\u1ed9t
+.......................2026-11-22 20:45:08,247 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-11-22 20:45:08,344 | INFO | fundamental | Chu\u1ea9n ho� b\u1ea3ng income t\u1eeb d\u1ea1ng ch\u1ec9 ti�u x k\u1ef3 sang k\u1ef3 x ch\u1ec9 ti�u: 55 d�ng, 23 c\u1ed9t
+2026-11-22 20:45:08,448 | INFO | fundamental | Chu\u1ea9n ho� b\u1ea3ng balance t\u1eeb d\u1ea1ng ch\u1ec9 ti�u x k\u1ef3 sang k\u1ef3 x ch\u1ec9 ti�u: 22 d�ng, 106 c\u1ed9t
+2026-11-22 20:45:08,623 | INFO | fundamental | Chu\u1ea9n ho� b\u1ea3ng cash_flow t\u1eeb d\u1ea1ng ch\u1ec9 ti�u x k\u1ef3 sang k\u1ef3 x ch\u1ec9 ti�u: 55 d�ng, 46 c\u1ed9t
+...
+----------------------------------------------------------------------
+Ran 83 tests in 3.227s
+
+OK
+PASS | Analysis bank balance UI contract v1
+BANK -> bank-specific balance table
+REGULAR -> existing generic balance panel preserved
+PASS | Analysis bank cash flow UI contract v1
+BANK -> CFO/CFI/reconciled CFF/net cash change/loan-deposit flows
+BANK -> no conventional FCF field or CFO-Net Income metric
+BANK -> disclaimer about not calculating FCF is allowed
+REGULAR -> existing generic cash-flow presentation preserved
+PASS | Analysis bank income UI contract v1
+BANK -> TOI/NII/PPOP/Provision/PBT/PAT table
+REGULAR -> existing Revenue/Gross Profit/Net Income table
+PASS | Analysis bank score/ratio consistency v1
+BANK Fundamental tab -> bank scoring component
+BANK Overview P/E/ROE -> bank_metrics current period
+BANK Overview Fundamental Score -> scoring component
+REGULAR fallback -> legacy fundamental score/ratios preserved
+PASS | analysis entry UX v1
+/analysis -> neutral landing page
+default FPT -> REMOVED
+loading copy -> single generic line
+loading hidden state -> FIXED
+success status -> separate price/financial completion
+symbol-specific analysis/API -> UNCHANGED
+PASS | analysis template syntax regression v1
+/analysis -> HTTP 200
+/analysis/HPG -> HTTP 200
+Jinja symbol input -> valid
+PASS | screener filter builder v1
+client-side only = YES
+score filters = Final/Fundamental/Valuation/Technical/Safety
+RS filters = 1D/1W/1M
+eligible-only = YES
+server scoring / ranking / DB = UNCHANGED
+PASS | screener incremental comparison UX v1
+successful run -> pending ticker chips cleared
+new ticker run -> existing result universe preserved
+combined universe -> server reranks consistently
+failed incremental run -> previous table preserved
+new comparison button -> client-side reset only
+backend API / scoring / ranking rules / DB = UNCHANGED
+PASS | screener phase 5.5.4 + 5.5.5
+Quick Select presets = Quality / Momentum / Value / Strong Candidates
+Sorting = Server Rank + score + RS + symbol
+client-side only = YES
+server rank / scoring / DB / Recommendation = UNCHANGED

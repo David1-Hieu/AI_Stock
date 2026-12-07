@@ -1,0 +1,1044 @@
+{
+  "base": "http://127.0.0.1:5000",
+  "symbols": "HPG",
+  "mode": "live browser, no route mocking",
+  "network": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:5000/api/screener/latest",
+      "method": "GET",
+      "body": null,
+      "at": 1795632969.626594
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:5000/api/screener/latest",
+      "status": 200,
+      "body": {
+        "count": 3,
+        "data": [
+          {
+            "action": "INSUFFICIENT_DATA",
+            "active_signals": "",
+            "bb_lower": null,
+            "bb_upper": null,
+            "debt_equity": null,
+            "eligible": false,
+            "eligible_rank": null,
+            "ema20": null,
+            "ema200": null,
+            "ema50": null,
+            "eps": null,
+            "error": "technical: Không kết nối được nguồn giá FHSC. Vui lòng thử lại sau.",
+            "filter_reasons": "Thiếu dữ liệu: chỉ có 0/4 nhóm điểm đủ thông tin",
+            "final_score": null,
+            "fundamental_score": null,
+            "generated_at": "2026-11-26T00:55:54+07:00",
+            "grade": null,
+            "last_date": null,
+            "last_price": null,
+            "latest_net_income": null,
+            "latest_revenue": null,
+            "legacy_fundamental_score": null,
+            "macd": null,
+            "macd_hist": null,
+            "macd_signal": null,
+            "net_margin": null,
+            "pb": null,
+            "pe": null,
+            "profit_growth_yoy": null,
+            "rank": 1,
+            "revenue_growth_yoy": null,
+            "risk_score": null,
+            "roa": null,
+            "roe": null,
+            "rs_1d": -0.2584,
+            "rs_1m": -3.0434,
+            "rs_1w": -1.2663,
+            "rs_as_of_date": "2026-09-08",
+            "rs_available_horizons": [
+              "1D",
+              "1W",
+              "1M"
+            ],
+            "rs_benchmark": "VNINDEX",
+            "rs_missing_horizons": [],
+            "rsi": null,
+            "score_explanation": "⚠ Thiếu ROE | ⚠ Thiếu ROA",
+            "scoring_mode": "GENERIC",
+            "scoring_profile_version": "generic-v2",
+            "scoring_v2": {
+              "action": "INSUFFICIENT_DATA",
+              "available": false,
+              "components": {
+                "fundamental": {
+                  "available": false,
+                  "available_metrics": 0,
+                  "breakdown": {
+                    "eps": 0,
+                    "net_margin": 0,
+                    "profit_growth": 0,
+                    "revenue_growth": 0,
+                    "roa": 0,
+                    "roe": 0
+                  },
+                  "metrics": {
+                    "eps": null,
+                    "net_margin": null,
+                    "profit_growth_yoy": null,
+                    "revenue_growth_yoy": null,
+                    "roa": null,
+                    "roe": null
+                  },
+                  "reasons": [],
+                  "score": null,
+                  "warnings": [
+                    "Thiếu ROE",
+                    "Thiếu ROA",
+                    "Thiếu tăng trưởng doanh thu YoY",
+                    "Thiếu tăng trưởng lợi nhuận YoY",
+                    "Thiếu biên lợi nhuận ròng",
+                    "Thiếu EPS"
+                  ]
+                },
+                "risk": {
+                  "available": false,
+                  "available_metrics": 0,
+                  "breakdown": {
+                    "debt_assets": 8,
+                    "leverage": 10,
+                    "momentum_risk": 5,
+                    "profitability": 7,
+                    "trend_risk": 7,
+                    "volatility_proxy": 7
+                  },
+                  "meaning": "Điểm càng cao = mức an toàn quan sát được càng tốt",
+                  "metrics": {
+                    "bb_width": null,
+                    "cash": null,
+                    "debt_assets": null,
+                    "debt_equity": null,
+                    "net_income": null
+                  },
+                  "reasons": [],
+                  "score": null,
+                  "warnings": [
+                    "Thiếu Debt/Equity"
+                  ]
+                },
+                "technical": {
+                  "available": false,
+                  "available_metrics": 0,
+                  "breakdown": {
+                    "ema_structure": 0,
+                    "macd": 0,
+                    "rsi": 0,
+                    "signals": 0,
+                    "trend": 0,
+                    "volume": 5
+                  },
+                  "metrics": {
+                    "ema20": null,
+                    "ema200": null,
+                    "ema50": null,
+                    "macd": null,
+                    "macd_hist": null,
+                    "macd_signal": null,
+                    "rsi": null,
+                    "trend": null
+                  },
+                  "reasons": [],
+                  "score": null,
+                  "warnings": [
+                    "Thiếu dữ liệu EMA",
+                    "Thiếu RSI",
+                    "Thiếu MACD"
+                  ]
+                },
+                "valuation": {
+                  "available": false,
+                  "available_metrics": 0,
+                  "breakdown": {
+                    "pb": 0.0,
+                    "pe": 0.0
+                  },
+                  "industry_profile": "BANK",
+                  "metrics": {
+                    "pb": null,
+                    "pe": null
+                  },
+                  "reasons": [],
+                  "score": null,
+                  "warnings": [
+                    "P/E thiếu hoặc không có ý nghĩa",
+                    "P/B thiếu hoặc không có ý nghĩa"
+                  ],
+                  "weights": {
+                    "pb": 0.75,
+                    "pe": 0.25
+                  }
+                }
+              },
+              "eligible": false,
+              "explanation": {
+                "negative": [
+                  "Thiếu ROE",
+                  "Thiếu ROA",
+                  "P/E thiếu hoặc không có ý nghĩa",
+                  "P/B thiếu hoặc không có ý nghĩa",
+                  "Thiếu dữ liệu EMA",
+                  "Thiếu RSI"
+                ],
+                "positive": [],
+                "summary": "Chưa đủ dữ liệu để tính tổng điểm hoặc xếp hạng. Các nhóm thiếu dữ liệu không được quy thành 0 điểm."
+              },
+              "filters": {
+                "eligible": false,
+                "reasons": [
+                  "Thiếu dữ liệu: chỉ có 0/4 nhóm điểm đủ thông tin"
+                ],
+                "warnings": [
+                  "Không kiểm tra được EPS do thiếu dữ liệu",
+                  "Không kiểm tra được lợi nhuận ròng do thiếu dữ liệu"
+                ]
+              },
+              "final_score": null,
+              "grade": null,
+              "missing_components": [
+                "fundamental",
+                "valuation",
+                "technical",
+                "risk"
+              ],
+              "scoring_mode": "GENERIC",
+              "scoring_profile_version": "generic-v2",
+              "symbol": "ACB",
+              "version": "2.0",
+              "weighted_contribution": {
+                "fundamental": null,
+                "risk": null,
+                "technical": null,
+                "valuation": null
+              },
+              "weights": {
+                "fundamental": 0.3,
+                "risk": 0.2,
+                "technical": 0.25,
+                "valuation": 0.25
+              }
+            },
+            "screening_score": null,
+            "symbol": "ACB",
+            "technical_score": null,
+            "trend": null,
+            "valuation_score": null
+          },
+          {
+            "action": "INSUFFICIENT_DATA",
+            "active_signals": "",
+            "bb_lower": null,
+            "bb_upper": null,
+            "debt_equity": null,
+            "eligible": false,
+            "eligible_rank": null,
+            "ema20": null,
+            "ema200": null,
+            "ema50": null,
+            "eps": null,
+            "error": "technical: Không kết nối được nguồn giá FHSC. Vui lòng thử lại sau.",
+            "filter_reasons": "Thiếu dữ liệu: chỉ có 0/4 nhóm điểm đủ thông tin",
+            "final_score": null,
+            "fundamental_score": null,
+            "generated_at": "2026-11-26T00:55:55+07:00",
+            "grade": null,
+            "last_date": null,
+            "last_price": null,
+            "latest_net_income": null,
+            "latest_revenue": null,
+            "legacy_fundamental_score": null,
+            "macd": null,
+            "macd_hist": null,
+            "macd_signal": null,
+            "net_margin": null,
+            "pb": null,
+            "pe": null,
+            "profit_growth_yoy": null,
+            "rank": 2,
+            "revenue_growth_yoy": null,
+            "risk_score": null,
+            "roa": null,
+            "roe": null,
+            "rs_1d": 0.7863,
+            "rs_1m": 0.2685,
+            "rs_1w": -0.2488,
+            "rs_as_of_date": "2026-11-19",
+            "rs_available_horizons": [
+              "1D",
+              "1W",
+              "1M"
+            ],
+            "rs_benchmark": "VNINDEX",
+            "rs_missing_horizons": [],
+            "rsi": null,
+            "score_explanation": "⚠ Thiếu ROE | ⚠ Thiếu ROA",
+            "scoring_mode": "GENERIC",
+            "scoring_profile_version": "generic-v2",
+            "scoring_v2": {
+              "action": "INSUFFICIENT_DATA",
+              "available": false,
+              "components": {
+                "fundamental": {
+                  "available": false,
+                  "available_metrics": 0,
+                  "breakdown": {
+                    "eps": 0,
+                    "net_margin": 0,
+                    "profit_growth": 0,
+                    "revenue_growth": 0,
+                    "roa": 0,
+                    "roe": 0
+                  },
+                  "metrics": {
+                    "eps": null,
+                    "net_margin": null,
+                    "profit_growth_yoy": null,
+                    "revenue_growth_yoy": null,
+                    "roa": null,
+                    "roe": null
+                  },
+                  "reasons": [],
+                  "score": null,
+                  "warnings": [
+                    "Thiếu ROE",
+                    "Thiếu ROA",
+                    "Thiếu tăng trưởng doanh thu YoY",
+                    "Thiếu tăng trưởng lợi nhuận YoY",
+                    "Thiếu biên lợi nhuận ròng",
+                    "Thiếu EPS"
+                  ]
+                },
+                "risk": {
+                  "available": false,
+                  "available_metrics": 0,
+                  "breakdown": {
+                    "debt_assets": 8,
+                    "leverage": 10,
+                    "momentum_risk": 5,
+                    "profitability": 7,
+                    "trend_risk": 7,
+                    "volatility_proxy": 7
+                  },
+                  "meaning": "Điểm càng cao = mức an toàn quan sát được càng tốt",
+                  "metrics": {
+                    "bb_width": null,
+                    "cash": null,
+                    "debt_assets": null,
+                    "debt_equity": null,
+                    "net_income": null
+                  },
+                  "reasons": [],
+                  "score": null,
+                  "warnings": [
+                    "Thiếu Debt/Equity"
+                  ]
+                },
+                "technical": {
+                  "available": false,
+                  "available_metrics": 0,
+                  "breakdown": {
+                    "ema_structure": 0,
+                    "macd": 0,
+                    "rsi": 0,
+                    "signals": 0,
+                    "trend": 0,
+                    "volume": 5
+                  },
+                  "metrics": {
+                    "ema20": null,
+                    "ema200": null,
+                    "ema50": null,
+                    "macd": null,
+                    "macd_hist": null,
+                    "macd_signal": null,
+                    "rsi": null,
+                    "trend": null
+                  },
+                  "reasons": [],
+                  "score": null,
+                  "warnings": [
+                    "Thiếu dữ liệu EMA",
+                    "Thiếu RSI",
+                    "Thiếu MACD"
+                  ]
+                },
+                "valuation": {
+                  "available": false,
+                  "available_metrics": 0,
+                  "breakdown": {
+                    "pb": 0.0,
+                    "pe": 0.0
+                  },
+                  "industry_profile": "DEFAULT",
+                  "metrics": {
+                    "pb": null,
+                    "pe": null
+                  },
+                  "reasons": [],
+                  "score": null,
+                  "warnings": [
+                    "P/E thiếu hoặc không có ý nghĩa",
+                    "P/B thiếu hoặc không có ý nghĩa"
+                  ],
+                  "weights": {
+                    "pb": 0.35,
+                    "pe": 0.65
+                  }
+                }
+              },
+              "eligible": false,
+              "explanation": {
+                "negative": [
+                  "Thiếu ROE",
+                  "Thiếu ROA",
+                  "P/E thiếu hoặc không có ý nghĩa",
+                  "P/B thiếu hoặc không có ý nghĩa",
+                  "Thiếu dữ liệu EMA",
+                  "Thiếu RSI"
+                ],
+                "positive": [],
+                "summary": "Chưa đủ dữ liệu để tính tổng điểm hoặc xếp hạng. Các nhóm thiếu dữ liệu không được quy thành 0 điểm."
+              },
+              "filters": {
+                "eligible": false,
+                "reasons": [
+                  "Thiếu dữ liệu: chỉ có 0/4 nhóm điểm đủ thông tin"
+                ],
+                "warnings": [
+                  "Không kiểm tra được EPS do thiếu dữ liệu",
+                  "Không kiểm tra được lợi nhuận ròng do thiếu dữ liệu"
+                ]
+              },
+              "final_score": null,
+              "grade": null,
+              "missing_components": [
+                "fundamental",
+                "valuation",
+                "technical",
+                "risk"
+              ],
+              "scoring_mode": "GENERIC",
+              "scoring_profile_version": "generic-v2",
+              "symbol": "HPG",
+              "version": "2.0",
+              "weighted_contribution": {
+                "fundamental": null,
+                "risk": null,
+                "technical": null,
+                "valuation": null
+              },
+              "weights": {
+                "fundamental": 0.3,
+                "risk": 0.2,
+                "technical": 0.25,
+                "valuation": 0.25
+              }
+            },
+            "screening_score": null,
+            "symbol": "HPG",
+            "technical_score": null,
+            "trend": null,
+            "valuation_score": null
+          },
+          {
+            "action": "INSUFFICIENT_DATA",
+            "active_signals": "",
+            "bb_lower": null,
+            "bb_upper": null,
+            "debt_equity": null,
+            "eligible": false,
+            "eligible_rank": null,
+            "ema20": null,
+            "ema200": null,
+            "ema50": null,
+            "eps": null,
+            "error": "technical: Không kết nối được nguồn giá FHSC. Vui lòng thử lại sau.",
+            "filter_reasons": "Thiếu dữ liệu: chỉ có 0/4 nhóm điểm đủ thông tin",
+            "final_score": null,
+            "fundamental_score": null,
+            "generated_at": "2026-11-26T00:55:55+07:00",
+            "grade": null,
+            "last_date": null,
+            "last_price": null,
+            "latest_net_income": null,
+            "latest_revenue": null,
+            "legacy_fundamental_score": null,
+            "macd": null,
+            "macd_hist": null,
+            "macd_signal": null,
+            "net_margin": null,
+            "pb": null,
+            "pe": null,
+            "profit_growth_yoy": null,
+            "rank": 3,
+            "revenue_growth_yoy": null,
+            "risk_score": null,
+            "roa": null,
+            "roe": null,
+            "rs_1d": null,
+            "rs_1m": null,
+            "rs_1w": null,
+            "rs_as_of_date": null,
+            "rs_available_horizons": [],
+            "rs_benchmark": "VNINDEX",
+            "rs_missing_horizons": [
+              "1D",
+              "1W",
+              "1M"
+            ],
+            "rsi": null,
+            "score_explanation": "⚠ Thiếu ROE | ⚠ Thiếu ROA",
+            "scoring_mode": "GENERIC",
+            "scoring_profile_version": "generic-v2",
+            "scoring_v2": {
+              "action": "INSUFFICIENT_DATA",
+              "available": false,
+              "components": {
+                "fundamental": {
+                  "available": false,
+                  "available_metrics": 0,
+                  "breakdown": {
+                    "eps": 0,
+                    "net_margin": 0,
+                    "profit_growth": 0,
+                    "revenue_growth": 0,
+                    "roa": 0,
+                    "roe": 0
+                  },
+                  "metrics": {
+                    "eps": null,
+                    "net_margin": null,
+                    "profit_growth_yoy": null,
+                    "revenue_growth_yoy": null,
+                    "roa": null,
+                    "roe": null
+                  },
+                  "reasons": [],
+                  "score": null,
+                  "warnings": [
+                    "Thiếu ROE",
+                    "Thiếu ROA",
+                    "Thiếu tăng trưởng doanh thu YoY",
+                    "Thiếu tăng trưởng lợi nhuận YoY",
+                    "Thiếu biên lợi nhuận ròng",
+                    "Thiếu EPS"
+                  ]
+                },
+                "risk": {
+                  "available": false,
+                  "available_metrics": 0,
+                  "breakdown": {
+                    "debt_assets": 8,
+                    "leverage": 10,
+                    "momentum_risk": 5,
+                    "profitability": 7,
+                    "trend_risk": 7,
+                    "volatility_proxy": 7
+                  },
+                  "meaning": "Điểm càng cao = mức an toàn quan sát được càng tốt",
+                  "metrics": {
+                    "bb_width": null,
+                    "cash": null,
+                    "debt_assets": null,
+                    "debt_equity": null,
+                    "net_income": null
+                  },
+                  "reasons": [],
+                  "score": null,
+                  "warnings": [
+                    "Thiếu Debt/Equity"
+                  ]
+                },
+                "technical": {
+                  "available": false,
+                  "available_metrics": 0,
+                  "breakdown": {
+                    "ema_structure": 0,
+                    "macd": 0,
+                    "rsi": 0,
+                    "signals": 0,
+                    "trend": 0,
+                    "volume": 5
+                  },
+                  "metrics": {
+                    "ema20": null,
+                    "ema200": null,
+                    "ema50": null,
+                    "macd": null,
+                    "macd_hist": null,
+                    "macd_signal": null,
+                    "rsi": null,
+                    "trend": null
+                  },
+                  "reasons": [],
+                  "score": null,
+                  "warnings": [
+                    "Thiếu dữ liệu EMA",
+                    "Thiếu RSI",
+                    "Thiếu MACD"
+                  ]
+                },
+                "valuation": {
+                  "available": false,
+                  "available_metrics": 0,
+                  "breakdown": {
+                    "pb": 0.0,
+                    "pe": 0.0
+                  },
+                  "industry_profile": "DEFAULT",
+                  "metrics": {
+                    "pb": null,
+                    "pe": null
+                  },
+                  "reasons": [],
+                  "score": null,
+                  "warnings": [
+                    "P/E thiếu hoặc không có ý nghĩa",
+                    "P/B thiếu hoặc không có ý nghĩa"
+                  ],
+                  "weights": {
+                    "pb": 0.35,
+                    "pe": 0.65
+                  }
+                }
+              },
+              "eligible": false,
+              "explanation": {
+                "negative": [
+                  "Thiếu ROE",
+                  "Thiếu ROA",
+                  "P/E thiếu hoặc không có ý nghĩa",
+                  "P/B thiếu hoặc không có ý nghĩa",
+                  "Thiếu dữ liệu EMA",
+                  "Thiếu RSI"
+                ],
+                "positive": [],
+                "summary": "Chưa đủ dữ liệu để tính tổng điểm hoặc xếp hạng. Các nhóm thiếu dữ liệu không được quy thành 0 điểm."
+              },
+              "filters": {
+                "eligible": false,
+                "reasons": [
+                  "Thiếu dữ liệu: chỉ có 0/4 nhóm điểm đủ thông tin"
+                ],
+                "warnings": [
+                  "Không kiểm tra được EPS do thiếu dữ liệu",
+                  "Không kiểm tra được lợi nhuận ròng do thiếu dữ liệu"
+                ]
+              },
+              "final_score": null,
+              "grade": null,
+              "missing_components": [
+                "fundamental",
+                "valuation",
+                "technical",
+                "risk"
+              ],
+              "scoring_mode": "GENERIC",
+              "scoring_profile_version": "generic-v2",
+              "symbol": "PVD",
+              "version": "2.0",
+              "weighted_contribution": {
+                "fundamental": null,
+                "risk": null,
+                "technical": null,
+                "valuation": null
+              },
+              "weights": {
+                "fundamental": 0.3,
+                "risk": 0.2,
+                "technical": 0.25,
+                "valuation": 0.25
+              }
+            },
+            "screening_score": null,
+            "symbol": "PVD",
+            "technical_score": null,
+            "trend": null,
+            "valuation_score": null
+          }
+        ],
+        "data_warnings": [],
+        "elapsed_seconds": 13.62,
+        "eligible_count": 0,
+        "engine_version": "2.0",
+        "errors": [],
+        "force_refresh": true,
+        "generated_at": "2026-11-26T00:55:55+07:00",
+        "processed_symbols": [
+          "ACB",
+          "HPG",
+          "PVD"
+        ],
+        "requested_symbols": [
+          "ACB",
+          "HPG",
+          "PVD"
+        ],
+        "rs_benchmark": "VNINDEX",
+        "rs_coverage_count": 2,
+        "rs_errors": [],
+        "rs_version": "relative-strength-v1",
+        "source": "web_screener",
+        "started_at": "2026-11-26T00:55:42+07:00",
+        "success": true,
+        "web_screener_version": "1.0"
+      },
+      "request_id": "8110ecc7ee62",
+      "at": 1795632969.7109115
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:5000/api/screener/run",
+      "method": "POST",
+      "body": "{\"symbols\":\"HPG\",\"force_refresh\":true}",
+      "at": 1795632972.734156
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:5000/api/screener/run",
+      "status": 200,
+      "body": {
+        "count": 1,
+        "data": [
+          {
+            "action": "INSUFFICIENT_DATA",
+            "active_signals": "",
+            "bb_lower": null,
+            "bb_upper": null,
+            "debt_equity": null,
+            "eligible": false,
+            "eligible_rank": null,
+            "ema20": null,
+            "ema200": null,
+            "ema50": null,
+            "eps": null,
+            "error": "technical: FHSC thông báo đang bảo trì hoặc nâng cấp. Hãy thử lại trong khung giờ 06:00–23:59 theo thông báo nguồn. | fundamental: ratio (year): SourceError [HTTP 503]; income (quarter): SourceError [HTTP 503]; balance (year): SourceError [HTTP 503]; cash_flow (quarter): SourceError [HTTP 503]; FHSC thông báo đang bảo trì hoặc nâng cấp. Hãy thử lại trong khung giờ 06:00–23:59 theo thông báo nguồn.",
+            "filter_reasons": "Thiếu dữ liệu: chỉ có 0/4 nhóm điểm đủ thông tin",
+            "final_score": null,
+            "fundamental_score": null,
+            "generated_at": "2026-11-26T01:56:22+07:00",
+            "grade": null,
+            "last_date": null,
+            "last_price": null,
+            "latest_net_income": null,
+            "latest_revenue": null,
+            "legacy_fundamental_score": null,
+            "macd": null,
+            "macd_hist": null,
+            "macd_signal": null,
+            "net_margin": null,
+            "pb": null,
+            "pe": null,
+            "profit_growth_yoy": null,
+            "rank": 1,
+            "revenue_growth_yoy": null,
+            "risk_score": null,
+            "roa": null,
+            "roe": null,
+            "rs_1d": 0.7863,
+            "rs_1m": 0.2685,
+            "rs_1w": -0.2488,
+            "rs_as_of_date": "2026-11-19",
+            "rs_available_horizons": [
+              "1D",
+              "1W",
+              "1M"
+            ],
+            "rs_benchmark": "VNINDEX",
+            "rs_missing_horizons": [],
+            "rsi": null,
+            "score_explanation": "⚠ Thiếu ROE | ⚠ Thiếu ROA",
+            "scoring_mode": "GENERIC",
+            "scoring_profile_version": "generic-v2",
+            "scoring_v2": {
+              "action": "INSUFFICIENT_DATA",
+              "available": false,
+              "components": {
+                "fundamental": {
+                  "available": false,
+                  "available_metrics": 0,
+                  "breakdown": {
+                    "eps": 0,
+                    "net_margin": 0,
+                    "profit_growth": 0,
+                    "revenue_growth": 0,
+                    "roa": 0,
+                    "roe": 0
+                  },
+                  "metrics": {
+                    "eps": null,
+                    "net_margin": null,
+                    "profit_growth_yoy": null,
+                    "revenue_growth_yoy": null,
+                    "roa": null,
+                    "roe": null
+                  },
+                  "reasons": [],
+                  "score": null,
+                  "warnings": [
+                    "Thiếu ROE",
+                    "Thiếu ROA",
+                    "Thiếu tăng trưởng doanh thu YoY",
+                    "Thiếu tăng trưởng lợi nhuận YoY",
+                    "Thiếu biên lợi nhuận ròng",
+                    "Thiếu EPS"
+                  ]
+                },
+                "risk": {
+                  "available": false,
+                  "available_metrics": 0,
+                  "breakdown": {
+                    "debt_assets": 8,
+                    "leverage": 10,
+                    "momentum_risk": 5,
+                    "profitability": 7,
+                    "trend_risk": 7,
+                    "volatility_proxy": 7
+                  },
+                  "meaning": "Điểm càng cao = mức an toàn quan sát được càng tốt",
+                  "metrics": {
+                    "bb_width": null,
+                    "cash": null,
+                    "debt_assets": null,
+                    "debt_equity": null,
+                    "net_income": null
+                  },
+                  "reasons": [],
+                  "score": null,
+                  "warnings": [
+                    "Thiếu Debt/Equity"
+                  ]
+                },
+                "technical": {
+                  "available": false,
+                  "available_metrics": 0,
+                  "breakdown": {
+                    "ema_structure": 0,
+                    "macd": 0,
+                    "rsi": 0,
+                    "signals": 0,
+                    "trend": 0,
+                    "volume": 5
+                  },
+                  "metrics": {
+                    "ema20": null,
+                    "ema200": null,
+                    "ema50": null,
+                    "macd": null,
+                    "macd_hist": null,
+                    "macd_signal": null,
+                    "rsi": null,
+                    "trend": null
+                  },
+                  "reasons": [],
+                  "score": null,
+                  "warnings": [
+                    "Thiếu dữ liệu EMA",
+                    "Thiếu RSI",
+                    "Thiếu MACD"
+                  ]
+                },
+                "valuation": {
+                  "available": false,
+                  "available_metrics": 0,
+                  "breakdown": {
+                    "pb": 0.0,
+                    "pe": 0.0
+                  },
+                  "industry_profile": "DEFAULT",
+                  "metrics": {
+                    "pb": null,
+                    "pe": null
+                  },
+                  "reasons": [],
+                  "score": null,
+                  "warnings": [
+                    "P/E thiếu hoặc không có ý nghĩa",
+                    "P/B thiếu hoặc không có ý nghĩa"
+                  ],
+                  "weights": {
+                    "pb": 0.35,
+                    "pe": 0.65
+                  }
+                }
+              },
+              "eligible": false,
+              "explanation": {
+                "negative": [
+                  "Thiếu ROE",
+                  "Thiếu ROA",
+                  "P/E thiếu hoặc không có ý nghĩa",
+                  "P/B thiếu hoặc không có ý nghĩa",
+                  "Thiếu dữ liệu EMA",
+                  "Thiếu RSI"
+                ],
+                "positive": [],
+                "summary": "Chưa đủ dữ liệu để tính tổng điểm hoặc xếp hạng. Các nhóm thiếu dữ liệu không được quy thành 0 điểm."
+              },
+              "filters": {
+                "eligible": false,
+                "reasons": [
+                  "Thiếu dữ liệu: chỉ có 0/4 nhóm điểm đủ thông tin"
+                ],
+                "warnings": [
+                  "Không kiểm tra được EPS do thiếu dữ liệu",
+                  "Không kiểm tra được lợi nhuận ròng do thiếu dữ liệu"
+                ]
+              },
+              "final_score": null,
+              "grade": null,
+              "missing_components": [
+                "fundamental",
+                "valuation",
+                "technical",
+                "risk"
+              ],
+              "scoring_mode": "GENERIC",
+              "scoring_profile_version": "generic-v2",
+              "symbol": "HPG",
+              "version": "2.0",
+              "weighted_contribution": {
+                "fundamental": null,
+                "risk": null,
+                "technical": null,
+                "valuation": null
+              },
+              "weights": {
+                "fundamental": 0.3,
+                "risk": 0.2,
+                "technical": 0.25,
+                "valuation": 0.25
+              }
+            },
+            "screening_score": null,
+            "symbol": "HPG",
+            "technical_score": null,
+            "trend": null,
+            "valuation_score": null
+          }
+        ],
+        "data_status": "unavailable",
+        "data_warnings": [
+          "FHSC thông báo đang bảo trì hoặc nâng cấp. Hãy thử lại trong khung giờ 06:00–23:59 theo thông báo nguồn."
+        ],
+        "elapsed_seconds": 9.66,
+        "eligible_count": 0,
+        "engine_version": "2.0",
+        "errors": [
+          {
+            "error": "technical: FHSC thông báo đang bảo trì hoặc nâng cấp. Hãy thử lại trong khung giờ 06:00–23:59 theo thông báo nguồn. | fundamental: ratio (year): SourceError [HTTP 503]; income (quarter): SourceError [HTTP 503]; balance (year): SourceError [HTTP 503]; cash_flow (quarter): SourceError [HTTP 503]; FHSC thông báo đang bảo trì hoặc nâng cấp. Hãy thử lại trong khung giờ 06:00–23:59 theo thông báo nguồn.",
+            "symbol": "HPG"
+          }
+        ],
+        "force_refresh": true,
+        "generated_at": "2026-11-26T01:56:22+07:00",
+        "processed_symbols": [
+          "HPG"
+        ],
+        "requested_symbols": [
+          "HPG"
+        ],
+        "rs_benchmark": "VNINDEX",
+        "rs_coverage_count": 1,
+        "rs_errors": [],
+        "rs_version": "relative-strength-v1",
+        "source": "web_screener",
+        "started_at": "2026-11-26T01:56:12+07:00",
+        "success": true,
+        "web_screener_version": "1.0"
+      },
+      "request_id": "3bcf43deb914",
+      "at": 1795632982.419904
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:5000/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "method": "GET",
+      "body": null,
+      "at": 1795632985.6314776
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:5000/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "status": 503,
+      "body": {
+        "error": "FHSC thông báo đang bảo trì hoặc nâng cấp. Hãy thử lại trong khung giờ 06:00–23:59 theo thông báo nguồn.",
+        "error_type": "SourceError",
+        "reason": "REFERENCE_UNAVAILABLE",
+        "source_notice": {
+          "kind": "maintenance",
+          "service_window": {
+            "end": "23:59",
+            "start": "06:00"
+          }
+        },
+        "success": false,
+        "symbol": "HPG",
+        "upstream_status": 503
+      },
+      "request_id": "bbeb75077256",
+      "at": 1795632985.7776077
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:5000/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "method": "GET",
+      "body": null,
+      "at": 1795632986.5526628
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:5000/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "status": 503,
+      "body": {
+        "error": "FHSC thông báo đang bảo trì hoặc nâng cấp. Hãy thử lại trong khung giờ 06:00–23:59 theo thông báo nguồn.",
+        "error_type": "SourceError",
+        "reason": "REFERENCE_UNAVAILABLE",
+        "source_notice": {
+          "kind": "maintenance",
+          "service_window": {
+            "end": "23:59",
+            "start": "06:00"
+          }
+        },
+        "success": false,
+        "symbol": "HPG",
+        "upstream_status": 503
+      },
+      "request_id": "3c320f0515d5",
+      "at": 1795632987.440123
+    }
+  ],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (NOT FOUND)",
+    "Failed to load resource: the server responded with a status of 503 (SERVICE UNAVAILABLE)",
+    "Failed to load resource: the server responded with a status of 503 (SERVICE UNAVAILABLE)"
+  ],
+  "js_errors": [],
+  "ui": {
+    "screener": {
+      "meta": "Không tải được dữ liệu nguồn; các dòng thiếu dữ liệu không phải kết quả lọc hợp lệ. Lượt chạy không được lưu · Phân tích lúc 01:56:22 26/11/2026 · Bộ lọc web · 1 mã · Đạt điều kiện 0 · RS 1/1 vs VNINDEX · 9,66s · 1 lỗi · FHSC thông báo đang bảo trì hoặc nâng cấp. Hãy thử lại trong khung giờ 06:00–23:59 theo thông báo nguồn.",
+      "table": "1\tHPG ⚠\t—\t—\t—\t—\t—\t+0.79%\t-0.25%\t+0.27%\t—\t+ Theo dõi",
+      "run_disabled": false
+    },
+    "analysis": {
+      "status": "Không thể tải phân tích HPG: FHSC thông báo đang bảo trì hoặc nâng cấp. Hãy thử lại trong khung giờ 06:00–23:59 theo thông báo nguồn.",
+      "chart_count": 0,
+      "refresh_disabled": false,
+      "quote": "N/A · Chưa tải được giá"
+    },
+    "retry_requests": [
+      "http://127.0.0.1:5000/api/analysis-data/HPG?chart_days=90&scope=technical"
+    ],
+    "retry_status": "Không thể tải phân tích HPG: FHSC thông báo đang bảo trì hoặc nâng cấp. Hãy thử lại trong khung giờ 06:00–23:59 theo thông báo nguồn."
+  }
+}

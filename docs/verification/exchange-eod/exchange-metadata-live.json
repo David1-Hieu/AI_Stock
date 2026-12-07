@@ -1,0 +1,50 @@
+[
+  {
+    "symbol": "ACB",
+    "exchange": "HOSE",
+    "source": "vnstock6:dnse:reference.equity.list",
+    "observed_date": "2026-12-02"
+  },
+  {
+    "symbol": "DGW",
+    "exchange": "HOSE",
+    "source": "vnstock6:dnse:reference.equity.list",
+    "observed_date": "2026-12-02"
+  },
+  {
+    "symbol": "FRT",
+    "exchange": "HOSE",
+    "source": "vnstock6:dnse:reference.equity.list",
+    "observed_date": "2026-12-02"
+  },
+  {
+    "symbol": "HPG",
+    "exchange": "HOSE",
+    "source": "vnstock6:dnse:reference.equity.list",
+    "observed_date": "2026-12-02"
+  },
+  {
+    "symbol": "MBB",
+    "exchange": "HOSE",
+    "source": "vnstock6:dnse:reference.equity.list",
+    "observed_date": "2026-12-02"
+  },
+  {
+    "symbol": "MWG",
+    "exchange": "HOSE",
+    "source": "vnstock6:dnse:reference.equity.list",
+    "observed_date": "2026-12-02"
+  },
+  {
+    "symbol": "PVD",
+    "exchange": "HOSE",
+    "source": "vnstock6:dnse:reference.equity.list",
+    "observed_date": "2026-12-02"
+  },
+  {
+    "symbol": "SSI",
+    "exchange": "HOSE",
+    "source": "vnstock6:dnse:reference.equity.list",
+    "observed_date": "2026-12-02"
+  }
+]

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-heading"><div><h1>Danh mục đầu tư</h1><p>Theo dõi giá vốn, phân bổ và hiệu quả các vị thế đang nắm giữ.</p></div></section>
+<div class="portfolio-overview"><section class="panel"><h2>Hiệu quả danh mục</h2>{% include 'components/portfolio_summary.html' %}</section><section class="panel"><div class="panel-head"><h2>Phân bổ danh mục</h2></div><div id="portfolioAllocation"></div></section></div>
+<section class="panel form-panel"><form id="holdingForm" class="holding-form"><label>Mã cổ phiếu<input id="holdingSymbol" placeholder="Mã" required></label><label>Số lượng<input id="holdingQty" type="number" step="any" min="0" placeholder="Số lượng" required></label><label>Giá vốn / cổ phiếu<input id="holdingAvg" type="number" step="any" min="0" placeholder="Giá vốn" required></label><button class="button">Lưu vị thế</button></form></section>
+<section class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Mã</th><th>Số lượng</th><th>Giá vốn</th><th>Giá gần nhất</th><th>Lãi/lỗ (%)</th><th>Giá trị thị trường</th><th>Tỷ trọng</th><th></th></tr></thead><tbody id="portfolioBody"></tbody></table></div></section>
+<section class="panel ai-panel"><div class="panel-head"><h2>Nhận định danh mục bằng AI</h2><button id="portfolioAI" class="button secondary">Phân tích danh mục</button></div><p class="context-note">Nhận định dựa trên dữ liệu danh mục có sẵn. Dùng Hỏi AI trên thẻ tin để trao đổi về một bài cụ thể.</p><pre id="portfolioAIResult" class="analysis-output">Chưa chạy.</pre></section>
+<section class="panel"><div class="panel-head"><h2>Rủi ro từng vị thế</h2><button id="loadPositionRisk" class="button secondary" type="button">Tính thống kê rủi ro</button></div><p class="context-note">vnstock_quant · Theo lịch sử giá đóng cửa từ nguồn. Chưa xác minh điều chỉnh quyền; không phải rủi ro tổng hợp danh mục.</p><div id="positionRisk" role="status">Chưa tính.</div></section>
+{% include 'components/news_monitor.html' %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/portfolio_page.js') }}"></script>
+{% endblock %}

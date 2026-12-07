@@ -1,0 +1,28 @@
+dict
+{
+  "files": [
+    "templates/base.html",
+    "templates/dashboard.html",
+    "templates/portfolio.html",
+    "templates/watchlist.html",
+    "static/css/app.css",
+    "static/css/chatbot.css",
+    "static/css/components.css",
+    "static/css/cyan_workspace.css",
+    "static/css/dashboard_overview.css",
+    "static/css/intelligence.css",
+    "static/css/refinement_v4.css",
+    "static/css/research_workspace.css",
+    "static/css/screener_page.css",
+    "static/css/usability.css",
+    "static/css/workspace.css",
+    "static/js/analysis_page.js",
+    "static/js/exchange_eod_status.js",
+    "static/js/portfolio_page.js",
+    "static/js/shell.js",
+    "static/js/watchlist_page.js",
+    "templates/components/chatbot.html"
+  ],
+  "failed": [],
+  "backend_changes": []
+}

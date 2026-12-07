@@ -1,0 +1,18 @@
+QA worker continues after leaving; duplicate registration reuses job; reopen complete
+QA F5 retains exact job
+Restore filter/sort/XY and analysis tab after reload 1440
+Stale signal and expandable details 1440
+Natural vertical wheel/internal horizontal/sticky symbol 1440
+Chat suggestion/answer/input reachable 1440
+Chat closes and no JS errors 1440
+Restore filter/sort/XY and analysis tab after reload 390
+Stale signal and expandable details 390
+Natural vertical wheel/internal horizontal/sticky symbol 390
+Chat suggestion/answer/input reachable 390
+Compact visual viewport 390x400 form visible; real mobile keyboard not simulated
+Chat closes and no JS errors 390
+Traceback (most recent call last):
+  File "D:\Graduate project\Graduate project\docs\verification\watch-analysis-ux-20261206\scripts\acceptance.py", line 52, in <module>
+    fixture=copy.deepcopy(pvd);mutate(fixture['result']['monitor']);ctx=browser.new_context(viewport={'width':1440,'height':900});page=ctx.new_page();page.route('**/api/analysis-jobs/'+pvd['job']['id']+'*',lambda r:r.fulfill(json=fixture));page.goto(BASE+'/analysis/PVD?job='+pvd['job']['id']+'#monitor');page.locator('#tab-monitor').wait_for(state='visible');page.wait_for_function('(s)=>document.querySelector("#tab-monitor").textContent.includes(s)',expected);text=page.locator('#tab-monitor').inner_text()
+                                                                                                                                                                                                                                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Page.wait_for_function() takes 2 positional arguments but 3 were given

@@ -1,0 +1,603 @@
+{
+  "success": true,
+  "engine_version": "2.0",
+  "started_at": "2026-09-09T07:00:01+07:00",
+  "generated_at": "2026-09-09T07:00:07+07:00",
+  "symbols": [
+    "FPT",
+    "VCB",
+    "VNM"
+  ],
+  "count": 3,
+  "eligible_count": 0,
+  "include_fundamental": false,
+  "delay_seconds": 3,
+  "errors": [],
+  "rows": [
+    {
+      "rank": 1,
+      "eligible_rank": null,
+      "symbol": "VNM",
+      "screening_score": 28.0,
+      "final_score": 28.0,
+      "fundamental_score": 0.0,
+      "valuation_score": 0.0,
+      "technical_score": 60.0,
+      "risk_score": 65.0,
+      "grade": "D",
+      "eligible": false,
+      "action": "LOẠI/THẬN TRỌNG",
+      "filter_reasons": "Thiếu dữ liệu: chỉ có 2/4 nhóm điểm đủ thông tin",
+      "score_explanation": "Xu hướng trung hạn tăng | RSI cân bằng/tích cực 48.3 | ⚠ Thiếu ROE | ⚠ Thiếu ROA",
+      "last_price": 61.0,
+      "last_date": "2026-09-08",
+      "trend": "TĂNG",
+      "rsi": 48.33,
+      "macd": 0.5,
+      "macd_signal": 0.89,
+      "macd_hist": -0.39,
+      "ema20": 61.61,
+      "ema50": 60.31,
+      "ema200": 59.41,
+      "bb_upper": 63.94,
+      "bb_lower": 60.51,
+      "active_signals": "price_below_ema20,bb_squeeze",
+      "pe": null,
+      "pb": null,
+      "roe": null,
+      "roa": null,
+      "debt_equity": null,
+      "eps": null,
+      "net_margin": null,
+      "revenue_growth_yoy": null,
+      "profit_growth_yoy": null,
+      "latest_revenue": null,
+      "latest_net_income": null,
+      "legacy_fundamental_score": null,
+      "error": null,
+      "generated_at": "2026-09-09T07:00:07+07:00",
+      "scoring_v2": {
+        "version": "2.0",
+        "symbol": "VNM",
+        "scoring_mode": "GENERIC",
+        "scoring_profile_version": "generic-v2",
+        "final_score": 28.0,
+        "grade": "D",
+        "eligible": false,
+        "action": "LOẠI/THẬN TRỌNG",
+        "weights": {
+          "fundamental": 0.3,
+          "valuation": 0.25,
+          "technical": 0.25,
+          "risk": 0.2
+        },
+        "weighted_contribution": {
+          "fundamental": 0.0,
+          "valuation": 0.0,
+          "technical": 15.0,
+          "risk": 13.0
+        },
+        "components": {
+          "fundamental": {
+            "score": 0.0,
+            "breakdown": {
+              "roe": 0,
+              "roa": 0,
+              "revenue_growth": 0,
+              "profit_growth": 0,
+              "net_margin": 0,
+              "eps": 0
+            },
+            "reasons": [],
+            "warnings": [
+              "Thiếu ROE",
+              "Thiếu ROA",
+              "Thiếu tăng trưởng doanh thu YoY",
+              "Thiếu tăng trưởng lợi nhuận YoY",
+              "Thiếu biên lợi nhuận ròng",
+              "Thiếu EPS"
+            ],
+            "available_metrics": 0,
+            "metrics": {
+              "roe": null,
+              "roa": null,
+              "revenue_growth_yoy": null,
+              "profit_growth_yoy": null,
+              "net_margin": null,
+              "eps": null
+            }
+          },
+          "valuation": {
+            "score": 0.0,
+            "industry_profile": "DEFAULT",
+            "breakdown": {
+              "pe": 0.0,
+              "pb": 0.0
+            },
+            "weights": {
+              "pe": 0.65,
+              "pb": 0.35
+            },
+            "metrics": {
+              "pe": null,
+              "pb": null
+            },
+            "reasons": [],
+            "warnings": [
+              "P/E thiếu hoặc không có ý nghĩa",
+              "P/B thiếu hoặc không có ý nghĩa"
+            ],
+            "available_metrics": 0
+          },
+          "technical": {
+            "score": 60,
+            "breakdown": {
+              "trend": 25,
+              "ema_structure": 10,
+              "rsi": 15,
+              "macd": 5,
+              "signals": 0,
+              "volume": 5
+            },
+            "metrics": {
+              "trend": "TĂNG",
+              "rsi": 48.33,
+              "macd": 0.5,
+              "macd_signal": 0.89,
+              "macd_hist": -0.39,
+              "ema20": 61.61,
+              "ema50": 60.31,
+              "ema200": 59.41
+            },
+            "reasons": [
+              "Xu hướng trung hạn tăng",
+              "RSI cân bằng/tích cực 48.3"
+            ],
+            "warnings": [],
+            "available_metrics": 5
+          },
+          "risk": {
+            "score": 65,
+            "meaning": "Điểm càng cao = mức an toàn quan sát được càng tốt",
+            "breakdown": {
+              "leverage": 10,
+              "debt_assets": 8,
+              "profitability": 7,
+              "trend_risk": 15,
+              "momentum_risk": 10,
+              "volatility_proxy": 15
+            },
+            "metrics": {
+              "debt_equity": null,
+              "debt_assets": null,
+              "net_income": null,
+              "cash": null,
+              "bb_width": 0.0551
+            },
+            "reasons": [],
+            "warnings": [
+              "Thiếu Debt/Equity"
+            ],
+            "available_metrics": 4
+          }
+        },
+        "filters": {
+          "eligible": false,
+          "reasons": [
+            "Thiếu dữ liệu: chỉ có 2/4 nhóm điểm đủ thông tin"
+          ],
+          "warnings": [
+            "Không kiểm tra được EPS do thiếu dữ liệu",
+            "Không kiểm tra được lợi nhuận ròng do thiếu dữ liệu"
+          ]
+        },
+        "explanation": {
+          "positive": [
+            "Xu hướng trung hạn tăng",
+            "RSI cân bằng/tích cực 48.3"
+          ],
+          "negative": [
+            "Thiếu ROE",
+            "Thiếu ROA",
+            "P/E thiếu hoặc không có ý nghĩa",
+            "P/B thiếu hoặc không có ý nghĩa",
+            "Thiếu Debt/Equity",
+            "Thiếu dữ liệu: chỉ có 2/4 nhóm điểm đủ thông tin"
+          ],
+          "summary": "VNM đạt 28.0/100, hạng D. Fundamental 0.0, Valuation 0.0, Technical 60.0, Risk 65.0."
+        }
+      }
+    },
+    {
+      "rank": 2,
+      "eligible_rank": null,
+      "symbol": "FPT",
+      "screening_score": 24.3,
+      "final_score": 24.3,
+      "fundamental_score": 0.0,
+      "valuation_score": 0.0,
+      "technical_score": 50.0,
+      "risk_score": 59.0,
+      "grade": "D",
+      "eligible": false,
+      "action": "LOẠI/THẬN TRỌNG",
+      "filter_reasons": "Thiếu dữ liệu: chỉ có 2/4 nhóm điểm đủ thông tin",
+      "score_explanation": "RSI cân bằng/tích cực 56.5 | MACD histogram dương | ⚠ Thiếu ROE | ⚠ Thiếu ROA",
+      "last_price": 72.2,
+      "last_date": "2026-09-08",
+      "trend": "GIẢM",
+      "rsi": 56.5,
+      "macd": 0.92,
+      "macd_signal": 0.75,
+      "macd_hist": 0.17,
+      "ema20": 71.12,
+      "ema50": 70.71,
+      "ema200": 79.25,
+      "bb_upper": 74.06,
+      "bb_lower": 67.97,
+      "active_signals": "price_above_ema20,bb_squeeze",
+      "pe": null,
+      "pb": null,
+      "roe": null,
+      "roa": null,
+      "debt_equity": null,
+      "eps": null,
+      "net_margin": null,
+      "revenue_growth_yoy": null,
+      "profit_growth_yoy": null,
+      "latest_revenue": null,
+      "latest_net_income": null,
+      "legacy_fundamental_score": null,
+      "error": null,
+      "generated_at": "2026-09-09T07:00:01+07:00",
+      "scoring_v2": {
+        "version": "2.0",
+        "symbol": "FPT",
+        "scoring_mode": "GENERIC",
+        "scoring_profile_version": "generic-v2",
+        "final_score": 24.3,
+        "grade": "D",
+        "eligible": false,
+        "action": "LOẠI/THẬN TRỌNG",
+        "weights": {
+          "fundamental": 0.3,
+          "valuation": 0.25,
+          "technical": 0.25,
+          "risk": 0.2
+        },
+        "weighted_contribution": {
+          "fundamental": 0.0,
+          "valuation": 0.0,
+          "technical": 12.5,
+          "risk": 11.8
+        },
+        "components": {
+          "fundamental": {
+            "score": 0.0,
+            "breakdown": {
+              "roe": 0,
+              "roa": 0,
+              "revenue_growth": 0,
+              "profit_growth": 0,
+              "net_margin": 0,
+              "eps": 0
+            },
+            "reasons": [],
+            "warnings": [
+              "Thiếu ROE",
+              "Thiếu ROA",
+              "Thiếu tăng trưởng doanh thu YoY",
+              "Thiếu tăng trưởng lợi nhuận YoY",
+              "Thiếu biên lợi nhuận ròng",
+              "Thiếu EPS"
+            ],
+            "available_metrics": 0,
+            "metrics": {
+              "roe": null,
+              "roa": null,
+              "revenue_growth_yoy": null,
+              "profit_growth_yoy": null,
+              "net_margin": null,
+              "eps": null
+            }
+          },
+          "valuation": {
+            "score": 0.0,
+            "industry_profile": "DEFAULT",
+            "breakdown": {
+              "pe": 0.0,
+              "pb": 0.0
+            },
+            "weights": {
+              "pe": 0.65,
+              "pb": 0.35
+            },
+            "metrics": {
+              "pe": null,
+              "pb": null
+            },
+            "reasons": [],
+            "warnings": [
+              "P/E thiếu hoặc không có ý nghĩa",
+              "P/B thiếu hoặc không có ý nghĩa"
+            ],
+            "available_metrics": 0
+          },
+          "technical": {
+            "score": 50,
+            "breakdown": {
+              "trend": 4,
+              "ema_structure": 6,
+              "rsi": 15,
+              "macd": 20,
+              "signals": 0,
+              "volume": 5
+            },
+            "metrics": {
+              "trend": "GIẢM",
+              "rsi": 56.5,
+              "macd": 0.92,
+              "macd_signal": 0.75,
+              "macd_hist": 0.17,
+              "ema20": 71.12,
+              "ema50": 70.71,
+              "ema200": 79.25
+            },
+            "reasons": [
+              "RSI cân bằng/tích cực 56.5",
+              "MACD histogram dương"
+            ],
+            "warnings": [
+              "Xu hướng trung hạn giảm"
+            ],
+            "available_metrics": 5
+          },
+          "risk": {
+            "score": 59,
+            "meaning": "Điểm càng cao = mức an toàn quan sát được càng tốt",
+            "breakdown": {
+              "leverage": 10,
+              "debt_assets": 8,
+              "profitability": 7,
+              "trend_risk": 9,
+              "momentum_risk": 10,
+              "volatility_proxy": 15
+            },
+            "metrics": {
+              "debt_equity": null,
+              "debt_assets": null,
+              "net_income": null,
+              "cash": null,
+              "bb_width": 0.0858
+            },
+            "reasons": [],
+            "warnings": [
+              "Thiếu Debt/Equity"
+            ],
+            "available_metrics": 4
+          }
+        },
+        "filters": {
+          "eligible": false,
+          "reasons": [
+            "Thiếu dữ liệu: chỉ có 2/4 nhóm điểm đủ thông tin"
+          ],
+          "warnings": [
+            "Không kiểm tra được EPS do thiếu dữ liệu",
+            "Không kiểm tra được lợi nhuận ròng do thiếu dữ liệu"
+          ]
+        },
+        "explanation": {
+          "positive": [
+            "RSI cân bằng/tích cực 56.5",
+            "MACD histogram dương"
+          ],
+          "negative": [
+            "Thiếu ROE",
+            "Thiếu ROA",
+            "P/E thiếu hoặc không có ý nghĩa",
+            "P/B thiếu hoặc không có ý nghĩa",
+            "Xu hướng trung hạn giảm",
+            "Thiếu Debt/Equity"
+          ],
+          "summary": "FPT đạt 24.3/100, hạng D. Fundamental 0.0, Valuation 0.0, Technical 50.0, Risk 59.0."
+        }
+      }
+    },
+    {
+      "rank": 3,
+      "eligible_rank": null,
+      "symbol": "VCB",
+      "screening_score": 19.05,
+      "final_score": 19.05,
+      "fundamental_score": 0.0,
+      "valuation_score": 0.0,
+      "technical_score": 29.0,
+      "risk_score": 59.0,
+      "grade": "D",
+      "eligible": false,
+      "action": "LOẠI/THẬN TRỌNG",
+      "filter_reasons": "Thiếu dữ liệu: chỉ có 2/4 nhóm điểm đủ thông tin",
+      "score_explanation": "RSI cân bằng/tích cực 45.1 | ⚠ Thiếu ROE | ⚠ Thiếu ROA",
+      "last_price": 58.1,
+      "last_date": "2026-09-08",
+      "trend": "GIẢM",
+      "rsi": 45.1,
+      "macd": 0.03,
+      "macd_signal": 0.13,
+      "macd_hist": -0.1,
+      "ema20": 58.82,
+      "ema50": 59.02,
+      "ema200": 60.2,
+      "bb_upper": 60.86,
+      "bb_lower": 57.22,
+      "active_signals": "price_below_ema20,bb_squeeze",
+      "pe": null,
+      "pb": null,
+      "roe": null,
+      "roa": null,
+      "debt_equity": null,
+      "eps": null,
+      "net_margin": null,
+      "revenue_growth_yoy": null,
+      "profit_growth_yoy": null,
+      "latest_revenue": null,
+      "latest_net_income": null,
+      "legacy_fundamental_score": null,
+      "error": null,
+      "generated_at": "2026-09-09T07:00:04+07:00",
+      "scoring_v2": {
+        "version": "2.0",
+        "symbol": "VCB",
+        "scoring_mode": "GENERIC",
+        "scoring_profile_version": "generic-v2",
+        "final_score": 19.05,
+        "grade": "D",
+        "eligible": false,
+        "action": "LOẠI/THẬN TRỌNG",
+        "weights": {
+          "fundamental": 0.3,
+          "valuation": 0.25,
+          "technical": 0.25,
+          "risk": 0.2
+        },
+        "weighted_contribution": {
+          "fundamental": 0.0,
+          "valuation": 0.0,
+          "technical": 7.25,
+          "risk": 11.8
+        },
+        "components": {
+          "fundamental": {
+            "score": 0.0,
+            "breakdown": {
+              "roe": 0,
+              "roa": 0,
+              "revenue_growth": 0,
+              "profit_growth": 0,
+              "net_margin": 0,
+              "eps": 0
+            },
+            "reasons": [],
+            "warnings": [
+              "Thiếu ROE",
+              "Thiếu ROA",
+              "Thiếu tăng trưởng doanh thu YoY",
+              "Thiếu tăng trưởng lợi nhuận YoY",
+              "Thiếu biên lợi nhuận ròng",
+              "Thiếu EPS"
+            ],
+            "available_metrics": 0,
+            "metrics": {
+              "roe": null,
+              "roa": null,
+              "revenue_growth_yoy": null,
+              "profit_growth_yoy": null,
+              "net_margin": null,
+              "eps": null
+            }
+          },
+          "valuation": {
+            "score": 0.0,
+            "industry_profile": "BANK",
+            "breakdown": {
+              "pe": 0.0,
+              "pb": 0.0
+            },
+            "weights": {
+              "pe": 0.25,
+              "pb": 0.75
+            },
+            "metrics": {
+              "pe": null,
+              "pb": null
+            },
+            "reasons": [],
+            "warnings": [
+              "P/E thiếu hoặc không có ý nghĩa",
+              "P/B thiếu hoặc không có ý nghĩa"
+            ],
+            "available_metrics": 0
+          },
+          "technical": {
+            "score": 29,
+            "breakdown": {
+              "trend": 4,
+              "ema_structure": 0,
+              "rsi": 15,
+              "macd": 5,
+              "signals": 0,
+              "volume": 5
+            },
+            "metrics": {
+              "trend": "GIẢM",
+              "rsi": 45.1,
+              "macd": 0.03,
+              "macd_signal": 0.13,
+              "macd_hist": -0.1,
+              "ema20": 58.82,
+              "ema50": 59.02,
+              "ema200": 60.2
+            },
+            "reasons": [
+              "RSI cân bằng/tích cực 45.1"
+            ],
+            "warnings": [
+              "Xu hướng trung hạn giảm",
+              "Cấu trúc EMA giảm rõ"
+            ],
+            "available_metrics": 5
+          },
+          "risk": {
+            "score": 59,
+            "meaning": "Điểm càng cao = mức an toàn quan sát được càng tốt",
+            "breakdown": {
+              "leverage": 10,
+              "debt_assets": 8,
+              "profitability": 7,
+              "trend_risk": 9,
+              "momentum_risk": 10,
+              "volatility_proxy": 15
+            },
+            "metrics": {
+              "debt_equity": null,
+              "debt_assets": null,
+              "net_income": null,
+              "cash": null,
+              "bb_width": 0.0617
+            },
+            "reasons": [],
+            "warnings": [
+              "Thiếu Debt/Equity"
+            ],
+            "available_metrics": 4
+          }
+        },
+        "filters": {
+          "eligible": false,
+          "reasons": [
+            "Thiếu dữ liệu: chỉ có 2/4 nhóm điểm đủ thông tin"
+          ],
+          "warnings": [
+            "Không kiểm tra được EPS do thiếu dữ liệu",
+            "Không kiểm tra được lợi nhuận ròng do thiếu dữ liệu"
+          ]
+        },
+        "explanation": {
+          "positive": [
+            "RSI cân bằng/tích cực 45.1"
+          ],
+          "negative": [
+            "Thiếu ROE",
+            "Thiếu ROA",
+            "P/E thiếu hoặc không có ý nghĩa",
+            "P/B thiếu hoặc không có ý nghĩa",
+            "Xu hướng trung hạn giảm",
+            "Cấu trúc EMA giảm rõ"
+          ],
+          "summary": "VCB đạt 19.1/100, hạng D. Fundamental 0.0, Valuation 0.0, Technical 29.0, Risk 59.0."
+        }
+      }
+    }
+  ]
+}

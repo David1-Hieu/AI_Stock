@@ -1,0 +1,9 @@
+2026-11-26 01:03:22,762 | INFO | batch_collect | Dùng cache fundamental cho HPG
+...2026-11-26 01:03:26,665 | INFO | ai_routes | Đã đăng ký AI routes
+2026-11-26 01:03:26,741 | WARNING | app | Stock runtime incompatible: {'vnstock': '4.0.7', 'vnstock-oapi': '0.1.2'}
+2026-11-26 01:03:26,947 | INFO | ai_routes | Đã đăng ký AI routes
+.
+----------------------------------------------------------------------
+Ran 4 tests in 6.040s
+
+OK

@@ -1,0 +1,1101 @@
+{
+  "ACB": {
+    "source": {
+      "algorithm_participation": "Tái tạo bảng chuẩn từ dữ liệu người dùng đưa vào",
+      "algorithm_role": "normalize_supplied",
+      "api_version": "0.2.0-preview.3",
+      "columns_mode": "standard",
+      "columns_not_derived": [],
+      "disclaimer": "vnstock là công cụ phần mềm chạy trên máy người dùng: yêu cầu xuất phát từ thiết bị của người dùng tới nguồn, vnstock đọc phản hồi rồi tái tạo thành bảng dữ liệu có cấu trúc để lập trình. vnstock không phải đơn vị cung cấp dữ liệu và không tư vấn đầu tư tài chính. Việc tái tạo có suy diễn và đối chiếu nên dữ liệu không phải lúc nào cũng chính xác tuyệt đối; khi phát hiện sai lệch, vnstock xác thực rồi sửa trong bản cập nhật thư viện gần nhất. Các liên kết điều khoản và thông số tệp robots.txt chỉ mang tính tham khảo chung, có thể thay đổi theo thời gian mà không báo trước và không hẳn áp dụng trực tiếp cho từng trang hoặc địa chỉ truy xuất cụ thể; người dùng tự đối chiếu và chịu trách nhiệm tuân thủ quy định của bên cung cấp nguồn.",
+      "domains": [
+        "open-api.fhsc.com.vn"
+      ],
+      "end": "2026-12-02T07:00:00+07:00",
+      "envelope_count": 1,
+      "envelope_sha256": [
+        "a3693277ce356756bc057ca91c963fe1fca358021ffd009015f8e7924a45c072"
+      ],
+      "extra_columns": [],
+      "interval": "1D",
+      "last_bar_partial": false,
+      "latency_ms": 1702,
+      "length": 64,
+      "names": "gen5",
+      "operation": "quotes/stocks/{symbol}/history",
+      "origin": "caller_payload",
+      "producer": "vnstock-oapi@0.1.2",
+      "protocol": "https",
+      "request_count": 1,
+      "retrieved_at": {
+        "from": "2026-12-02T10:47:40.345Z",
+        "to": "2026-12-02T10:47:40.345Z"
+      },
+      "route": "market.equity.ohlcv",
+      "route_gen5": "market.equity.ohlcv",
+      "rows": 64,
+      "rows_dropped_missing_required": 0,
+      "rows_skipped": 0,
+      "source": "fhsc",
+      "source_columns": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "start": "2026-09-03T07:00:00+07:00",
+      "symbol": "ACB",
+      "time_day_assumed": false,
+      "tool": "vnstock",
+      "truncated": null,
+      "unmapped_codes": {},
+      "terms_title": "FHSC Open API",
+      "terms_summary": [
+        "§1: thông tin, dữ liệu trên website/ứng dụng chỉ dành cho mục đích thông tin và tham khảo; FHSC không đảm bảo độ chính xác, tính kịp thời.",
+        "§2: không được phân tán, sao chép, truyền tải, tái sử dụng, đăng công khai, tạo sản phẩm phát sinh nội dung của FHSC khi chưa có đồng ý bằng văn bản.",
+        "§5: cấm sao chép, phân phối, thương mại hoá nội dung khi chưa có đồng ý bằng văn bản của FHSC.",
+        "Tài liệu Open API: mọi request đi từ khoá của người dùng được xem là do người dùng thực hiện; người dùng tự bảo mật khoá.",
+        "Khi tạo khoá tại trang Quản lý API (cần đăng nhập), người dùng xem thêm các điều kiện áp dụng trực tiếp trên cổng của FHSC."
+      ],
+      "terms_url": "https://fhsc.com.vn/chinh-sach-su-dung-cua-website-fhsc",
+      "terms_checked_at": "2026-10-28",
+      "profile": "v5",
+      "schema_changes": [],
+      "provider": "vnstock6:fhsc",
+      "price_unit": "thousand_vnd"
+    },
+    "raw": [
+      {
+        "date": "2026-10-21T00:00:00.000",
+        "open": 20.25,
+        "high": 20.5,
+        "low": 20.25,
+        "close": 20.4,
+        "volume": 8202000
+      },
+      {
+        "date": "2026-10-22T00:00:00.000",
+        "open": 20.5,
+        "high": 20.55,
+        "low": 20.3,
+        "close": 20.5,
+        "volume": 5526600
+      },
+      {
+        "date": "2026-10-23T00:00:00.000",
+        "open": 20.5,
+        "high": 21.3,
+        "low": 20.2,
+        "close": 21.3,
+        "volume": 40992200
+      },
+      {
+        "date": "2026-10-26T00:00:00.000",
+        "open": 21.35,
+        "high": 21.35,
+        "low": 20.9,
+        "close": 21.3,
+        "volume": 8842300
+      },
+      {
+        "date": "2026-10-27T00:00:00.000",
+        "open": 21.25,
+        "high": 21.3,
+        "low": 20.95,
+        "close": 21.3,
+        "volume": 8398900
+      },
+      {
+        "date": "2026-10-28T00:00:00.000",
+        "open": 21.2,
+        "high": 21.45,
+        "low": 21.0,
+        "close": 21.35,
+        "volume": 10699200
+      },
+      {
+        "date": "2026-10-29T00:00:00.000",
+        "open": 21.25,
+        "high": 21.35,
+        "low": 21.05,
+        "close": 21.3,
+        "volume": 6732700
+      },
+      {
+        "date": "2026-10-30T00:00:00.000",
+        "open": 21.05,
+        "high": 21.2,
+        "low": 20.8,
+        "close": 21.0,
+        "volume": 8084100
+      },
+      {
+        "date": "2026-11-02T00:00:00.000",
+        "open": 20.65,
+        "high": 20.9,
+        "low": 20.05,
+        "close": 20.3,
+        "volume": 17542800
+      },
+      {
+        "date": "2026-11-03T00:00:00.000",
+        "open": 20.3,
+        "high": 20.35,
+        "low": 20.15,
+        "close": 20.25,
+        "volume": 7178500
+      },
+      {
+        "date": "2026-11-04T00:00:00.000",
+        "open": 20.3,
+        "high": 20.55,
+        "low": 20.15,
+        "close": 20.5,
+        "volume": 11819700
+      },
+      {
+        "date": "2026-11-05T00:00:00.000",
+        "open": 20.7,
+        "high": 20.75,
+        "low": 20.5,
+        "close": 20.55,
+        "volume": 6518000
+      },
+      {
+        "date": "2026-11-06T00:00:00.000",
+        "open": 20.35,
+        "high": 20.5,
+        "low": 20.2,
+        "close": 20.35,
+        "volume": 7535400
+      },
+      {
+        "date": "2026-11-09T00:00:00.000",
+        "open": 20.35,
+        "high": 20.55,
+        "low": 20.3,
+        "close": 20.5,
+        "volume": 8106500
+      },
+      {
+        "date": "2026-11-10T00:00:00.000",
+        "open": 20.5,
+        "high": 20.7,
+        "low": 20.5,
+        "close": 20.7,
+        "volume": 7797200
+      },
+      {
+        "date": "2026-11-11T00:00:00.000",
+        "open": 20.7,
+        "high": 20.7,
+        "low": 20.35,
+        "close": 20.6,
+        "volume": 9201400
+      },
+      {
+        "date": "2026-11-12T00:00:00.000",
+        "open": 20.45,
+        "high": 20.65,
+        "low": 20.4,
+        "close": 20.4,
+        "volume": 6199300
+      },
+      {
+        "date": "2026-11-13T00:00:00.000",
+        "open": 20.35,
+        "high": 20.5,
+        "low": 20.3,
+        "close": 20.35,
+        "volume": 10119400
+      },
+      {
+        "date": "2026-11-16T00:00:00.000",
+        "open": 20.35,
+        "high": 20.45,
+        "low": 20.3,
+        "close": 20.45,
+        "volume": 6816000
+      },
+      {
+        "date": "2026-11-17T00:00:00.000",
+        "open": 20.3,
+        "high": 20.45,
+        "low": 20.25,
+        "close": 20.35,
+        "volume": 4685400
+      },
+      {
+        "date": "2026-11-18T00:00:00.000",
+        "open": 20.3,
+        "high": 20.35,
+        "low": 20.0,
+        "close": 20.25,
+        "volume": 7934600
+      },
+      {
+        "date": "2026-11-19T00:00:00.000",
+        "open": 20.3,
+        "high": 20.3,
+        "low": 20.05,
+        "close": 20.05,
+        "volume": 7119400
+      },
+      {
+        "date": "2026-11-20T00:00:00.000",
+        "open": 19.85,
+        "high": 19.95,
+        "low": 19.6,
+        "close": 19.6,
+        "volume": 9978900
+      },
+      {
+        "date": "2026-11-23T00:00:00.000",
+        "open": 19.6,
+        "high": 19.8,
+        "low": 19.4,
+        "close": 19.75,
+        "volume": 4969000
+      },
+      {
+        "date": "2026-11-25T00:00:00.000",
+        "open": 19.75,
+        "high": 19.9,
+        "low": 19.6,
+        "close": 19.85,
+        "volume": 6444400
+      },
+      {
+        "date": "2026-11-26T00:00:00.000",
+        "open": 19.65,
+        "high": 19.7,
+        "low": 19.35,
+        "close": 19.5,
+        "volume": 9113000
+      },
+      {
+        "date": "2026-11-27T00:00:00.000",
+        "open": 19.5,
+        "high": 19.65,
+        "low": 19.45,
+        "close": 19.55,
+        "volume": 5946700
+      },
+      {
+        "date": "2026-11-30T00:00:00.000",
+        "open": 19.6,
+        "high": 19.65,
+        "low": 19.45,
+        "close": 19.6,
+        "volume": 3157700
+      },
+      {
+        "date": "2026-12-01T00:00:00.000",
+        "open": 19.55,
+        "high": 19.85,
+        "low": 19.45,
+        "close": 19.8,
+        "volume": 6318900
+      },
+      {
+        "date": "2026-12-02T00:00:00.000",
+        "open": 19.8,
+        "high": 20.45,
+        "low": 19.5,
+        "close": 20.35,
+        "volume": 19832500
+      }
+    ],
+    "accepted_dates": [
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-23",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01"
+    ]
+  },
+  "VNINDEX": {
+    "source": {
+      "algorithm_participation": "Tái tạo bảng chuẩn từ dữ liệu người dùng đưa vào",
+      "algorithm_role": "normalize_supplied",
+      "api_version": "0.2.0-preview.3",
+      "columns_mode": "standard",
+      "columns_not_derived": [],
+      "disclaimer": "vnstock là công cụ phần mềm chạy trên máy người dùng: yêu cầu xuất phát từ thiết bị của người dùng tới nguồn, vnstock đọc phản hồi rồi tái tạo thành bảng dữ liệu có cấu trúc để lập trình. vnstock không phải đơn vị cung cấp dữ liệu và không tư vấn đầu tư tài chính. Việc tái tạo có suy diễn và đối chiếu nên dữ liệu không phải lúc nào cũng chính xác tuyệt đối; khi phát hiện sai lệch, vnstock xác thực rồi sửa trong bản cập nhật thư viện gần nhất. Các liên kết điều khoản và thông số tệp robots.txt chỉ mang tính tham khảo chung, có thể thay đổi theo thời gian mà không báo trước và không hẳn áp dụng trực tiếp cho từng trang hoặc địa chỉ truy xuất cụ thể; người dùng tự đối chiếu và chịu trách nhiệm tuân thủ quy định của bên cung cấp nguồn.",
+      "domains": [
+        "open-api.fhsc.com.vn"
+      ],
+      "end": "2026-12-02T07:00:00+07:00",
+      "envelope_count": 1,
+      "envelope_sha256": [
+        "9701e74e3aed1efcba6a5a28534b2f8c0cd8fc9b4290bcfa501cf7f130d9fb25"
+      ],
+      "extra_columns": [],
+      "interval": "1D",
+      "last_bar_partial": false,
+      "latency_ms": 187,
+      "length": 64,
+      "names": "gen5",
+      "operation": "quotes/indices/{symbol}/history",
+      "origin": "caller_payload",
+      "producer": "vnstock-oapi@0.1.2",
+      "protocol": "https",
+      "request_count": 1,
+      "retrieved_at": {
+        "from": "2026-12-02T10:47:40.808Z",
+        "to": "2026-12-02T10:47:40.808Z"
+      },
+      "route": "market.index.ohlcv",
+      "route_gen5": "market.index.ohlcv",
+      "rows": 64,
+      "rows_dropped_missing_required": 0,
+      "rows_skipped": 0,
+      "source": "fhsc",
+      "source_columns": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "start": "2026-09-03T07:00:00+07:00",
+      "symbol": "VNINDEX",
+      "time_day_assumed": false,
+      "tool": "vnstock",
+      "truncated": null,
+      "unmapped_codes": {},
+      "terms_title": "FHSC Open API",
+      "terms_summary": [
+        "§1: thông tin, dữ liệu trên website/ứng dụng chỉ dành cho mục đích thông tin và tham khảo; FHSC không đảm bảo độ chính xác, tính kịp thời.",
+        "§2: không được phân tán, sao chép, truyền tải, tái sử dụng, đăng công khai, tạo sản phẩm phát sinh nội dung của FHSC khi chưa có đồng ý bằng văn bản.",
+        "§5: cấm sao chép, phân phối, thương mại hoá nội dung khi chưa có đồng ý bằng văn bản của FHSC.",
+        "Tài liệu Open API: mọi request đi từ khoá của người dùng được xem là do người dùng thực hiện; người dùng tự bảo mật khoá.",
+        "Khi tạo khoá tại trang Quản lý API (cần đăng nhập), người dùng xem thêm các điều kiện áp dụng trực tiếp trên cổng của FHSC."
+      ],
+      "terms_url": "https://fhsc.com.vn/chinh-sach-su-dung-cua-website-fhsc",
+      "terms_checked_at": "2026-10-28",
+      "profile": "v5",
+      "schema_changes": [],
+      "provider": "vnstock6:fhsc",
+      "price_unit": "point"
+    },
+    "raw": [
+      {
+        "date": "2026-10-21T00:00:00.000",
+        "open": 1696.77,
+        "high": 1738.91,
+        "low": 1691.97,
+        "close": 1738.67,
+        "volume": 809041972
+      },
+      {
+        "date": "2026-10-22T00:00:00.000",
+        "open": 1746.15,
+        "high": 1763.55,
+        "low": 1738.67,
+        "close": 1760.63,
+        "volume": 571952962
+      },
+      {
+        "date": "2026-10-23T00:00:00.000",
+        "open": 1757.6,
+        "high": 1775.19,
+        "low": 1750.83,
+        "close": 1774.15,
+        "volume": 640986900
+      },
+      {
+        "date": "2026-10-26T00:00:00.000",
+        "open": 1773.75,
+        "high": 1781.45,
+        "low": 1762.31,
+        "close": 1763.55,
+        "volume": 518996420
+      },
+      {
+        "date": "2026-10-27T00:00:00.000",
+        "open": 1763.46,
+        "high": 1772.62,
+        "low": 1759.11,
+        "close": 1761.87,
+        "volume": 468766835
+      },
+      {
+        "date": "2026-10-28T00:00:00.000",
+        "open": 1762.64,
+        "high": 1767.35,
+        "low": 1753.95,
+        "close": 1766.65,
+        "volume": 512485970
+      },
+      {
+        "date": "2026-10-29T00:00:00.000",
+        "open": 1769.55,
+        "high": 1769.55,
+        "low": 1751.67,
+        "close": 1755.61,
+        "volume": 549740358
+      },
+      {
+        "date": "2026-10-30T00:00:00.000",
+        "open": 1747.09,
+        "high": 1755.61,
+        "low": 1727.0,
+        "close": 1741.62,
+        "volume": 573601499
+      },
+      {
+        "date": "2026-11-02T00:00:00.000",
+        "open": 1731.9,
+        "high": 1744.35,
+        "low": 1693.75,
+        "close": 1710.72,
+        "volume": 724512489
+      },
+      {
+        "date": "2026-11-03T00:00:00.000",
+        "open": 1710.04,
+        "high": 1713.02,
+        "low": 1696.23,
+        "close": 1699.62,
+        "volume": 515501785
+      },
+      {
+        "date": "2026-11-04T00:00:00.000",
+        "open": 1697.71,
+        "high": 1738.2,
+        "low": 1692.36,
+        "close": 1733.02,
+        "volume": 785061515
+      },
+      {
+        "date": "2026-11-05T00:00:00.000",
+        "open": 1745.03,
+        "high": 1753.15,
+        "low": 1733.02,
+        "close": 1740.73,
+        "volume": 673228995
+      },
+      {
+        "date": "2026-11-06T00:00:00.000",
+        "open": 1713.46,
+        "high": 1740.73,
+        "low": 1713.46,
+        "close": 1725.36,
+        "volume": 786033737
+      },
+      {
+        "date": "2026-11-09T00:00:00.000",
+        "open": 1728.27,
+        "high": 1728.27,
+        "low": 1701.9,
+        "close": 1714.32,
+        "volume": 498610877
+      },
+      {
+        "date": "2026-11-10T00:00:00.000",
+        "open": 1725.64,
+        "high": 1743.07,
+        "low": 1714.32,
+        "close": 1743.07,
+        "volume": 661531818
+      },
+      {
+        "date": "2026-11-11T00:00:00.000",
+        "open": 1742.67,
+        "high": 1751.57,
+        "low": 1734.25,
+        "close": 1746.9,
+        "volume": 509344295
+      },
+      {
+        "date": "2026-11-12T00:00:00.000",
+        "open": 1746.7,
+        "high": 1746.9,
+        "low": 1731.91,
+        "close": 1734.75,
+        "volume": 482575612
+      },
+      {
+        "date": "2026-11-13T00:00:00.000",
+        "open": 1727.31,
+        "high": 1737.36,
+        "low": 1724.03,
+        "close": 1734.93,
+        "volume": 453533975
+      },
+      {
+        "date": "2026-11-16T00:00:00.000",
+        "open": 1733.71,
+        "high": 1753.01,
+        "low": 1733.71,
+        "close": 1736.89,
+        "volume": 405935461
+      },
+      {
+        "date": "2026-11-17T00:00:00.000",
+        "open": 1733.58,
+        "high": 1736.89,
+        "low": 1717.16,
+        "close": 1726.72,
+        "volume": 437458819
+      },
+      {
+        "date": "2026-11-18T00:00:00.000",
+        "open": 1723.04,
+        "high": 1726.72,
+        "low": 1701.04,
+        "close": 1703.01,
+        "volume": 530482568
+      },
+      {
+        "date": "2026-11-19T00:00:00.000",
+        "open": 1700.0,
+        "high": 1703.01,
+        "low": 1683.43,
+        "close": 1689.62,
+        "volume": 446323173
+      },
+      {
+        "date": "2026-11-20T00:00:00.000",
+        "open": 1671.25,
+        "high": 1689.62,
+        "low": 1666.41,
+        "close": 1688.79,
+        "volume": 521998819
+      },
+      {
+        "date": "2026-11-23T00:00:00.000",
+        "open": 1680.15,
+        "high": 1698.19,
+        "low": 1671.72,
+        "close": 1697.14,
+        "volume": 418845688
+      },
+      {
+        "date": "2026-11-25T00:00:00.000",
+        "open": 1700.16,
+        "high": 1706.16,
+        "low": 1686.05,
+        "close": 1687.45,
+        "volume": 410637498
+      },
+      {
+        "date": "2026-11-26T00:00:00.000",
+        "open": 1670.75,
+        "high": 1687.45,
+        "low": 1629.68,
+        "close": 1629.68,
+        "volume": 691586402
+      },
+      {
+        "date": "2026-11-27T00:00:00.000",
+        "open": 1639.29,
+        "high": 1662.83,
+        "low": 1629.68,
+        "close": 1653.9,
+        "volume": 460959248
+      },
+      {
+        "date": "2026-11-30T00:00:00.000",
+        "open": 1660.65,
+        "high": 1666.5,
+        "low": 1638.18,
+        "close": 1652.64,
+        "volume": 358222338
+      },
+      {
+        "date": "2026-12-01T00:00:00.000",
+        "open": 1651.12,
+        "high": 1676.07,
+        "low": 1644.71,
+        "close": 1676.07,
+        "volume": 423583486
+      },
+      {
+        "date": "2026-12-02T00:00:00.000",
+        "open": 1678.84,
+        "high": 1689.18,
+        "low": 1664.51,
+        "close": 1669.74,
+        "volume": 616267473
+      }
+    ],
+    "accepted_dates": [
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-23",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01"
+    ]
+  },
+  "VN30": {
+    "source": {
+      "algorithm_participation": "Tái tạo bảng chuẩn từ dữ liệu người dùng đưa vào",
+      "algorithm_role": "normalize_supplied",
+      "api_version": "0.2.0-preview.3",
+      "columns_mode": "standard",
+      "columns_not_derived": [],
+      "disclaimer": "vnstock là công cụ phần mềm chạy trên máy người dùng: yêu cầu xuất phát từ thiết bị của người dùng tới nguồn, vnstock đọc phản hồi rồi tái tạo thành bảng dữ liệu có cấu trúc để lập trình. vnstock không phải đơn vị cung cấp dữ liệu và không tư vấn đầu tư tài chính. Việc tái tạo có suy diễn và đối chiếu nên dữ liệu không phải lúc nào cũng chính xác tuyệt đối; khi phát hiện sai lệch, vnstock xác thực rồi sửa trong bản cập nhật thư viện gần nhất. Các liên kết điều khoản và thông số tệp robots.txt chỉ mang tính tham khảo chung, có thể thay đổi theo thời gian mà không báo trước và không hẳn áp dụng trực tiếp cho từng trang hoặc địa chỉ truy xuất cụ thể; người dùng tự đối chiếu và chịu trách nhiệm tuân thủ quy định của bên cung cấp nguồn.",
+      "domains": [
+        "open-api.fhsc.com.vn"
+      ],
+      "end": "2026-12-02T07:00:00+07:00",
+      "envelope_count": 1,
+      "envelope_sha256": [
+        "1276e59e7cc698d3efb9c13b7ed7926a2ce90cb2954afd70785e4e35553484aa"
+      ],
+      "extra_columns": [],
+      "interval": "1D",
+      "last_bar_partial": false,
+      "latency_ms": 1405,
+      "length": 64,
+      "names": "gen5",
+      "operation": "quotes/indices/{symbol}/history",
+      "origin": "caller_payload",
+      "producer": "vnstock-oapi@0.1.2",
+      "protocol": "https",
+      "request_count": 1,
+      "retrieved_at": {
+        "from": "2026-12-02T10:47:42.463Z",
+        "to": "2026-12-02T10:47:42.463Z"
+      },
+      "route": "market.index.ohlcv",
+      "route_gen5": "market.index.ohlcv",
+      "rows": 64,
+      "rows_dropped_missing_required": 0,
+      "rows_skipped": 0,
+      "source": "fhsc",
+      "source_columns": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "start": "2026-09-03T07:00:00+07:00",
+      "symbol": "VN30",
+      "time_day_assumed": false,
+      "tool": "vnstock",
+      "truncated": null,
+      "unmapped_codes": {},
+      "terms_title": "FHSC Open API",
+      "terms_summary": [
+        "§1: thông tin, dữ liệu trên website/ứng dụng chỉ dành cho mục đích thông tin và tham khảo; FHSC không đảm bảo độ chính xác, tính kịp thời.",
+        "§2: không được phân tán, sao chép, truyền tải, tái sử dụng, đăng công khai, tạo sản phẩm phát sinh nội dung của FHSC khi chưa có đồng ý bằng văn bản.",
+        "§5: cấm sao chép, phân phối, thương mại hoá nội dung khi chưa có đồng ý bằng văn bản của FHSC.",
+        "Tài liệu Open API: mọi request đi từ khoá của người dùng được xem là do người dùng thực hiện; người dùng tự bảo mật khoá.",
+        "Khi tạo khoá tại trang Quản lý API (cần đăng nhập), người dùng xem thêm các điều kiện áp dụng trực tiếp trên cổng của FHSC."
+      ],
+      "terms_url": "https://fhsc.com.vn/chinh-sach-su-dung-cua-website-fhsc",
+      "terms_checked_at": "2026-10-28",
+      "profile": "v5",
+      "schema_changes": [],
+      "provider": "vnstock6:fhsc",
+      "price_unit": "point"
+    },
+    "raw": [
+      {
+        "date": "2026-10-21T00:00:00.000",
+        "open": 1850.84,
+        "high": 1880.88,
+        "low": 1845.51,
+        "close": 1880.57,
+        "volume": 287847580
+      },
+      {
+        "date": "2026-10-22T00:00:00.000",
+        "open": 1888.15,
+        "high": 1895.77,
+        "low": 1880.57,
+        "close": 1892.98,
+        "volume": 218883964
+      },
+      {
+        "date": "2026-10-23T00:00:00.000",
+        "open": 1888.21,
+        "high": 1911.04,
+        "low": 1880.89,
+        "close": 1907.09,
+        "volume": 245960375
+      },
+      {
+        "date": "2026-10-26T00:00:00.000",
+        "open": 1905.16,
+        "high": 1908.53,
+        "low": 1888.99,
+        "close": 1889.53,
+        "volume": 183325932
+      },
+      {
+        "date": "2026-10-27T00:00:00.000",
+        "open": 1889.06,
+        "high": 1898.77,
+        "low": 1883.46,
+        "close": 1888.4,
+        "volume": 165818153
+      },
+      {
+        "date": "2026-10-28T00:00:00.000",
+        "open": 1890.27,
+        "high": 1893.05,
+        "low": 1877.77,
+        "close": 1890.22,
+        "volume": 212402691
+      },
+      {
+        "date": "2026-10-29T00:00:00.000",
+        "open": 1893.34,
+        "high": 1893.39,
+        "low": 1872.75,
+        "close": 1877.18,
+        "volume": 228648159
+      },
+      {
+        "date": "2026-10-30T00:00:00.000",
+        "open": 1866.92,
+        "high": 1877.18,
+        "low": 1851.69,
+        "close": 1855.04,
+        "volume": 198423810
+      },
+      {
+        "date": "2026-11-02T00:00:00.000",
+        "open": 1845.64,
+        "high": 1855.04,
+        "low": 1802.33,
+        "close": 1813.41,
+        "volume": 333580658
+      },
+      {
+        "date": "2026-11-03T00:00:00.000",
+        "open": 1816.22,
+        "high": 1827.91,
+        "low": 1801.9,
+        "close": 1815.6,
+        "volume": 231873192
+      },
+      {
+        "date": "2026-11-04T00:00:00.000",
+        "open": 1814.29,
+        "high": 1864.63,
+        "low": 1810.95,
+        "close": 1862.07,
+        "volume": 299056398
+      },
+      {
+        "date": "2026-11-05T00:00:00.000",
+        "open": 1873.79,
+        "high": 1879.92,
+        "low": 1860.97,
+        "close": 1865.23,
+        "volume": 228411792
+      },
+      {
+        "date": "2026-11-06T00:00:00.000",
+        "open": 1834.33,
+        "high": 1865.23,
+        "low": 1832.91,
+        "close": 1846.39,
+        "volume": 237378657
+      },
+      {
+        "date": "2026-11-09T00:00:00.000",
+        "open": 1849.98,
+        "high": 1849.98,
+        "low": 1817.66,
+        "close": 1830.13,
+        "volume": 181550617
+      },
+      {
+        "date": "2026-11-10T00:00:00.000",
+        "open": 1845.13,
+        "high": 1863.61,
+        "low": 1830.13,
+        "close": 1860.93,
+        "volume": 223111200
+      },
+      {
+        "date": "2026-11-11T00:00:00.000",
+        "open": 1857.26,
+        "high": 1860.93,
+        "low": 1842.11,
+        "close": 1855.27,
+        "volume": 184774151
+      },
+      {
+        "date": "2026-11-12T00:00:00.000",
+        "open": 1853.09,
+        "high": 1855.27,
+        "low": 1838.87,
+        "close": 1839.43,
+        "volume": 161761980
+      },
+      {
+        "date": "2026-11-13T00:00:00.000",
+        "open": 1833.32,
+        "high": 1847.54,
+        "low": 1831.36,
+        "close": 1844.91,
+        "volume": 149589971
+      },
+      {
+        "date": "2026-11-16T00:00:00.000",
+        "open": 1844.25,
+        "high": 1860.22,
+        "low": 1844.25,
+        "close": 1844.25,
+        "volume": 144107065
+      },
+      {
+        "date": "2026-11-17T00:00:00.000",
+        "open": 1840.07,
+        "high": 1844.25,
+        "low": 1827.67,
+        "close": 1837.13,
+        "volume": 170498922
+      },
+      {
+        "date": "2026-11-18T00:00:00.000",
+        "open": 1833.27,
+        "high": 1837.13,
+        "low": 1803.09,
+        "close": 1806.54,
+        "volume": 210070386
+      },
+      {
+        "date": "2026-11-19T00:00:00.000",
+        "open": 1804.49,
+        "high": 1808.95,
+        "low": 1784.89,
+        "close": 1788.51,
+        "volume": 173941473
+      },
+      {
+        "date": "2026-11-20T00:00:00.000",
+        "open": 1770.63,
+        "high": 1788.51,
+        "low": 1762.97,
+        "close": 1786.84,
+        "volume": 223829185
+      },
+      {
+        "date": "2026-11-23T00:00:00.000",
+        "open": 1777.15,
+        "high": 1798.87,
+        "low": 1762.47,
+        "close": 1791.12,
+        "volume": 174251245
+      },
+      {
+        "date": "2026-11-25T00:00:00.000",
+        "open": 1797.29,
+        "high": 1802.21,
+        "low": 1778.58,
+        "close": 1778.58,
+        "volume": 150531812
+      },
+      {
+        "date": "2026-11-26T00:00:00.000",
+        "open": 1762.57,
+        "high": 1778.58,
+        "low": 1728.88,
+        "close": 1728.88,
+        "volume": 243681138
+      },
+      {
+        "date": "2026-11-27T00:00:00.000",
+        "open": 1734.75,
+        "high": 1759.73,
+        "low": 1728.88,
+        "close": 1753.53,
+        "volume": 173264801
+      },
+      {
+        "date": "2026-11-30T00:00:00.000",
+        "open": 1762.48,
+        "high": 1765.67,
+        "low": 1749.63,
+        "close": 1761.47,
+        "volume": 151790004
+      },
+      {
+        "date": "2026-12-01T00:00:00.000",
+        "open": 1756.6,
+        "high": 1785.42,
+        "low": 1751.2,
+        "close": 1785.42,
+        "volume": 211948281
+      },
+      {
+        "date": "2026-12-02T00:00:00.000",
+        "open": 1784.84,
+        "high": 1791.33,
+        "low": 1767.62,
+        "close": 1772.48,
+        "volume": 284900522
+      }
+    ],
+    "accepted_dates": [
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-23",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01"
+    ]
+  },
+  "result": {
+    "success": true,
+    "required_sessions": 5,
+    "required_price_points": 6,
+    "available_price_points": 59,
+    "window_sessions": 5,
+    "window_price_points": 6,
+    "return_interval_count": 5,
+    "return_definition": "close_t_div_close_t_minus_5_minus_1",
+    "start_date": "2026-11-23",
+    "end_date": "2026-12-01",
+    "analysis_date": "2026-12-01",
+    "aligned_dates": [
+      "2026-11-23",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01"
+    ],
+    "average_dates": [
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01"
+    ],
+    "start_close": 19.75,
+    "end_close": 19.8,
+    "average_close_5d": 19.660000000000004,
+    "avg_close_5d": 19.660000000000004,
+    "return_5d": 0.25316455696202667,
+    "price_unit": "thousand_vnd",
+    "price_source": "vnstock6:fhsc",
+    "adjustment_basis": "provider_default:vnstock6:fhsc",
+    "adjustment_status": "unverified",
+    "session_status": "historical_daily",
+    "missing": {
+      "final_score": "Điểm ghi nhận từ phiên 2026-09-08; chưa có phân tích cho phiên giá 2026-12-01"
+    },
+    "stock_sessions": 59,
+    "volatility_5d": 0.9510539862142183,
+    "max_drawdown_5d": -1.7632241813602123,
+    "vnindex_sessions": 60,
+    "vnindex_return_5d": -1.2415004065663537,
+    "relative_strength_vnindex": 1.4946649635283804,
+    "vn30_sessions": 60,
+    "vn30_return_5d": -0.31823663406136404,
+    "relative_strength_vn30": 0.5714011910233907,
+    "available_common_sessions": 59,
+    "error": null,
+    "symbol": "ACB",
+    "analyzer_version": "five-day-v3",
+    "timeframe": "1D",
+    "alignment_mode": "exact_same_endpoint_dates",
+    "technical_score_origins": {
+      "start": "recomputed_ohlcv",
+      "end": "recomputed_ohlcv"
+    },
+    "technical_score_start": 17,
+    "technical_score_end": 44.0,
+    "technical_score_change": 27.0,
+    "rsi_start": 28.71,
+    "rsi_end": 36.31,
+    "macd_end": -0.46,
+    "macd_signal_end": -0.47,
+    "technical_version": "technical-v1",
+    "technical_start_available": true,
+    "technical_end_available": true,
+    "final_score": 81.95,
+    "grade": "A",
+    "scoring_mode": "BANK",
+    "scoring_profile_version": "bank-v1.1",
+    "scoring_trade_date": "2026-09-08",
+    "analyzed_at": "2026-09-09T04:21:11+07:00",
+    "scoring_as_of_safe": true,
+    "score_current": false,
+    "signal_status": "not_run"
+  }
+}

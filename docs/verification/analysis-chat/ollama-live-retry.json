@@ -1,0 +1,7 @@
+{
+  "mode": "Real Ollama via Flask",
+  "model": "glm-4.7-flash:latest",
+  "first_browser_attempt": "HTTP503 after configured60s timeout",
+  "second_attempt": "Caller ReadTimeout75s; Flask eventually logged Ollama timeout and HTTP503 at01:13:27",
+  "conclusion": "No successful live free-text answer verified; template demos work"
+}

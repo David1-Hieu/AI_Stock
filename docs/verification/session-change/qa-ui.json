@@ -1,0 +1,61 @@
+{
+  "mode": "Real Flask and browser; replay of after-browser real FHSC JSON, controlled negative/zero/missing and delayed ACB response; no fresh FHSC calls",
+  "results": {
+    "red_candle": "19,60\nnghìn đồng/cp\nPhiên 30/11/2026\n↑ TĂNG +50 đồng/cp (+0,26%)\nSo với đóng cửa 27/11/2026: 19,55 nghìn đồng/cp",
+    "flat": "19,55\nnghìn đồng/cp\nPhiên 30/11/2026\n→ ĐI NGANG 0 đồng/cp (0,00%)\nSo với đóng cửa 27/11/2026: 19,55 nghìn đồng/cp",
+    "down": "19,45\nnghìn đồng/cp\nPhiên 30/11/2026\n↓ GIẢM -100 đồng/cp (-0,51%)\nSo với đóng cửa 27/11/2026: 19,55 nghìn đồng/cp",
+    "missing": "19,60\nnghìn đồng/cp\nPhiên 30/11/2026\nChưa đủ dữ liệu\nChưa có cặp đóng cửa hai phiên cùng mã, đơn vị và ngày phù hợp",
+    "fast_switch": "46,30\nnghìn đồng/cp\nPhiên 30/11/2026\n↑ TĂNG +1.700 đồng/cp (+3,81%)\nSo với đóng cửa 27/11/2026: 44,60 nghìn đồng/cp"
+  },
+  "network": [
+    {
+      "url": "http://127.0.0.1:65382/api/analysis-data/ACB?chart_days=90&scope=technical",
+      "at": 1796034157.8288426
+    },
+    {
+      "url": "http://127.0.0.1:65382/api/analysis-data/ACB?chart_days=90",
+      "at": 1796034157.9582336
+    },
+    {
+      "url": "http://127.0.0.1:65382/api/analysis-data/ACB?chart_days=90&scope=technical",
+      "at": 1796034160.6173506
+    },
+    {
+      "url": "http://127.0.0.1:65382/api/analysis-data/ACB?chart_days=90",
+      "at": 1796034160.662772
+    },
+    {
+      "url": "http://127.0.0.1:65382/api/analysis-data/ACB?chart_days=90&scope=technical",
+      "at": 1796034163.3265126
+    },
+    {
+      "url": "http://127.0.0.1:65382/api/analysis-data/ACB?chart_days=90",
+      "at": 1796034163.378202
+    },
+    {
+      "url": "http://127.0.0.1:65382/api/analysis-data/ACB?chart_days=90&scope=technical",
+      "at": 1796034166.0229275
+    },
+    {
+      "url": "http://127.0.0.1:65382/api/analysis-data/ACB?chart_days=90",
+      "at": 1796034166.0510168
+    },
+    {
+      "url": "http://127.0.0.1:65382/api/analysis-data/ACB?chart_days=90&scope=technical",
+      "at": 1796034168.7248895
+    },
+    {
+      "url": "http://127.0.0.1:65382/api/analysis-data/ACB?chart_days=90",
+      "at": 1796034168.7528822
+    },
+    {
+      "url": "http://127.0.0.1:65382/api/analysis-data/FPT?chart_days=90&scope=technical",
+      "at": 1796034168.8795643
+    },
+    {
+      "url": "http://127.0.0.1:65382/api/analysis-data/FPT?chart_days=90",
+      "at": 1796034168.904974
+    }
+  ],
+  "js_errors": []
+}

@@ -1,0 +1,477 @@
+{
+  "mode": "Actual run.ps1 Flask, real saved data and real API responses; no provider replay",
+  "captured_at": "2026-11-30T01:55:01.728973+07:00",
+  "runtime": {
+    "cwd": "D:\\Graduate project\\Graduate project",
+    "imported_vnstock": {
+      "file": null,
+      "version": null
+    },
+    "parent_pid": 22984,
+    "pid": 24284,
+    "prefix": "C:\\Users\\ASUS-PRO\\.venv",
+    "python": "C:\\Users\\ASUS-PRO\\.venv\\Scripts\\python.exe",
+    "repo": "D:\\Graduate project\\Graduate project",
+    "request_id": "f851094d452c",
+    "versions": {
+      "vnstock": "6.0.1",
+      "vnstock-oapi": "0.1.2"
+    }
+  },
+  "pages": [
+    {
+      "page": "dashboard",
+      "width": 1440,
+      "height": 1708,
+      "overflow": false
+    },
+    {
+      "page": "screener",
+      "width": 1440,
+      "height": 900,
+      "overflow": false
+    },
+    {
+      "page": "analysis-empty",
+      "width": 1440,
+      "height": 900,
+      "overflow": false
+    },
+    {
+      "page": "watchlist",
+      "width": 1440,
+      "height": 900,
+      "overflow": false
+    },
+    {
+      "page": "portfolio",
+      "width": 1440,
+      "height": 1760,
+      "overflow": false
+    },
+    {
+      "page": "reports",
+      "width": 1440,
+      "height": 1355,
+      "overflow": false
+    },
+    {
+      "page": "news",
+      "width": 1440,
+      "height": 952,
+      "overflow": false,
+      "first_title": {
+        "x": 277,
+        "y": 536.953125,
+        "width": 547,
+        "height": 51
+      }
+    },
+    {
+      "page": "settings",
+      "width": 1440,
+      "height": 900,
+      "overflow": false
+    },
+    {
+      "page": "dashboard",
+      "width": 1024,
+      "height": 1955,
+      "overflow": false
+    },
+    {
+      "page": "screener",
+      "width": 1024,
+      "height": 900,
+      "overflow": false
+    },
+    {
+      "page": "analysis-empty",
+      "width": 1024,
+      "height": 900,
+      "overflow": false
+    },
+    {
+      "page": "watchlist",
+      "width": 1024,
+      "height": 900,
+      "overflow": false
+    },
+    {
+      "page": "portfolio",
+      "width": 1024,
+      "height": 1942,
+      "overflow": false
+    },
+    {
+      "page": "reports",
+      "width": 1024,
+      "height": 1696,
+      "overflow": false
+    },
+    {
+      "page": "news",
+      "width": 1024,
+      "height": 996,
+      "overflow": false,
+      "first_title": {
+        "x": 277,
+        "y": 536.953125,
+        "width": 339,
+        "height": 51
+      }
+    },
+    {
+      "page": "settings",
+      "width": 1024,
+      "height": 900,
+      "overflow": false
+    },
+    {
+      "page": "dashboard",
+      "width": 390,
+      "height": 2623,
+      "overflow": false
+    },
+    {
+      "page": "screener",
+      "width": 390,
+      "height": 896,
+      "overflow": false
+    },
+    {
+      "page": "analysis-empty",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "page": "watchlist",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "page": "portfolio",
+      "width": 390,
+      "height": 2305,
+      "overflow": false
+    },
+    {
+      "page": "reports",
+      "width": 390,
+      "height": 1897,
+      "overflow": false
+    },
+    {
+      "page": "news",
+      "width": 390,
+      "height": 1131,
+      "overflow": false,
+      "first_title": {
+        "x": 33,
+        "y": 375.5625,
+        "width": 324,
+        "height": 51
+      }
+    },
+    {
+      "page": "settings",
+      "width": 390,
+      "height": 1154,
+      "overflow": false
+    }
+  ],
+  "network": [
+    {
+      "url": "http://127.0.0.1:5000/api/monitor/VNINDEX/history?limit=30",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/portfolio",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/dashboard/summary",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/watchlist",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/screener/latest",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/watchlist",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/portfolio",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/recommendations/latest",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/monitor/VNINDEX/history?limit=30",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/portfolio",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/dashboard/summary",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/watchlist",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/screener/latest",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/watchlist",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/portfolio",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/recommendations/latest",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/portfolio",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/monitor/VNINDEX/history?limit=30",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/dashboard/summary",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/watchlist",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/screener/latest",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/watchlist",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/portfolio",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/recommendations/latest",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/screener/latest",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/screener/run",
+      "status": 200,
+      "success": true,
+      "data_status": "complete",
+      "error": null,
+      "reason": null,
+      "request_id": null
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/screener/latest",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5000/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "status": 503,
+      "success": false,
+      "data_status": null,
+      "error": "FHSC thông báo đang bảo trì hoặc nâng cấp. Hãy thử lại trong khung giờ 06:00–23:59 theo thông báo nguồn.",
+      "reason": "REFERENCE_UNAVAILABLE",
+      "request_id": null
+    }
+  ],
+  "js_errors": [],
+  "checks": [
+    "Chat AI opens and closes through unchanged handler"
+  ],
+  "live_screener": {
+    "seconds": 1.701,
+    "ui_status": "Kết quả đã lưu · Phân tích lúc 01:56:17 30/11/2026 · Bộ lọc web · 1 mã · Đạt điều kiện 1 · RS 1/1 vs VNINDEX · 1,66s",
+    "table": "1\tHPG\t65,12\t77\t87,29\t24\t71\t+0.79%\t-0.25%\t+0.27%\tB\t+ Theo dõi"
+  },
+  "cached_screener": "1\tHPG\t65,12\t77\t87,29\t24\t71\t+0.79%\t-0.25%\t+0.27%\tB\t+ Theo dõi",
+  "live_analysis": {
+    "seconds": 0.774,
+    "status": "Không thể tải phân tích HPG: FHSC thông báo đang bảo trì hoặc nâng cấp. Hãy thử lại trong khung giờ 06:00–23:59 theo thông báo nguồn.",
+    "quote": "N/A · Chưa tải được giá"
+  },
+  "font": "\"Segoe UI\", Arial, sans-serif"
+}

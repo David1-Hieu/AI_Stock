@@ -1,0 +1,33 @@
+2026-11-22 20:08:49,598 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-11-22 20:08:49,615 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-11-22 20:08:50,373 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:50] "GET /analysis/PVD HTTP/1.1" 200 -
+2026-11-22 20:08:50,828 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:50] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-11-22 20:08:50,844 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:50] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-11-22 20:08:50,846 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:50] "GET /static/css/cyan_workspace.css?v=20261122-2 HTTP/1.1" 200 -
+2026-11-22 20:08:50,849 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:50] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-11-22 20:08:50,851 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:50] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-11-22 20:08:50,853 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:50] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-11-22 20:08:50,857 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:50] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-11-22 20:08:50,858 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:50] "GET /static/js/news_components.js HTTP/1.1" 200 -
+2026-11-22 20:08:50,858 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:50] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-11-22 20:08:50,860 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:50] "GET /static/js/analysis_page.js HTTP/1.1" 200 -
+2026-11-22 20:08:50,864 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:50] "GET /static/js/manual_sentiment.js HTTP/1.1" 200 -
+2026-11-22 20:08:50,882 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:50] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-11-22 20:08:50,897 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:50] "GET /static/css/workspace.css HTTP/1.1" 200 -
+2026-11-22 20:08:50,902 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:50] "GET /static/css/research_workspace.css HTTP/1.1" 200 -
+2026-11-22 20:08:51,846 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:51] "GET /analysis/PVD HTTP/1.1" 200 -
+2026-11-22 20:08:51,868 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:51] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-11-22 20:08:51,870 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:51] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-11-22 20:08:51,872 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:51] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-11-22 20:08:51,874 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:51] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-11-22 20:08:51,875 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:51] "GET /static/css/workspace.css HTTP/1.1" 200 -
+2026-11-22 20:08:51,878 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:51] "GET /static/css/research_workspace.css HTTP/1.1" 200 -
+2026-11-22 20:08:51,887 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:51] "GET /static/css/cyan_workspace.css?v=20261122-2 HTTP/1.1" 200 -
+2026-11-22 20:08:51,887 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:51] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-11-22 20:08:51,888 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:51] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-11-22 20:08:51,888 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:51] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-11-22 20:08:51,893 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:51] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-11-22 20:08:51,899 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:51] "GET /static/js/news_components.js HTTP/1.1" 200 -
+2026-11-22 20:08:51,901 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:51] "GET /static/js/analysis_page.js HTTP/1.1" 200 -
+2026-11-22 20:08:51,902 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 20:08:51] "GET /static/js/manual_sentiment.js HTTP/1.1" 200 -
+PASS: Q3/2026, annual2025, quarter selection, no selector requests, missing quarter, mobile

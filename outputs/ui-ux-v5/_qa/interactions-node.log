@@ -1,0 +1,10 @@
+PASS Watchlist return: sort/filter/nonzero scroll
+PASS Chat suggestion on saved PVD: no source fetch
+PASS Screener run, sort, advanced disclosure retains state and partial result
+PASS Background analysis: leave during finance, restore same job and F5
+PASS Finance failure keeps price/chart; isolated retry
+PASS PVD pending response does not overwrite ACB
+PASS Desktop compact sidebar and keyboard focus
+PASS Mobile menu, table ends, chat keyboard access
+PASS Reduced motion and forced colors
+DONE 9 / 9 JS 0

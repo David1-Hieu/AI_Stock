@@ -1,0 +1,84 @@
+{
+  "runtime": {
+    "cwd": "D:\\Graduate project\\Graduate project",
+    "imported_vnstock": {
+      "file": null,
+      "version": null
+    },
+    "parent_pid": 12172,
+    "pid": 39232,
+    "prefix": "C:\\Users\\ASUS-PRO\\.venv",
+    "python": "C:\\Users\\ASUS-PRO\\.venv\\Scripts\\python.exe",
+    "repo": "D:\\Graduate project\\Graduate project",
+    "request_id": "0516accff1e9",
+    "versions": {
+      "vnstock": "6.0.1",
+      "vnstock-oapi": "0.1.2"
+    }
+  },
+  "response": {
+    "answer": "Theo bản phân tích phiên 2026-12-01 của PVD (khung 1D): RSI(14): 50,74 — vùng trung tính. Trong 5 phiên (2026-11-23 → 2026-12-01), PVD có lợi suất +3,99%; VN30 -0,32%, PVD vượt VN30 4,31 điểm phần trăm.",
+    "context": {
+      "job_id": "6102659202a041488b018a4a984c1783",
+      "mode": "quarter",
+      "period": "2026-Q3",
+      "price_date": "2026-12-01",
+      "symbol": "PVD",
+      "timeframe": "1D"
+    },
+    "context_id": "aa3aebc84e2a9154e272a3872cdb4c65d236219862c359c52b8fa50ad206e205",
+    "evidence": {
+      "analysis_date": "2026-12-01",
+      "indicators": {
+        "rsi": {
+          "date": "2026-12-01",
+          "field": "technical.indicators.rsi",
+          "period": 14,
+          "regions": {
+            "neutral": "30..70 inclusive",
+            "overbought": ">70",
+            "oversold": "<30",
+            "source": "technical.detect_signals / analysis_page.renderTechnical"
+          },
+          "timeframe": "1D",
+          "value": 50.74
+        }
+      },
+      "job_id": "6102659202a041488b018a4a984c1783",
+      "relative": {
+        "definition": "stock_return_minus_benchmark_return; percentage_points",
+        "end_date": "2026-12-01",
+        "field": "monitor",
+        "relative_strength_vn30": 4.3059666954110565,
+        "relative_strength_vnindex": 5.229230467916047,
+        "required_sessions": 5,
+        "return_5d": 3.9877300613496924,
+        "start_date": "2026-11-23",
+        "vn30_return_5d": -0.31823663406136404,
+        "vnindex_return_5d": -1.2415004065663537
+      },
+      "symbol": "PVD",
+      "timeframe": "1D"
+    },
+    "explanation_unavailable": false,
+    "method": "lookup",
+    "model": null,
+    "retryable": false,
+    "sources": [
+      {
+        "label": "Phân tích kỹ thuật",
+        "tab": "technical"
+      },
+      {
+        "label": "Theo dõi 5 phiên — mốc đối chiếu",
+        "tab": "monitor"
+      }
+    ],
+    "success": true
+  },
+  "js_errors": [],
+  "mobile_overflow": false,
+  "ollama_ps": {
+    "models": []
+  }
+}

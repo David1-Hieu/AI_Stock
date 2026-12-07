@@ -1,0 +1,119 @@
+[
+  {
+    "width": 1440,
+    "scroll": 1440,
+    "firstRow": null,
+    "score": null,
+    "page": "dashboard"
+  },
+  {
+    "width": 1440,
+    "scroll": 1440,
+    "firstRow": {
+      "x": 272,
+      "y": 501.421875,
+      "width": 1105,
+      "height": 55.140625,
+      "top": 501.421875,
+      "right": 1377,
+      "bottom": 556.5625,
+      "left": 272
+    },
+    "score": null,
+    "page": "screener"
+  },
+  {
+    "width": 1440,
+    "scroll": 1440,
+    "firstRow": null,
+    "score": {
+      "x": 252,
+      "y": 288.59375,
+      "width": 1160,
+      "height": 108.578125,
+      "top": 288.59375,
+      "right": 1412,
+      "bottom": 397.171875,
+      "left": 252
+    },
+    "page": "analysis"
+  },
+  {
+    "width": 1024,
+    "scroll": 1024,
+    "firstRow": null,
+    "score": null,
+    "page": "dashboard"
+  },
+  {
+    "width": 1024,
+    "scroll": 1024,
+    "firstRow": {
+      "x": 264,
+      "y": 579.421875,
+      "width": 1000,
+      "height": 55.140625,
+      "top": 579.421875,
+      "right": 1264,
+      "bottom": 634.5625,
+      "left": 264
+    },
+    "score": null,
+    "page": "screener"
+  },
+  {
+    "width": 1024,
+    "scroll": 1024,
+    "firstRow": null,
+    "score": {
+      "x": 244,
+      "y": 288.59375,
+      "width": 760,
+      "height": 115.484375,
+      "top": 288.59375,
+      "right": 1004,
+      "bottom": 404.078125,
+      "left": 244
+    },
+    "page": "analysis"
+  },
+  {
+    "width": 390,
+    "scroll": 390,
+    "firstRow": null,
+    "score": null,
+    "page": "dashboard"
+  },
+  {
+    "width": 390,
+    "scroll": 390,
+    "firstRow": {
+      "x": 32,
+      "y": 796.890625,
+      "width": 1000,
+      "height": 55.140625,
+      "top": 796.890625,
+      "right": 1032,
+      "bottom": 852.03125,
+      "left": 32
+    },
+    "score": null,
+    "page": "screener"
+  },
+  {
+    "width": 390,
+    "scroll": 390,
+    "firstRow": null,
+    "score": {
+      "x": 16,
+      "y": 461.375,
+      "width": 358,
+      "height": 238.359375,
+      "top": 461.375,
+      "right": 374,
+      "bottom": 699.734375,
+      "left": 16
+    },
+    "page": "analysis"
+  }
+]

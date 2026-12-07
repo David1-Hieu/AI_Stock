@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-heading analysis-heading">
+  <div>
+    
+    <h1>Phân tích cổ phiếu{% if symbol %} <span class="analysis-symbol-title">{{ symbol }}</span>{% endif %}</h1>
+  </div>
+  {% if symbol %}
+  <div class="button-row">
+    <button id="addCurrentWatch" class="button secondary">Theo dõi</button>
+    <a class="button secondary" href="/portfolio?symbol={{ symbol|urlencode }}">Thêm vị thế</a><button id="refreshAnalysis" class="button">Làm mới dữ liệu</button>
+  </div>
+  {% endif %}
+</section>
+
+<section class="panel analysis-search-panel">
+  <form id="analysisSymbolForm" class="analysis-symbol-form">
+    <div>
+      <label for="analysisSymbolInput">Mã cổ phiếu</label>
+      <div class="analysis-symbol-controls">
+        <input id="analysisSymbolInput" value="{{ symbol or '' }}" placeholder="Nhập mã cổ phiếu..." maxlength="12" autocomplete="off" spellcheck="false" aria-label="Mã cổ phiếu">
+        <button class="button" type="submit">Phân tích</button>
+      </div>
+    </div>
+    <p class="subtle compact">Nhập mã cổ phiếu gồm 3 chữ cái để tải dữ liệu kỹ thuật và cơ bản.</p>
+  </form>
+</section>
+
+<div id="analysisStatus" class="analysis-status" hidden></div>
+<div id="scoreStrip" class="metric-grid analysis-score-strip"></div>
+
+<section class="panel analysis-main-panel">
+  <div class="tabbar analysis-tabbar" role="tablist">
+    <button class="tab active" data-tab="overview" type="button">Tổng quan</button>
+    <button class="tab" data-tab="technical" type="button">Phân tích kỹ thuật</button>
+    <button class="tab" data-tab="fundamental" type="button">Phân tích cơ bản</button>
+    <button class="tab" data-tab="monitor" type="button">Theo dõi 5 phiên</button>
+    <button class="tab" data-tab="ai" type="button">Nhận định AI</button>
+  </div>
+
+  <div id="analysisLoading" class="analysis-loading" hidden>
+    <div class="loading-spinner"></div>
+    <strong id="analysisLoadingText">Đang tải dữ liệu...</strong>
+  </div>
+
+  <div id="tab-overview" class="tab-content active"></div>
+  <div id="tab-technical" class="tab-content"></div>
+  <div id="tab-fundamental" class="tab-content"></div>
+  <div id="tab-monitor" class="tab-content"></div>
+  <div id="tab-ai" class="tab-content"></div><p class="context-note">Nhận định AI sử dụng dữ liệu kỹ thuật và cơ bản được tải cho mã này. Phân tích cảm xúc tin được cung cấp riêng bên dưới.</p>
+</section>
+<section class="panel" id="manualSentiment">
+  <h2>Phân tích cảm xúc tin tài chính</h2>
+  <p class="context-note">Nhập tiêu đề hoặc đoạn tin tiếng Việt. PhoBERT được huấn luyện trên tiêu đề và đọc tối đa 256 token; kết quả không phải dự báo giá.</p>
+  <form id="sentimentForm">
+    <label for="sentimentText">Nội dung tin</label>
+    <textarea id="sentimentText" rows="4" maxlength="5000" style="width:100%;box-sizing:border-box" placeholder="Nhập tiêu đề hoặc đoạn tin tài chính tiếng Việt…" required></textarea>
+    <button class="button" id="sentimentSubmit" type="submit">Phân tích tin</button>
+  </form>
+  <p id="sentimentStatus" role="status"></p>
+  <div id="sentimentResult" aria-live="polite" hidden></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>window.CURRENT_SYMBOL={{ symbol|tojson }};</script>
+<script src="{{ url_for('static', filename='js/analysis_page.js') }}"></script>
+<script src="{{ url_for('static', filename='js/manual_sentiment.js') }}"></script>
+{% endblock %}
+

@@ -1,0 +1,17 @@
+{
+  "cwd": "D:\\Graduate project\\Graduate project",
+  "imported_vnstock": {
+    "file": "C:\\Users\\ASUS-PRO\\.venv\\Lib\\site-packages\\vnstock\\__init__.py",
+    "version": "6.0.1"
+  },
+  "parent_pid": 9764,
+  "pid": 9240,
+  "prefix": "C:\\Users\\ASUS-PRO\\.venv",
+  "python": "C:\\Users\\ASUS-PRO\\.venv\\Scripts\\python.exe",
+  "repo": "D:\\Graduate project\\Graduate project",
+  "request_id": "d1191f11527e",
+  "versions": {
+    "vnstock": "6.0.1",
+    "vnstock-oapi": "0.1.2"
+  }
+}

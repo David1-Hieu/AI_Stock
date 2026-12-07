@@ -1,0 +1,113 @@
+{
+  "dialogs": [
+    {
+      "question": "Giải thích định giá (Quý)",
+      "answer": "Giải thích định giá\nEPS TTM ước tính 975 đồng/cp, cửa sổ 2025-Q4 – 2026-Q3, kỳ BCTC 2026-Q3. P/E TTM ước tính 17,38 lần; P/B 0,91 lần, ngày giá 2026-12-01, nguồn vnstock6:fhsc. Ước tính bằng LNST công ty mẹ 4 quý / cổ phiếu lưu hành cuối kỳ; P/E dùng EPS TTM chưa làm tròn và P/B dùng BVPS cuối quý chưa làm tròn.\nTóm tắt tự động theo mẫu · PVD · Phiên 1/12/2026 · Chế độ Quý · 2026-Q3\nNguồn: Phân tích cơ bản · Quý",
+      "context": "PVD · Phiên 1/12/2026 · Chế độ Quý · 2026-Q3"
+    },
+    {
+      "question": "Giải thích định giá (Năm)",
+      "answer": "Giải thích định giá\nKỳ BCTC: năm 2025, nguồn vnstock6:fhsc: P/E 15,17 lần, P/B 0,94 lần, EPS 1.868 đồng/cp. Ngày giá FHSC chưa xác minh. EPS thuộc kỳ tài chính năm theo nguồn; loại EPS chưa xác minh.\nTóm tắt tự động theo mẫu · PVD · Phiên 1/12/2026 · Chế độ Năm · 2025\nNguồn: Phân tích cơ bản · Năm",
+      "context": "PVD · Phiên 1/12/2026 · Chế độ Năm · 2025"
+    },
+    {
+      "question": "Vì sao EPS năm khác EPS TTM?",
+      "answer": "Giải thích định giá\nKỳ BCTC: năm 2025, nguồn vnstock6:fhsc: P/E 15,17 lần, P/B 0,94 lần, EPS 1.868 đồng/cp. Ngày giá FHSC chưa xác minh. EPS thuộc kỳ tài chính năm theo nguồn; loại EPS chưa xác minh.\nTóm tắt tự động theo mẫu · PVD · Phiên 1/12/2026 · Chế độ Năm · 2025\nNguồn: Phân tích cơ bản · Năm\nVì sao EPS năm khác EPS TTM? Chỉ giải thích theo dữ liệu đang có.\nChưa nhận được câu trả lời từ Ollama. Bạn có thể thử lại hoặc dùng ba câu hỏi gợi ý theo mẫu.Thử lại"
+    }
+  ],
+  "errors": [],
+  "network": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/analysis/PVD?job=6102659202a041488b018a4a984c1783&valuation_mode=quarter"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/app.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/chatbot.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/components.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/intelligence.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/workspace.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/research_workspace.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/cyan_workspace.css?v=20261122-2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/css/usability.css?v=20261130-1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/common.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/ui_components.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/chatbot.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/shell.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/news_components.js?v=usability-1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/analysis_page.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/static/js/manual_sentiment.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/api/agent/status"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/api/analysis-jobs/recent?limit=6"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/api/analysis-jobs/6102659202a041488b018a4a984c1783"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5000/api/analysis-jobs/recent?limit=6"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5000/api/chat"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5000/api/chat"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5000/api/chat"
+    }
+  ]
+}

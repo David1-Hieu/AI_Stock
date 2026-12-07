@@ -1,0 +1,375 @@
+{
+  "mode": "Fresh Market(fhsc).equity(symbol).ohlcv; no repository cache; default FHSC price basis, adjustment metadata not assumed",
+  "collected_at": "2026-11-30T17:06:59.521923+07:00",
+  "symbols": {
+    "ACB": {
+      "raw_columns": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "raw_rows": [
+        {
+          "time": "2026-11-26 07:00:00+07:00",
+          "open": 19.65,
+          "high": 19.7,
+          "low": 19.35,
+          "close": 19.5,
+          "volume": 9113000
+        },
+        {
+          "time": "2026-11-27 07:00:00+07:00",
+          "open": 19.5,
+          "high": 19.65,
+          "low": 19.45,
+          "close": 19.55,
+          "volume": 5946700
+        },
+        {
+          "time": "2026-11-30 07:00:00+07:00",
+          "open": 19.6,
+          "high": 19.65,
+          "low": 19.45,
+          "close": 19.6,
+          "volume": 3157700
+        }
+      ],
+      "normalized": [
+        {
+          "date": "2026-11-26 00:00:00",
+          "open": 19.65,
+          "high": 19.7,
+          "low": 19.35,
+          "close": 19.5,
+          "volume": 9113000
+        },
+        {
+          "date": "2026-11-27 00:00:00",
+          "open": 19.5,
+          "high": 19.65,
+          "low": 19.45,
+          "close": 19.55,
+          "volume": 5946700
+        },
+        {
+          "date": "2026-11-30 00:00:00",
+          "open": 19.6,
+          "high": 19.65,
+          "low": 19.45,
+          "close": 19.6,
+          "volume": 3157700
+        }
+      ],
+      "provider": "vnstock6:fhsc",
+      "price_unit": "thousand_vnd",
+      "repo_cache_used": false,
+      "http_requests": [
+        {
+          "path": "/market/quotes/stocks/ACB/history",
+          "params": {
+            "from": "1795626000",
+            "to": "1796057999",
+            "resolution": "1D"
+          },
+          "status": 200,
+          "fetched_at": "2026-11-30T17:07:00.887468+07:00",
+          "seconds": 0.532,
+          "body": {
+            "error_code": "0",
+            "message": "success",
+            "data": {
+              "symbol": "ACB",
+              "currency": "VND",
+              "resolution": "1D",
+              "series": [
+                {
+                  "t": 1795651200,
+                  "o": 19650,
+                  "h": 19700,
+                  "l": 19350,
+                  "c": 19500,
+                  "v": 9113000
+                },
+                {
+                  "t": 1795737600,
+                  "o": 19500,
+                  "h": 19650,
+                  "l": 19450,
+                  "c": 19550,
+                  "v": 5946700
+                },
+                {
+                  "t": 1795996800,
+                  "o": 19600,
+                  "h": 19650,
+                  "l": 19450,
+                  "c": 19600,
+                  "v": 3157700
+                }
+              ]
+            },
+            "traceId": "3a2552b4-897d-480d-861b-32aa69c02c5b"
+          }
+        }
+      ],
+      "seconds": 1.383,
+      "comparison": {
+        "previous_date": "2026-11-27",
+        "date": "2026-11-30",
+        "previous_close": 19.55,
+        "close": 19.6,
+        "delta": 0.05000000000000071,
+        "pct": 0.2557544757033181
+      }
+    },
+    "FPT": {
+      "raw_columns": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "raw_rows": [
+        {
+          "time": "2026-11-26 07:00:00+07:00",
+          "open": 44.58,
+          "high": 45.41,
+          "low": 43.5,
+          "close": 43.5,
+          "volume": 13993100
+        },
+        {
+          "time": "2026-11-27 07:00:00+07:00",
+          "open": 43.8,
+          "high": 45.3,
+          "low": 43.75,
+          "close": 44.6,
+          "volume": 12431700
+        },
+        {
+          "time": "2026-11-30 07:00:00+07:00",
+          "open": 44.9,
+          "high": 47.65,
+          "low": 44.7,
+          "close": 46.3,
+          "volume": 17323800
+        }
+      ],
+      "normalized": [
+        {
+          "date": "2026-11-26 00:00:00",
+          "open": 44.58,
+          "high": 45.41,
+          "low": 43.5,
+          "close": 43.5,
+          "volume": 13993100
+        },
+        {
+          "date": "2026-11-27 00:00:00",
+          "open": 43.8,
+          "high": 45.3,
+          "low": 43.75,
+          "close": 44.6,
+          "volume": 12431700
+        },
+        {
+          "date": "2026-11-30 00:00:00",
+          "open": 44.9,
+          "high": 47.65,
+          "low": 44.7,
+          "close": 46.3,
+          "volume": 17323800
+        }
+      ],
+      "provider": "vnstock6:fhsc",
+      "price_unit": "thousand_vnd",
+      "repo_cache_used": false,
+      "http_requests": [
+        {
+          "path": "/market/quotes/stocks/FPT/history",
+          "params": {
+            "from": "1795626000",
+            "to": "1796057999",
+            "resolution": "1D"
+          },
+          "status": 200,
+          "fetched_at": "2026-11-30T17:07:02.180887+07:00",
+          "seconds": 0.161,
+          "body": {
+            "error_code": "0",
+            "message": "success",
+            "data": {
+              "symbol": "FPT",
+              "currency": "VND",
+              "resolution": "1D",
+              "series": [
+                {
+                  "t": 1795651200,
+                  "o": 44580,
+                  "h": 45410,
+                  "l": 43500,
+                  "c": 43500,
+                  "v": 13993100
+                },
+                {
+                  "t": 1795737600,
+                  "o": 43800,
+                  "h": 45300,
+                  "l": 43750,
+                  "c": 44600,
+                  "v": 12431700
+                },
+                {
+                  "t": 1795996800,
+                  "o": 44900,
+                  "h": 47650,
+                  "l": 44700,
+                  "c": 46300,
+                  "v": 17323800
+                }
+              ]
+            },
+            "traceId": "83e0ee96-244e-4a8b-8719-859343e6e48b"
+          }
+        }
+      ],
+      "seconds": 1.296,
+      "comparison": {
+        "previous_date": "2026-11-27",
+        "date": "2026-11-30",
+        "previous_close": 44.6,
+        "close": 46.3,
+        "delta": 1.6999999999999957,
+        "pct": 3.811659192825112
+      }
+    },
+    "PVD": {
+      "raw_columns": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "raw_rows": [
+        {
+          "time": "2026-11-26 07:00:00+07:00",
+          "open": 15.6,
+          "high": 16.15,
+          "low": 15.5,
+          "close": 15.5,
+          "volume": 3283700
+        },
+        {
+          "time": "2026-11-27 07:00:00+07:00",
+          "open": 15.7,
+          "high": 16.55,
+          "low": 15.65,
+          "close": 16.55,
+          "volume": 7836700
+        },
+        {
+          "time": "2026-11-30 07:00:00+07:00",
+          "open": 16.8,
+          "high": 17.3,
+          "low": 16.65,
+          "close": 17.2,
+          "volume": 6460700
+        }
+      ],
+      "normalized": [
+        {
+          "date": "2026-11-26 00:00:00",
+          "open": 15.6,
+          "high": 16.15,
+          "low": 15.5,
+          "close": 15.5,
+          "volume": 3283700
+        },
+        {
+          "date": "2026-11-27 00:00:00",
+          "open": 15.7,
+          "high": 16.55,
+          "low": 15.65,
+          "close": 16.55,
+          "volume": 7836700
+        },
+        {
+          "date": "2026-11-30 00:00:00",
+          "open": 16.8,
+          "high": 17.3,
+          "low": 16.65,
+          "close": 17.2,
+          "volume": 6460700
+        }
+      ],
+      "provider": "vnstock6:fhsc",
+      "price_unit": "thousand_vnd",
+      "repo_cache_used": false,
+      "http_requests": [
+        {
+          "path": "/market/quotes/stocks/PVD/history",
+          "params": {
+            "from": "1795626000",
+            "to": "1796057999",
+            "resolution": "1D"
+          },
+          "status": 200,
+          "fetched_at": "2026-11-30T17:07:03.871441+07:00",
+          "seconds": 0.193,
+          "body": {
+            "error_code": "0",
+            "message": "success",
+            "data": {
+              "symbol": "PVD",
+              "currency": "VND",
+              "resolution": "1D",
+              "series": [
+                {
+                  "t": 1795651200,
+                  "o": 15600,
+                  "h": 16150,
+                  "l": 15500,
+                  "c": 15500,
+                  "v": 3283700
+                },
+                {
+                  "t": 1795737600,
+                  "o": 15700,
+                  "h": 16550,
+                  "l": 15650,
+                  "c": 16550,
+                  "v": 7836700
+                },
+                {
+                  "t": 1795996800,
+                  "o": 16800,
+                  "h": 17300,
+                  "l": 16650,
+                  "c": 17200,
+                  "v": 6460700
+                }
+              ]
+            },
+            "traceId": "3a3dd5d6-5bf3-4505-84c8-c599a413bdd8"
+          }
+        }
+      ],
+      "seconds": 1.684,
+      "comparison": {
+        "previous_date": "2026-11-27",
+        "date": "2026-11-30",
+        "previous_close": 16.55,
+        "close": 17.2,
+        "delta": 0.6499999999999986,
+        "pct": 3.92749244712991
+      }
+    }
+  }
+}

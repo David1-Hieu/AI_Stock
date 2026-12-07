@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/screener_page.css') }}">
+
+<section class="page-heading screener-heading">
+  <div>
+    <p class="eyebrow">MULTI-FACTOR RANKING</p>
+    <h1>Stock Screener</h1>
+    <p>Fundamental · Valuation · Technical · Risk.</p>
+  </div>
+</section>
+
+<section class="panel screener-control-panel">
+  <div class="screener-control-head">
+    <div>
+      <p class="screener-control-kicker">TICKER UNIVERSE</p>
+      <h2>Chọn danh sách phân tích</h2>
+      <p class="subtle">Nhập mã rồi nhấn Enter, dấu phẩy hoặc dán cả danh sách.</p>
+    </div>
+    <div id="screenerTickerCount" class="screener-count">0 / 15 mã</div>
+  </div>
+
+  <div id="screenerChipField" class="screener-chip-field" role="group" aria-label="Danh sách mã cổ phiếu">
+    <div id="screenerChips" class="screener-chips"></div>
+    <input
+      id="screenerSymbolInput"
+      class="screener-symbol-input"
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="Thêm mã..."
+      aria-label="Thêm mã cổ phiếu"
+    >
+  </div>
+
+  <div id="screenerInputError" class="screener-input-error" aria-live="polite"></div>
+
+  <div class="screener-control-footer">
+    <div class="screener-helper">
+      Ví dụ: FPT, VCB, MBB · Tối đa 15 mã mỗi lần chạy
+    </div>
+
+    <div class="screener-actions">
+      <details class="screener-options">
+        <summary>Tùy chọn dữ liệu</summary>
+        <div class="screener-options-popover">
+          <label class="screener-refresh-option">
+            <input type="checkbox" id="screenerForceRefresh">
+            <span class="screener-toggle" aria-hidden="true"></span>
+            <span>
+              <strong>Làm mới dữ liệu</strong>
+              <small>Tải lại Technical và Fundamental thay vì dùng cache còn hạn.</small>
+            </span>
+          </label>
+        </div>
+      </details>
+
+      <button id="reloadScreening" class="button secondary screener-secondary-btn">
+        Kết quả gần nhất
+      </button>
+      <button id="runScreening" class="button screener-run-btn">
+        Run Screener
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="panel table-panel screener-results-panel">
+  <div class="screener-results-head">
+    <div>
+      <h2>Kết quả</h2>
+      <div id="screeningMeta" class="subtle">Đang tải kết quả gần nhất...</div>
+    </div>
+  </div>
+
+  <div class="screener-filter-builder" id="screenerFilterBuilder">
+    <div class="screener-filter-head">
+      <div>
+        <p class="screener-control-kicker">FILTER BUILDER</p>
+        <h3>Lọc kết quả hiện tại</h3>
+        <p class="subtle">Lọc client-side trên kết quả đã tải, không chạy lại Screener.</p>
+      </div>
+      <div class="screener-filter-actions">
+        <span id="screenerFilterCount" class="screener-filter-count">0 / 0 mã</span>
+        <button id="resetScreenerFilters" type="button" class="button secondary screener-filter-reset">Reset</button>
+      </div>
+    </div>
+
+    <div class="screener-filter-grid">
+      <label class="screener-filter-field">
+        <span>Final ≥</span>
+        <input id="filterFinalMin" type="number" min="0" max="100" step="1" placeholder="0">
+      </label>
+      <label class="screener-filter-field">
+        <span>Fund. ≥</span>
+        <input id="filterFundamentalMin" type="number" min="0" max="100" step="1" placeholder="0">
+      </label>
+      <label class="screener-filter-field">
+        <span>Valuation ≥</span>
+        <input id="filterValuationMin" type="number" min="0" max="100" step="1" placeholder="0">
+      </label>
+      <label class="screener-filter-field">
+        <span>Technical ≥</span>
+        <input id="filterTechnicalMin" type="number" min="0" max="100" step="1" placeholder="0">
+      </label>
+      <label class="screener-filter-field">
+        <span>Safety ≥</span>
+        <input id="filterSafetyMin" type="number" min="0" max="100" step="1" placeholder="0">
+      </label>
+      <label class="screener-filter-field">
+        <span>RS 1D ≥</span>
+        <input id="filterRs1dMin" type="number" step="0.1" placeholder="%" inputmode="decimal">
+      </label>
+      <label class="screener-filter-field">
+        <span>RS 1W ≥</span>
+        <input id="filterRs1wMin" type="number" step="0.1" placeholder="%" inputmode="decimal">
+      </label>
+      <label class="screener-filter-field">
+        <span>RS 1M ≥</span>
+        <input id="filterRs1mMin" type="number" step="0.1" placeholder="%" inputmode="decimal">
+      </label>
+      <label class="screener-filter-check">
+        <input id="filterEligibleOnly" type="checkbox">
+        <span>Eligible only</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Mã</th>
+          <th>Final</th>
+          <th>Fund.</th>
+          <th>Valuation</th>
+          <th>Technical</th>
+          <th>Safety</th>
+          <th title="Relative Strength 1 phiên so với VNIndex">RS 1D</th>
+          <th title="Relative Strength 5 phiên so với VNIndex">RS 1W</th>
+          <th title="Relative Strength 20 phiên so với VNIndex">RS 1M</th>
+          <th>Grade</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody id="screeningBody"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/screener_page.js') }}"></script>
+{% endblock %}

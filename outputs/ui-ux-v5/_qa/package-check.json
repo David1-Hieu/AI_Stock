@@ -1,0 +1,20 @@
+{
+  "zip": "D:\\Graduate project\\Graduate project\\outputs\\ui-ux-v5\\AI_Stock_UI_UX_V5.zip",
+  "bytes": 5598805,
+  "counts": {
+    "before": {
+      "desktop": 21,
+      "mobile": 29
+    },
+    "after": {
+      "desktop": 21,
+      "mobile": 29
+    }
+  },
+  "png_crc_zlib_verified": 100,
+  "members": 101,
+  "extracted_hashes_match": true,
+  "head": "cd0f683ce7074e1d4b2401729d39cb8a8996c772",
+  "unit_tests": "359",
+  "unit_seconds": "124.361"
+}

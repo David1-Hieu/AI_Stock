@@ -1,0 +1,16 @@
+test_bank_partial_assessment_is_retained (tests.test_display_result_consistency.DisplayResultConsistencyTests.test_bank_partial_assessment_is_retained) ... ok
+test_error_does_not_turn_into_action (tests.test_display_result_consistency.DisplayResultConsistencyTests.test_error_does_not_turn_into_action) ... ok
+test_explicit_completed_watch_is_not_no_trigger (tests.test_display_result_consistency.DisplayResultConsistencyTests.test_explicit_completed_watch_is_not_no_trigger) ... ok
+test_legacy_storage_action_is_not_evidence_of_execution (tests.test_display_result_consistency.DisplayResultConsistencyTests.test_legacy_storage_action_is_not_evidence_of_execution) ... ok
+test_legacy_without_current_component_is_identified (tests.test_display_result_consistency.DisplayResultConsistencyTests.test_legacy_without_current_component_is_identified) ... ok
+test_not_run_incomplete_and_failed_are_distinct (tests.test_display_result_consistency.DisplayResultConsistencyTests.test_not_run_incomplete_and_failed_are_distinct) ... ok
+test_null_current_component_cannot_fall_back_to_legacy_score (tests.test_display_result_consistency.DisplayResultConsistencyTests.test_null_current_component_cannot_fall_back_to_legacy_score) ... ok
+test_pvd_current_component_replaces_legacy_summary_only_for_display (tests.test_display_result_consistency.DisplayResultConsistencyTests.test_pvd_current_component_replaces_legacy_summary_only_for_display) ... ok
+test_success_empty_signals_does_not_use_storage_watch_default (tests.test_display_result_consistency.DisplayResultConsistencyTests.test_success_empty_signals_does_not_use_storage_watch_default) ... ok
+test_unavailable_component_is_not_zero (tests.test_display_result_consistency.DisplayResultConsistencyTests.test_unavailable_component_is_not_zero) ... ok
+test_zero_fundamental_is_valid_and_not_legacy_28 (tests.test_display_result_consistency.DisplayResultConsistencyTests.test_zero_fundamental_is_valid_and_not_legacy_28) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.712s
+
+OK

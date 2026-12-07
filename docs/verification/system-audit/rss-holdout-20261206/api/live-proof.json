@@ -1,0 +1,181 @@
+{
+  "web_url": "http://127.0.0.1:5000",
+  "loaded_from_actual_web_process": {
+    "kind": "loaded",
+    "pid": 32956,
+    "status": {
+      "available": true,
+      "loaded": true,
+      "device": "cpu",
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "reason": null,
+      "model_version": "91471c36af3af9d0d2f1ccb77df57a086d53a9ec43ee47f2002ecf5e4a97afef",
+      "missing_dependency": null,
+      "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+      "preprocessing": "clean_text_v1",
+      "word_segmentation": true,
+      "cache_signature": "8870a7389330622326b538eb580b94abb464a7a37662e0956597eec86c9c6793"
+    },
+    "python": "C:\\Users\\ASUS-PRO\\.venv\\Scripts\\python.exe",
+    "cwd": "D:\\Graduate project\\Graduate project",
+    "underthesea": "8.3.0",
+    "max_length": 256,
+    "tokenizer_class": "PhobertTokenizer",
+    "tokenizer_path": "D:\\Graduate project\\Graduate project\\ai\\sentiment\\models\\phobert_finetuned",
+    "model_training": false,
+    "checkpoint_path": "D:\\Graduate project\\Graduate project\\ai\\sentiment\\models\\phobert_finetuned\\phobert_finetuned.pth"
+  },
+  "same_title": "Khối ngoại bất ngờ quay lại mua ròng, một cổ phiếu ngân hàng được gom nhiều nhất",
+  "rss_source": {
+    "title": "Khối ngoại bất ngờ quay lại mua ròng, một cổ phiếu ngân hàng được gom nhiều nhất",
+    "source": "VnEconomy",
+    "published_at": "2026-12-01T21:34:42+07:00",
+    "url": "https://vneconomy.vn/khoi-ngoai-bat-ngo-quay-lai-mua-rong-mot-co-phieu-ngan-hang-duoc-gom-nhieu-nhat.htm"
+  },
+  "manual_label": "positive",
+  "rss_labels": [
+    "positive"
+  ],
+  "paths": {
+    "rss": {
+      "text": "Khối ngoại bất_ngờ quay lại mua ròng , một cổ_phiếu ngân_hàng được gom nhiều nhất",
+      "ids": [
+        0,
+        6784,
+        1821,
+        593,
+        588,
+        44,
+        188,
+        5119,
+        4,
+        16,
+        1025,
+        610,
+        11,
+        6581,
+        36,
+        67,
+        2
+      ],
+      "mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "content_ids": [
+        0,
+        6784,
+        1821,
+        593,
+        588,
+        44,
+        188,
+        5119,
+        4,
+        16,
+        1025,
+        610,
+        11,
+        6581,
+        36,
+        67,
+        2
+      ]
+    },
+    "manual": {
+      "text": "Khối ngoại bất_ngờ quay lại mua ròng , một cổ_phiếu ngân_hàng được gom nhiều nhất",
+      "ids": [
+        0,
+        6784,
+        1821,
+        593,
+        588,
+        44,
+        188,
+        5119,
+        4,
+        16,
+        1025,
+        610,
+        11,
+        6581,
+        36,
+        67,
+        2
+      ],
+      "mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "content_ids": [
+        0,
+        6784,
+        1821,
+        593,
+        588,
+        44,
+        188,
+        5119,
+        4,
+        16,
+        1025,
+        610,
+        11,
+        6581,
+        36,
+        67,
+        2
+      ]
+    }
+  },
+  "content_tokens_equal": true,
+  "mask_nonpadding_equal": true,
+  "full_vectors_equal": true,
+  "cache_rows_new_config": [
+    {
+      "id": 3,
+      "title": "Khối ngoại bất ngờ quay lại mua ròng, một cổ phiếu ngân hàng được gom nhiều nhất",
+      "published_at": "2026-12-01T21:34:42+07:00",
+      "model_version": "91471c36af3af9d0d2f1ccb77df57a086d53a9ec43ee47f2002ecf5e4a97afef",
+      "label": "positive",
+      "analyzed_at": "2026-12-06T19:41:37+07:00"
+    }
+  ],
+  "rss_refresh_analyzed": 0,
+  "rss_cached_results_current_version": true,
+  "note": "Live configured RSS and personal catalog, not final evaluation labels. EOD/RSS background schedulers continue as configured; no market call initiated by this sentiment probe."
+}

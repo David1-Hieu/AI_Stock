@@ -1,0 +1,1 @@
+{"controller_pid": 21788, "pwsh_pid": 29268, "database": "D:\\Graduate project\\Graduate project\\docs\\verification\\system-audit\\qa.sqlite", "command": ["pwsh", "-NoProfile", "-File", "D:\\Graduate project\\Graduate project\\run.ps1", "-Port", "5012"], "eod": "leader lock held by QA controller; no automatic source calls", "rss_enabled": false}

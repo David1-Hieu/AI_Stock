@@ -1,0 +1,2530 @@
+{
+  "rss": "Synthetic HTTP fixture only; no final RSS gold data consumed",
+  "titles": [
+    "Chứng khoán ngày 11/2: FPT, HPG tăng trở lại, VN-Index chốt phiên trong sắc xanh",
+    "Hòa Phát công bố lợi nhuận sau thuế tăng 25% trong quý III.",
+    "PV Drilling ghi nhận doanh thu 2.000 tỷ đồng và lợi nhuận tăng trưởng."
+  ],
+  "phases": {
+    "off": {
+      "events": [
+        {
+          "case": "feed-before-load",
+          "status": 200,
+          "seconds": 0.08,
+          "response": {
+            "alerts": [],
+            "available": true,
+            "catalog_total": 0,
+            "collection_running": false,
+            "collection_runs": [],
+            "data": [],
+            "distribution": {
+              "negative": 0,
+              "neutral": 0,
+              "positive": 0,
+              "unclassified": 0
+            },
+            "feeds": [
+              {
+                "feed_id": "qa_feed",
+                "source": "QA RSS replay",
+                "url": "http://127.0.0.1:51885/feed"
+              }
+            ],
+            "fetched": 0,
+            "high_impact": [],
+            "holding_symbols": [
+              "FPT",
+              "HPG",
+              "PVD"
+            ],
+            "http_requests": 0,
+            "last_success_at": null,
+            "normalized": 0,
+            "partial": false,
+            "provider": "multi_source_rss",
+            "reason": "not_yet_fetched",
+            "retryable": true,
+            "scheduler": {},
+            "sentiment_status": {
+              "available": false,
+              "cache_signature": "cbf4bc289ea854205d0f93b445251019fe39f1dcf9cbd42fe43a566aa87b59ec",
+              "checkpoint_sha256": null,
+              "device": null,
+              "labels": [
+                "negative",
+                "neutral",
+                "positive"
+              ],
+              "loaded": false,
+              "missing_dependency": null,
+              "model_version": null,
+              "preprocessing": null,
+              "reason": "not_loaded",
+              "word_segmentation": false
+            },
+            "sources": [
+              {
+                "enabled": true,
+                "feeds": [
+                  {
+                    "enabled": true,
+                    "id": "qa_feed",
+                    "url": "http://127.0.0.1:51885/feed",
+                    "verified": true
+                  }
+                ],
+                "id": "qa_rss",
+                "label": "QA RSS replay"
+              }
+            ],
+            "total": 0
+          }
+        },
+        {
+          "case": "status",
+          "status": 200,
+          "seconds": 14.335,
+          "response": {
+            "available": true,
+            "cache_signature": "cbf4bc289ea854205d0f93b445251019fe39f1dcf9cbd42fe43a566aa87b59ec",
+            "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+            "device": "cpu",
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "loaded": true,
+            "missing_dependency": null,
+            "model_version": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+            "preprocessing": "clean_text_v1",
+            "reason": null,
+            "word_segmentation": false
+          }
+        },
+        {
+          "case": "manual-0",
+          "status": 200,
+          "seconds": 0.119,
+          "response": {
+            "confidence": 0.9995728135108948,
+            "input_truncation_tokens": 256,
+            "label": "positive",
+            "label_vi": "Tích cực",
+            "model_version": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+            "negative_prob": 6.777360977139324e-05,
+            "neutral_prob": 0.00035944435512647033,
+            "positive_prob": 0.9995728135108948,
+            "sentiment_score": 0.9995050399011234,
+            "success": true
+          }
+        },
+        {
+          "case": "manual-1",
+          "status": 200,
+          "seconds": 0.15,
+          "response": {
+            "confidence": 0.9995959401130676,
+            "input_truncation_tokens": 256,
+            "label": "positive",
+            "label_vi": "Tích cực",
+            "model_version": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+            "negative_prob": 7.265815656865016e-05,
+            "neutral_prob": 0.00033138436265289783,
+            "positive_prob": 0.9995959401130676,
+            "sentiment_score": 0.999523281956499,
+            "success": true
+          }
+        },
+        {
+          "case": "manual-2",
+          "status": 200,
+          "seconds": 0.1,
+          "response": {
+            "confidence": 0.999600350856781,
+            "input_truncation_tokens": 256,
+            "label": "positive",
+            "label_vi": "Tích cực",
+            "model_version": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+            "negative_prob": 7.066669058986008e-05,
+            "neutral_prob": 0.0003290287568233907,
+            "positive_prob": 0.999600350856781,
+            "sentiment_score": 0.9995296841661911,
+            "success": true
+          }
+        },
+        {
+          "case": "rss-refresh",
+          "status": 200,
+          "seconds": 0.451,
+          "response": {
+            "alerts_created": 0,
+            "analyzed": 3,
+            "available": true,
+            "catalog_new": 3,
+            "cross_source_duplicates": 0,
+            "duplicates_skipped": 0,
+            "elapsed_seconds": 0.425,
+            "feeds": [
+              {
+                "available": true,
+                "elapsed_seconds": 0.021,
+                "etag": null,
+                "feed_id": "qa_feed",
+                "fetched": 3,
+                "http_requests": 1,
+                "http_status": 200,
+                "last_attempt_at": "2026-12-06T19:29:54.319267+07:00",
+                "last_modified": null,
+                "last_success_at": "2026-12-06T19:29:54.337121+07:00",
+                "normalized": 3,
+                "not_modified": false,
+                "reason": null,
+                "retry_count": 0,
+                "retry_not_before": 0,
+                "rss_rejected": 0,
+                "source": "QA RSS replay",
+                "url": "http://127.0.0.1:51885/feed"
+              }
+            ],
+            "fetched": 3,
+            "http_requests": 1,
+            "matched": 3,
+            "new_articles": 4,
+            "normalized": 3,
+            "partial": false,
+            "processed": 4,
+            "provider": "multi_source_rss",
+            "reason": null,
+            "rejected": 0,
+            "retryable": true,
+            "run_id": "95ddd801a5e94f4da7130198cf9b14f5",
+            "sentiment_available": true,
+            "sources": [
+              {
+                "enabled": true,
+                "feeds": [
+                  {
+                    "enabled": true,
+                    "id": "qa_feed",
+                    "url": "http://127.0.0.1:51885/feed",
+                    "verified": true
+                  }
+                ],
+                "id": "qa_rss",
+                "label": "QA RSS replay"
+              }
+            ],
+            "title_candidates": 0,
+            "trigger": "manual",
+            "url_duplicates": 0
+          }
+        },
+        {
+          "case": "rss-cached-refresh",
+          "status": 200,
+          "seconds": 0.146,
+          "response": {
+            "alerts_created": 0,
+            "analyzed": 0,
+            "available": true,
+            "catalog_new": 0,
+            "cross_source_duplicates": 0,
+            "duplicates_skipped": 4,
+            "elapsed_seconds": 0.122,
+            "feeds": [
+              {
+                "available": true,
+                "elapsed_seconds": 0.008,
+                "etag": null,
+                "feed_id": "qa_feed",
+                "fetched": 3,
+                "http_requests": 1,
+                "http_status": 200,
+                "last_attempt_at": "2026-12-06T19:29:54.767086+07:00",
+                "last_modified": null,
+                "last_success_at": "2026-12-06T19:29:54.777132+07:00",
+                "normalized": 3,
+                "not_modified": false,
+                "reason": null,
+                "retry_count": 0,
+                "retry_not_before": 0,
+                "rss_rejected": 0,
+                "source": "QA RSS replay",
+                "url": "http://127.0.0.1:51885/feed"
+              }
+            ],
+            "fetched": 3,
+            "http_requests": 1,
+            "matched": 3,
+            "new_articles": 0,
+            "normalized": 3,
+            "partial": false,
+            "processed": 4,
+            "provider": "multi_source_rss",
+            "reason": null,
+            "rejected": 0,
+            "retryable": true,
+            "run_id": "e4d9f6ea270a4b91bf56c88b03ea0815",
+            "sentiment_available": true,
+            "sources": [
+              {
+                "enabled": true,
+                "feeds": [
+                  {
+                    "enabled": true,
+                    "id": "qa_feed",
+                    "url": "http://127.0.0.1:51885/feed",
+                    "verified": true
+                  }
+                ],
+                "id": "qa_rss",
+                "label": "QA RSS replay"
+              }
+            ],
+            "title_candidates": 0,
+            "trigger": "manual",
+            "url_duplicates": 3
+          }
+        },
+        {
+          "case": "rss-feed",
+          "status": 200,
+          "seconds": 0.076,
+          "response": {
+            "alerts": [],
+            "available": true,
+            "catalog_total": 3,
+            "collection_running": false,
+            "collection_runs": [
+              {
+                "finished_at": "2026-12-06T19:29:54+07:00",
+                "id": "e4d9f6ea270a4b91bf56c88b03ea0815",
+                "payload": "{\"available\": true, \"provider\": \"multi_source_rss\", \"retryable\": true, \"reason\": null, \"partial\": false, \"fetched\": 3, \"normalized\": 3, \"http_requests\": 1, \"sources\": [{\"id\": \"qa_rss\", \"label\": \"QA RSS replay\", \"enabled\": true, \"feeds\": [{\"id\": \"qa_feed\", \"url\": \"http://127.0.0.1:51885/feed\", \"enabled\": true, \"verified\": true}]}], \"feeds\": [{\"available\": true, \"feed_id\": \"qa_feed\", \"source\": \"QA RSS replay\", \"url\": \"http://127.0.0.1:51885/feed\", \"last_attempt_at\": \"2026-12-06T19:29:54.767086+07:00\", \"fetched\": 3, \"normalized\": 3, \"rss_rejected\": 0, \"http_requests\": 1, \"retry_count\": 0, \"not_modified\": false, \"http_status\": 200, \"reason\": null, \"last_success_at\": \"2026-12-06T19:29:54.777132+07:00\", \"etag\": null, \"last_modified\": null, \"retry_not_before\": 0, \"elapsed_seconds\": 0.008}], \"matched\": 3, \"new_articles\": 0, \"analyzed\": 0, \"alerts_created\": 0, \"duplicates_skipped\": 4, \"processed\": 4, \"rejected\": 0, \"catalog_new\": 0, \"url_duplicates\": 3, \"cross_source_duplicates\": 0, \"title_candidates\": 0, \"sentiment_available\": true, \"elapsed_seconds\": 0.122, \"run_id\": \"e4d9f6ea270a4b91bf56c88b03ea0815\", \"trigger\": \"manual\"}",
+                "result": {
+                  "alerts_created": 0,
+                  "analyzed": 0,
+                  "available": true,
+                  "catalog_new": 0,
+                  "cross_source_duplicates": 0,
+                  "duplicates_skipped": 4,
+                  "elapsed_seconds": 0.122,
+                  "feeds": [
+                    {
+                      "available": true,
+                      "elapsed_seconds": 0.008,
+                      "etag": null,
+                      "feed_id": "qa_feed",
+                      "fetched": 3,
+                      "http_requests": 1,
+                      "http_status": 200,
+                      "last_attempt_at": "2026-12-06T19:29:54.767086+07:00",
+                      "last_modified": null,
+                      "last_success_at": "2026-12-06T19:29:54.777132+07:00",
+                      "normalized": 3,
+                      "not_modified": false,
+                      "reason": null,
+                      "retry_count": 0,
+                      "retry_not_before": 0,
+                      "rss_rejected": 0,
+                      "source": "QA RSS replay",
+                      "url": "http://127.0.0.1:51885/feed"
+                    }
+                  ],
+                  "fetched": 3,
+                  "http_requests": 1,
+                  "matched": 3,
+                  "new_articles": 0,
+                  "normalized": 3,
+                  "partial": false,
+                  "processed": 4,
+                  "provider": "multi_source_rss",
+                  "reason": null,
+                  "rejected": 0,
+                  "retryable": true,
+                  "run_id": "e4d9f6ea270a4b91bf56c88b03ea0815",
+                  "sentiment_available": true,
+                  "sources": [
+                    {
+                      "enabled": true,
+                      "feeds": [
+                        {
+                          "enabled": true,
+                          "id": "qa_feed",
+                          "url": "http://127.0.0.1:51885/feed",
+                          "verified": true
+                        }
+                      ],
+                      "id": "qa_rss",
+                      "label": "QA RSS replay"
+                    }
+                  ],
+                  "title_candidates": 0,
+                  "trigger": "manual",
+                  "url_duplicates": 3
+                },
+                "started_at": "2026-12-06T19:29:54+07:00",
+                "status": "success",
+                "trigger": "manual"
+              },
+              {
+                "finished_at": "2026-12-06T19:29:54+07:00",
+                "id": "95ddd801a5e94f4da7130198cf9b14f5",
+                "payload": "{\"available\": true, \"provider\": \"multi_source_rss\", \"retryable\": true, \"reason\": null, \"partial\": false, \"fetched\": 3, \"normalized\": 3, \"http_requests\": 1, \"sources\": [{\"id\": \"qa_rss\", \"label\": \"QA RSS replay\", \"enabled\": true, \"feeds\": [{\"id\": \"qa_feed\", \"url\": \"http://127.0.0.1:51885/feed\", \"enabled\": true, \"verified\": true}]}], \"feeds\": [{\"available\": true, \"feed_id\": \"qa_feed\", \"source\": \"QA RSS replay\", \"url\": \"http://127.0.0.1:51885/feed\", \"last_attempt_at\": \"2026-12-06T19:29:54.319267+07:00\", \"fetched\": 3, \"normalized\": 3, \"rss_rejected\": 0, \"http_requests\": 1, \"retry_count\": 0, \"not_modified\": false, \"http_status\": 200, \"reason\": null, \"last_success_at\": \"2026-12-06T19:29:54.337121+07:00\", \"etag\": null, \"last_modified\": null, \"retry_not_before\": 0, \"elapsed_seconds\": 0.021}], \"matched\": 3, \"new_articles\": 4, \"analyzed\": 3, \"alerts_created\": 0, \"duplicates_skipped\": 0, \"processed\": 4, \"rejected\": 0, \"catalog_new\": 3, \"url_duplicates\": 0, \"cross_source_duplicates\": 0, \"title_candidates\": 0, \"sentiment_available\": true, \"elapsed_seconds\": 0.425, \"run_id\": \"95ddd801a5e94f4da7130198cf9b14f5\", \"trigger\": \"manual\"}",
+                "result": {
+                  "alerts_created": 0,
+                  "analyzed": 3,
+                  "available": true,
+                  "catalog_new": 3,
+                  "cross_source_duplicates": 0,
+                  "duplicates_skipped": 0,
+                  "elapsed_seconds": 0.425,
+                  "feeds": [
+                    {
+                      "available": true,
+                      "elapsed_seconds": 0.021,
+                      "etag": null,
+                      "feed_id": "qa_feed",
+                      "fetched": 3,
+                      "http_requests": 1,
+                      "http_status": 200,
+                      "last_attempt_at": "2026-12-06T19:29:54.319267+07:00",
+                      "last_modified": null,
+                      "last_success_at": "2026-12-06T19:29:54.337121+07:00",
+                      "normalized": 3,
+                      "not_modified": false,
+                      "reason": null,
+                      "retry_count": 0,
+                      "retry_not_before": 0,
+                      "rss_rejected": 0,
+                      "source": "QA RSS replay",
+                      "url": "http://127.0.0.1:51885/feed"
+                    }
+                  ],
+                  "fetched": 3,
+                  "http_requests": 1,
+                  "matched": 3,
+                  "new_articles": 4,
+                  "normalized": 3,
+                  "partial": false,
+                  "processed": 4,
+                  "provider": "multi_source_rss",
+                  "reason": null,
+                  "rejected": 0,
+                  "retryable": true,
+                  "run_id": "95ddd801a5e94f4da7130198cf9b14f5",
+                  "sentiment_available": true,
+                  "sources": [
+                    {
+                      "enabled": true,
+                      "feeds": [
+                        {
+                          "enabled": true,
+                          "id": "qa_feed",
+                          "url": "http://127.0.0.1:51885/feed",
+                          "verified": true
+                        }
+                      ],
+                      "id": "qa_rss",
+                      "label": "QA RSS replay"
+                    }
+                  ],
+                  "title_candidates": 0,
+                  "trigger": "manual",
+                  "url_duplicates": 0
+                },
+                "started_at": "2026-12-06T19:29:54+07:00",
+                "status": "success",
+                "trigger": "manual"
+              }
+            ],
+            "data": [
+              {
+                "analyzed_at": "2026-12-06T19:29:54+07:00",
+                "confidence": 0.9995728135108948,
+                "external_id": "https://example.org/config-selection-0",
+                "fetched_at": "2026-12-06T19:29:54.767086+07:00",
+                "id": 1,
+                "impact_score": 58.56,
+                "label": "positive",
+                "model_version": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+                "negative_prob": 6.777360977139324e-05,
+                "neutral_prob": 0.00035944435512647033,
+                "original_url": "https://example.org/config-selection-0",
+                "positive_prob": 0.9995728135108948,
+                "possible_duplicate_of": null,
+                "provenance": [],
+                "published_at": "2026-12-06T01:00:00+07:00",
+                "related_symbols": [
+                  "FPT",
+                  "HPG"
+                ],
+                "sentiment_score": 0.9995050399011234,
+                "severity": "MEDIUM",
+                "source": "QA RSS replay",
+                "summary": "",
+                "symbol": "FPT",
+                "symbols": [
+                  "FPT",
+                  "HPG"
+                ],
+                "title": "Chứng khoán ngày 11/2: FPT, HPG tăng trở lại, VN-Index chốt phiên trong sắc xanh",
+                "url": "https://example.org/config-selection-0"
+              },
+              {
+                "analyzed_at": "2026-12-06T19:29:54+07:00",
+                "confidence": 0.9995959401130676,
+                "external_id": "https://example.org/config-selection-1",
+                "fetched_at": "2026-12-06T19:29:54.767086+07:00",
+                "id": 3,
+                "impact_score": 58.56,
+                "label": "positive",
+                "model_version": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+                "negative_prob": 7.265815656865016e-05,
+                "neutral_prob": 0.00033138436265289783,
+                "original_url": "https://example.org/config-selection-1",
+                "positive_prob": 0.9995959401130676,
+                "possible_duplicate_of": null,
+                "provenance": [],
+                "published_at": "2026-12-06T01:00:00+07:00",
+                "related_symbols": [
+                  "HPG"
+                ],
+                "sentiment_score": 0.999523281956499,
+                "severity": "MEDIUM",
+                "source": "QA RSS replay",
+                "summary": "",
+                "symbol": "HPG",
+                "symbols": [
+                  "HPG"
+                ],
+                "title": "Hòa Phát công bố lợi nhuận sau thuế tăng 25% trong quý III.",
+                "url": "https://example.org/config-selection-1"
+              },
+              {
+                "analyzed_at": "2026-12-06T19:29:54+07:00",
+                "confidence": 0.999600350856781,
+                "external_id": "https://example.org/config-selection-2",
+                "fetched_at": "2026-12-06T19:29:54.767086+07:00",
+                "id": 4,
+                "impact_score": 58.56,
+                "label": "positive",
+                "model_version": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+                "negative_prob": 7.066669058986008e-05,
+                "neutral_prob": 0.0003290287568233907,
+                "original_url": "https://example.org/config-selection-2",
+                "positive_prob": 0.999600350856781,
+                "possible_duplicate_of": null,
+                "provenance": [],
+                "published_at": "2026-12-06T01:00:00+07:00",
+                "related_symbols": [
+                  "PVD"
+                ],
+                "sentiment_score": 0.9995296841661911,
+                "severity": "MEDIUM",
+                "source": "QA RSS replay",
+                "summary": "",
+                "symbol": "PVD",
+                "symbols": [
+                  "PVD"
+                ],
+                "title": "PV Drilling ghi nhận doanh thu 2.000 tỷ đồng và lợi nhuận tăng trưởng.",
+                "url": "https://example.org/config-selection-2"
+              }
+            ],
+            "distribution": {
+              "negative": 0,
+              "neutral": 0,
+              "positive": 3,
+              "unclassified": 0
+            },
+            "feeds": [
+              {
+                "available": true,
+                "elapsed_seconds": 0.008,
+                "etag": null,
+                "feed_id": "qa_feed",
+                "fetched": 3,
+                "http_requests": 1,
+                "http_status": 200,
+                "last_attempt_at": "2026-12-06T19:29:54.767086+07:00",
+                "last_modified": null,
+                "last_success_at": "2026-12-06T19:29:54.777132+07:00",
+                "normalized": 3,
+                "not_modified": false,
+                "reason": null,
+                "retry_count": 0,
+                "retry_not_before": 0,
+                "rss_rejected": 0,
+                "source": "QA RSS replay",
+                "url": "http://127.0.0.1:51885/feed"
+              }
+            ],
+            "fetched": 3,
+            "high_impact": [],
+            "holding_symbols": [
+              "FPT",
+              "HPG",
+              "PVD"
+            ],
+            "http_requests": 1,
+            "last_success_at": "2026-12-06T19:29:54+07:00",
+            "normalized": 3,
+            "partial": false,
+            "provider": "multi_source_rss",
+            "reason": null,
+            "retryable": true,
+            "scheduler": {},
+            "sentiment_status": {
+              "available": true,
+              "cache_signature": "cbf4bc289ea854205d0f93b445251019fe39f1dcf9cbd42fe43a566aa87b59ec",
+              "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+              "device": "cpu",
+              "labels": [
+                "negative",
+                "neutral",
+                "positive"
+              ],
+              "loaded": true,
+              "missing_dependency": null,
+              "model_version": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+              "preprocessing": "clean_text_v1",
+              "reason": null,
+              "word_segmentation": false
+            },
+            "sources": [
+              {
+                "enabled": true,
+                "feeds": [
+                  {
+                    "enabled": true,
+                    "id": "qa_feed",
+                    "url": "http://127.0.0.1:51885/feed",
+                    "verified": true
+                  }
+                ],
+                "id": "qa_rss",
+                "label": "QA RSS replay"
+              }
+            ],
+            "total": 3
+          }
+        },
+        {
+          "case": "max-length",
+          "status": 200,
+          "seconds": 0.81,
+          "response": {
+            "confidence": 0.9992639422416687,
+            "input_truncation_tokens": 256,
+            "label": "neutral",
+            "label_vi": "Trung tính",
+            "model_version": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+            "negative_prob": 0.0003343629068695009,
+            "neutral_prob": 0.9992639422416687,
+            "positive_prob": 0.00040169243584387004,
+            "sentiment_score": 6.732952897436917e-05,
+            "success": true
+          }
+        }
+      ],
+      "runtime": {
+        "cwd": "D:\\Graduate project\\Graduate project",
+        "imported_vnstock": {
+          "file": null,
+          "version": null
+        },
+        "parent_pid": 8024,
+        "pid": 7392,
+        "prefix": "C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-clean-20261206-f8de87d5",
+        "python": "C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-clean-20261206-f8de87d5\\Scripts\\python.exe",
+        "repo": "D:\\Graduate project\\Graduate project",
+        "request_id": "5f1fd62910fc",
+        "versions": {
+          "vnstock": "6.0.1",
+          "vnstock-oapi": "0.1.2"
+        }
+      },
+      "model_status": {
+        "available": true,
+        "cache_signature": "cbf4bc289ea854205d0f93b445251019fe39f1dcf9cbd42fe43a566aa87b59ec",
+        "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+        "device": "cpu",
+        "labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "loaded": true,
+        "missing_dependency": null,
+        "model_version": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+        "preprocessing": "clean_text_v1",
+        "reason": null,
+        "word_segmentation": false
+      },
+      "parity": [
+        {
+          "original": "Chứng khoán ngày 11/2: FPT, HPG tăng trở lại, VN-Index chốt phiên trong sắc xanh",
+          "paths": {
+            "manual": {
+              "text": "Chứng khoán ngày 11/2: FPT, HPG tăng trở lại, VN-Index chốt phiên trong sắc xanh",
+              "input_ids": [
+                0,
+                25254,
+                8804,
+                43,
+                4835,
+                2326,
+                27,
+                1579,
+                19568,
+                4,
+                18214,
+                128,
+                682,
+                21931,
+                1384,
+                4,
+                6082,
+                3072,
+                894,
+                12,
+                2104,
+                656,
+                2
+              ],
+              "attention_mask": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "nonpadding_ids": [
+                0,
+                25254,
+                8804,
+                43,
+                4835,
+                2326,
+                27,
+                1579,
+                19568,
+                4,
+                18214,
+                128,
+                682,
+                21931,
+                1384,
+                4,
+                6082,
+                3072,
+                894,
+                12,
+                2104,
+                656,
+                2
+              ]
+            },
+            "rss": {
+              "text": "Chứng khoán ngày 11/2: FPT, HPG tăng trở lại, VN-Index chốt phiên trong sắc xanh",
+              "input_ids": [
+                0,
+                25254,
+                8804,
+                43,
+                4835,
+                2326,
+                27,
+                1579,
+                19568,
+                4,
+                18214,
+                128,
+                682,
+                21931,
+                1384,
+                4,
+                6082,
+                3072,
+                894,
+                12,
+                2104,
+                656,
+                2
+              ],
+              "attention_mask": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "nonpadding_ids": [
+                0,
+                25254,
+                8804,
+                43,
+                4835,
+                2326,
+                27,
+                1579,
+                19568,
+                4,
+                18214,
+                128,
+                682,
+                21931,
+                1384,
+                4,
+                6082,
+                3072,
+                894,
+                12,
+                2104,
+                656,
+                2
+              ]
+            }
+          },
+          "nonpadding_equal": true,
+          "full_vectors_equal": true
+        },
+        {
+          "original": "Hòa Phát công bố lợi nhuận sau thuế tăng 25% trong quý III.",
+          "paths": {
+            "manual": {
+              "text": "Hòa Phát công bố lợi nhuận sau thuế tăng 25% trong quý III.",
+              "input_ids": [
+                0,
+                58953,
+                1517,
+                4999,
+                675,
+                1201,
+                1596,
+                23845,
+                53,
+                578,
+                128,
+                4867,
+                12,
+                882,
+                16809,
+                9827,
+                2
+              ],
+              "attention_mask": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "nonpadding_ids": [
+                0,
+                58953,
+                1517,
+                4999,
+                675,
+                1201,
+                1596,
+                23845,
+                53,
+                578,
+                128,
+                4867,
+                12,
+                882,
+                16809,
+                9827,
+                2
+              ]
+            },
+            "rss": {
+              "text": "Hòa Phát công bố lợi nhuận sau thuế tăng 25% trong quý III.",
+              "input_ids": [
+                0,
+                58953,
+                1517,
+                4999,
+                675,
+                1201,
+                1596,
+                23845,
+                53,
+                578,
+                128,
+                4867,
+                12,
+                882,
+                16809,
+                9827,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "attention_mask": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonpadding_ids": [
+                0,
+                58953,
+                1517,
+                4999,
+                675,
+                1201,
+                1596,
+                23845,
+                53,
+                578,
+                128,
+                4867,
+                12,
+                882,
+                16809,
+                9827,
+                2
+              ]
+            }
+          },
+          "nonpadding_equal": true,
+          "full_vectors_equal": false
+        },
+        {
+          "original": "PV Drilling ghi nhận doanh thu 2.000 tỷ đồng và lợi nhuận tăng trưởng.",
+          "paths": {
+            "manual": {
+              "text": "PV Drilling ghi nhận doanh thu 2.000 tỷ đồng và lợi nhuận tăng trưởng.",
+              "input_ids": [
+                0,
+                1072,
+                14706,
+                3038,
+                9545,
+                701,
+                154,
+                15082,
+                369,
+                2581,
+                186,
+                80,
+                6,
+                1596,
+                23845,
+                128,
+                54913,
+                10838,
+                2
+              ],
+              "attention_mask": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "nonpadding_ids": [
+                0,
+                1072,
+                14706,
+                3038,
+                9545,
+                701,
+                154,
+                15082,
+                369,
+                2581,
+                186,
+                80,
+                6,
+                1596,
+                23845,
+                128,
+                54913,
+                10838,
+                2
+              ]
+            },
+            "rss": {
+              "text": "PV Drilling ghi nhận doanh thu 2.000 tỷ đồng và lợi nhuận tăng trưởng.",
+              "input_ids": [
+                0,
+                1072,
+                14706,
+                3038,
+                9545,
+                701,
+                154,
+                15082,
+                369,
+                2581,
+                186,
+                80,
+                6,
+                1596,
+                23845,
+                128,
+                54913,
+                10838,
+                2
+              ],
+              "attention_mask": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "nonpadding_ids": [
+                0,
+                1072,
+                14706,
+                3038,
+                9545,
+                701,
+                154,
+                15082,
+                369,
+                2581,
+                186,
+                80,
+                6,
+                1596,
+                23845,
+                128,
+                54913,
+                10838,
+                2
+              ]
+            }
+          },
+          "nonpadding_equal": true,
+          "full_vectors_equal": true
+        }
+      ]
+    },
+    "on": {
+      "events": [
+        {
+          "case": "feed-before-load",
+          "status": 200,
+          "seconds": 0.081,
+          "response": {
+            "alerts": [],
+            "available": true,
+            "catalog_total": 3,
+            "collection_running": false,
+            "collection_runs": [
+              {
+                "finished_at": "2026-12-06T19:29:54+07:00",
+                "id": "e4d9f6ea270a4b91bf56c88b03ea0815",
+                "payload": "{\"available\": true, \"provider\": \"multi_source_rss\", \"retryable\": true, \"reason\": null, \"partial\": false, \"fetched\": 3, \"normalized\": 3, \"http_requests\": 1, \"sources\": [{\"id\": \"qa_rss\", \"label\": \"QA RSS replay\", \"enabled\": true, \"feeds\": [{\"id\": \"qa_feed\", \"url\": \"http://127.0.0.1:51885/feed\", \"enabled\": true, \"verified\": true}]}], \"feeds\": [{\"available\": true, \"feed_id\": \"qa_feed\", \"source\": \"QA RSS replay\", \"url\": \"http://127.0.0.1:51885/feed\", \"last_attempt_at\": \"2026-12-06T19:29:54.767086+07:00\", \"fetched\": 3, \"normalized\": 3, \"rss_rejected\": 0, \"http_requests\": 1, \"retry_count\": 0, \"not_modified\": false, \"http_status\": 200, \"reason\": null, \"last_success_at\": \"2026-12-06T19:29:54.777132+07:00\", \"etag\": null, \"last_modified\": null, \"retry_not_before\": 0, \"elapsed_seconds\": 0.008}], \"matched\": 3, \"new_articles\": 0, \"analyzed\": 0, \"alerts_created\": 0, \"duplicates_skipped\": 4, \"processed\": 4, \"rejected\": 0, \"catalog_new\": 0, \"url_duplicates\": 3, \"cross_source_duplicates\": 0, \"title_candidates\": 0, \"sentiment_available\": true, \"elapsed_seconds\": 0.122, \"run_id\": \"e4d9f6ea270a4b91bf56c88b03ea0815\", \"trigger\": \"manual\"}",
+                "result": {
+                  "alerts_created": 0,
+                  "analyzed": 0,
+                  "available": true,
+                  "catalog_new": 0,
+                  "cross_source_duplicates": 0,
+                  "duplicates_skipped": 4,
+                  "elapsed_seconds": 0.122,
+                  "feeds": [
+                    {
+                      "available": true,
+                      "elapsed_seconds": 0.008,
+                      "etag": null,
+                      "feed_id": "qa_feed",
+                      "fetched": 3,
+                      "http_requests": 1,
+                      "http_status": 200,
+                      "last_attempt_at": "2026-12-06T19:29:54.767086+07:00",
+                      "last_modified": null,
+                      "last_success_at": "2026-12-06T19:29:54.777132+07:00",
+                      "normalized": 3,
+                      "not_modified": false,
+                      "reason": null,
+                      "retry_count": 0,
+                      "retry_not_before": 0,
+                      "rss_rejected": 0,
+                      "source": "QA RSS replay",
+                      "url": "http://127.0.0.1:51885/feed"
+                    }
+                  ],
+                  "fetched": 3,
+                  "http_requests": 1,
+                  "matched": 3,
+                  "new_articles": 0,
+                  "normalized": 3,
+                  "partial": false,
+                  "processed": 4,
+                  "provider": "multi_source_rss",
+                  "reason": null,
+                  "rejected": 0,
+                  "retryable": true,
+                  "run_id": "e4d9f6ea270a4b91bf56c88b03ea0815",
+                  "sentiment_available": true,
+                  "sources": [
+                    {
+                      "enabled": true,
+                      "feeds": [
+                        {
+                          "enabled": true,
+                          "id": "qa_feed",
+                          "url": "http://127.0.0.1:51885/feed",
+                          "verified": true
+                        }
+                      ],
+                      "id": "qa_rss",
+                      "label": "QA RSS replay"
+                    }
+                  ],
+                  "title_candidates": 0,
+                  "trigger": "manual",
+                  "url_duplicates": 3
+                },
+                "started_at": "2026-12-06T19:29:54+07:00",
+                "status": "success",
+                "trigger": "manual"
+              },
+              {
+                "finished_at": "2026-12-06T19:29:54+07:00",
+                "id": "95ddd801a5e94f4da7130198cf9b14f5",
+                "payload": "{\"available\": true, \"provider\": \"multi_source_rss\", \"retryable\": true, \"reason\": null, \"partial\": false, \"fetched\": 3, \"normalized\": 3, \"http_requests\": 1, \"sources\": [{\"id\": \"qa_rss\", \"label\": \"QA RSS replay\", \"enabled\": true, \"feeds\": [{\"id\": \"qa_feed\", \"url\": \"http://127.0.0.1:51885/feed\", \"enabled\": true, \"verified\": true}]}], \"feeds\": [{\"available\": true, \"feed_id\": \"qa_feed\", \"source\": \"QA RSS replay\", \"url\": \"http://127.0.0.1:51885/feed\", \"last_attempt_at\": \"2026-12-06T19:29:54.319267+07:00\", \"fetched\": 3, \"normalized\": 3, \"rss_rejected\": 0, \"http_requests\": 1, \"retry_count\": 0, \"not_modified\": false, \"http_status\": 200, \"reason\": null, \"last_success_at\": \"2026-12-06T19:29:54.337121+07:00\", \"etag\": null, \"last_modified\": null, \"retry_not_before\": 0, \"elapsed_seconds\": 0.021}], \"matched\": 3, \"new_articles\": 4, \"analyzed\": 3, \"alerts_created\": 0, \"duplicates_skipped\": 0, \"processed\": 4, \"rejected\": 0, \"catalog_new\": 3, \"url_duplicates\": 0, \"cross_source_duplicates\": 0, \"title_candidates\": 0, \"sentiment_available\": true, \"elapsed_seconds\": 0.425, \"run_id\": \"95ddd801a5e94f4da7130198cf9b14f5\", \"trigger\": \"manual\"}",
+                "result": {
+                  "alerts_created": 0,
+                  "analyzed": 3,
+                  "available": true,
+                  "catalog_new": 3,
+                  "cross_source_duplicates": 0,
+                  "duplicates_skipped": 0,
+                  "elapsed_seconds": 0.425,
+                  "feeds": [
+                    {
+                      "available": true,
+                      "elapsed_seconds": 0.021,
+                      "etag": null,
+                      "feed_id": "qa_feed",
+                      "fetched": 3,
+                      "http_requests": 1,
+                      "http_status": 200,
+                      "last_attempt_at": "2026-12-06T19:29:54.319267+07:00",
+                      "last_modified": null,
+                      "last_success_at": "2026-12-06T19:29:54.337121+07:00",
+                      "normalized": 3,
+                      "not_modified": false,
+                      "reason": null,
+                      "retry_count": 0,
+                      "retry_not_before": 0,
+                      "rss_rejected": 0,
+                      "source": "QA RSS replay",
+                      "url": "http://127.0.0.1:51885/feed"
+                    }
+                  ],
+                  "fetched": 3,
+                  "http_requests": 1,
+                  "matched": 3,
+                  "new_articles": 4,
+                  "normalized": 3,
+                  "partial": false,
+                  "processed": 4,
+                  "provider": "multi_source_rss",
+                  "reason": null,
+                  "rejected": 0,
+                  "retryable": true,
+                  "run_id": "95ddd801a5e94f4da7130198cf9b14f5",
+                  "sentiment_available": true,
+                  "sources": [
+                    {
+                      "enabled": true,
+                      "feeds": [
+                        {
+                          "enabled": true,
+                          "id": "qa_feed",
+                          "url": "http://127.0.0.1:51885/feed",
+                          "verified": true
+                        }
+                      ],
+                      "id": "qa_rss",
+                      "label": "QA RSS replay"
+                    }
+                  ],
+                  "title_candidates": 0,
+                  "trigger": "manual",
+                  "url_duplicates": 0
+                },
+                "started_at": "2026-12-06T19:29:54+07:00",
+                "status": "success",
+                "trigger": "manual"
+              }
+            ],
+            "data": [
+              {
+                "external_id": "https://example.org/config-selection-0",
+                "fetched_at": "2026-12-06T19:29:54.767086+07:00",
+                "id": 1,
+                "original_url": "https://example.org/config-selection-0",
+                "possible_duplicate_of": null,
+                "provenance": [],
+                "published_at": "2026-12-06T01:00:00+07:00",
+                "related_symbols": [
+                  "FPT",
+                  "HPG"
+                ],
+                "source": "QA RSS replay",
+                "summary": "",
+                "symbol": "FPT",
+                "symbols": [
+                  "FPT",
+                  "HPG"
+                ],
+                "title": "Chứng khoán ngày 11/2: FPT, HPG tăng trở lại, VN-Index chốt phiên trong sắc xanh",
+                "url": "https://example.org/config-selection-0"
+              },
+              {
+                "external_id": "https://example.org/config-selection-1",
+                "fetched_at": "2026-12-06T19:29:54.767086+07:00",
+                "id": 3,
+                "original_url": "https://example.org/config-selection-1",
+                "possible_duplicate_of": null,
+                "provenance": [],
+                "published_at": "2026-12-06T01:00:00+07:00",
+                "related_symbols": [
+                  "HPG"
+                ],
+                "source": "QA RSS replay",
+                "summary": "",
+                "symbol": "HPG",
+                "symbols": [
+                  "HPG"
+                ],
+                "title": "Hòa Phát công bố lợi nhuận sau thuế tăng 25% trong quý III.",
+                "url": "https://example.org/config-selection-1"
+              },
+              {
+                "external_id": "https://example.org/config-selection-2",
+                "fetched_at": "2026-12-06T19:29:54.767086+07:00",
+                "id": 4,
+                "original_url": "https://example.org/config-selection-2",
+                "possible_duplicate_of": null,
+                "provenance": [],
+                "published_at": "2026-12-06T01:00:00+07:00",
+                "related_symbols": [
+                  "PVD"
+                ],
+                "source": "QA RSS replay",
+                "summary": "",
+                "symbol": "PVD",
+                "symbols": [
+                  "PVD"
+                ],
+                "title": "PV Drilling ghi nhận doanh thu 2.000 tỷ đồng và lợi nhuận tăng trưởng.",
+                "url": "https://example.org/config-selection-2"
+              }
+            ],
+            "distribution": {
+              "negative": 0,
+              "neutral": 0,
+              "positive": 0,
+              "unclassified": 3
+            },
+            "feeds": [
+              {
+                "available": true,
+                "elapsed_seconds": 0.008,
+                "etag": null,
+                "feed_id": "qa_feed",
+                "fetched": 3,
+                "http_requests": 1,
+                "http_status": 200,
+                "last_attempt_at": "2026-12-06T19:29:54.767086+07:00",
+                "last_modified": null,
+                "last_success_at": "2026-12-06T19:29:54.777132+07:00",
+                "normalized": 3,
+                "not_modified": false,
+                "reason": null,
+                "retry_count": 0,
+                "retry_not_before": 0,
+                "rss_rejected": 0,
+                "source": "QA RSS replay",
+                "url": "http://127.0.0.1:51885/feed"
+              }
+            ],
+            "fetched": 3,
+            "high_impact": [],
+            "holding_symbols": [
+              "FPT",
+              "HPG",
+              "PVD"
+            ],
+            "http_requests": 1,
+            "last_success_at": "2026-12-06T19:29:54+07:00",
+            "normalized": 3,
+            "partial": false,
+            "provider": "multi_source_rss",
+            "reason": null,
+            "retryable": true,
+            "scheduler": {},
+            "sentiment_status": {
+              "available": false,
+              "cache_signature": "cca8c8612506dc7b2e179e78f1d29c4af8ac4e623d6e7a104ca0c5f101b3aff9",
+              "checkpoint_sha256": null,
+              "device": null,
+              "labels": [
+                "negative",
+                "neutral",
+                "positive"
+              ],
+              "loaded": false,
+              "missing_dependency": null,
+              "model_version": null,
+              "preprocessing": null,
+              "reason": "not_loaded",
+              "word_segmentation": false
+            },
+            "sources": [
+              {
+                "enabled": true,
+                "feeds": [
+                  {
+                    "enabled": true,
+                    "id": "qa_feed",
+                    "url": "http://127.0.0.1:51885/feed",
+                    "verified": true
+                  }
+                ],
+                "id": "qa_rss",
+                "label": "QA RSS replay"
+              }
+            ],
+            "total": 3
+          }
+        },
+        {
+          "case": "status",
+          "status": 200,
+          "seconds": 14.045,
+          "response": {
+            "available": true,
+            "cache_signature": "cca8c8612506dc7b2e179e78f1d29c4af8ac4e623d6e7a104ca0c5f101b3aff9",
+            "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+            "device": "cpu",
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "loaded": true,
+            "missing_dependency": null,
+            "model_version": "7b2420f742aeeea5314d122e18a49fef697747754fe0c02c81ec69aeb3648713",
+            "preprocessing": "clean_text_v1",
+            "reason": null,
+            "word_segmentation": true
+          }
+        },
+        {
+          "case": "manual-0",
+          "status": 200,
+          "seconds": 1.142,
+          "response": {
+            "confidence": 0.999569833278656,
+            "input_truncation_tokens": 256,
+            "label": "positive",
+            "label_vi": "Tích cực",
+            "model_version": "7b2420f742aeeea5314d122e18a49fef697747754fe0c02c81ec69aeb3648713",
+            "negative_prob": 6.698811193928123e-05,
+            "neutral_prob": 0.0003631891740951687,
+            "positive_prob": 0.999569833278656,
+            "sentiment_score": 0.9995028451667167,
+            "success": true
+          }
+        },
+        {
+          "case": "manual-1",
+          "status": 200,
+          "seconds": 0.13,
+          "response": {
+            "confidence": 0.9996001124382019,
+            "input_truncation_tokens": 256,
+            "label": "positive",
+            "label_vi": "Tích cực",
+            "model_version": "7b2420f742aeeea5314d122e18a49fef697747754fe0c02c81ec69aeb3648713",
+            "negative_prob": 7.457128958776593e-05,
+            "neutral_prob": 0.0003253780887462199,
+            "positive_prob": 0.9996001124382019,
+            "sentiment_score": 0.9995255411486141,
+            "success": true
+          }
+        },
+        {
+          "case": "manual-2",
+          "status": 200,
+          "seconds": 0.109,
+          "response": {
+            "confidence": 0.999605119228363,
+            "input_truncation_tokens": 256,
+            "label": "positive",
+            "label_vi": "Tích cực",
+            "model_version": "7b2420f742aeeea5314d122e18a49fef697747754fe0c02c81ec69aeb3648713",
+            "negative_prob": 7.366710633505136e-05,
+            "neutral_prob": 0.0003211913863196969,
+            "positive_prob": 0.999605119228363,
+            "sentiment_score": 0.999531452122028,
+            "success": true
+          }
+        },
+        {
+          "case": "rss-refresh",
+          "status": 200,
+          "seconds": 0.38,
+          "response": {
+            "alerts_created": 0,
+            "analyzed": 3,
+            "available": true,
+            "catalog_new": 0,
+            "cross_source_duplicates": 0,
+            "duplicates_skipped": 4,
+            "elapsed_seconds": 0.359,
+            "feeds": [
+              {
+                "available": true,
+                "elapsed_seconds": 0.011,
+                "etag": null,
+                "feed_id": "qa_feed",
+                "fetched": 3,
+                "http_requests": 1,
+                "http_status": 200,
+                "last_attempt_at": "2026-12-06T19:30:14.559165+07:00",
+                "last_modified": null,
+                "last_success_at": "2026-12-06T19:30:14.567119+07:00",
+                "normalized": 3,
+                "not_modified": false,
+                "reason": null,
+                "retry_count": 0,
+                "retry_not_before": 0,
+                "rss_rejected": 0,
+                "source": "QA RSS replay",
+                "url": "http://127.0.0.1:51885/feed"
+              }
+            ],
+            "fetched": 3,
+            "http_requests": 1,
+            "matched": 3,
+            "new_articles": 0,
+            "normalized": 3,
+            "partial": false,
+            "processed": 4,
+            "provider": "multi_source_rss",
+            "reason": null,
+            "rejected": 0,
+            "retryable": true,
+            "run_id": "99f1fb2de1334dcd809766c7b0a3fd1f",
+            "sentiment_available": true,
+            "sources": [
+              {
+                "enabled": true,
+                "feeds": [
+                  {
+                    "enabled": true,
+                    "id": "qa_feed",
+                    "url": "http://127.0.0.1:51885/feed",
+                    "verified": true
+                  }
+                ],
+                "id": "qa_rss",
+                "label": "QA RSS replay"
+              }
+            ],
+            "title_candidates": 0,
+            "trigger": "manual",
+            "url_duplicates": 3
+          }
+        },
+        {
+          "case": "rss-cached-refresh",
+          "status": 200,
+          "seconds": 0.122,
+          "response": {
+            "alerts_created": 0,
+            "analyzed": 0,
+            "available": true,
+            "catalog_new": 0,
+            "cross_source_duplicates": 0,
+            "duplicates_skipped": 4,
+            "elapsed_seconds": 0.103,
+            "feeds": [
+              {
+                "available": true,
+                "elapsed_seconds": 0.007,
+                "etag": null,
+                "feed_id": "qa_feed",
+                "fetched": 3,
+                "http_requests": 1,
+                "http_status": 200,
+                "last_attempt_at": "2026-12-06T19:30:14.939018+07:00",
+                "last_modified": null,
+                "last_success_at": "2026-12-06T19:30:14.943029+07:00",
+                "normalized": 3,
+                "not_modified": false,
+                "reason": null,
+                "retry_count": 0,
+                "retry_not_before": 0,
+                "rss_rejected": 0,
+                "source": "QA RSS replay",
+                "url": "http://127.0.0.1:51885/feed"
+              }
+            ],
+            "fetched": 3,
+            "http_requests": 1,
+            "matched": 3,
+            "new_articles": 0,
+            "normalized": 3,
+            "partial": false,
+            "processed": 4,
+            "provider": "multi_source_rss",
+            "reason": null,
+            "rejected": 0,
+            "retryable": true,
+            "run_id": "d3f053ef3741492ca82acf875dd8bebe",
+            "sentiment_available": true,
+            "sources": [
+              {
+                "enabled": true,
+                "feeds": [
+                  {
+                    "enabled": true,
+                    "id": "qa_feed",
+                    "url": "http://127.0.0.1:51885/feed",
+                    "verified": true
+                  }
+                ],
+                "id": "qa_rss",
+                "label": "QA RSS replay"
+              }
+            ],
+            "title_candidates": 0,
+            "trigger": "manual",
+            "url_duplicates": 3
+          }
+        },
+        {
+          "case": "rss-feed",
+          "status": 200,
+          "seconds": 0.073,
+          "response": {
+            "alerts": [],
+            "available": true,
+            "catalog_total": 3,
+            "collection_running": false,
+            "collection_runs": [
+              {
+                "finished_at": "2026-12-06T19:30:15+07:00",
+                "id": "d3f053ef3741492ca82acf875dd8bebe",
+                "payload": "{\"available\": true, \"provider\": \"multi_source_rss\", \"retryable\": true, \"reason\": null, \"partial\": false, \"fetched\": 3, \"normalized\": 3, \"http_requests\": 1, \"sources\": [{\"id\": \"qa_rss\", \"label\": \"QA RSS replay\", \"enabled\": true, \"feeds\": [{\"id\": \"qa_feed\", \"url\": \"http://127.0.0.1:51885/feed\", \"enabled\": true, \"verified\": true}]}], \"feeds\": [{\"available\": true, \"feed_id\": \"qa_feed\", \"source\": \"QA RSS replay\", \"url\": \"http://127.0.0.1:51885/feed\", \"last_attempt_at\": \"2026-12-06T19:30:14.939018+07:00\", \"fetched\": 3, \"normalized\": 3, \"rss_rejected\": 0, \"http_requests\": 1, \"retry_count\": 0, \"not_modified\": false, \"http_status\": 200, \"reason\": null, \"last_success_at\": \"2026-12-06T19:30:14.943029+07:00\", \"etag\": null, \"last_modified\": null, \"retry_not_before\": 0, \"elapsed_seconds\": 0.007}], \"matched\": 3, \"new_articles\": 0, \"analyzed\": 0, \"alerts_created\": 0, \"duplicates_skipped\": 4, \"processed\": 4, \"rejected\": 0, \"catalog_new\": 0, \"url_duplicates\": 3, \"cross_source_duplicates\": 0, \"title_candidates\": 0, \"sentiment_available\": true, \"elapsed_seconds\": 0.103, \"run_id\": \"d3f053ef3741492ca82acf875dd8bebe\", \"trigger\": \"manual\"}",
+                "result": {
+                  "alerts_created": 0,
+                  "analyzed": 0,
+                  "available": true,
+                  "catalog_new": 0,
+                  "cross_source_duplicates": 0,
+                  "duplicates_skipped": 4,
+                  "elapsed_seconds": 0.103,
+                  "feeds": [
+                    {
+                      "available": true,
+                      "elapsed_seconds": 0.007,
+                      "etag": null,
+                      "feed_id": "qa_feed",
+                      "fetched": 3,
+                      "http_requests": 1,
+                      "http_status": 200,
+                      "last_attempt_at": "2026-12-06T19:30:14.939018+07:00",
+                      "last_modified": null,
+                      "last_success_at": "2026-12-06T19:30:14.943029+07:00",
+                      "normalized": 3,
+                      "not_modified": false,
+                      "reason": null,
+                      "retry_count": 0,
+                      "retry_not_before": 0,
+                      "rss_rejected": 0,
+                      "source": "QA RSS replay",
+                      "url": "http://127.0.0.1:51885/feed"
+                    }
+                  ],
+                  "fetched": 3,
+                  "http_requests": 1,
+                  "matched": 3,
+                  "new_articles": 0,
+                  "normalized": 3,
+                  "partial": false,
+                  "processed": 4,
+                  "provider": "multi_source_rss",
+                  "reason": null,
+                  "rejected": 0,
+                  "retryable": true,
+                  "run_id": "d3f053ef3741492ca82acf875dd8bebe",
+                  "sentiment_available": true,
+                  "sources": [
+                    {
+                      "enabled": true,
+                      "feeds": [
+                        {
+                          "enabled": true,
+                          "id": "qa_feed",
+                          "url": "http://127.0.0.1:51885/feed",
+                          "verified": true
+                        }
+                      ],
+                      "id": "qa_rss",
+                      "label": "QA RSS replay"
+                    }
+                  ],
+                  "title_candidates": 0,
+                  "trigger": "manual",
+                  "url_duplicates": 3
+                },
+                "started_at": "2026-12-06T19:30:14+07:00",
+                "status": "success",
+                "trigger": "manual"
+              },
+              {
+                "finished_at": "2026-12-06T19:30:14+07:00",
+                "id": "99f1fb2de1334dcd809766c7b0a3fd1f",
+                "payload": "{\"available\": true, \"provider\": \"multi_source_rss\", \"retryable\": true, \"reason\": null, \"partial\": false, \"fetched\": 3, \"normalized\": 3, \"http_requests\": 1, \"sources\": [{\"id\": \"qa_rss\", \"label\": \"QA RSS replay\", \"enabled\": true, \"feeds\": [{\"id\": \"qa_feed\", \"url\": \"http://127.0.0.1:51885/feed\", \"enabled\": true, \"verified\": true}]}], \"feeds\": [{\"available\": true, \"feed_id\": \"qa_feed\", \"source\": \"QA RSS replay\", \"url\": \"http://127.0.0.1:51885/feed\", \"last_attempt_at\": \"2026-12-06T19:30:14.559165+07:00\", \"fetched\": 3, \"normalized\": 3, \"rss_rejected\": 0, \"http_requests\": 1, \"retry_count\": 0, \"not_modified\": false, \"http_status\": 200, \"reason\": null, \"last_success_at\": \"2026-12-06T19:30:14.567119+07:00\", \"etag\": null, \"last_modified\": null, \"retry_not_before\": 0, \"elapsed_seconds\": 0.011}], \"matched\": 3, \"new_articles\": 0, \"analyzed\": 3, \"alerts_created\": 0, \"duplicates_skipped\": 4, \"processed\": 4, \"rejected\": 0, \"catalog_new\": 0, \"url_duplicates\": 3, \"cross_source_duplicates\": 0, \"title_candidates\": 0, \"sentiment_available\": true, \"elapsed_seconds\": 0.359, \"run_id\": \"99f1fb2de1334dcd809766c7b0a3fd1f\", \"trigger\": \"manual\"}",
+                "result": {
+                  "alerts_created": 0,
+                  "analyzed": 3,
+                  "available": true,
+                  "catalog_new": 0,
+                  "cross_source_duplicates": 0,
+                  "duplicates_skipped": 4,
+                  "elapsed_seconds": 0.359,
+                  "feeds": [
+                    {
+                      "available": true,
+                      "elapsed_seconds": 0.011,
+                      "etag": null,
+                      "feed_id": "qa_feed",
+                      "fetched": 3,
+                      "http_requests": 1,
+                      "http_status": 200,
+                      "last_attempt_at": "2026-12-06T19:30:14.559165+07:00",
+                      "last_modified": null,
+                      "last_success_at": "2026-12-06T19:30:14.567119+07:00",
+                      "normalized": 3,
+                      "not_modified": false,
+                      "reason": null,
+                      "retry_count": 0,
+                      "retry_not_before": 0,
+                      "rss_rejected": 0,
+                      "source": "QA RSS replay",
+                      "url": "http://127.0.0.1:51885/feed"
+                    }
+                  ],
+                  "fetched": 3,
+                  "http_requests": 1,
+                  "matched": 3,
+                  "new_articles": 0,
+                  "normalized": 3,
+                  "partial": false,
+                  "processed": 4,
+                  "provider": "multi_source_rss",
+                  "reason": null,
+                  "rejected": 0,
+                  "retryable": true,
+                  "run_id": "99f1fb2de1334dcd809766c7b0a3fd1f",
+                  "sentiment_available": true,
+                  "sources": [
+                    {
+                      "enabled": true,
+                      "feeds": [
+                        {
+                          "enabled": true,
+                          "id": "qa_feed",
+                          "url": "http://127.0.0.1:51885/feed",
+                          "verified": true
+                        }
+                      ],
+                      "id": "qa_rss",
+                      "label": "QA RSS replay"
+                    }
+                  ],
+                  "title_candidates": 0,
+                  "trigger": "manual",
+                  "url_duplicates": 3
+                },
+                "started_at": "2026-12-06T19:30:14+07:00",
+                "status": "success",
+                "trigger": "manual"
+              },
+              {
+                "finished_at": "2026-12-06T19:29:54+07:00",
+                "id": "e4d9f6ea270a4b91bf56c88b03ea0815",
+                "payload": "{\"available\": true, \"provider\": \"multi_source_rss\", \"retryable\": true, \"reason\": null, \"partial\": false, \"fetched\": 3, \"normalized\": 3, \"http_requests\": 1, \"sources\": [{\"id\": \"qa_rss\", \"label\": \"QA RSS replay\", \"enabled\": true, \"feeds\": [{\"id\": \"qa_feed\", \"url\": \"http://127.0.0.1:51885/feed\", \"enabled\": true, \"verified\": true}]}], \"feeds\": [{\"available\": true, \"feed_id\": \"qa_feed\", \"source\": \"QA RSS replay\", \"url\": \"http://127.0.0.1:51885/feed\", \"last_attempt_at\": \"2026-12-06T19:29:54.767086+07:00\", \"fetched\": 3, \"normalized\": 3, \"rss_rejected\": 0, \"http_requests\": 1, \"retry_count\": 0, \"not_modified\": false, \"http_status\": 200, \"reason\": null, \"last_success_at\": \"2026-12-06T19:29:54.777132+07:00\", \"etag\": null, \"last_modified\": null, \"retry_not_before\": 0, \"elapsed_seconds\": 0.008}], \"matched\": 3, \"new_articles\": 0, \"analyzed\": 0, \"alerts_created\": 0, \"duplicates_skipped\": 4, \"processed\": 4, \"rejected\": 0, \"catalog_new\": 0, \"url_duplicates\": 3, \"cross_source_duplicates\": 0, \"title_candidates\": 0, \"sentiment_available\": true, \"elapsed_seconds\": 0.122, \"run_id\": \"e4d9f6ea270a4b91bf56c88b03ea0815\", \"trigger\": \"manual\"}",
+                "result": {
+                  "alerts_created": 0,
+                  "analyzed": 0,
+                  "available": true,
+                  "catalog_new": 0,
+                  "cross_source_duplicates": 0,
+                  "duplicates_skipped": 4,
+                  "elapsed_seconds": 0.122,
+                  "feeds": [
+                    {
+                      "available": true,
+                      "elapsed_seconds": 0.008,
+                      "etag": null,
+                      "feed_id": "qa_feed",
+                      "fetched": 3,
+                      "http_requests": 1,
+                      "http_status": 200,
+                      "last_attempt_at": "2026-12-06T19:29:54.767086+07:00",
+                      "last_modified": null,
+                      "last_success_at": "2026-12-06T19:29:54.777132+07:00",
+                      "normalized": 3,
+                      "not_modified": false,
+                      "reason": null,
+                      "retry_count": 0,
+                      "retry_not_before": 0,
+                      "rss_rejected": 0,
+                      "source": "QA RSS replay",
+                      "url": "http://127.0.0.1:51885/feed"
+                    }
+                  ],
+                  "fetched": 3,
+                  "http_requests": 1,
+                  "matched": 3,
+                  "new_articles": 0,
+                  "normalized": 3,
+                  "partial": false,
+                  "processed": 4,
+                  "provider": "multi_source_rss",
+                  "reason": null,
+                  "rejected": 0,
+                  "retryable": true,
+                  "run_id": "e4d9f6ea270a4b91bf56c88b03ea0815",
+                  "sentiment_available": true,
+                  "sources": [
+                    {
+                      "enabled": true,
+                      "feeds": [
+                        {
+                          "enabled": true,
+                          "id": "qa_feed",
+                          "url": "http://127.0.0.1:51885/feed",
+                          "verified": true
+                        }
+                      ],
+                      "id": "qa_rss",
+                      "label": "QA RSS replay"
+                    }
+                  ],
+                  "title_candidates": 0,
+                  "trigger": "manual",
+                  "url_duplicates": 3
+                },
+                "started_at": "2026-12-06T19:29:54+07:00",
+                "status": "success",
+                "trigger": "manual"
+              },
+              {
+                "finished_at": "2026-12-06T19:29:54+07:00",
+                "id": "95ddd801a5e94f4da7130198cf9b14f5",
+                "payload": "{\"available\": true, \"provider\": \"multi_source_rss\", \"retryable\": true, \"reason\": null, \"partial\": false, \"fetched\": 3, \"normalized\": 3, \"http_requests\": 1, \"sources\": [{\"id\": \"qa_rss\", \"label\": \"QA RSS replay\", \"enabled\": true, \"feeds\": [{\"id\": \"qa_feed\", \"url\": \"http://127.0.0.1:51885/feed\", \"enabled\": true, \"verified\": true}]}], \"feeds\": [{\"available\": true, \"feed_id\": \"qa_feed\", \"source\": \"QA RSS replay\", \"url\": \"http://127.0.0.1:51885/feed\", \"last_attempt_at\": \"2026-12-06T19:29:54.319267+07:00\", \"fetched\": 3, \"normalized\": 3, \"rss_rejected\": 0, \"http_requests\": 1, \"retry_count\": 0, \"not_modified\": false, \"http_status\": 200, \"reason\": null, \"last_success_at\": \"2026-12-06T19:29:54.337121+07:00\", \"etag\": null, \"last_modified\": null, \"retry_not_before\": 0, \"elapsed_seconds\": 0.021}], \"matched\": 3, \"new_articles\": 4, \"analyzed\": 3, \"alerts_created\": 0, \"duplicates_skipped\": 0, \"processed\": 4, \"rejected\": 0, \"catalog_new\": 3, \"url_duplicates\": 0, \"cross_source_duplicates\": 0, \"title_candidates\": 0, \"sentiment_available\": true, \"elapsed_seconds\": 0.425, \"run_id\": \"95ddd801a5e94f4da7130198cf9b14f5\", \"trigger\": \"manual\"}",
+                "result": {
+                  "alerts_created": 0,
+                  "analyzed": 3,
+                  "available": true,
+                  "catalog_new": 3,
+                  "cross_source_duplicates": 0,
+                  "duplicates_skipped": 0,
+                  "elapsed_seconds": 0.425,
+                  "feeds": [
+                    {
+                      "available": true,
+                      "elapsed_seconds": 0.021,
+                      "etag": null,
+                      "feed_id": "qa_feed",
+                      "fetched": 3,
+                      "http_requests": 1,
+                      "http_status": 200,
+                      "last_attempt_at": "2026-12-06T19:29:54.319267+07:00",
+                      "last_modified": null,
+                      "last_success_at": "2026-12-06T19:29:54.337121+07:00",
+                      "normalized": 3,
+                      "not_modified": false,
+                      "reason": null,
+                      "retry_count": 0,
+                      "retry_not_before": 0,
+                      "rss_rejected": 0,
+                      "source": "QA RSS replay",
+                      "url": "http://127.0.0.1:51885/feed"
+                    }
+                  ],
+                  "fetched": 3,
+                  "http_requests": 1,
+                  "matched": 3,
+                  "new_articles": 4,
+                  "normalized": 3,
+                  "partial": false,
+                  "processed": 4,
+                  "provider": "multi_source_rss",
+                  "reason": null,
+                  "rejected": 0,
+                  "retryable": true,
+                  "run_id": "95ddd801a5e94f4da7130198cf9b14f5",
+                  "sentiment_available": true,
+                  "sources": [
+                    {
+                      "enabled": true,
+                      "feeds": [
+                        {
+                          "enabled": true,
+                          "id": "qa_feed",
+                          "url": "http://127.0.0.1:51885/feed",
+                          "verified": true
+                        }
+                      ],
+                      "id": "qa_rss",
+                      "label": "QA RSS replay"
+                    }
+                  ],
+                  "title_candidates": 0,
+                  "trigger": "manual",
+                  "url_duplicates": 0
+                },
+                "started_at": "2026-12-06T19:29:54+07:00",
+                "status": "success",
+                "trigger": "manual"
+              }
+            ],
+            "data": [
+              {
+                "analyzed_at": "2026-12-06T19:30:14+07:00",
+                "confidence": 0.999569833278656,
+                "external_id": "https://example.org/config-selection-0",
+                "fetched_at": "2026-12-06T19:30:14.943029+07:00",
+                "id": 1,
+                "impact_score": 58.55,
+                "label": "positive",
+                "model_version": "7b2420f742aeeea5314d122e18a49fef697747754fe0c02c81ec69aeb3648713",
+                "negative_prob": 6.698811193928123e-05,
+                "neutral_prob": 0.0003631891740951687,
+                "original_url": "https://example.org/config-selection-0",
+                "positive_prob": 0.999569833278656,
+                "possible_duplicate_of": null,
+                "provenance": [],
+                "published_at": "2026-12-06T01:00:00+07:00",
+                "related_symbols": [
+                  "FPT",
+                  "HPG"
+                ],
+                "sentiment_score": 0.9995028451667167,
+                "severity": "MEDIUM",
+                "source": "QA RSS replay",
+                "summary": "",
+                "symbol": "FPT",
+                "symbols": [
+                  "FPT",
+                  "HPG"
+                ],
+                "title": "Chứng khoán ngày 11/2: FPT, HPG tăng trở lại, VN-Index chốt phiên trong sắc xanh",
+                "url": "https://example.org/config-selection-0"
+              },
+              {
+                "analyzed_at": "2026-12-06T19:30:14+07:00",
+                "confidence": 0.9996001124382019,
+                "external_id": "https://example.org/config-selection-1",
+                "fetched_at": "2026-12-06T19:30:14.943029+07:00",
+                "id": 3,
+                "impact_score": 58.55,
+                "label": "positive",
+                "model_version": "7b2420f742aeeea5314d122e18a49fef697747754fe0c02c81ec69aeb3648713",
+                "negative_prob": 7.457128958776593e-05,
+                "neutral_prob": 0.0003253780887462199,
+                "original_url": "https://example.org/config-selection-1",
+                "positive_prob": 0.9996001124382019,
+                "possible_duplicate_of": null,
+                "provenance": [],
+                "published_at": "2026-12-06T01:00:00+07:00",
+                "related_symbols": [
+                  "HPG"
+                ],
+                "sentiment_score": 0.9995255411486141,
+                "severity": "MEDIUM",
+                "source": "QA RSS replay",
+                "summary": "",
+                "symbol": "HPG",
+                "symbols": [
+                  "HPG"
+                ],
+                "title": "Hòa Phát công bố lợi nhuận sau thuế tăng 25% trong quý III.",
+                "url": "https://example.org/config-selection-1"
+              },
+              {
+                "analyzed_at": "2026-12-06T19:30:14+07:00",
+                "confidence": 0.999605119228363,
+                "external_id": "https://example.org/config-selection-2",
+                "fetched_at": "2026-12-06T19:30:14.943029+07:00",
+                "id": 4,
+                "impact_score": 58.55,
+                "label": "positive",
+                "model_version": "7b2420f742aeeea5314d122e18a49fef697747754fe0c02c81ec69aeb3648713",
+                "negative_prob": 7.366710633505136e-05,
+                "neutral_prob": 0.0003211913863196969,
+                "original_url": "https://example.org/config-selection-2",
+                "positive_prob": 0.999605119228363,
+                "possible_duplicate_of": null,
+                "provenance": [],
+                "published_at": "2026-12-06T01:00:00+07:00",
+                "related_symbols": [
+                  "PVD"
+                ],
+                "sentiment_score": 0.999531452122028,
+                "severity": "MEDIUM",
+                "source": "QA RSS replay",
+                "summary": "",
+                "symbol": "PVD",
+                "symbols": [
+                  "PVD"
+                ],
+                "title": "PV Drilling ghi nhận doanh thu 2.000 tỷ đồng và lợi nhuận tăng trưởng.",
+                "url": "https://example.org/config-selection-2"
+              }
+            ],
+            "distribution": {
+              "negative": 0,
+              "neutral": 0,
+              "positive": 3,
+              "unclassified": 0
+            },
+            "feeds": [
+              {
+                "available": true,
+                "elapsed_seconds": 0.007,
+                "etag": null,
+                "feed_id": "qa_feed",
+                "fetched": 3,
+                "http_requests": 1,
+                "http_status": 200,
+                "last_attempt_at": "2026-12-06T19:30:14.939018+07:00",
+                "last_modified": null,
+                "last_success_at": "2026-12-06T19:30:14.943029+07:00",
+                "normalized": 3,
+                "not_modified": false,
+                "reason": null,
+                "retry_count": 0,
+                "retry_not_before": 0,
+                "rss_rejected": 0,
+                "source": "QA RSS replay",
+                "url": "http://127.0.0.1:51885/feed"
+              }
+            ],
+            "fetched": 3,
+            "high_impact": [],
+            "holding_symbols": [
+              "FPT",
+              "HPG",
+              "PVD"
+            ],
+            "http_requests": 1,
+            "last_success_at": "2026-12-06T19:30:15+07:00",
+            "normalized": 3,
+            "partial": false,
+            "provider": "multi_source_rss",
+            "reason": null,
+            "retryable": true,
+            "scheduler": {},
+            "sentiment_status": {
+              "available": true,
+              "cache_signature": "cca8c8612506dc7b2e179e78f1d29c4af8ac4e623d6e7a104ca0c5f101b3aff9",
+              "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+              "device": "cpu",
+              "labels": [
+                "negative",
+                "neutral",
+                "positive"
+              ],
+              "loaded": true,
+              "missing_dependency": null,
+              "model_version": "7b2420f742aeeea5314d122e18a49fef697747754fe0c02c81ec69aeb3648713",
+              "preprocessing": "clean_text_v1",
+              "reason": null,
+              "word_segmentation": true
+            },
+            "sources": [
+              {
+                "enabled": true,
+                "feeds": [
+                  {
+                    "enabled": true,
+                    "id": "qa_feed",
+                    "url": "http://127.0.0.1:51885/feed",
+                    "verified": true
+                  }
+                ],
+                "id": "qa_rss",
+                "label": "QA RSS replay"
+              }
+            ],
+            "total": 3
+          }
+        },
+        {
+          "case": "max-length",
+          "status": 200,
+          "seconds": 0.976,
+          "response": {
+            "confidence": 0.9993313550949097,
+            "input_truncation_tokens": 256,
+            "label": "neutral",
+            "label_vi": "Trung tính",
+            "model_version": "7b2420f742aeeea5314d122e18a49fef697747754fe0c02c81ec69aeb3648713",
+            "negative_prob": 0.0003242115490138531,
+            "neutral_prob": 0.9993313550949097,
+            "positive_prob": 0.00034440564922988415,
+            "sentiment_score": 2.0194100216031075e-05,
+            "success": true
+          }
+        }
+      ],
+      "runtime": {
+        "cwd": "D:\\Graduate project\\Graduate project",
+        "imported_vnstock": {
+          "file": null,
+          "version": null
+        },
+        "parent_pid": 20392,
+        "pid": 20804,
+        "prefix": "C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-clean-20261206-f8de87d5",
+        "python": "C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-clean-20261206-f8de87d5\\Scripts\\python.exe",
+        "repo": "D:\\Graduate project\\Graduate project",
+        "request_id": "d51e3c875e96",
+        "versions": {
+          "vnstock": "6.0.1",
+          "vnstock-oapi": "0.1.2"
+        }
+      },
+      "model_status": {
+        "available": true,
+        "cache_signature": "cca8c8612506dc7b2e179e78f1d29c4af8ac4e623d6e7a104ca0c5f101b3aff9",
+        "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+        "device": "cpu",
+        "labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "loaded": true,
+        "missing_dependency": null,
+        "model_version": "7b2420f742aeeea5314d122e18a49fef697747754fe0c02c81ec69aeb3648713",
+        "preprocessing": "clean_text_v1",
+        "reason": null,
+        "word_segmentation": true
+      },
+      "parity": [
+        {
+          "original": "Chứng khoán ngày 11/2: FPT, HPG tăng trở lại, VN-Index chốt phiên trong sắc xanh",
+          "paths": {
+            "manual": {
+              "text": "Chứng_khoán ngày 11/2 : FPT , HPG tăng trở_lại , VN-Index_chốt phiên trong sắc xanh",
+              "input_ids": [
+                0,
+                5149,
+                43,
+                26146,
+                27,
+                4062,
+                4,
+                18214,
+                128,
+                607,
+                4,
+                19627,
+                47741,
+                1600,
+                8781,
+                10587,
+                894,
+                12,
+                2104,
+                656,
+                2
+              ],
+              "attention_mask": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "nonpadding_ids": [
+                0,
+                5149,
+                43,
+                26146,
+                27,
+                4062,
+                4,
+                18214,
+                128,
+                607,
+                4,
+                19627,
+                47741,
+                1600,
+                8781,
+                10587,
+                894,
+                12,
+                2104,
+                656,
+                2
+              ]
+            },
+            "rss": {
+              "text": "Chứng_khoán ngày 11/2 : FPT , HPG tăng trở_lại , VN-Index_chốt phiên trong sắc xanh",
+              "input_ids": [
+                0,
+                5149,
+                43,
+                26146,
+                27,
+                4062,
+                4,
+                18214,
+                128,
+                607,
+                4,
+                19627,
+                47741,
+                1600,
+                8781,
+                10587,
+                894,
+                12,
+                2104,
+                656,
+                2
+              ],
+              "attention_mask": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "nonpadding_ids": [
+                0,
+                5149,
+                43,
+                26146,
+                27,
+                4062,
+                4,
+                18214,
+                128,
+                607,
+                4,
+                19627,
+                47741,
+                1600,
+                8781,
+                10587,
+                894,
+                12,
+                2104,
+                656,
+                2
+              ]
+            }
+          },
+          "nonpadding_equal": true,
+          "full_vectors_equal": true
+        },
+        {
+          "original": "Hòa Phát công bố lợi nhuận sau thuế tăng 25% trong quý III.",
+          "paths": {
+            "manual": {
+              "text": "Hòa_Phát công_bố lợi_nhuận sau thuế tăng 25 % trong quý III .",
+              "input_ids": [
+                0,
+                58953,
+                1684,
+                4999,
+                576,
+                1418,
+                53,
+                578,
+                128,
+                1058,
+                5938,
+                12,
+                882,
+                3491,
+                5,
+                2
+              ],
+              "attention_mask": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "nonpadding_ids": [
+                0,
+                58953,
+                1684,
+                4999,
+                576,
+                1418,
+                53,
+                578,
+                128,
+                1058,
+                5938,
+                12,
+                882,
+                3491,
+                5,
+                2
+              ]
+            },
+            "rss": {
+              "text": "Hòa_Phát công_bố lợi_nhuận sau thuế tăng 25 % trong quý III .",
+              "input_ids": [
+                0,
+                58953,
+                1684,
+                4999,
+                576,
+                1418,
+                53,
+                578,
+                128,
+                1058,
+                5938,
+                12,
+                882,
+                3491,
+                5,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "attention_mask": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "nonpadding_ids": [
+                0,
+                58953,
+                1684,
+                4999,
+                576,
+                1418,
+                53,
+                578,
+                128,
+                1058,
+                5938,
+                12,
+                882,
+                3491,
+                5,
+                2
+              ]
+            }
+          },
+          "nonpadding_equal": true,
+          "full_vectors_equal": false
+        },
+        {
+          "original": "PV Drilling ghi nhận doanh thu 2.000 tỷ đồng và lợi nhuận tăng trưởng.",
+          "paths": {
+            "manual": {
+              "text": "PV Drilling ghi_nhận doanh_thu 2.000 tỷ đồng và lợi_nhuận tăng_trưởng .",
+              "input_ids": [
+                0,
+                1072,
+                14706,
+                3038,
+                9545,
+                1334,
+                1559,
+                2581,
+                186,
+                80,
+                6,
+                1418,
+                916,
+                5,
+                2
+              ],
+              "attention_mask": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "nonpadding_ids": [
+                0,
+                1072,
+                14706,
+                3038,
+                9545,
+                1334,
+                1559,
+                2581,
+                186,
+                80,
+                6,
+                1418,
+                916,
+                5,
+                2
+              ]
+            },
+            "rss": {
+              "text": "PV Drilling ghi_nhận doanh_thu 2.000 tỷ đồng và lợi_nhuận tăng_trưởng .",
+              "input_ids": [
+                0,
+                1072,
+                14706,
+                3038,
+                9545,
+                1334,
+                1559,
+                2581,
+                186,
+                80,
+                6,
+                1418,
+                916,
+                5,
+                2
+              ],
+              "attention_mask": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "nonpadding_ids": [
+                0,
+                1072,
+                14706,
+                3038,
+                9545,
+                1334,
+                1559,
+                2581,
+                186,
+                80,
+                6,
+                1418,
+                916,
+                5,
+                2
+              ]
+            }
+          },
+          "nonpadding_equal": true,
+          "full_vectors_equal": true
+        }
+      ]
+    }
+  },
+  "cache_separation": "PASS same QA DB, off->on restart invalidated old results; each mode classified3 then repeat0"
+}

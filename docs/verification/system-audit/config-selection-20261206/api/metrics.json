@@ -1,0 +1,151 @@
+{
+  "scope": "Deployment configuration selection on reconstructed validation; not independent quality estimate. Same weight tensors/model/tokenizer, CPU2, eval/inference, max256, batch8, order, labels, cleaner; only segmentation switch differs. No application or persistent classification cache used.",
+  "runtime_before_experiment": {
+    "available": true,
+    "loaded": true,
+    "device": "cpu",
+    "labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "reason": null,
+    "model_version": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+    "missing_dependency": null,
+    "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+    "preprocessing": "clean_text_v1",
+    "word_segmentation": false,
+    "cache_signature": "58f101e9b63bdc3f4d0853e992eb60522c0dc5e1bcf7f455b621cd1f86aa85cc"
+  },
+  "versions": {
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "underthesea": "8.3.0",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.2"
+  },
+  "modes": {
+    "underthesea_off": {
+      "word_segmentation": false,
+      "macro_f1": 0.8712300530169729,
+      "classification_report": {
+        "negative": {
+          "precision": 0.9013698630136986,
+          "recall": 0.8143564356435643,
+          "f1-score": 0.8556566970091027,
+          "support": 404.0
+        },
+        "neutral": {
+          "precision": 0.8131212723658051,
+          "recall": 0.9295454545454546,
+          "f1-score": 0.8674443266171792,
+          "support": 880.0
+        },
+        "positive": {
+          "precision": 0.9540983606557377,
+          "recall": 0.8350071736011477,
+          "f1-score": 0.8905891354246366,
+          "support": 697.0
+        },
+        "accuracy": 0.872791519434629,
+        "macro avg": {
+          "precision": 0.8895298320117472,
+          "recall": 0.8596363545967222,
+          "f1-score": 0.8712300530169729,
+          "support": 1981.0
+        },
+        "weighted avg": {
+          "precision": 0.8807201926887894,
+          "recall": 0.872791519434629,
+          "f1-score": 0.8731837155001347,
+          "support": 1981.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          329,
+          73,
+          2
+        ],
+        [
+          36,
+          818,
+          26
+        ],
+        [
+          0,
+          115,
+          582
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "seconds": 107.602,
+      "wrong": 252
+    },
+    "underthesea_on": {
+      "word_segmentation": true,
+      "macro_f1": 0.9795857259137568,
+      "classification_report": {
+        "negative": {
+          "precision": 0.9706601466992665,
+          "recall": 0.9826732673267327,
+          "f1-score": 0.976629766297663,
+          "support": 404.0
+        },
+        "neutral": {
+          "precision": 0.9838709677419355,
+          "recall": 0.9704545454545455,
+          "f1-score": 0.977116704805492,
+          "support": 880.0
+        },
+        "positive": {
+          "precision": 0.9801136363636364,
+          "recall": 0.9899569583931134,
+          "f1-score": 0.9850107066381156,
+          "support": 697.0
+        },
+        "accuracy": 0.9798081776880363,
+        "macro avg": {
+          "precision": 0.9782149169349461,
+          "recall": 0.9810282570581306,
+          "f1-score": 0.9795857259137568,
+          "support": 1981.0
+        },
+        "weighted avg": {
+          "precision": 0.9798547982962451,
+          "recall": 0.9798081776880363,
+          "f1-score": 0.9797948451993211,
+          "support": 1981.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          397,
+          7,
+          0
+        ],
+        [
+          12,
+          854,
+          14
+        ],
+        [
+          0,
+          7,
+          690
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "seconds": 100.243,
+      "wrong": 40
+    }
+  }
+}

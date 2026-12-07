@@ -1,0 +1,5 @@
+Command: C:\Users\ASUS-PRO\.venv\Scripts\python.exe -m unittest discover -s tests -p test_*.py -v
+Ran 142 tests in 22.138s
+
+OK
+Browser integration: scripts/verify_stock_flow_repair.py PASS (real new PhoBERT; simulated failed PhoBERT; stock fixtures only).

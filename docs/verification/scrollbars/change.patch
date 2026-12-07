@@ -1,0 +1,57 @@
+--- usability.css before
++++ static/css/usability.css after
+@@ -356,3 +356,54 @@
+ body[data-page="analysis"] .analysis-recent-link small{color:var(--text-secondary);font-size:11px}
+ body[data-page="analysis"] #analysisJobMeta{overflow-wrap:anywhere}
+ @media(max-width:640px){body[data-page="analysis"] .analysis-recent{align-items:flex-start;flex-direction:column;gap:8px}body[data-page="analysis"] .analysis-recent-link{flex-wrap:wrap}}
++
++/* Native scrollbars and natural table scrolling, 03/12/2026.
++   Keep system controls, including forced-colors; no wheel/touch interception. */
++:root {
++ --scrollbar-track:var(--bg-primary);
++ --scrollbar-thumb:#52677B;
++ --scrollbar-thumb-hover:#71899D;
++ --scrollbar-size:8px;
++ color-scheme:dark;
++}
++@media (forced-colors:none) {
++ * {scrollbar-width:thin;scrollbar-color:var(--scrollbar-thumb) var(--scrollbar-track)}
++ @supports selector(::-webkit-scrollbar) {
++  /* Chromium uses the pixel-sized native scrollbar; Firefox keeps thin above. */
++  * {scrollbar-width:auto;scrollbar-color:auto}
++  ::-webkit-scrollbar {width:var(--scrollbar-size);height:var(--scrollbar-size)}
++  ::-webkit-scrollbar-track,::-webkit-scrollbar-corner {background:var(--scrollbar-track)}
++  ::-webkit-scrollbar-thumb {background:var(--scrollbar-thumb);border-radius:8px;min-height:24px;min-width:24px}
++  ::-webkit-scrollbar-thumb:hover {background:var(--scrollbar-thumb-hover)}
++ }
++}
++@media (forced-colors:active) {
++ :root {color-scheme:light dark}
++}
++body .sidebar {overflow-y:auto;scrollbar-gutter:auto}
++body .sidebar > :is(.brand,nav,footer) {flex-shrink:0}
++/* With intrinsic height there is no vertical scroll range inside these tables.
++   CSS computes overflow-y to auto alongside overflow-x:auto; the page owns Y. */
++body:is([data-page="watchlist"],[data-page="screener"]) .table-panel .table-wrap {
++ --scrollbar-track:var(--panel);
++ height:auto;
++ min-height:0;
++ max-height:none;
++ overflow-x:auto;
++ overflow-y:visible;
++ scrollbar-gutter:auto;
++ overscroll-behavior-y:auto;
++}
++/* Long labels/metadata and row actions may wrap; numeric values stay intact. */
++body[data-page="watchlist"] .watchlist-panel table {min-width:1080px}
++body[data-page="watchlist"] .watchlist-panel th {white-space:normal}
++body[data-page="watchlist"] .watchlist-panel td .section-meta {white-space:normal}
++body[data-page="watchlist"] .watchlist-panel td:last-child {
++ white-space:normal;
++ width:144px;
++ min-width:132px;
++}
++body[data-page="watchlist"] .watchlist-panel td:last-child .button {
++ margin-block:2px;
++ white-space:nowrap;
++}

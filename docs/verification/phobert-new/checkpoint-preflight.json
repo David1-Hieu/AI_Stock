@@ -1,0 +1,26 @@
+{
+  "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+  "keys_equal": true,
+  "all_tensors_equal": true,
+  "tensor_count": 201,
+  "config_id2label": {
+    "0": "negative",
+    "1": "neutral",
+    "2": "positive"
+  },
+  "logits_pth": [
+    [
+      -3.725170612335205,
+      -2.254638671875,
+      5.820693492889404
+    ]
+  ],
+  "logits_safetensors": [
+    [
+      -3.725170612335205,
+      -2.254638671875,
+      5.820693492889404
+    ]
+  ],
+  "max_logit_difference": 0.0
+}

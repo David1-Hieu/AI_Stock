@@ -1,0 +1,5 @@
+{
+  "monitor_dialog": "Giải thích điểm 5 phiên\nĐiểm kỹ thuật 24,0 tại 2026-11-23 → 50,0 tại 2026-12-01, thay đổi 26,0 điểm. Chưa có đóng góp điểm từng chỉ báo ở cả hai mốc để giải thích nguyên nhân. Tín hiệu của phiên: Theo dõi. Biến động giá 5 phiên: 3,99% (khác thay đổi điểm kỹ thuật).\nTóm tắt tự động theo mẫu · PVD · Phiên 1/12/2026 · Chế độ Quý · 2026-Q3\nNguồn: Theo dõi 5 phiên",
+  "partial_dialog": "Giải thích định giá\nChưa có bản ghi định giá cho kỳ chưa có. Tài chính đang tải.\nTóm tắt tự động theo mẫu · PVD · Phiên 1/12/2026 · Chế độ Quý\nNguồn: Phân tích cơ bản · Quý",
+  "partial_mode": "Controlled running view with real saved chart; actual Flask chat endpoint using frozen partial context"
+}

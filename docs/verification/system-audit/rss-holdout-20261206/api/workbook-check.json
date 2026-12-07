@@ -1,0 +1,13 @@
+{
+  "rows": 290,
+  "unique_ids": true,
+  "all_human_labels_blank": true,
+  "all_titles_urls_sources_preserved": true,
+  "native_source_links": 300,
+  "model_predictions_present": false,
+  "sheets": [
+    "Gán nhãn",
+    "Hướng dẫn",
+    "Rà trùng"
+  ]
+}

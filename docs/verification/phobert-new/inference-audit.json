@@ -1,0 +1,787 @@
+{
+  "dataset_sha256": "24fdb2fb04b4a7552bbdd0f5ba317137c0c2e14b278fd1866568b30f6b6e4fdf",
+  "test_split": "reconstructed from supplied final_dataset.csv, test_size=.2, stratify labels, random_state42; checkpoint run dataset identity not independently proven",
+  "notebook_clean_parity": true,
+  "rss_status": {
+    "provider": "cafef_rss",
+    "available": true,
+    "retryable": true,
+    "reason": null,
+    "partial": false,
+    "feeds": [
+      {
+        "available": true,
+        "provider": "cafef_rss",
+        "reason": null,
+        "fetched": 50,
+        "normalized": 50,
+        "rss_rejected": 0,
+        "rss_duplicates": 0,
+        "url": "https://cafef.vn/thi-truong-chung-khoan.rss"
+      },
+      {
+        "available": true,
+        "provider": "cafef_rss",
+        "reason": null,
+        "fetched": 50,
+        "normalized": 50,
+        "rss_rejected": 0,
+        "rss_duplicates": 0,
+        "url": "https://cafef.vn/doanh-nghiep.rss"
+      }
+    ],
+    "fetched": 100,
+    "rss_rejected": 0,
+    "rss_duplicates": 0,
+    "normalized": 100
+  },
+  "real_article": {
+    "external_id": "https://cafef.vn/fpt-software-du-kien-doanh-thu-lap-ky-luc-trong-quy-4-188261124205750774.chn",
+    "title": "FPT Software dự kiến doanh thu lập kỷ lục trong quý 4",
+    "summary": "VNDIRECT dự báo hoạt động kinh doanh FPT Software sẽ tăng trưởng tại tất cả các thị trường trong quý IV, dẫn đầu bởi Nhật Bản với mức tăng 13,3% và khu vực châu Âu – Trung Đông tăng 24,3%.",
+    "source": "CafeF",
+    "url": "https://cafef.vn/fpt-software-du-kien-doanh-thu-lap-ky-luc-trong-quy-4-188261124205750774.chn",
+    "published_at": "2026-11-24T17:12:00+00:00",
+    "fetched_at": "2026-11-25T16:41:54.701178+00:00"
+  },
+  "samples": [
+    {
+      "text": "Thị trường chứng khoán: Dòng tiền vẫn sẵn sàng bắt đáy, biên độ tích lũy duy trì",
+      "label": "0"
+    },
+    {
+      "text": "Tập đoàn Đầu tư Thăng Long thông qua việc chuyển nhượng 16 triệu cổ phần",
+      "label": "1"
+    },
+    {
+      "text": "Lợi nhuận doanh nghiệp có thể tăng 17% so với cùng kỳ trong quý đầu năm",
+      "label": "2"
+    }
+  ],
+  "modes": {
+    "false": {
+      "status": {
+        "available": true,
+        "loaded": true,
+        "device": "cpu",
+        "labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "reason": null,
+        "model_version": "bca317a3c2c2790f01db602e43fa07a2abbb7168c392f9368b343c9351edec12",
+        "missing_dependency": null,
+        "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+        "preprocessing": "clean_text_v1",
+        "word_segmentation": false
+      },
+      "traces": [
+        {
+          "original": "Thị trường chứng khoán: Dòng tiền vẫn sẵn sàng bắt đáy, biên độ tích lũy duy trì",
+          "cleaned": "Thị trường chứng khoán: Dòng tiền vẫn sẵn sàng bắt đáy, biên độ tích lũy duy trì",
+          "tokenizer_text": "Thị trường chứng khoán: Dòng tiền vẫn sẵn sàng bắt đáy, biên độ tích lũy duy trì",
+          "word_segmentation": false,
+          "api": {
+            "confidence": 0.9993615746498108,
+            "input_truncation_tokens": 256,
+            "label": "neutral",
+            "label_vi": "Trung tính",
+            "model_version": "bca317a3c2c2790f01db602e43fa07a2abbb7168c392f9368b343c9351edec12",
+            "negative_prob": 0.0003732389595825225,
+            "neutral_prob": 0.9993615746498108,
+            "positive_prob": 0.0002651998365763575,
+            "sentiment_score": -0.00010803912300616503,
+            "success": true
+          },
+          "logits": [
+            -2.719001293182373,
+            5.173651695251465,
+            -3.0607364177703857
+          ],
+          "reference_label": "neutral",
+          "token_ids": [
+            0,
+            6966,
+            212,
+            3011,
+            26214,
+            1301,
+            27,
+            5076,
+            123,
+            74,
+            1772,
+            21740,
+            537,
+            15673,
+            1581,
+            4,
+            5537,
+            378,
+            5294,
+            1494,
+            21505,
+            1231,
+            22986,
+            23651,
+            2
+          ]
+        },
+        {
+          "original": "Tập đoàn Đầu tư Thăng Long thông qua việc chuyển nhượng 16 triệu cổ phần",
+          "cleaned": "Tập đoàn Đầu tư Thăng Long thông qua việc chuyển nhượng 16 triệu cổ phần",
+          "tokenizer_text": "Tập đoàn Đầu tư Thăng Long thông qua việc chuyển nhượng 16 triệu cổ phần",
+          "word_segmentation": false,
+          "api": {
+            "confidence": 0.9994127750396729,
+            "input_truncation_tokens": 256,
+            "label": "neutral",
+            "label_vi": "Trung tính",
+            "model_version": "bca317a3c2c2790f01db602e43fa07a2abbb7168c392f9368b343c9351edec12",
+            "negative_prob": 0.0002453372871968895,
+            "neutral_prob": 0.9994127750396729,
+            "positive_prob": 0.000341876846505329,
+            "sentiment_score": 9.653955930843949e-05,
+            "success": true
+          },
+          "logits": [
+            -3.103050470352173,
+            5.2092390060424805,
+            -2.771233558654785
+          ],
+          "reference_label": "neutral",
+          "token_ids": [
+            0,
+            2839,
+            639,
+            3089,
+            1713,
+            7145,
+            1871,
+            2178,
+            89,
+            49,
+            430,
+            11872,
+            925,
+            113,
+            862,
+            230,
+            2
+          ]
+        },
+        {
+          "original": "Lợi nhuận doanh nghiệp có thể tăng 17% so với cùng kỳ trong quý đầu năm",
+          "cleaned": "Lợi nhuận doanh nghiệp có thể tăng 17% so với cùng kỳ trong quý đầu năm",
+          "tokenizer_text": "Lợi nhuận doanh nghiệp có thể tăng 17% so với cùng kỳ trong quý đầu năm",
+          "word_segmentation": false,
+          "api": {
+            "confidence": 0.9996129870414734,
+            "input_truncation_tokens": 256,
+            "label": "positive",
+            "label_vi": "Tích cực",
+            "model_version": "bca317a3c2c2790f01db602e43fa07a2abbb7168c392f9368b343c9351edec12",
+            "negative_prob": 7.092773012118414e-05,
+            "neutral_prob": 0.00031609818688593805,
+            "positive_prob": 0.9996129870414734,
+            "sentiment_score": 0.9995420593113522,
+            "success": true
+          },
+          "logits": [
+            -3.7301688194274902,
+            -2.2357778549194336,
+            5.823293209075928
+          ],
+          "reference_label": "positive",
+          "token_ids": [
+            0,
+            4429,
+            23845,
+            15082,
+            4422,
+            10,
+            4623,
+            128,
+            9664,
+            246,
+            15,
+            81,
+            560,
+            12,
+            882,
+            127,
+            29,
+            2
+          ]
+        },
+        {
+          "original": "&lt;b&gt;HPG&lt;/b&gt; lợi_nhuận!!! https://x.vn a@b.vn",
+          "cleaned": "HPG lợi nhuận! url email",
+          "tokenizer_text": "HPG lợi nhuận! url email",
+          "word_segmentation": false,
+          "api": {
+            "confidence": 0.9992127418518066,
+            "input_truncation_tokens": 256,
+            "label": "neutral",
+            "label_vi": "Trung tính",
+            "model_version": "bca317a3c2c2790f01db602e43fa07a2abbb7168c392f9368b343c9351edec12",
+            "negative_prob": 0.0001802343176677823,
+            "neutral_prob": 0.9992127418518066,
+            "positive_prob": 0.000607035297434777,
+            "sentiment_score": 0.0004268009797669947,
+            "success": true
+          },
+          "logits": [
+            -3.5096559524536133,
+            5.110809326171875,
+            -2.2953267097473145
+          ],
+          "reference_label": "neutral",
+          "token_ids": [
+            0,
+            18214,
+            1596,
+            58726,
+            1301,
+            381,
+            4563,
+            2228,
+            3838,
+            2
+          ]
+        },
+        {
+          "original": "<br> _",
+          "cleaned": "",
+          "tokenizer_text": "",
+          "word_segmentation": false,
+          "api": {
+            "classified": false,
+            "confidence": null,
+            "input_truncation_tokens": 256,
+            "label": null,
+            "label_vi": "Chưa phân loại",
+            "model_version": "bca317a3c2c2790f01db602e43fa07a2abbb7168c392f9368b343c9351edec12",
+            "negative_prob": null,
+            "neutral_prob": null,
+            "positive_prob": null,
+            "reason": "empty_after_cleaning",
+            "sentiment_score": null,
+            "success": true
+          }
+        },
+        {
+          "original": "FPT Software dự kiến doanh thu lập kỷ lục trong quý 4",
+          "cleaned": "FPT Software dự kiến doanh thu lập kỷ lục trong quý 4",
+          "tokenizer_text": "FPT Software dự kiến doanh thu lập kỷ lục trong quý 4",
+          "word_segmentation": false,
+          "api": {
+            "confidence": 0.9991803765296936,
+            "input_truncation_tokens": 256,
+            "label": "neutral",
+            "label_vi": "Trung tính",
+            "model_version": "bca317a3c2c2790f01db602e43fa07a2abbb7168c392f9368b343c9351edec12",
+            "negative_prob": 0.00017428821593057364,
+            "neutral_prob": 0.9991803765296936,
+            "positive_prob": 0.0006453365203924477,
+            "sentiment_score": 0.00047104830446187407,
+            "success": true
+          },
+          "logits": [
+            -3.5647239685058594,
+            5.089256763458252,
+            -2.255661964416504
+          ],
+          "reference_label": "neutral",
+          "token_ids": [
+            0,
+            4062,
+            28138,
+            930,
+            5603,
+            15082,
+            369,
+            740,
+            6304,
+            6103,
+            12,
+            882,
+            163,
+            2
+          ]
+        }
+      ],
+      "portfolio_before": {
+        "alerts": [],
+        "available": true,
+        "data": [],
+        "distribution": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 0,
+          "unclassified": 0
+        },
+        "high_impact": [],
+        "last_success_at": null,
+        "provider": "verification_replay",
+        "sentiment_status": {
+          "available": true,
+          "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+          "device": "cpu",
+          "labels": [
+            "negative",
+            "neutral",
+            "positive"
+          ],
+          "loaded": true,
+          "missing_dependency": null,
+          "model_version": "bca317a3c2c2790f01db602e43fa07a2abbb7168c392f9368b343c9351edec12",
+          "preprocessing": "clean_text_v1",
+          "reason": null,
+          "word_segmentation": false
+        }
+      },
+      "portfolio_refresh": {
+        "alerts_created": 0,
+        "analyzed": 1,
+        "available": true,
+        "duplicates_skipped": 0,
+        "fetched": 1,
+        "matched": 1,
+        "new_articles": 1,
+        "processed": 1,
+        "provider": "verification_replay",
+        "rejected": 0,
+        "sentiment_available": true
+      },
+      "portfolio_feed": {
+        "alerts": [],
+        "available": true,
+        "data": [
+          {
+            "analyzed_at": "2026-11-25T23:42:12+07:00",
+            "confidence": 0.9991803765296936,
+            "external_id": "https://cafef.vn/fpt-software-du-kien-doanh-thu-lap-ky-luc-trong-quy-4-188261124205750774.chn",
+            "fetched_at": "2026-11-25T16:42:12.226018+00:00",
+            "id": 1,
+            "impact_score": 0.02,
+            "label": "neutral",
+            "model_version": "bca317a3c2c2790f01db602e43fa07a2abbb7168c392f9368b343c9351edec12",
+            "negative_prob": 0.00017428821593057364,
+            "neutral_prob": 0.9991803765296936,
+            "positive_prob": 0.0006453365203924477,
+            "published_at": "2026-11-24T17:12:00+00:00",
+            "sentiment_score": 0.00047104830446187407,
+            "severity": "LOW",
+            "source": "CafeF",
+            "summary": "VNDIRECT dự báo hoạt động kinh doanh FPT Software sẽ tăng trưởng tại tất cả các thị trường trong quý IV, dẫn đầu bởi Nhật Bản với mức tăng 13,3% và khu vực châu Âu – Trung Đông tăng 24,3%.",
+            "symbol": "FPT",
+            "symbols": [
+              "FPT"
+            ],
+            "title": "FPT Software dự kiến doanh thu lập kỷ lục trong quý 4",
+            "url": "https://cafef.vn/fpt-software-du-kien-doanh-thu-lap-ky-luc-trong-quy-4-188261124205750774.chn"
+          }
+        ],
+        "distribution": {
+          "negative": 0,
+          "neutral": 1,
+          "positive": 0,
+          "unclassified": 0
+        },
+        "high_impact": [],
+        "last_success_at": "2026-11-25T23:42:12+07:00",
+        "provider": "verification_replay",
+        "sentiment_status": {
+          "available": true,
+          "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+          "device": "cpu",
+          "labels": [
+            "negative",
+            "neutral",
+            "positive"
+          ],
+          "loaded": true,
+          "missing_dependency": null,
+          "model_version": "bca317a3c2c2790f01db602e43fa07a2abbb7168c392f9368b343c9351edec12",
+          "preprocessing": "clean_text_v1",
+          "reason": null,
+          "word_segmentation": false
+        }
+      },
+      "repeat_refresh": {
+        "fetched": 1,
+        "matched": 1,
+        "new_articles": 0,
+        "analyzed": 0,
+        "alerts_created": 0,
+        "duplicates_skipped": 1,
+        "available": true,
+        "provider": "verification_replay",
+        "processed": 1,
+        "rejected": 0,
+        "sentiment_available": true
+      }
+    },
+    "true": {
+      "status": {
+        "available": true,
+        "loaded": true,
+        "device": "cpu",
+        "labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "reason": null,
+        "model_version": "57c3556e8e693995ff706faea09945a4f60316a24f3b88d628a383c61886da8b",
+        "missing_dependency": null,
+        "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+        "preprocessing": "clean_text_v1",
+        "word_segmentation": true
+      },
+      "traces": [
+        {
+          "original": "Thị trường chứng khoán: Dòng tiền vẫn sẵn sàng bắt đáy, biên độ tích lũy duy trì",
+          "cleaned": "Thị trường chứng khoán: Dòng tiền vẫn sẵn sàng bắt đáy, biên độ tích lũy duy trì",
+          "tokenizer_text": "Thị_trường_chứng_khoán : Dòng tiền vẫn sẵn_sàng bắt_đáy , biên_độ tích_lũy duy_trì",
+          "word_segmentation": true,
+          "api": {
+            "confidence": 0.9996813535690308,
+            "input_truncation_tokens": 256,
+            "label": "negative",
+            "label_vi": "Tiêu cực",
+            "model_version": "57c3556e8e693995ff706faea09945a4f60316a24f3b88d628a383c61886da8b",
+            "negative_prob": 0.9996813535690308,
+            "neutral_prob": 0.00019765205797739327,
+            "positive_prob": 0.00012101843458367512,
+            "sentiment_score": -0.9995603351344471,
+            "success": true
+          },
+          "logits": [
+            6.09800910949707,
+            -2.4306745529174805,
+            -2.9212393760681152
+          ],
+          "reference_label": "negative",
+          "token_ids": [
+            0,
+            22114,
+            27,
+            5076,
+            123,
+            74,
+            938,
+            12482,
+            3218,
+            4,
+            11359,
+            14243,
+            40481,
+            21505,
+            1231,
+            1040,
+            2
+          ]
+        },
+        {
+          "original": "Tập đoàn Đầu tư Thăng Long thông qua việc chuyển nhượng 16 triệu cổ phần",
+          "cleaned": "Tập đoàn Đầu tư Thăng Long thông qua việc chuyển nhượng 16 triệu cổ phần",
+          "tokenizer_text": "Tập_đoàn Đầu_tư Thăng_Long thông_qua việc chuyển_nhượng 16 triệu cổ_phần",
+          "word_segmentation": true,
+          "api": {
+            "confidence": 0.9994569420814514,
+            "input_truncation_tokens": 256,
+            "label": "neutral",
+            "label_vi": "Trung tính",
+            "model_version": "57c3556e8e693995ff706faea09945a4f60316a24f3b88d628a383c61886da8b",
+            "negative_prob": 0.00023407999833580106,
+            "neutral_prob": 0.9994569420814514,
+            "positive_prob": 0.0003089540696237236,
+            "sentiment_score": 7.487407128792256e-05,
+            "success": true
+          },
+          "logits": [
+            -3.0769500732421875,
+            5.282354831695557,
+            -2.79941987991333
+          ],
+          "reference_label": "neutral",
+          "token_ids": [
+            0,
+            1183,
+            1682,
+            2980,
+            652,
+            49,
+            1983,
+            925,
+            113,
+            1272,
+            2
+          ]
+        },
+        {
+          "original": "Lợi nhuận doanh nghiệp có thể tăng 17% so với cùng kỳ trong quý đầu năm",
+          "cleaned": "Lợi nhuận doanh nghiệp có thể tăng 17% so với cùng kỳ trong quý đầu năm",
+          "tokenizer_text": "Lợi_nhuận doanh_nghiệp có_thể tăng 17 % so với cùng kỳ trong quý đầu năm",
+          "word_segmentation": true,
+          "api": {
+            "confidence": 0.9996082186698914,
+            "input_truncation_tokens": 256,
+            "label": "positive",
+            "label_vi": "Tích cực",
+            "model_version": "57c3556e8e693995ff706faea09945a4f60316a24f3b88d628a383c61886da8b",
+            "negative_prob": 7.317125709960237e-05,
+            "neutral_prob": 0.00031866884091868997,
+            "positive_prob": 0.9996082186698914,
+            "sentiment_score": 0.9995350474127918,
+            "success": true
+          },
+          "logits": [
+            -3.7129993438720703,
+            -2.2416505813598633,
+            5.809316158294678
+          ],
+          "reference_label": "positive",
+          "token_ids": [
+            0,
+            11107,
+            211,
+            62,
+            128,
+            1120,
+            5938,
+            246,
+            15,
+            81,
+            560,
+            12,
+            882,
+            127,
+            29,
+            2
+          ]
+        },
+        {
+          "original": "&lt;b&gt;HPG&lt;/b&gt; lợi_nhuận!!! https://x.vn a@b.vn",
+          "cleaned": "HPG lợi nhuận! url email",
+          "tokenizer_text": "HPG lợi_nhuận ! url email",
+          "word_segmentation": true,
+          "api": {
+            "confidence": 0.999579131603241,
+            "input_truncation_tokens": 256,
+            "label": "positive",
+            "label_vi": "Tích cực",
+            "model_version": "57c3556e8e693995ff706faea09945a4f60316a24f3b88d628a383c61886da8b",
+            "negative_prob": 6.976043368922547e-05,
+            "neutral_prob": 0.0003510651586111635,
+            "positive_prob": 0.999579131603241,
+            "sentiment_score": 0.9995093711695517,
+            "success": true
+          },
+          "logits": [
+            -3.785756826400757,
+            -2.1698520183563232,
+            5.784265995025635
+          ],
+          "reference_label": "positive",
+          "token_ids": [
+            0,
+            18214,
+            1418,
+            381,
+            4563,
+            2228,
+            3838,
+            2
+          ]
+        },
+        {
+          "original": "<br> _",
+          "cleaned": "",
+          "tokenizer_text": "",
+          "word_segmentation": true,
+          "api": {
+            "classified": false,
+            "confidence": null,
+            "input_truncation_tokens": 256,
+            "label": null,
+            "label_vi": "Chưa phân loại",
+            "model_version": "57c3556e8e693995ff706faea09945a4f60316a24f3b88d628a383c61886da8b",
+            "negative_prob": null,
+            "neutral_prob": null,
+            "positive_prob": null,
+            "reason": "empty_after_cleaning",
+            "sentiment_score": null,
+            "success": true
+          }
+        },
+        {
+          "original": "FPT Software dự kiến doanh thu lập kỷ lục trong quý 4",
+          "cleaned": "FPT Software dự kiến doanh thu lập kỷ lục trong quý 4",
+          "tokenizer_text": "FPT Software dự_kiến doanh_thu lập kỷ_lục trong quý 4",
+          "word_segmentation": true,
+          "api": {
+            "confidence": 0.9995139837265015,
+            "input_truncation_tokens": 256,
+            "label": "positive",
+            "label_vi": "Tích cực",
+            "model_version": "57c3556e8e693995ff706faea09945a4f60316a24f3b88d628a383c61886da8b",
+            "negative_prob": 7.319576252484694e-05,
+            "neutral_prob": 0.0004127997381146997,
+            "positive_prob": 0.9995139837265015,
+            "sentiment_score": 0.9994407879639766,
+            "success": true
+          },
+          "logits": [
+            -3.8019399642944336,
+            -2.072115182876587,
+            5.71994686126709
+          ],
+          "reference_label": "positive",
+          "token_ids": [
+            0,
+            4062,
+            28138,
+            854,
+            1559,
+            740,
+            1888,
+            12,
+            882,
+            163,
+            2
+          ]
+        }
+      ],
+      "portfolio_before": {
+        "alerts": [],
+        "available": true,
+        "data": [
+          {
+            "external_id": "https://cafef.vn/fpt-software-du-kien-doanh-thu-lap-ky-luc-trong-quy-4-188261124205750774.chn",
+            "fetched_at": "2026-11-25T16:42:12.462537+00:00",
+            "id": 1,
+            "published_at": "2026-11-24T17:12:00+00:00",
+            "source": "CafeF",
+            "summary": "VNDIRECT dự báo hoạt động kinh doanh FPT Software sẽ tăng trưởng tại tất cả các thị trường trong quý IV, dẫn đầu bởi Nhật Bản với mức tăng 13,3% và khu vực châu Âu – Trung Đông tăng 24,3%.",
+            "symbol": "FPT",
+            "symbols": [
+              "FPT"
+            ],
+            "title": "FPT Software dự kiến doanh thu lập kỷ lục trong quý 4",
+            "url": "https://cafef.vn/fpt-software-du-kien-doanh-thu-lap-ky-luc-trong-quy-4-188261124205750774.chn"
+          }
+        ],
+        "distribution": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 0,
+          "unclassified": 1
+        },
+        "high_impact": [],
+        "last_success_at": "2026-11-25T23:42:12+07:00",
+        "provider": "verification_replay",
+        "sentiment_status": {
+          "available": true,
+          "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+          "device": "cpu",
+          "labels": [
+            "negative",
+            "neutral",
+            "positive"
+          ],
+          "loaded": true,
+          "missing_dependency": null,
+          "model_version": "57c3556e8e693995ff706faea09945a4f60316a24f3b88d628a383c61886da8b",
+          "preprocessing": "clean_text_v1",
+          "reason": null,
+          "word_segmentation": true
+        }
+      },
+      "portfolio_refresh": {
+        "alerts_created": 0,
+        "analyzed": 1,
+        "available": true,
+        "duplicates_skipped": 1,
+        "fetched": 1,
+        "matched": 1,
+        "new_articles": 0,
+        "processed": 1,
+        "provider": "verification_replay",
+        "rejected": 0,
+        "sentiment_available": true
+      },
+      "portfolio_feed": {
+        "alerts": [],
+        "available": true,
+        "data": [
+          {
+            "analyzed_at": "2026-11-25T23:42:30+07:00",
+            "confidence": 0.9995139837265015,
+            "external_id": "https://cafef.vn/fpt-software-du-kien-doanh-thu-lap-ky-luc-trong-quy-4-188261124205750774.chn",
+            "fetched_at": "2026-11-25T16:42:30.887129+00:00",
+            "id": 1,
+            "impact_score": 50.66,
+            "label": "positive",
+            "model_version": "57c3556e8e693995ff706faea09945a4f60316a24f3b88d628a383c61886da8b",
+            "negative_prob": 7.319576252484694e-05,
+            "neutral_prob": 0.0004127997381146997,
+            "positive_prob": 0.9995139837265015,
+            "published_at": "2026-11-24T17:12:00+00:00",
+            "sentiment_score": 0.9994407879639766,
+            "severity": "MEDIUM",
+            "source": "CafeF",
+            "summary": "VNDIRECT dự báo hoạt động kinh doanh FPT Software sẽ tăng trưởng tại tất cả các thị trường trong quý IV, dẫn đầu bởi Nhật Bản với mức tăng 13,3% và khu vực châu Âu – Trung Đông tăng 24,3%.",
+            "symbol": "FPT",
+            "symbols": [
+              "FPT"
+            ],
+            "title": "FPT Software dự kiến doanh thu lập kỷ lục trong quý 4",
+            "url": "https://cafef.vn/fpt-software-du-kien-doanh-thu-lap-ky-luc-trong-quy-4-188261124205750774.chn"
+          }
+        ],
+        "distribution": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 1,
+          "unclassified": 0
+        },
+        "high_impact": [],
+        "last_success_at": "2026-11-25T23:42:30+07:00",
+        "provider": "verification_replay",
+        "sentiment_status": {
+          "available": true,
+          "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+          "device": "cpu",
+          "labels": [
+            "negative",
+            "neutral",
+            "positive"
+          ],
+          "loaded": true,
+          "missing_dependency": null,
+          "model_version": "57c3556e8e693995ff706faea09945a4f60316a24f3b88d628a383c61886da8b",
+          "preprocessing": "clean_text_v1",
+          "reason": null,
+          "word_segmentation": true
+        }
+      },
+      "repeat_refresh": {
+        "fetched": 1,
+        "matched": 1,
+        "new_articles": 0,
+        "analyzed": 0,
+        "alerts_created": 0,
+        "duplicates_skipped": 1,
+        "available": true,
+        "provider": "verification_replay",
+        "processed": 1,
+        "rejected": 0,
+        "sentiment_available": true
+      }
+    }
+  }
+}

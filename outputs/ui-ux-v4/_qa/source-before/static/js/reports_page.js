@@ -1,0 +1,13 @@
+(()=>{
+ const A=StockApp,E=A.escape,el=document.getElementById('reportList'),more=document.getElementById('moreReports');let rows=[],shown=10;
+ function render(){
+  el.className='report-list';el.removeAttribute('aria-busy');
+  el.innerHTML=rows.slice(0,shown).map(x=>{const p=x.payload||{},signal=A.signalInfo(x),reason=signal.reason||(p.risks||[])[0]||(p.signals||[])[0]||'Chưa có diễn giải bổ sung.';return `<article class="report-row">
+   <div class="report-summary"><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a><div class="report-action">${signal.action?A.badge(signal.action):E(signal.label)}</div><p class="report-reason">${E(reason)}</p><time>Tín hiệu ghi nhận ngày ${A.formatDate(x.analysis_date)}</time><a class="report-open" href="/analysis/${encodeURIComponent(x.symbol)}">Mở phân tích</a></div>
+   <details class="report-detail"><summary>Chi tiết tín hiệu</summary><div class="report-detail-body"><div class="data-grid"><div class="data-cell"><span>${p.return_interval_count===4?'Biến động đã lưu (4 khoảng)':'Biến động 5 phiên'}</span><strong>${A.pct(p.return_5d)}</strong></div><div class="data-cell"><span>RS / VNINDEX (điểm %)</span><strong>${p.relative_strength_vnindex==null?'—':A.num(p.relative_strength_vnindex)+' điểm %'}</strong></div><div class="data-cell"><span>Độ tin cậy</span><strong>${E(({HIGH:'Cao',MEDIUM:'Trung bình',LOW:'Thấp'})[x.confidence]||'Chưa có')}</strong></div></div><div class="report-evidence"><div><h3>Cơ sở tín hiệu</h3><ul>${(p.signals?.length?p.signals:['Chưa có tín hiệu bổ sung.']).map(t=>`<li>${E(t)}</li>`).join('')}</ul></div><div><h3>Rủi ro</h3><ul>${(p.risks?.length?p.risks:['Chưa có rủi ro được ghi nhận.']).map(t=>`<li>${E(t)}</li>`).join('')}</ul></div></div><p class="context-note">Quy tắc hệ thống${p.calculation_origin?.kind==='exchange_eod_recomputed'?' · Tính lại cuối phiên từ OHLCV và BCTC đã lưu':''} · Tín hiệu ghi nhận ngày ${A.formatDate(x.analysis_date)}${p.analyzed_at?' · Phân tích lúc '+E(new Date(p.analyzed_at).toLocaleString('vi-VN')):''}</p></div></details>
+  </article>`;}).join('');
+  document.getElementById('reportCount').textContent=`${Math.min(shown,rows.length)} / ${rows.length} tín hiệu đã lưu`;more.hidden=shown>=rows.length;
+ }
+ async function load(){A.loading(el);try{const r=await A.api('/api/recommendations/latest');if(!r.success)throw Error('reports');rows=r.data||[];if(!rows.length){document.getElementById('reportCount').textContent='0 tín hiệu';more.hidden=true;return A.empty(el,'Chưa có báo cáo được lưu','Chạy Phân tích để lưu điểm và tín hiệu. Cập nhật giá không tự tạo kết quả phân tích.','/watchlist','Mở danh sách theo dõi');}render();}catch(e){A.failure(el,load);}}
+ more.onclick=()=>{shown+=10;render();};load();
+})();

@@ -1,0 +1,26 @@
+{
+  "symbol": "PVD",
+  "financial_period": "2025-FY",
+  "price": {
+    "t": 1767139200,
+    "o": 17010,
+    "h": 17220,
+    "l": 16650,
+    "c": 16980,
+    "v": 7985900,
+    "date": "2025-12-31"
+  },
+  "source": "FHSC saved history response",
+  "currency": "VND",
+  "adjusted": null,
+  "eps_basic_numerator": 856532630276,
+  "weighted_shares": 555880006,
+  "eps_basic": "1540.858856283454814527004233",
+  "common_equity": "16841060687617",
+  "shares_end": 555880006,
+  "bvps": "30296.21592041394631488148901",
+  "pe": "11.01982828002539423946171343",
+  "pb": "0.5604660345901045832777780472",
+  "publication_date": "2026-03-30",
+  "retrospective": true
+}

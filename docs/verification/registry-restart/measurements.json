@@ -1,0 +1,127 @@
+{
+  "conditions": "Two independent fresh processes, one per symbol; runs overlapped against the same account. RateLimitError/NetworkError occurred. Not a valid clean before/after latency benchmark. No optimization claimed.",
+  "runs": [
+    {
+      "symbol": "PVD",
+      "cache": "cold",
+      "seconds": 34.6,
+      "http_count": 20,
+      "rate_wait_seconds": 29.832,
+      "errors": {
+        "fundamental": "income (quarter): nguồn giới hạn lượt gọi; balance (year): nguồn giới hạn lượt gọi; cash_flow (quarter): NetworkError"
+      },
+      "price": {
+        "adjusted": null,
+        "adjustment_note": "Nguồn giá chưa xác nhận trạng thái điều chỉnh.",
+        "as_of_time": null,
+        "date": "2026-11-23",
+        "publication_date": "2026-10-29",
+        "reason": null,
+        "retrospective": false,
+        "selection": "Giá đóng cửa gần nhất có sẵn trong app",
+        "source": "vnstock6:fhsc",
+        "time_note": "Nguồn app chỉ có ngày phiên; chưa xác minh giờ chốt giá.",
+        "time_precision": "date",
+        "unit": "VND/share",
+        "value_decimal": "16150.00",
+        "value_vnd": 16150.0
+      },
+      "values": {
+        "eps_ttm": 975.4242317055515,
+        "bvps": 18526.04063882657,
+        "pe": 16.556898501241207,
+        "pb": 0.8717459016123013
+      }
+    },
+    {
+      "symbol": "PVD",
+      "cache": "warm",
+      "seconds": 56.75,
+      "http_count": 34,
+      "rate_wait_seconds": 47.134,
+      "errors": {
+        "fundamental": "income (quarter): nguồn giới hạn lượt gọi; balance (year): nguồn giới hạn lượt gọi; cash_flow (quarter): nguồn giới hạn lượt gọi",
+        "technical": "Nguồn giá giới hạn lượt gọi. Vui lòng thử lại sau."
+      },
+      "price": {
+        "adjusted": null,
+        "as_of_time": null,
+        "date": null,
+        "reason": "Chưa xác định đơn vị giá để quy đổi về đồng/cp.",
+        "retrospective": null,
+        "source": null,
+        "time_note": "Nguồn app chỉ có ngày phiên; chưa xác minh giờ chốt giá.",
+        "time_precision": "date",
+        "unit": "VND/share",
+        "value_vnd": null
+      },
+      "values": {
+        "eps_ttm": 975.4242317055515,
+        "bvps": 18526.04063882657,
+        "pe": null,
+        "pb": null
+      }
+    },
+    {
+      "symbol": "HPG",
+      "cache": "cold",
+      "seconds": 48.727,
+      "http_count": 29,
+      "rate_wait_seconds": 40.031,
+      "errors": {
+        "fundamental": "cash_flow (quarter): nguồn giới hạn lượt gọi"
+      },
+      "price": {
+        "adjusted": null,
+        "adjustment_note": "Nguồn giá chưa xác nhận trạng thái điều chỉnh.",
+        "as_of_time": null,
+        "date": "2026-11-23",
+        "publication_date": "2026-10-29",
+        "reason": null,
+        "retrospective": false,
+        "selection": "Giá đóng cửa gần nhất có sẵn trong app",
+        "source": "vnstock6:fhsc",
+        "time_note": "Nguồn app chỉ có ngày phiên; chưa xác minh giờ chốt giá.",
+        "time_precision": "date",
+        "unit": "VND/share",
+        "value_decimal": "20400.0",
+        "value_vnd": 20400.0
+      },
+      "values": {
+        "eps_ttm": 3250.806682912722,
+        "bvps": 17623.598586815453,
+        "pe": 6.275365467663431,
+        "pb": 1.1575388476710782
+      }
+    },
+    {
+      "symbol": "HPG",
+      "cache": "warm",
+      "seconds": 7.8,
+      "http_count": 5,
+      "rate_wait_seconds": 7.095,
+      "errors": {
+        "fundamental": "cash_flow (quarter): nguồn giới hạn lượt gọi",
+        "technical": "Nguồn giá giới hạn lượt gọi. Vui lòng thử lại sau."
+      },
+      "price": {
+        "adjusted": null,
+        "as_of_time": null,
+        "date": null,
+        "reason": "Chưa xác định đơn vị giá để quy đổi về đồng/cp.",
+        "retrospective": null,
+        "source": null,
+        "time_note": "Nguồn app chỉ có ngày phiên; chưa xác minh giờ chốt giá.",
+        "time_precision": "date",
+        "unit": "VND/share",
+        "value_vnd": null
+      },
+      "values": {
+        "eps_ttm": 3250.806682912722,
+        "bvps": 17623.598586815453,
+        "pe": null,
+        "pb": null
+      }
+    }
+  ]
+}

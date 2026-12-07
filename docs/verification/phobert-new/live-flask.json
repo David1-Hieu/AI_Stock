@@ -1,0 +1,31 @@
+{
+  "status": {
+    "available": true,
+    "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+    "device": "cpu",
+    "labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "loaded": true,
+    "missing_dependency": null,
+    "model_version": "bca317a3c2c2790f01db602e43fa07a2abbb7168c392f9368b343c9351edec12",
+    "preprocessing": "clean_text_v1",
+    "reason": null,
+    "word_segmentation": false
+  },
+  "predict_http": 200,
+  "prediction": {
+    "confidence": 0.9991803765296936,
+    "input_truncation_tokens": 256,
+    "label": "neutral",
+    "label_vi": "Trung tính",
+    "model_version": "bca317a3c2c2790f01db602e43fa07a2abbb7168c392f9368b343c9351edec12",
+    "negative_prob": 0.0001742880413075909,
+    "neutral_prob": 0.9991803765296936,
+    "positive_prob": 0.0006453368114307523,
+    "sentiment_score": 0.0004710487701231614,
+    "success": true
+  }
+}

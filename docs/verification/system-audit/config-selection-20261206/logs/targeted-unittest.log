@@ -1,0 +1,82 @@
+test_empty_clean_input_never_calls_tokenizer (tests.test_phobert_preprocessing.PreprocessingTests.test_empty_clean_input_never_calls_tokenizer) ... ok
+test_file_change_changes_singleton (tests.test_phobert_preprocessing.PreprocessingTests.test_file_change_changes_singleton) ... ok
+test_notebook_clean_order (tests.test_phobert_preprocessing.PreprocessingTests.test_notebook_clean_order) ... ok
+test_pipeline_switch_changes_singleton (tests.test_phobert_preprocessing.PreprocessingTests.test_pipeline_switch_changes_singleton) ... ok
+test_segmentation_preserves_generated_underscores (tests.test_phobert_preprocessing.PreprocessingTests.test_segmentation_preserves_generated_underscores) ... ok
+test_unicode_and_empty (tests.test_phobert_preprocessing.PreprocessingTests.test_unicode_and_empty) ... ok
+test_missing_dependency_message_is_actionable (tests.test_manual_sentiment.ManualSentimentTests.test_missing_dependency_message_is_actionable) ... 2026-12-06 19:30:01,817 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-06 19:30:01,850 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_missing_model_safe (tests.test_manual_sentiment.ManualSentimentTests.test_missing_model_safe) ... 2026-12-06 19:30:01,943 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_reuses_predictor_preserves_input_and_vietnamese_label (tests.test_manual_sentiment.ManualSentimentTests.test_reuses_predictor_preserves_input_and_vietnamese_label) ... 2026-12-06 19:30:02,000 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_validation_does_not_load_model (tests.test_manual_sentiment.ManualSentimentTests.test_validation_does_not_load_model) ... 2026-12-06 19:30:02,071 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_changed_model_reanalyzes_without_duplicate_alert (tests.test_cafef_news.CafeFTests.test_changed_model_reanalyzes_without_duplicate_alert) ... ok
+test_duplicate_url (tests.test_cafef_news.CafeFTests.test_duplicate_url) ... ok
+test_invalid_rss (tests.test_cafef_news.CafeFTests.test_invalid_rss) ... ok
+test_missing_date_is_rejected_not_invented (tests.test_cafef_news.CafeFTests.test_missing_date_is_rejected_not_invented) ... ok
+test_missing_summary (tests.test_cafef_news.CafeFTests.test_missing_summary) ... ok
+test_no_holdings_no_fetch (tests.test_cafef_news.CafeFTests.test_no_holdings_no_fetch) ... ok
+test_no_related_article_no_inference (tests.test_cafef_news.CafeFTests.test_no_related_article_no_inference) ... ok
+test_normalization_timezone_html_and_link (tests.test_cafef_news.CafeFTests.test_normalization_timezone_html_and_link) ... ok
+test_portfolio_filter_reuse_impact_alerts_and_endpoints (tests.test_cafef_news.CafeFTests.test_portfolio_filter_reuse_impact_alerts_and_endpoints) ... 2026-12-06 19:30:02,917 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_scheduler_reuses_existing_scheduler (tests.test_cafef_news.CafeFTests.test_scheduler_reuses_existing_scheduler) ... ok
+test_timeout_and_recovery (tests.test_cafef_news.CafeFTests.test_timeout_and_recovery) ... ok
+test_add_remove_reindexes_saved_articles_without_network (tests.test_cafef_news.PortfolioRSSRegression.test_add_remove_reindexes_saved_articles_without_network) ... ok
+test_changed_model_reanalyzes_without_duplicate_alert (tests.test_cafef_news.PortfolioRSSRegression.test_changed_model_reanalyzes_without_duplicate_alert) ... ok
+test_duplicate_url (tests.test_cafef_news.PortfolioRSSRegression.test_duplicate_url) ... ok
+test_each_configured_feed_once (tests.test_cafef_news.PortfolioRSSRegression.test_each_configured_feed_once) ... ok
+test_invalid_rss (tests.test_cafef_news.PortfolioRSSRegression.test_invalid_rss) ... ok
+test_missing_date_is_rejected_not_invented (tests.test_cafef_news.PortfolioRSSRegression.test_missing_date_is_rejected_not_invented) ... ok
+test_missing_summary (tests.test_cafef_news.PortfolioRSSRegression.test_missing_summary) ... ok
+test_multiple_tickers_canonical_duplicates_and_inference_failure (tests.test_cafef_news.PortfolioRSSRegression.test_multiple_tickers_canonical_duplicates_and_inference_failure) ... 2026-12-06 19:30:04,894 | WARNING | services.portfolio_news_service | News inference failed type=RuntimeError
+ok
+test_no_holdings_no_fetch (tests.test_cafef_news.PortfolioRSSRegression.test_no_holdings_no_fetch) ... ok
+test_no_related_article_no_inference (tests.test_cafef_news.PortfolioRSSRegression.test_no_related_article_no_inference) ... ok
+test_normalization_timezone_html_and_link (tests.test_cafef_news.PortfolioRSSRegression.test_normalization_timezone_html_and_link) ... ok
+test_portfolio_filter_reuse_impact_alerts_and_endpoints (tests.test_cafef_news.PortfolioRSSRegression.test_portfolio_filter_reuse_impact_alerts_and_endpoints) ... 2026-12-06 19:30:05,527 | INFO | ai_routes | Đã đăng ký AI routes
+ok
+test_scheduler_reuses_existing_scheduler (tests.test_cafef_news.PortfolioRSSRegression.test_scheduler_reuses_existing_scheduler) ... ok
+test_ticker_boundaries (tests.test_cafef_news.PortfolioRSSRegression.test_ticker_boundaries) ... ok
+test_timeout_and_recovery (tests.test_cafef_news.PortfolioRSSRegression.test_timeout_and_recovery) ... ok
+test_complete_cache_avoids_loading_weights_on_refresh (tests.test_multi_source_news.MultiSourceNewsTests.test_complete_cache_avoids_loading_weights_on_refresh) ... ok
+test_conservative_cross_source_dedup_and_provenance (tests.test_multi_source_news.MultiSourceNewsTests.test_conservative_cross_source_dedup_and_provenance) ... ok
+test_empty_portfolio_collects_catalog_without_model (tests.test_multi_source_news.MultiSourceNewsTests.test_empty_portfolio_collects_catalog_without_model) ... ok
+test_etag_last_modified_survive_new_provider_and_304 (tests.test_multi_source_news.MultiSourceNewsTests.test_etag_last_modified_survive_new_provider_and_304) ... ok
+test_expired_scheduler_heartbeat_does_not_advertise_next_run (tests.test_multi_source_news.MultiSourceNewsTests.test_expired_scheduler_heartbeat_does_not_advertise_next_run) ... ok
+test_feed_url_change_does_not_reuse_old_etag (tests.test_multi_source_news.MultiSourceNewsTests.test_feed_url_change_does_not_reuse_old_etag) ... ok
+test_file_lock_is_exclusive_across_processes (tests.test_multi_source_news.MultiSourceNewsTests.test_file_lock_is_exclusive_across_processes) ... ok
+test_financial_signs_are_not_erased_during_duplicate_matching (tests.test_multi_source_news.MultiSourceNewsTests.test_financial_signs_are_not_erased_during_duplicate_matching) ... ok
+test_five_company_aliases_and_boundaries (tests.test_multi_source_news.MultiSourceNewsTests.test_five_company_aliases_and_boundaries) ... ok
+test_manual_while_another_process_owns_collection_is_busy (tests.test_multi_source_news.MultiSourceNewsTests.test_manual_while_another_process_owns_collection_is_busy) ... ok
+test_original_title_multisymbol_saved_catalog_and_model_failure (tests.test_multi_source_news.MultiSourceNewsTests.test_original_title_multisymbol_saved_catalog_and_model_failure) ... 2026-12-06 19:30:07,967 | WARNING | services.portfolio_news_service | News inference failed type=RuntimeError
+ok
+test_partial_source_keeps_success_and_persists_state (tests.test_multi_source_news.MultiSourceNewsTests.test_partial_source_keeps_success_and_persists_state) ... ok
+test_predict_batch_preserves_order_empty_cleaning_and_inference_mode (tests.test_multi_source_news.MultiSourceNewsTests.test_predict_batch_preserves_order_empty_cleaning_and_inference_mode) ... ok
+test_reloader_parent_skips_scheduler_child_deduplicates_start (tests.test_multi_source_news.MultiSourceNewsTests.test_reloader_parent_skips_scheduler_child_deduplicates_start) ... ok
+test_retry_after_http_date_does_not_retry_before_allowed_time (tests.test_multi_source_news.MultiSourceNewsTests.test_retry_after_http_date_does_not_retry_before_allowed_time) ... ok
+test_retry_limit_and_no_retry_for_403 (tests.test_multi_source_news.MultiSourceNewsTests.test_retry_limit_and_no_retry_for_403) ... ok
+test_saved_model_version_reads_after_restart_without_loading_weights (tests.test_multi_source_news.MultiSourceNewsTests.test_saved_model_version_reads_after_restart_without_loading_weights) ... ok
+test_scheduler_repeats_without_overlapping_job (tests.test_multi_source_news.MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job) ... 2026-12-06 19:30:09,250 | INFO | apscheduler.scheduler | Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-06 19:30:09,250 | INFO | apscheduler.scheduler | Added job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda>" to job store "default"
+2026-12-06 19:30:09,250 | INFO | apscheduler.scheduler | Scheduler started
+2026-12-06 19:30:09,250 | INFO | apscheduler.executors.default | Running job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-06 19:30:09 +07)" (scheduled at 2026-12-06 19:30:09.241120+07:00)
+2026-12-06 19:30:09,250 | INFO | apscheduler.executors.default | Job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-06 19:30:09 +07)" executed successfully
+2026-12-06 19:30:09,261 | INFO | services.news_scheduler | RSS scheduler leader pid=14184 interval=0.2s
+2026-12-06 19:30:09,456 | INFO | apscheduler.executors.default | Running job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-06 19:30:09 +07)" (scheduled at 2026-12-06 19:30:09.441120+07:00)
+2026-12-06 19:30:09,456 | INFO | apscheduler.executors.default | Job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-06 19:30:09 +07)" executed successfully
+2026-12-06 19:30:09,648 | INFO | apscheduler.executors.default | Running job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-06 19:30:09 +07)" (scheduled at 2026-12-06 19:30:09.641120+07:00)
+2026-12-06 19:30:09,648 | INFO | apscheduler.executors.default | Job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-06 19:30:09 +07)" executed successfully
+2026-12-06 19:30:09,662 | INFO | apscheduler.scheduler | Paused scheduler job processing
+2026-12-06 19:30:09,662 | INFO | apscheduler.scheduler | Scheduler has been shut down
+ok
+test_sqlite_collection_lock_between_connections_and_recovery (tests.test_multi_source_news.MultiSourceNewsTests.test_sqlite_collection_lock_between_connections_and_recovery) ... ok
+test_verified_urls_once_and_timezone (tests.test_multi_source_news.MultiSourceNewsTests.test_verified_urls_once_and_timezone) ... ok
+
+----------------------------------------------------------------------
+Ran 56 tests in 10.133s
+
+OK

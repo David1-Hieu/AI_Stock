@@ -1,0 +1,157 @@
+[
+  {
+    "kind": "loaded",
+    "pid": 32956,
+    "status": {
+      "available": true,
+      "loaded": true,
+      "device": "cpu",
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "reason": null,
+      "model_version": "91471c36af3af9d0d2f1ccb77df57a086d53a9ec43ee47f2002ecf5e4a97afef",
+      "missing_dependency": null,
+      "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+      "preprocessing": "clean_text_v1",
+      "word_segmentation": true,
+      "cache_signature": "8870a7389330622326b538eb580b94abb464a7a37662e0956597eec86c9c6793"
+    },
+    "python": "C:\\Users\\ASUS-PRO\\.venv\\Scripts\\python.exe",
+    "cwd": "D:\\Graduate project\\Graduate project",
+    "underthesea": "8.3.0",
+    "max_length": 256,
+    "tokenizer_class": "PhobertTokenizer",
+    "tokenizer_path": "D:\\Graduate project\\Graduate project\\ai\\sentiment\\models\\phobert_finetuned",
+    "model_training": false,
+    "checkpoint_path": "D:\\Graduate project\\Graduate project\\ai\\sentiment\\models\\phobert_finetuned\\phobert_finetuned.pth"
+  },
+  {
+    "kind": "prepare_text",
+    "pid": 32956,
+    "original": "Khối ngoại bất ngờ quay lại mua ròng, một cổ phiếu ngân hàng được gom nhiều nhất",
+    "mode": "clean_text_v1",
+    "segment": true,
+    "cleaned": "Khối ngoại bất ngờ quay lại mua ròng, một cổ phiếu ngân hàng được gom nhiều nhất",
+    "tokenizer_text": "Khối ngoại bất_ngờ quay lại mua ròng , một cổ_phiếu ngân_hàng được gom nhiều nhất",
+    "word_segmentation": true
+  },
+  {
+    "kind": "tokenizer_call",
+    "pid": 32956,
+    "route": "rss",
+    "texts": [
+      "Khối ngoại bất_ngờ quay lại mua ròng , một cổ_phiếu ngân_hàng được gom nhiều nhất"
+    ],
+    "input_ids": [
+      [
+        0,
+        6784,
+        1821,
+        593,
+        588,
+        44,
+        188,
+        5119,
+        4,
+        16,
+        1025,
+        610,
+        11,
+        6581,
+        36,
+        67,
+        2
+      ]
+    ],
+    "attention_mask": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "max_length": 256,
+    "truncation": true,
+    "padding": true
+  },
+  {
+    "kind": "prepare_text",
+    "pid": 32956,
+    "original": "Khối ngoại bất ngờ quay lại mua ròng, một cổ phiếu ngân hàng được gom nhiều nhất",
+    "mode": "clean_text_v1",
+    "segment": true,
+    "cleaned": "Khối ngoại bất ngờ quay lại mua ròng, một cổ phiếu ngân hàng được gom nhiều nhất",
+    "tokenizer_text": "Khối ngoại bất_ngờ quay lại mua ròng , một cổ_phiếu ngân_hàng được gom nhiều nhất",
+    "word_segmentation": true
+  },
+  {
+    "kind": "tokenizer_call",
+    "pid": 32956,
+    "route": "manual",
+    "texts": [
+      "Khối ngoại bất_ngờ quay lại mua ròng , một cổ_phiếu ngân_hàng được gom nhiều nhất"
+    ],
+    "input_ids": [
+      [
+        0,
+        6784,
+        1821,
+        593,
+        588,
+        44,
+        188,
+        5119,
+        4,
+        16,
+        1025,
+        610,
+        11,
+        6581,
+        36,
+        67,
+        2
+      ]
+    ],
+    "attention_mask": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "max_length": 256,
+    "truncation": true,
+    "padding": true
+  }
+]

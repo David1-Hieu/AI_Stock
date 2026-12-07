@@ -1,0 +1,88 @@
+{
+  "samples": [
+    {
+      "input": "Hòa Phát ghi nhận lợi nhuận tăng mạnh trong quý III.",
+      "status": 200,
+      "seconds": 0.432,
+      "response": {
+        "confidence": 0.9996104836463928,
+        "input_truncation_tokens": 256,
+        "label": "positive",
+        "label_vi": "Tích cực",
+        "model_version": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+        "negative_prob": 6.914233381394297e-05,
+        "neutral_prob": 0.0003204028762411326,
+        "positive_prob": 0.9996104836463928,
+        "sentiment_score": 0.9995413413125789,
+        "success": true
+      },
+      "kind": "real checkpoint / illustrative title, not held-out evaluation"
+    },
+    {
+      "input": "Doanh nghiệp công bố lịch họp đại hội đồng cổ đông thường niên.",
+      "status": 200,
+      "seconds": 0.058,
+      "response": {
+        "confidence": 0.9993563294410706,
+        "input_truncation_tokens": 256,
+        "label": "neutral",
+        "label_vi": "Trung tính",
+        "model_version": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+        "negative_prob": 0.00024273485178127885,
+        "neutral_prob": 0.9993563294410706,
+        "positive_prob": 0.0004008600953966379,
+        "sentiment_score": 0.00015812524361535907,
+        "success": true
+      },
+      "kind": "real inference"
+    },
+    {
+      "input": "Công ty bị xử phạt do vi phạm công bố thông tin.",
+      "status": 200,
+      "seconds": 0.052,
+      "response": {
+        "confidence": 0.9996603727340698,
+        "input_truncation_tokens": 256,
+        "label": "negative",
+        "label_vi": "Tiêu cực",
+        "model_version": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+        "negative_prob": 0.9996603727340698,
+        "neutral_prob": 0.00023197467089630663,
+        "positive_prob": 0.00010758317512227222,
+        "sentiment_score": -0.9995527895589476,
+        "success": true
+      },
+      "kind": "real inference"
+    },
+    {
+      "input": "",
+      "status": 400,
+      "seconds": 0.014,
+      "response": {
+        "error": "Vui lòng nhập tiêu đề hoặc đoạn tin tiếng Việt.",
+        "reason": "empty_text"
+      },
+      "kind": "input validation"
+    }
+  ],
+  "model": {
+    "available": true,
+    "cache_signature": "2e2eaa9dd00c8743fb3b516d154948df7fad1054cd029b2bbee0707f637e5212",
+    "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+    "device": "cpu",
+    "labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "loaded": true,
+    "missing_dependency": null,
+    "model_version": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+    "preprocessing": "clean_text_v1",
+    "reason": null,
+    "word_segmentation": false
+  },
+  "independent_test_set": null,
+  "macro_f1": null,
+  "reason": "No independent held-out labeled set with checkpoint lineage in this repository"
+}

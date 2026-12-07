@@ -1,0 +1,40 @@
+split 7922 1981 {'neutral': 880, 'positive': 697, 'negative': 404}
+loading checkpoint
+loaded {'available': True, 'loaded': True, 'device': 'cpu', 'labels': ['negative', 'neutral', 'positive'], 'reason': None, 'model_version': 'c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391', 'missing_dependency': None, 'checkpoint_sha256': '1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9', 'preprocessing': 'clean_text_v1', 'word_segmentation': False, 'cache_signature': '58f101e9b63bdc3f4d0853e992eb60522c0dc5e1bcf7f455b621cd1f86aa85cc'}
+mode underthesea_off
+underthesea_off 64 / 1981 seconds 3.63
+underthesea_off 192 / 1981 seconds 10.49
+underthesea_off 320 / 1981 seconds 18.19
+underthesea_off 448 / 1981 seconds 25.45
+underthesea_off 576 / 1981 seconds 32.57
+underthesea_off 704 / 1981 seconds 39.2
+underthesea_off 832 / 1981 seconds 45.86
+underthesea_off 960 / 1981 seconds 53.05
+underthesea_off 1088 / 1981 seconds 60.25
+underthesea_off 1216 / 1981 seconds 67.09
+underthesea_off 1344 / 1981 seconds 74.14
+underthesea_off 1472 / 1981 seconds 81.04
+underthesea_off 1600 / 1981 seconds 88.05
+underthesea_off 1728 / 1981 seconds 94.77
+underthesea_off 1856 / 1981 seconds 101.07
+underthesea_off 1981 / 1981 seconds 107.59
+RESULT underthesea_off {'word_segmentation': False, 'macro_f1': 0.8712300530169729, 'classification_report': {'negative': {'precision': 0.9013698630136986, 'recall': 0.8143564356435643, 'f1-score': 0.8556566970091027, 'support': 404.0}, 'neutral': {'precision': 0.8131212723658051, 'recall': 0.9295454545454546, 'f1-score': 0.8674443266171792, 'support': 880.0}, 'positive': {'precision': 0.9540983606557377, 'recall': 0.8350071736011477, 'f1-score': 0.8905891354246366, 'support': 697.0}, 'accuracy': 0.872791519434629, 'macro avg': {'precision': 0.8895298320117472, 'recall': 0.8596363545967222, 'f1-score': 0.8712300530169729, 'support': 1981.0}, 'weighted avg': {'precision': 0.8807201926887894, 'recall': 0.872791519434629, 'f1-score': 0.8731837155001347, 'support': 1981.0}}, 'confusion_matrix': [[329, 73, 2], [36, 818, 26], [0, 115, 582]], 'confusion_matrix_labels': ['negative', 'neutral', 'positive'], 'seconds': 107.602, 'wrong': 252}
+mode underthesea_on
+underthesea_on 64 / 1981 seconds 7.42
+underthesea_on 192 / 1981 seconds 12.98
+underthesea_on 320 / 1981 seconds 19.15
+underthesea_on 448 / 1981 seconds 25.07
+underthesea_on 576 / 1981 seconds 30.46
+underthesea_on 704 / 1981 seconds 35.74
+underthesea_on 832 / 1981 seconds 42.02
+underthesea_on 960 / 1981 seconds 49.04
+underthesea_on 1088 / 1981 seconds 56.47
+underthesea_on 1216 / 1981 seconds 63.59
+underthesea_on 1344 / 1981 seconds 70.81
+underthesea_on 1472 / 1981 seconds 77.46
+underthesea_on 1600 / 1981 seconds 83.14
+underthesea_on 1728 / 1981 seconds 88.99
+underthesea_on 1856 / 1981 seconds 94.8
+underthesea_on 1981 / 1981 seconds 100.23
+RESULT underthesea_on {'word_segmentation': True, 'macro_f1': 0.9795857259137568, 'classification_report': {'negative': {'precision': 0.9706601466992665, 'recall': 0.9826732673267327, 'f1-score': 0.976629766297663, 'support': 404.0}, 'neutral': {'precision': 0.9838709677419355, 'recall': 0.9704545454545455, 'f1-score': 0.977116704805492, 'support': 880.0}, 'positive': {'precision': 0.9801136363636364, 'recall': 0.9899569583931134, 'f1-score': 0.9850107066381156, 'support': 697.0}, 'accuracy': 0.9798081776880363, 'macro avg': {'precision': 0.9782149169349461, 'recall': 0.9810282570581306, 'f1-score': 0.9795857259137568, 'support': 1981.0}, 'weighted avg': {'precision': 0.9798547982962451, 'recall': 0.9798081776880363, 'f1-score': 0.9797948451993211, 'support': 1981.0}}, 'confusion_matrix': [[397, 7, 0], [12, 854, 14], [0, 7, 690]], 'confusion_matrix_labels': ['negative', 'neutral', 'positive'], 'seconds': 100.243, 'wrong': 40}
+FINISHED

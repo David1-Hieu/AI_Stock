@@ -1,0 +1,7 @@
+C:\Users\ASUS-PRO\.venv\Scripts\python.exe -m unittest discover -s tests -p test_*.py -v
+Ran 168 tests in 9.869s
+
+OK
+Browser live and isolated UI scenarios: scripts/verify_multi_source_news_ui.py PASS
+Stock regression live: HPG Screener and technical/full analysis HTTP 200
+Stock replay with real/failed PhoBERT: scripts/verify_stock_flow_repair.py PASS

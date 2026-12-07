@@ -1,0 +1,202 @@
+[
+  {
+    "group": "bank_income",
+    "field": "toi",
+    "id": "IS_TOTAL_OPERATING_INCOME",
+    "period": "2026-Q3",
+    "reason": null,
+    "unit": "VNĐ",
+    "value": 9898101000000.0,
+    "display": "9,90 nghìn tỷ đ"
+  },
+  {
+    "group": "bank_income",
+    "field": "nii",
+    "id": "IS_NET_INTEREST_INCOME",
+    "period": "2026-Q3",
+    "reason": null,
+    "unit": "VNĐ",
+    "value": 8195351000000.0,
+    "display": "8,20 nghìn tỷ đ"
+  },
+  {
+    "group": "bank_income",
+    "field": "pre_provision_profit",
+    "id": "IS_OPERATING_PROFIT_BEFORE_PROVISION_FOR_CREDIT_LOSSES",
+    "period": "2026-Q3",
+    "reason": null,
+    "unit": "VNĐ",
+    "value": 6813193000000.0,
+    "display": "6,81 nghìn tỷ đ"
+  },
+  {
+    "group": "bank_income",
+    "field": "provision_expense",
+    "id": "IS_PROVISION_FOR_CREDIT_LOSSES",
+    "period": "2026-Q3",
+    "reason": null,
+    "unit": "VNĐ",
+    "value": -933830000000.0,
+    "display": "-933,83 tỷ đ"
+  },
+  {
+    "group": "bank_income",
+    "field": "profit_before_tax",
+    "id": "IS_PROFIT_BEFORE_TAX",
+    "period": "2026-Q3",
+    "reason": null,
+    "unit": "VNĐ",
+    "value": 5879363000000.0,
+    "display": "5,88 nghìn tỷ đ"
+  },
+  {
+    "group": "bank_income",
+    "field": "profit_after_tax_parent",
+    "id": "IS_PROFIT_AFTER_TAX_FOR_SHAREHOLDERS_OF_PARENT_COMPANY",
+    "period": "2026-Q3",
+    "reason": null,
+    "unit": "VNĐ",
+    "value": 4698837000000.0,
+    "display": "4,70 nghìn tỷ đ"
+  },
+  {
+    "group": "bank_balance",
+    "field": "total_assets",
+    "id": "BS_TOTAL_ASSETS",
+    "period": "2026-Q3",
+    "reason": null,
+    "unit": "VNĐ",
+    "value": 1104379502000000.0,
+    "display": "1.104,38 nghìn tỷ đ"
+  },
+  {
+    "group": "bank_balance",
+    "field": "customer_loans_gross",
+    "id": "BS_LOANS_TO_CUSTOMERS_GROSS",
+    "period": "2026-Q3",
+    "reason": null,
+    "unit": "VNĐ",
+    "value": 765614415000000.0,
+    "display": "765,61 nghìn tỷ đ"
+  },
+  {
+    "group": "bank_balance",
+    "field": "loan_loss_allowance",
+    "id": "BS_PROVISION_LOANS_TO_CUSTOMERS",
+    "period": "2026-Q3",
+    "reason": null,
+    "unit": "VNĐ",
+    "value": -8270552000000.0,
+    "display": "-8,27 nghìn tỷ đ"
+  },
+  {
+    "group": "bank_balance",
+    "field": "customer_deposits",
+    "id": "BS_CUSTOMER_DEPOSITS",
+    "period": "2026-Q3",
+    "reason": null,
+    "unit": "VNĐ",
+    "value": 596302324000000.0,
+    "display": "596,30 nghìn tỷ đ"
+  },
+  {
+    "group": "bank_balance",
+    "field": "total_liabilities",
+    "id": "BS_TOTAL_LIABILITIES",
+    "period": "2026-Q3",
+    "reason": null,
+    "unit": "VNĐ",
+    "value": 1000366370000000.0,
+    "display": "1.000,37 nghìn tỷ đ"
+  },
+  {
+    "group": "bank_balance",
+    "field": "owners_equity",
+    "id": "BS_EQUITY",
+    "period": "2026-Q3",
+    "reason": null,
+    "unit": "VNĐ",
+    "value": 104013132000000.0,
+    "display": "104,01 nghìn tỷ đ"
+  },
+  {
+    "group": "bank_balance",
+    "field": "investment_securities",
+    "id": "BS_INVESTMENT_SECURITIES",
+    "period": "2026-Q3",
+    "reason": null,
+    "unit": "VNĐ",
+    "value": 181641412000000.0,
+    "display": "181,64 nghìn tỷ đ"
+  },
+  {
+    "group": "bank_balance",
+    "field": "interbank_liabilities",
+    "id": "BS_PLACEMENTS_AND_BORROWINGS_FROM_CREDIT_INSTITUTIONS",
+    "period": "2026-Q3",
+    "reason": null,
+    "unit": "VNĐ",
+    "value": 164768889000000.0,
+    "display": "164,77 nghìn tỷ đ"
+  },
+  {
+    "group": "bank_balance",
+    "field": "issued_papers",
+    "id": "BS_VALUABLE_PAPERS_ISSUED",
+    "period": "2026-Q3",
+    "reason": null,
+    "unit": "VNĐ",
+    "value": 210711498000000.0,
+    "display": "210,71 nghìn tỷ đ"
+  },
+  {
+    "group": "bank_cash_flow",
+    "field": "operating_cash_flow",
+    "id": "CF_NET_CASH_FLOWS_FROM_OPERATING_ACTIVITIES",
+    "period": "2026-Q3",
+    "reason": null,
+    "unit": "VNĐ",
+    "value": -3317232000000.0,
+    "display": "-3,32 nghìn tỷ đ"
+  },
+  {
+    "group": "bank_cash_flow",
+    "field": "investing_cash_flow",
+    "id": "CF_NET_CASH_FLOWS_FROM_INVESTING_ACTIVITIES",
+    "period": "2026-Q3",
+    "reason": null,
+    "unit": "VNĐ",
+    "value": -393464000000.0,
+    "display": "-393,46 tỷ đ"
+  },
+  {
+    "group": "bank_cash_flow",
+    "field": "financing_cash_flow_explicit",
+    "id": "CF_NET_CASH_FLOWS_FROM_FINANCING_ACTIVITIES",
+    "period": "2026-Q3",
+    "reason": null,
+    "unit": "VNĐ",
+    "value": 330000000000.0,
+    "display": "330,00 tỷ đ"
+  },
+  {
+    "group": "bank_cash_flow",
+    "field": "change_customer_loans",
+    "id": "CF_INCREASE_DECREASE_IN_LOANS_TO_CUSTOMERS",
+    "period": "2026-Q3",
+    "reason": null,
+    "unit": "VNĐ",
+    "value": -19855112000000.0,
+    "display": "-19,86 nghìn tỷ đ"
+  },
+  {
+    "group": "bank_cash_flow",
+    "field": "change_customer_deposits",
+    "id": "CF_INCREASE_DECREASE_IN_CUSTOMER_DEPOSITS",
+    "period": "2026-Q3",
+    "reason": null,
+    "unit": "VNĐ",
+    "value": 19698722000000.0,
+    "display": "19,70 nghìn tỷ đ"
+  }
+]

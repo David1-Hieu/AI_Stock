@@ -1,0 +1,7 @@
+2026-12-04 00:09:39,401 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-04 00:09:39,445 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-04 00:09:39,575 | INFO | fundamental | Chuẩn hoá bảng income từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 55 dòng, 23 cột
+2026-12-04 00:09:39,736 | INFO | fundamental | Chuẩn hoá bảng balance từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 22 dòng, 106 cột
+2026-12-04 00:09:39,929 | INFO | fundamental | Chuẩn hoá bảng cash_flow từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 55 dòng, 46 cột
+2026-12-04 00:09:41,124 | INFO | app | stock_request id=2b70e52131c0 pid=34028 method=GET path=/api/analysis-data/PVD status=200 seconds=1.644
+PVD replay PASS 200 975.4242317055515 16.60815824892307 0.8744448053324632 25.01 -70.5

@@ -1,0 +1,233 @@
+[
+  {
+    "id": "cafef_market",
+    "source": "CafeF",
+    "url": "https://cafef.vn/thi-truong-chung-khoan.rss",
+    "published_page": "https://cafef.vn/index.rss",
+    "checked_at": "2026-11-29T23:36:39.814379+07:00",
+    "status": 200,
+    "content_type": "text/xml; charset=utf-8",
+    "version": "rss20",
+    "entries": 50,
+    "valid": true,
+    "headers": {},
+    "sample": {
+      "title": "Lợi nhuận Eximbank (EIB) giảm gần 68%, nợ nhóm 2 tăng lên mức cao nhất hơn 10 năm",
+      "link": "https://cafef.vn/loi-nhuan-eximbank-eib-giam-gan-68-no-nhom-2-tang-len-muc-cao-nhat-hon-10-nam-18826112921114771.chn",
+      "summary": "<a href=\"https://cafef.vn/loi-nhuan-eximbank-eib-giam-gan-68-no-nhom-2-tang-len-muc-cao-nhat-hon-10-nam-18826112921114771.chn\"><img src=\"https://cafefcdn.com/zoom/600_315/203337114487263232/2026/11/29/avatar1795961459471-17959614599831131796248.jpg\" /></a> Lợi nhuận sau thuế quý III/2026 của Eximbank giảm 67,6% so với cùng kỳ, còn 144 tỷ đồng. Trong khi biên lãi ròng tiếp tục thu hẹp do chi phí vốn tăng, nợ nhóm 2 của ngân hàng cũng tăng lên 3% tổng dư nợ, mức cao nhất trong hơn một thập kỷ.",
+      "published": "Sun, 29 Nov 26 21:11:00 +0700"
+    },
+    "sample_keys": [
+      "title",
+      "title_detail",
+      "links",
+      "link",
+      "summary",
+      "summary_detail",
+      "published",
+      "published_parsed",
+      "id",
+      "guidislink"
+    ]
+  },
+  {
+    "id": "cafef_business",
+    "source": "CafeF",
+    "url": "https://cafef.vn/doanh-nghiep.rss",
+    "published_page": "https://cafef.vn/index.rss",
+    "checked_at": "2026-11-29T23:36:40.589284+07:00",
+    "status": 200,
+    "content_type": "text/xml; charset=utf-8",
+    "version": "rss20",
+    "entries": 50,
+    "valid": true,
+    "headers": {},
+    "sample": {
+      "title": "Ít ngày trước khi người thừa kế 37 tuổi đột ngột qua đời, gia tộc 11,7 tỷ USD đứng sau chuỗi GO! tại Việt Nam hé lộ khả năng trao quyền điều hành cho người ngoài",
+      "link": "https://cafef.vn/it-ngay-truoc-khi-nguoi-thua-ke-37-tuoi-dot-ngot-qua-doi-gia-toc-117-ty-usd-dung-sau-chuoi-go-tai-viet-nam-he-lo-kha-nang-trao-quyen-dieu-hanh-cho-nguoi-ngoai-188261129211613464.chn",
+      "summary": "<a href=\"https://cafef.vn/it-ngay-truoc-khi-nguoi-thua-ke-37-tuoi-dot-ngot-qua-doi-gia-toc-117-ty-usd-dung-sau-chuoi-go-tai-viet-nam-he-lo-kha-nang-trao-quyen-dieu-hanh-cho-nguoi-ngoai-188261129211613464.chn\"><img src=\"https://cafefcdn.com/zoom/600_315/203337114487263232/2026/11/29/hang-viet-trong-sieu-thi-ngay-cang-khang-dinh-vi-the656999137f517-17959617099161873935348-52-0-590-861-crop-1795961714599605604996.jpg\" /></a> Ít ngày trước khi người thừa kế Phoom Chirathivat qua đời ở tuổi 37, CEO Central Group đã chia sẻ về những quy tắc đặc biệt giúp gia tộc tỷ phú Thái Lan duy trì đế chế kinh doanh qua gần 80 năm, đồng thời để ngỏ khả năng trao quyền điều hành cho người ngoài gia đình.",
+      "published": "Sun, 29 Nov 26 21:16:00 +0700"
+    },
+    "sample_keys": [
+      "title",
+      "title_detail",
+      "links",
+      "link",
+      "summary",
+      "summary_detail",
+      "published",
+      "published_parsed",
+      "id",
+      "guidislink"
+    ]
+  },
+  {
+    "id": "vietstock_stocks",
+    "source": "Vietstock",
+    "url": "https://vietstock.vn/830/chung-khoan/co-phieu.rss",
+    "published_page": "https://vietstock.vn/rss",
+    "checked_at": "2026-11-29T23:36:41.397571+07:00",
+    "status": 200,
+    "content_type": "application/rss+xml; charset=utf-8",
+    "version": "rss20",
+    "entries": 20,
+    "valid": true,
+    "headers": {},
+    "sample": {
+      "title": "Vietstock Weekly 30/11-04/12/2026: Điểm tựa lung lay",
+      "link": "http://vietstock.vn/2026/11/vietstock-weekly-3011-04122026-diem-tua-lung-lay-1636-1518860.htm",
+      "summary": "<img alt=\"\" height=\"90\" src=\"https://image.vietstock.vn/2026/11/28/chiu-ap-luc_836470.jpg\" width=\"120\" />VN-Index tiếp tục giảm điểm và bám vào Lower Band của Bollinger Bands. Chỉ số đang test lại đáy cũ tháng 7/2026 trong bối cảnh các chỉ báo MACD, Stochastic Oscillator vẫn duy trì dưới đường signal. Nếu vùng hỗ trợ này bị phá vỡ hoàn toàn thì rủi ro sẽ càng gia tăng.",
+      "published": "Sun, 29 Nov 2026 18:00:00 +0700"
+    },
+    "sample_keys": [
+      "id",
+      "guidislink",
+      "link",
+      "links",
+      "title",
+      "title_detail",
+      "summary",
+      "summary_detail",
+      "published",
+      "published_parsed"
+    ]
+  },
+  {
+    "id": "vietstock_business",
+    "source": "Vietstock",
+    "url": "https://vietstock.vn/737/doanh-nghiep/hoat-dong-kinh-doanh.rss",
+    "published_page": "https://vietstock.vn/rss",
+    "checked_at": "2026-11-29T23:36:42.105308+07:00",
+    "status": 200,
+    "content_type": "application/rss+xml; charset=utf-8",
+    "version": "rss20",
+    "entries": 20,
+    "valid": true,
+    "headers": {},
+    "sample": {
+      "title": "Cảng hàng không Masterise đổi tên thành Logistics Masterise, thêm ngành vận tải đường sắt, đường biển",
+      "link": "http://vietstock.vn/2026/11/cang-hang-khong-masterise-doi-ten-thanh-logistics-masterise-them-nganh-van-tai-duong-sat-duong-bien-737-1518907.htm",
+      "summary": "<img alt=\"\" height=\"90\" src=\"https://image.vietstock.vn/2026/11/28/hkmaas_2353516.jpg\" width=\"120\" />Công ty Cảng hàng không do Masterise lập năm 2025 đã chuyển sang mô hình cổ phần với tên mới CTCP Logistics Masterise. Tên tiếng Anh cũ Masterise Aviation Infrastructure hiện thuộc về CTCP Hạ tầng Hàng không Masterise, doanh nghiệp được lập từ việc tách doanh nghiệp và có vốn hơn 40,312 tỷ đồng.",
+      "published": "Sun, 29 Nov 2026 07:52:00 +0700"
+    },
+    "sample_keys": [
+      "id",
+      "guidislink",
+      "link",
+      "links",
+      "title",
+      "title_detail",
+      "summary",
+      "summary_detail",
+      "published",
+      "published_parsed"
+    ]
+  },
+  {
+    "id": "vneconomy_stocks",
+    "source": "VnEconomy",
+    "url": "https://vneconomy.vn/chung-khoan.rss",
+    "published_page": "https://vneconomy.vn/rss.html",
+    "checked_at": "2026-11-29T23:36:42.745043+07:00",
+    "status": 200,
+    "content_type": "application/rss+xml; charset=utf-8",
+    "version": "rss20",
+    "entries": 50,
+    "valid": true,
+    "headers": {},
+    "sample": {
+      "title": "Xu thế dòng tiền: Thị trường sẽ sớm vượt qua cú sốc thuế quan mới",
+      "link": "https://vneconomy.vn/xu-the-dong-tien-thi-truong-se-som-vuot-qua-cu-soc-thue-quan-moi.htm",
+      "summary": "Thị trường đã trải qua một tuần giao dịch khá hỗn loạn khi xuất hiện thông tin tiêu cực bất ngờ gây phản ứng thái quá trên thị trường. Ngày 26/11 xuất hiện tình trạng bán tháo diện rộng, VN-Index sụt giảm 3,42%, mức giảm trong ngày mạnh nhất kể từ phiên 22/7.",
+      "published": "Sun, 29 Nov 2026 03:44:16 GMT"
+    },
+    "sample_keys": [
+      "title",
+      "title_detail",
+      "links",
+      "link",
+      "summary",
+      "summary_detail",
+      "id",
+      "guidislink",
+      "published",
+      "published_parsed",
+      "tags",
+      "authors",
+      "author",
+      "author_detail",
+      "media_content",
+      "media_thumbnail",
+      "href"
+    ]
+  },
+  {
+    "id": "vneconomy_finance",
+    "source": "VnEconomy",
+    "url": "https://vneconomy.vn/tai-chinh.rss",
+    "published_page": "https://vneconomy.vn/rss.html",
+    "checked_at": "2026-11-29T23:36:43.547267+07:00",
+    "status": 200,
+    "content_type": "application/rss+xml; charset=utf-8",
+    "version": "rss20",
+    "entries": 50,
+    "valid": true,
+    "headers": {},
+    "sample": {
+      "title": "Đón đọc Tạp chí Kinh tế Việt Nam số 48-2026",
+      "link": "https://vneconomy.vn/don-doc-tap-chi-kinh-te-viet-nam-so-48-2026.htm",
+      "summary": "Mời quý độc giả đón đọc Tạp chí Kinh tế Việt Nam số 48-2026 phát hành ngày 30/11/2025 với nhiều chuyên mục hấp dẫn...",
+      "published": "Sun, 29 Nov 2026 04:00:55 GMT"
+    },
+    "sample_keys": [
+      "title",
+      "title_detail",
+      "links",
+      "link",
+      "summary",
+      "summary_detail",
+      "id",
+      "guidislink",
+      "published",
+      "published_parsed",
+      "tags",
+      "authors",
+      "author",
+      "author_detail",
+      "media_content",
+      "media_thumbnail",
+      "href"
+    ]
+  },
+  {
+    "id": "vnexpress_business",
+    "source": "VnExpress",
+    "url": "https://vnexpress.net/rss/kinh-doanh.rss",
+    "published_page": "https://vnexpress.net/rss",
+    "checked_at": "2026-11-29T23:36:44.161162+07:00",
+    "status": 200,
+    "content_type": "application/xml; charset=utf-8",
+    "version": "rss20",
+    "entries": 60,
+    "valid": true,
+    "headers": {},
+    "sample": {
+      "title": "Ngân hàng thứ 7 tại Mỹ đóng cửa trong năm nay",
+      "link": "https://vnexpress.net/ngan-hang-thu-7-tai-my-dong-cua-trong-nam-nay-5150201.html",
+      "summary": "<a href=\"https://vnexpress.net/ngan-hang-thu-7-tai-my-dong-cua-trong-nam-nay-5150201.html\"><img src=\"https://vcdn1-kinhdoanh.vnecdn.net/2026/11/29/2026t181151z-rc26xoa6aovf-rtrm-2463-2283-1795930757.webp?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=WInoNPchb4f0OrBkc18u1A\" /></a>United Fidelity Bank nắm giữ hơn 5,4 tỷ USD tiền gửi vừa bị đóng cửa, ghi nhận vụ đổ vỡ ngân hàng lớn nhất trong hai năm.",
+      "published": "Sun, 29 Nov 2026 18:00:00 +0700"
+    },
+    "sample_keys": [
+      "title",
+      "title_detail",
+      "summary",
+      "summary_detail",
+      "published",
+      "published_parsed",
+      "links",
+      "link",
+      "id",
+      "guidislink"
+    ]
+  }
+]

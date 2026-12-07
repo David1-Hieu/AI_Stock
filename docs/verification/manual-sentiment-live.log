@@ -1,0 +1,20 @@
+2026-11-21 19:39:15,051 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-11-21 19:39:15,088 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-11-21 19:39:18,452 | INFO | ai.sentiment.predictor | Sentiment loaded device=cpu version=ad6e654f5d1f
+2026-11-21 19:39:19,718 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 19:39:19] "GET /analysis HTTP/1.1" 200 -
+2026-11-21 19:39:20,265 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 19:39:20] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-11-21 19:39:20,275 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 19:39:20] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-11-21 19:39:20,283 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 19:39:20] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-11-21 19:39:20,289 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 19:39:20] "GET /static/js/news_components.js HTTP/1.1" 200 -
+2026-11-21 19:39:20,293 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 19:39:20] "GET /static/js/analysis_page.js HTTP/1.1" 200 -
+2026-11-21 19:39:20,296 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 19:39:20] "GET /static/js/manual_sentiment.js HTTP/1.1" 200 -
+2026-11-21 19:39:20,396 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 19:39:20] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-11-21 19:39:20,408 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 19:39:20] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-11-21 19:39:20,429 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 19:39:20] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-11-21 19:39:20,441 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 19:39:20] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-11-21 19:39:20,457 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 19:39:20] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-11-21 19:39:20,519 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 19:39:20] "GET /favicon.ico HTTP/1.1" 404 -
+2026-11-21 19:39:20,748 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 19:39:20] "POST /api/ai/sentiment/predict HTTP/1.1" 200 -
+2026-11-21 19:39:20,855 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 19:39:20] "POST /api/ai/sentiment/predict HTTP/1.1" 200 -
+2026-11-21 19:39:20,948 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 19:39:20] "POST /api/ai/sentiment/predict HTTP/1.1" 200 -
+PASS: notebook-equivalent raw inference, web API and real browser labels agree [{"text": "Doanh nghi\u1ec7p b\u1ecb x\u1eed ph\u1ea1t do vi ph\u1ea1m c\u00f4ng b\u1ed1 th\u00f4ng tin", "dataset_origin": "supplemental smoke input; original final_dataset.csv absent", "ground_truth": null, "reference_prediction": "negative", "web_prediction": "negative", "max_probability_delta": 0.0, "label_vi": "Ti\u00eau c\u1ef1c"}, {"text": "Th\u00f4ng b\u00e1o l\u1ecbch h\u1ecdp \u0111\u1ea1i h\u1ed9i c\u1ed5 \u0111\u00f4ng", "dataset_origin": "supplemental smoke input; original final_dataset.csv absent", "ground_truth": null, "reference_prediction": "neutral", "web_prediction": "neutral", "max_probability_delta": 9.313225746154785e-10, "label_vi": "Trung t\u00ednh"}, {"text": "L\u1ee3i nhu\u1eadn doanh nghi\u1ec7p t\u0103ng tr\u01b0\u1edfng m\u1ea1nh", "dataset_origin": "supplemental smoke input; original final_dataset.csv absent", "ground_truth": null, "reference_prediction": "positive", "web_prediction": "positive", "max_probability_delta": 0.0, "label_vi": "T\u00edch c\u1ef1c"}]

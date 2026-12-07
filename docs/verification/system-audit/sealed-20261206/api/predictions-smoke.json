@@ -1,0 +1,52 @@
+[
+  {
+    "input": "HPG công bố lợi nhuận quý III tăng trưởng &amp; doanh_thu ổn định!!!",
+    "http_status": 200,
+    "response": {
+      "confidence": 0.9996121525764465,
+      "input_truncation_tokens": 256,
+      "label": "positive",
+      "label_vi": "Tích cực",
+      "model_version": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+      "negative_prob": 7.137204374885187e-05,
+      "neutral_prob": 0.00031655767816118896,
+      "positive_prob": 0.9996121525764465,
+      "sentiment_score": 0.9995407805326977,
+      "success": true
+    }
+  },
+  {
+    "input": "Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. Báo cáo tài chính của doanh nghiệp. ",
+    "http_status": 200,
+    "response": {
+      "confidence": 0.9992639422416687,
+      "input_truncation_tokens": 256,
+      "label": "neutral",
+      "label_vi": "Trung tính",
+      "model_version": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+      "negative_prob": 0.0003343629068695009,
+      "neutral_prob": 0.9992639422416687,
+      "positive_prob": 0.00040169243584387004,
+      "sentiment_score": 6.732952897436917e-05,
+      "success": true
+    }
+  },
+  {
+    "input": "<b>​</b>",
+    "http_status": 200,
+    "response": {
+      "classified": false,
+      "confidence": null,
+      "input_truncation_tokens": 256,
+      "label": null,
+      "label_vi": "Chưa phân loại",
+      "model_version": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+      "negative_prob": null,
+      "neutral_prob": null,
+      "positive_prob": null,
+      "reason": "empty_after_cleaning",
+      "sentiment_score": null,
+      "success": true
+    }
+  }
+]

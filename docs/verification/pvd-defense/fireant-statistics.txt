@@ -1,0 +1,163 @@
+FREE
+Dashboard
+PVD
+Tìm kiếm cơ hội
+Biểu đồ
+Phân tích
+Quant AI
+Giao dịch
+Gõ mã, mã + hàm (FPT GP) hoặc /lệnh…
+Ctrl
+K
+Workspace
+Đăng nhập
+PVD
+/symbols/PVD/historical
+Tổng CTCP Khoan và Dịch vụ Khoan Dầu khí
+PVD:HSX
+·
+Cổ phiếu
+›
+Dầu, khí và than
+16.20
++0.55 / +3.51%
+Cập nhật lúc  15:29:19 | Việt Nam (GMT+7)
+Mua
+Bán
+Theo dõi
+KL
+6,340,200
++57% TB10
+GT
+103.4 tỷ
+VỐN HÓA
+15,029 tỷ
+P/E
+16.7x
+EPS
+971
+Tổng quan
+Cộng đồng
+Tin tức
+Kỹ thuật
+Thống kê
+Tài chính
+Doanh nghiệp
+Lịch sử giá
+Dòng tiền
+Dữ liệu giao dịch
+19/08/2026 – 20/11/2026 · 65 phiên
+1T
+3T
+6T
+1N
+3N
+Tất cả
+Biến động
+3 tháng
+−12,43%
+18,50 → 16,20
+25 phiên tăng · 37 phiên giảm
+Đỉnh – đáy
+3 tháng
+20,40 – 14,65
+Cách đỉnh 20,6% · cách đáy 10,6%
+Đỉnh 16/09 · đáy 19/11
+Thanh khoản
+TB/phiên
+163,2tỷ
+8.852.723 CP/phiên
+Phiên gần nhất −18% so với TB20
+Khối ngoại ròng
+3 tháng
+−159,7tỷ
+26/65 phiên mua ròng
+Tự doanh ròng +16,9 tỷ
+Giá và khối lượng
+3 tháng
+Giá
+So với VN-Index
+Giá đóng cửa
+Khối lượng
+KL trung bình 20 phiên
+Điểm nhấn giao dịch
+Tự động
+
+3 tháng qua PVD −12,4%, kém VN-Index (−2,5%) 9,9 điểm %.
+
+Khối ngoại bán ròng 4 phiên liên tiếp, tổng −49,4 tỷ.
+
+Giá cách đỉnh 20,6% (20,40 ngày 16/09), cách đáy 10,6% (14,65 ngày 19/11).
+
+Dòng tiền khối ngoại
+Lũy kế 3 tháng −160 tỷ
+Khối ngoại
+Tự doanh
+Ròng theo phiên (tỷ, trục trái)
+Lũy kế (tỷ, trục phải)
+Lịch sử giao dịch
+65 phiên
+CSV
+PRO
+Giá
+Khối ngoại
+Tự doanh
+Cung cầu
+Ngày	Đóng	±	%	Mở	Cao	Thấp	Giá TB	Khối lượng	GT (tỷ)
+20/11/2026	16,20	+0,55	+3,51%	15,35	16,70	15,35	16,30	6.340.200	103,4
+19/11/2026	15,65	0,00	0,00%	15,50	16,50	14,65	15,40	26.506.300	430,1
+18/11/2026	15,65	−0,55	−3,40%	16,20	16,30	15,40	15,73	4.819.700	75,8
+17/11/2026	16,20	−0,35	−2,11%	16,15	16,50	16,00	16,13	19.603.600	335,9
+16/11/2026	16,55	+0,20	+1,22%	16,35	16,60	16,30	16,44	1.865.700	30,7
+13/11/2026	16,35	−0,15	−0,91%	16,65	16,65	16,35	16,50	5.243.700	90,5
+12/11/2026	16,50	+0,15	+0,92%	16,50	16,65	16,30	16,48	1.968.500	32,4
+11/11/2026	16,35	−0,35	−2,10%	16,70	16,90	16,10	16,48	8.481.100	144,5
+10/11/2026	16,70	−0,50	−2,91%	17,15	17,30	16,70	16,86	5.662.100	95,4
+09/11/2026	17,20	+0,10	+0,58%	17,20	17,35	17,00	17,21	9.810.100	175,5
+06/11/2026	17,10	−0,20	−1,16%	17,15	17,60	17,05	17,20	4.699.300	80,9
+05/11/2026	17,30	−0,30	−1,70%	17,45	17,65	17,10	17,38	11.341.403	206,7
+04/11/2026	17,60	+0,15	+0,86%	17,20	17,70	17,00	17,38	2.801.300	48,7
+03/11/2026	17,45	−0,25	−1,41%	17,70	17,95	17,15	17,50	5.692.700	103,2
+02/11/2026	17,70	−0,25	−1,39%	18,00	18,10	16,70	17,56	6.974.600	122,5
+30/10/2026	17,95	−0,40	−2,18%	18,25	18,25	17,95	18,03	5.872.100	107,6
+29/10/2026	18,35	−0,45	−2,39%	18,75	18,75	17,75	18,18	5.411.900	98,4
+28/10/2026	18,80	+0,30	+1,62%	18,55	18,80	18,25	18,48	8.211.600	152,7
+27/10/2026	18,50	−0,25	−1,33%	18,80	18,85	18,45	18,57	3.064.400	56,9
+26/10/2026	18,75	+0,05	+0,27%	18,85	19,30	18,70	18,96	11.052.100	207,8
+Giá: nghìn đồng · KL: cổ phiếu · GT: tỷ đồng
+Xem thêm 20 phiên →
+Bài viết
+Theo PVD
+Bài nổi bật
+Cuối năm, các quỹ đầu tư giữ tiền hay tìm cơ hội?
+Khoảng 3 tiếng
+2
+Mâu thuẫn Mỹ - Trung nảy sinh ngay sau khi Tổng thống Trump tới Thâm Quyến
+Khoảng 3 tiếng
+TCB+2.91%
+Techcombank huy động 7.500 tỉ đồng trái phiếu, lãi suất cao nhất lên tới 9%/năm
+Khoảng 3 tiếng
+VN30-0.09%VNINDEX-0.05%
+Chứng khoán trước ngưỡng cản 1.700 điểm, cổ phiếu ngân hàng đã đủ hấp dẫn?
+Khoảng 3 tiếng
+1
+Nga tuyên bố là nước đầu tiên trên thế giới làm được điều này bất chấp lệnh trừng phạt
+Khoảng 3 tiếng
+Ba tàu chở dầu bị tấn công ở khu vực eo biển Hormuz
+Khoảng 3 tiếng
+1
+Ai được vay nhà, đất lãi suất 3%/năm?
+Khoảng 3 tiếng
+1
+Chiến sự Nga - Ukraine có thể kết thúc sau 1 tuần?
+Khoảng 3 tiếng
+1
+Tất cả người dân, doanh nghiệp ở Việt Nam chú ý, có mức phạt lên đến 2 tỷ đồng nếu vi phạm một việc
+Khoảng 4 tiếng
+1
+Hơn 4.000 tuyến đường ở Đà Nẵng được đề xuất điều chỉnh hệ số K1 giảm từ 0,1% đến dưới 10%
+Khoảng 4 tiếng
+1
+Vi phạm 7 năm chưa tháo dỡ hết, Hòa Bình lại muốn chờ điều chỉnh quy hoạch
+Khoảng 4 tiếng
+1

@@ -1,0 +1,30 @@
+[
+  {
+    "role": "primary text",
+    "contrast": 14.23
+  },
+  {
+    "role": "secondary text",
+    "contrast": 7.41
+  },
+  {
+    "role": "button text",
+    "contrast": 10.22
+  },
+  {
+    "role": "cyan text/focus",
+    "contrast": 9.14
+  },
+  {
+    "role": "positive",
+    "contrast": 8.74
+  },
+  {
+    "role": "negative",
+    "contrast": 6.07
+  },
+  {
+    "role": "warning",
+    "contrast": 10.06
+  }
+]

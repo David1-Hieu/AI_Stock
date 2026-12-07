@@ -1,0 +1,65 @@
+{
+  "url": "http://127.0.0.1:5000/news",
+  "runtime": {
+    "cwd": "D:\\Graduate project\\Graduate project",
+    "imported_vnstock": {
+      "file": null,
+      "version": null
+    },
+    "parent_pid": 34804,
+    "pid": 6988,
+    "prefix": "C:\\Users\\ASUS-PRO\\.venv",
+    "python": "C:\\Users\\ASUS-PRO\\.venv\\Scripts\\python.exe",
+    "repo": "D:\\Graduate project\\Graduate project",
+    "request_id": "c236e92d7b24",
+    "versions": {
+      "vnstock": "6.0.1",
+      "vnstock-oapi": "0.1.2"
+    }
+  },
+  "scheduler": {
+    "enabled": true,
+    "heartbeat_at": "2026-11-30T00:25:17.654205+07:00",
+    "interval_seconds": 900.0,
+    "leader_pid": 6988,
+    "next_run_at": "2026-11-30T00:39:52.583189+07:00"
+  },
+  "model": {
+    "available": true,
+    "cache_signature": "f5cce20fac74770bab47c069d10e1bfd332452e0f2d074509ead6bdce804bcb4",
+    "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+    "device": "cpu",
+    "labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "loaded": true,
+    "missing_dependency": null,
+    "model_version": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+    "preprocessing": "clean_text_v1",
+    "reason": null,
+    "word_segmentation": false
+  },
+  "total": 2,
+  "holding_symbols": [
+    "MBB"
+  ],
+  "distribution": {
+    "negative": 0,
+    "neutral": 1,
+    "positive": 1,
+    "unclassified": 0
+  },
+  "js_errors": [],
+  "network": [
+    {
+      "url": "http://127.0.0.1:5000/api/portfolio/news",
+      "status": 200
+    }
+  ],
+  "desktop_overflow": false,
+  "rendered_text": "Tin tức & cảm xúc\n\nTổng hợp RSS tài chính và cảm xúc tin liên quan danh mục.\n\nTin tức & cảm xúc\nCập nhật tin\n\nTin liên quan các vị thế đang nắm giữ. PhoBERT phân loại tiêu đề; xác suất cảm xúc không phải xác suất giá tăng hoặc giảm.\n\nKho RSS: 303 tin · Liên quan danh mục: 2 tin\nTự động mỗi 15 phút · Dự kiến: 00:39:52 30/11/2026\n\nTin đã lưu và cảm xúc của các vị thế hiện có. Cập nhật nguồn thành công gần nhất: 00:24:57 30/11/2026.\n\nTích cực: 1\nTrung tính: 1\nTiêu cực: 0\nChưa phân loại: 0\nMã cổ phiếu\nTất cả mã\nMBB\nNguồn\nTất cả nguồn\nCafeF\nVietstock\nVnEconomy\nVnExpress\nThời gian\nToàn bộ tin đã lưu\n24 giờ qua\n7 ngày qua\n30 ngày qua\nCảm xúc\nTất cả nhãn\nTích cực\nTrung tính\nTiêu cực\nChưa phân loại\nNguồn RSS và trạng thái thu thập\n\nHiển thị 2 / 2 tin liên quan danh mục\n\nMBB · VnEconomy · 08:17:29 28/11/2026\n\nKhối ngoại bất ngờ mua ròng hơn 600 tỷ trên HoSE, FPT được gom bao nhiêu?\nTích cựcTác động 31,3 · LOW\n\nGiao dịch của nhà đầu tư nước ngoài tiếp tục là điểm đáng chú ý. Khối ngoại mua ròng 607,5 tỷ đồng trên HOSE. FPT được mua ròng mạnh nhất với 181,9 tỷ đồng, tiếp theo là MBB với 79,6 tỷ đồng, BSR 55,5 tỷ đồng và HPG 52,3 tỷ đồng.\n\nĐọc bài gốcHỏi AI\n\nTích cực 100% · Trung tính 0% · Tiêu cực 0%\n\nMBB · VnEconomy · 09:25:12 25/11/2026\n\n8 ngân hàng muốn thành lập công ty con tại Trung tâm Tài chính quốc tế Việt Nam\nTrung tínhTác động 0 · LOW\n\nCác ngân hàng Việt Nam đang xúc tiến thành lập công ty con tại Trung tâm Tài chính quốc tế Việt Nam. Tám ngân hàng (VCB, HDB, LPB, SHB, NAB, TPB, MBB và MSB) đã được cổ đông thông qua chủ trương, trong khi ACB và TCB đang xin chủ trương. Tuy nhiên, chưa ngân hàng nào được cấp phép.\n\nĐọc bài gốcHỏi AI\n\nTích cực 0% · Trung tính 99,9% · Tiêu cực 0%",
+  "cards": 2,
+  "mobile_overflow": false
+}

@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "name": "short desktop sidebar last route reachable",
+      "details": {
+        "x": 12,
+        "y": 368.75,
+        "width": 207,
+        "height": 44
+      },
+      "pass": true
+    },
+    {
+      "name": "neutral analysis entry has visible title",
+      "details": "Phân tích cổ phiếu",
+      "pass": true
+    },
+    {
+      "name": "status (False, False)",
+      "details": "Ollama · Chưa kết nối",
+      "pass": true
+    },
+    {
+      "name": "status (True, False)",
+      "details": "Ollama · Chưa có mô hình",
+      "pass": true
+    },
+    {
+      "name": "status (True, True)",
+      "details": "Ollama · Có mô hình",
+      "pass": true
+    },
+    {
+      "name": "PVD refresh finishes without overwriting ACB",
+      "details": {
+        "background_job": "c9a80797cd354ccd96960b2a87a2ae90",
+        "shown_symbol": "ACB",
+        "price": "19,85",
+        "replay_events": [
+          [
+            "profile",
+            "PVD"
+          ],
+          [
+            "finance",
+            "PVD"
+          ]
+        ]
+      },
+      "pass": true
+    }
+  ],
+  "external_attempts": []
+}

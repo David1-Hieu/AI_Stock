@@ -1,0 +1,45 @@
+{
+  "source_raw_items": {
+    "CafeF": 100,
+    "Vietstock": 40,
+    "VnEconomy": 100,
+    "VnExpress": 60
+  },
+  "raw_items": 300,
+  "cold_catalog_new": 295,
+  "cold_url_duplicates": 5,
+  "cold_cross_source_duplicates": 0,
+  "corrected_related_articles": 10,
+  "related_symbol_links": 13,
+  "classified": 10,
+  "distribution": {
+    "negative": 1,
+    "neutral": 7,
+    "positive": 2,
+    "unclassified": 0
+  },
+  "model_recovery_seconds": 13.485,
+  "manual_warm_seconds": 17.194,
+  "manual_warm_analyzed": 0,
+  "tests": 168,
+  "test_seconds": 9.869,
+  "release": {
+    "fhsc_changed": false,
+    "news_http_requests": 7,
+    "fetched": 300,
+    "catalog_new": 1,
+    "url_duplicates": 299,
+    "analyzed": 0,
+    "elapsed_seconds": 5.363,
+    "main_port": 5000,
+    "qa_ports_stopped": [
+      5001,
+      5002,
+      5003
+    ],
+    "real_portfolio_symbols": [
+      "MBB"
+    ],
+    "real_portfolio_articles": 2
+  }
+}

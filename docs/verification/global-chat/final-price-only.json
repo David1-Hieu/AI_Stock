@@ -1,0 +1,56 @@
+{
+  "actions": [
+    {
+      "kind": "link",
+      "label": "Xem nguồn PVD · 2026-11-27",
+      "url": "/chat/source/2e2bb4771c97e64f570c0e60f610f4169c6687bd0ac5f8461dbc0741a23360da"
+    }
+  ],
+  "answer": "Theo dữ liệu đã lưu của PVD đến ngày 2026-11-27 (khung 1D): Giá đóng cửa 16,55 nghìn đồng/cp, phiên 2026-11-27; so với đóng cửa phiên 2026-11-26 (15,50 nghìn đồng/cp): +1.050 đồng/cp (+6,77%); mốc là giá đóng cửa, không phải giá tham chiếu.",
+  "context": {
+    "as_of": "2026-11-27",
+    "job_id": null,
+    "selection": "latest",
+    "symbol": "PVD"
+  },
+  "context_label": "PVD · 5 phiên",
+  "evidence": {
+    "analysis_date": "2026-11-27",
+    "job_id": null,
+    "price": {
+      "change": {
+        "available": true,
+        "bar_final": null,
+        "basis": "previous_session_close",
+        "close": 16.55,
+        "date": "2026-11-27",
+        "delta": 1.05,
+        "delta_pct": 6.774193548387097,
+        "delta_vnd": 1050.0,
+        "direction": "up",
+        "previous_close": 15.5,
+        "previous_date": "2026-11-26",
+        "price_unit": "thousand_vnd",
+        "reason": null,
+        "source": "vnstock6:fhsc",
+        "symbol": "PVD",
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "date": "2026-11-27",
+      "field": "technical.last_price / technical.session_change",
+      "last_price": 16.55,
+      "price_unit": "thousand_vnd"
+    },
+    "symbol": "PVD",
+    "timeframe": "1D"
+  },
+  "lookup_seconds": 0.14,
+  "method": "lookup",
+  "success": true,
+  "usage": {
+    "fhsc_http": 0,
+    "ollama_generation": 0,
+    "ollama_http": 0,
+    "other_http": 0
+  }
+}

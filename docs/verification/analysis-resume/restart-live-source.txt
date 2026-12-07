@@ -1,0 +1,113 @@
+2026-12-01 03:21:27,465 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-01 03:21:27,553 | INFO | werkzeug | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5004
+2026-12-01 03:21:27,558 | INFO | werkzeug | [33mPress CTRL+C to quit[0m
+2026-12-01 03:21:28,013 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:21:28] "GET /api/diagnostics/runtime HTTP/1.1" 200 -
+2026-12-01 03:23:10,373 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:10] "GET /api/diagnostics/runtime HTTP/1.1" 200 -
+2026-12-01 03:23:11,083 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:11] "GET /analysis HTTP/1.1" 200 -
+2026-12-01 03:23:11,578 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:11] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-12-01 03:23:11,581 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:11] "GET /static/css/cyan_workspace.css?v=20261122-2 HTTP/1.1" 200 -
+2026-12-01 03:23:11,586 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:11] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-12-01 03:23:11,589 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:11] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-12-01 03:23:11,592 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:11] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-12-01 03:23:11,596 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:11] "GET /static/css/usability.css?v=20261130-1 HTTP/1.1" 200 -
+2026-12-01 03:23:11,597 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:11] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-12-01 03:23:11,597 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:11] "GET /static/css/workspace.css HTTP/1.1" 200 -
+2026-12-01 03:23:11,604 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:11] "GET /static/js/news_components.js?v=usability-1 HTTP/1.1" 200 -
+2026-12-01 03:23:11,604 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:11] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-12-01 03:23:11,605 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:11] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-12-01 03:23:11,605 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:11] "GET /static/js/analysis_page.js HTTP/1.1" 200 -
+2026-12-01 03:23:11,608 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:11] "GET /static/js/manual_sentiment.js HTTP/1.1" 200 -
+2026-12-01 03:23:11,613 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:11] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-12-01 03:23:11,616 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:11] "GET /static/css/research_workspace.css HTTP/1.1" 200 -
+2026-12-01 03:23:11,661 | INFO | app | stock_request id=19089e071210 pid=2752 method=GET path=/api/analysis-jobs/recent status=200 seconds=0.005
+2026-12-01 03:23:11,662 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:11] "GET /api/analysis-jobs/recent?limit=6 HTTP/1.1" 200 -
+2026-12-01 03:23:11,667 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:11] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-12-01 03:23:13,712 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:13] "GET /api/agent/status HTTP/1.1" 200 -
+2026-12-01 03:23:14,284 | INFO | services.analysis_jobs | analysis_job registered id=b7e5f2b596634b3ebffa0536681386e8 symbol=HPG request_id=5f2cf680d538
+2026-12-01 03:23:14,292 | INFO | services.analysis_jobs | analysis_job start id=b7e5f2b596634b3ebffa0536681386e8 symbol=HPG request_id=5f2cf680d538
+2026-12-01 03:23:14,321 | INFO | app | stock_request id=5f2cf680d538 pid=2752 method=POST path=/api/analysis-jobs status=202 seconds=0.048
+2026-12-01 03:23:14,321 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:14] "[35m[1mPOST /api/analysis-jobs HTTP/1.1[0m" 202 -
+2026-12-01 03:23:14,332 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:14] "GET /analysis/HPG?chart_days=90 HTTP/1.1" 200 -
+2026-12-01 03:23:14,344 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:14] "[36mGET /static/css/app.css HTTP/1.1[0m" 304 -
+2026-12-01 03:23:14,345 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:14] "[36mGET /static/css/chatbot.css HTTP/1.1[0m" 304 -
+2026-12-01 03:23:14,346 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:14] "[36mGET /static/css/components.css HTTP/1.1[0m" 304 -
+2026-12-01 03:23:14,349 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:14] "[36mGET /static/css/intelligence.css HTTP/1.1[0m" 304 -
+2026-12-01 03:23:14,350 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:14] "[36mGET /static/css/workspace.css HTTP/1.1[0m" 304 -
+2026-12-01 03:23:14,355 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:14] "[36mGET /static/css/research_workspace.css HTTP/1.1[0m" 304 -
+2026-12-01 03:23:14,357 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:14] "[36mGET /static/css/cyan_workspace.css?v=20261122-2 HTTP/1.1[0m" 304 -
+2026-12-01 03:23:14,360 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:14] "[36mGET /static/css/usability.css?v=20261130-1 HTTP/1.1[0m" 304 -
+2026-12-01 03:23:14,361 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:14] "[36mGET /static/js/common.js HTTP/1.1[0m" 304 -
+2026-12-01 03:23:14,365 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:14] "[36mGET /static/js/ui_components.js HTTP/1.1[0m" 304 -
+2026-12-01 03:23:14,370 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:14] "[36mGET /static/js/chatbot.js HTTP/1.1[0m" 304 -
+2026-12-01 03:23:14,372 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:14] "[36mGET /static/js/shell.js HTTP/1.1[0m" 304 -
+2026-12-01 03:23:14,380 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:14] "[36mGET /static/js/news_components.js?v=usability-1 HTTP/1.1[0m" 304 -
+2026-12-01 03:23:14,381 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:14] "[36mGET /static/js/analysis_page.js HTTP/1.1[0m" 304 -
+2026-12-01 03:23:14,384 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:23:14] "[36mGET /static/js/manual_sentiment.js HTTP/1.1[0m" 304 -
+C:\Users\ASUS-PRO\.venv\Lib\site-packages\vnstock\_unified.py:614: CompatibilityWarning: Lõi chưa đọc route reference.equity.list từ fhsc. Nguồn đọc được route này: dnse, ssi.
+  frame = _fetch.run(
+D:\Graduate project\Graduate project\services\symbol_validation_service.py:144: UserWarning: Đã có bản vnstock mới: 6.0.2 (máy này đang dùng 6.0.1). Cập nhật: chạy `vnstock update` trong terminal, hoặc bằng pip: C:\Users\ASUS-PRO\.venv\Scripts\python.exe -m pip install -U --extra-index-url https://vnstocks.com/api/packages vnstock. Cập nhật xong, khởi động lại Python.
+  frame = Reference("fhsc").company(symbol).info()
+2026-12-01 03:23:15,693 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/stocks/HPG/profile "HTTP/1.1 200 OK"
+D:\Graduate project\Graduate project\services\symbol_validation_service.py:144: SchemaChangeWarning: SCH-A01 (các route, hồ sơ v5): Cột thế hệ 5 không nguồn chính thức nào gửi thì không có. Xem docs/thay-doi-schema; df.attrs['schema_changes'] liệt kê mọi thay đổi của kết quả.
+  frame = Reference("fhsc").company(symbol).info()
+C:\Users\ASUS-PRO\.venv\Lib\site-packages\vnstock\_unified.py:614: CompatibilityWarning: Lõi chưa đọc route reference.equity.list từ fhsc. Nguồn đọc được route này: dnse, ssi.
+  frame = _fetch.run(
+2026-12-01 03:23:17,186 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/quotes/stocks/HPG/history?from=1661274000&to=1796144399&resolution=1D "HTTP/1.1 200 OK"
+2026-12-01 03:23:17,873 | INFO | services.analysis_jobs | analysis_job phase id=b7e5f2b596634b3ebffa0536681386e8 symbol=HPG phase=technical status=complete
+2026-12-01 03:23:18,800 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=HPG&period=annual "HTTP/1.1 200 OK"
+2026-12-01 03:23:20,387 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=HPG&period=annual&page=2 "HTTP/1.1 200 OK"
+2026-12-01 03:23:22,021 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=HPG&period=annual&page=3 "HTTP/1.1 200 OK"
+D:\Graduate project\Graduate project\services\fundamental_data_service.py:31: SchemaChangeWarning: SCH-A19 (fundamental.equity.ratio, hồ sơ v5): fundamental.equity.ratio: bảng do nguồn tính, mỗi kỳ một dòng, tên cột mới. Xem docs/thay-doi-schema; df.attrs['schema_changes'] liệt kê mọi thay đổi của kết quả.
+  frame = method(period=period) if table_type == "ratio" else method(period=period, lang=lang, format="wide")
+2026-12-01 03:23:23,686 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=1 "HTTP/1.1 200 OK"
+2026-12-01 03:23:25,360 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=2 "HTTP/1.1 200 OK"
+2026-12-01 03:23:27,026 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=3 "HTTP/1.1 200 OK"
+2026-12-01 03:23:28,705 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=4 "HTTP/1.1 200 OK"
+2026-12-01 03:23:30,364 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=5 "HTTP/1.1 200 OK"
+2026-12-01 03:23:32,040 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=6 "HTTP/1.1 200 OK"
+2026-12-01 03:23:34,059 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=7 "HTTP/1.1 200 OK"
+2026-12-01 03:23:35,361 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=8 "HTTP/1.1 200 OK"
+2026-12-01 03:23:37,029 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=9 "HTTP/1.1 200 OK"
+2026-12-01 03:23:38,690 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=10 "HTTP/1.1 200 OK"
+2026-12-01 03:23:40,361 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=11 "HTTP/1.1 200 OK"
+2026-12-01 03:23:42,027 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=12 "HTTP/1.1 200 OK"
+2026-12-01 03:23:42,975 | INFO | fundamental | Chuẩn hoá bảng income từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 55 dòng, 23 cột
+2026-12-01 03:23:43,698 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=balance-sheet&period=annual&page=1 "HTTP/1.1 200 OK"
+2026-12-01 03:23:45,363 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=balance-sheet&period=annual&page=2 "HTTP/1.1 200 OK"
+2026-12-01 03:23:47,041 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=balance-sheet&period=annual&page=3 "HTTP/1.1 200 OK"
+2026-12-01 03:23:49,040 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=balance-sheet&period=annual&page=4 "HTTP/1.1 200 OK"
+2026-12-01 03:23:50,366 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=balance-sheet&period=annual&page=5 "HTTP/1.1 200 OK"
+D:\Graduate project\Graduate project\services\fundamental_data_service.py:31: DataWarning: VNSTOCK_VAS_IDENTITY (fundamental.equity.balance_sheet, fhsc): 3 đẳng thức của mẫu biểu không đúng (BS_TANGIBLE_FIXED_ASSETS kỳ 2008, BS_INTANGIBLE_FIXED_ASSETS kỳ 2008, BS_LONG_TERM_ASSETS kỳ 2008). Số do nguồn trả; attrs['identities'] ghi đủ.
+  frame = method(period=period) if table_type == "ratio" else method(period=period, lang=lang, format="wide")
+2026-12-01 03:23:50,552 | INFO | fundamental | Chuẩn hoá bảng balance từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 18 dòng, 106 cột
+2026-12-01 03:23:52,039 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=1 "HTTP/1.1 200 OK"
+2026-12-01 03:23:53,707 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=2 "HTTP/1.1 200 OK"
+2026-12-01 03:23:55,369 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=3 "HTTP/1.1 200 OK"
+2026-12-01 03:23:57,134 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=4 "HTTP/1.1 200 OK"
+2026-12-01 03:23:58,716 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=5 "HTTP/1.1 200 OK"
+2026-12-01 03:24:00,359 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=6 "HTTP/1.1 200 OK"
+2026-12-01 03:24:02,027 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=7 "HTTP/1.1 200 OK"
+2026-12-01 03:24:03,689 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=8 "HTTP/1.1 200 OK"
+2026-12-01 03:24:05,411 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=9 "HTTP/1.1 200 OK"
+2026-12-01 03:24:07,078 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=10 "HTTP/1.1 200 OK"
+2026-12-01 03:24:08,734 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=11 "HTTP/1.1 200 OK"
+2026-12-01 03:24:10,358 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=12 "HTTP/1.1 200 OK"
+2026-12-01 03:24:10,577 | INFO | fundamental | Chuẩn hoá bảng cash_flow từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 55 dòng, 46 cột
+C:\Users\ASUS-PRO\.venv\Lib\site-packages\vnstock\_unified.py:614: CompatibilityWarning: Lõi chưa đọc route reference.equity.list từ fhsc. Nguồn đọc được route này: dnse, ssi.
+  frame = _fetch.run(
+2026-12-01 03:24:12,134 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=HPG&period=quarterly "HTTP/1.1 200 OK"
+2026-12-01 03:24:13,837 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=HPG&period=quarterly&page=2 "HTTP/1.1 200 OK"
+2026-12-01 03:24:15,484 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=HPG&period=quarterly&page=3 "HTTP/1.1 200 OK"
+2026-12-01 03:24:17,135 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=HPG&period=quarterly&page=4 "HTTP/1.1 200 OK"
+2026-12-01 03:24:17,258 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:24:17] "GET /api/analysis-state/HPG?chart_days=90 HTTP/1.1" 200 -
+2026-12-01 03:24:19,039 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=HPG&period=quarterly&page=5 "HTTP/1.1 200 OK"
+2026-12-01 03:24:20,370 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=HPG&period=quarterly&page=6 "HTTP/1.1 200 OK"
+2026-12-01 03:24:22,069 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=balance-sheet&period=quarterly&page=1 "HTTP/1.1 200 OK"
+2026-12-01 03:24:23,701 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=balance-sheet&period=quarterly&page=2 "HTTP/1.1 200 OK"
+2026-12-01 03:24:25,312 | WARNING | services.fundamental_data_service | Fundamental unavailable id=5f2cf680d538 symbol=HPG table=balance period=quarter error=NetworkError upstream_status=None
+2026-12-01 03:24:27,495 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/quotes/indices/VNINDEX/history?from=1789837200&to=1796144399&resolution=1D "HTTP/1.1 200 OK"
+2026-12-01 03:24:28,791 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/quotes/indices/VN30/history?from=1789837200&to=1796144399&resolution=1D "HTTP/1.1 200 OK"
+2026-12-01 03:24:28,955 | INFO | services.analysis_jobs | analysis_job finish id=b7e5f2b596634b3ebffa0536681386e8 symbol=HPG state=complete
+2026-12-01 03:24:46,060 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:24:46] "GET /api/analysis-state/HPG HTTP/1.1" 200 -
+2026-12-01 03:24:46,214 | INFO | werkzeug | 127.0.0.1 - - [01/Dec/2026 03:24:46] "GET /api/diagnostics/runtime HTTP/1.1" 200 -

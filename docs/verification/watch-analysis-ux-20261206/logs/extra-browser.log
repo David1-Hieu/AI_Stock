@@ -1,0 +1,3 @@
+Chat pair phase before
+Chat pair phase after
+[{'case': 'Mobile chat traps Tab and Escape restores trigger focus', 'passed': True, 'source': 'QA copied SQLite, same PVD context and conversation for before/after'}, {'case': 'Browser Back restores list and sidebar restores exact PVD job', 'passed': True, 'job': '6102659202a041488b018a4a984c1783', 'job_posts': 0}, {'case': 'QA finance failure retains price/candle chart', 'passed': True, 'source': 'Controlled partial job payload replay'}]

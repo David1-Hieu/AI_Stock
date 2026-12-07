@@ -1,0 +1,57 @@
+{
+  "head": "cd0f683ce7074e1d4b2401729d39cb8a8996c772",
+  "dirty": true,
+  "main_runtime": {
+    "cwd": "D:\\Graduate project\\Graduate project",
+    "imported_vnstock": {
+      "file": "C:\\Users\\ASUS-PRO\\.venv\\Lib\\site-packages\\vnstock\\__init__.py",
+      "version": "6.0.1"
+    },
+    "parent_pid": 38876,
+    "pid": 32956,
+    "prefix": "C:\\Users\\ASUS-PRO\\.venv",
+    "python": "C:\\Users\\ASUS-PRO\\.venv\\Scripts\\python.exe",
+    "repo": "D:\\Graduate project\\Graduate project",
+    "request_id": "e73a011ee83d",
+    "versions": {
+      "vnstock": "6.0.1",
+      "vnstock-oapi": "0.1.2"
+    }
+  },
+  "main_sentiment_status": {
+    "available": true,
+    "cache_signature": "8870a7389330622326b538eb580b94abb464a7a37662e0956597eec86c9c6793",
+    "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+    "device": "cpu",
+    "labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "loaded": true,
+    "missing_dependency": null,
+    "model_version": "91471c36af3af9d0d2f1ccb77df57a086d53a9ec43ee47f2002ecf5e4a97afef",
+    "preprocessing": "clean_text_v1",
+    "reason": null,
+    "word_segmentation": true
+  },
+  "time": "2026-12-06T19:54:28.845499+07:00",
+  "workbook": "D:\\Graduate project\\Graduate project\\outputs\\rss-holdout-20261206\\AI_Stock_RSS_gan_nhan.xlsx",
+  "workbook_sha256": "9d87dae8f344fe6ecce040e854ca79352931f26b944749c4cb94e4cab7997b5d",
+  "eligible_count": 290,
+  "RSS_quality_evaluation_run": false,
+  "validation_configuration_selection_macro_f1": 0.9795857259137568,
+  "m04_f04_preserved": {
+    "static/js/common.js": true,
+    "static/js/dashboard_page.js": true,
+    "static/js/reports_page.js": true,
+    "static/js/analysis_page.js": true,
+    "tests/test_display_result_consistency.py": true,
+    "docs\\verification\\system-audit\\fixes-20261203\\images\\F04-after.png": true,
+    "docs\\verification\\system-audit\\fixes-20261203\\images\\F04-before.png": true,
+    "docs\\verification\\system-audit\\fixes-20261203\\images\\M04-after.png": true,
+    "docs\\verification\\system-audit\\fixes-20261203\\images\\M04-before.png": true
+  },
+  "evaluation_script_sha256": "f74b8d90c9d2eca1d141fa8e86af8a9857a88702c3649d6929008127c5653eb4",
+  "gold_labels_all_blank": true
+}

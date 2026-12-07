@@ -1,0 +1,24 @@
+[
+  {
+    "symbol": "PVD",
+    "http_status": 503,
+    "seconds": 0.9973492999852169,
+    "payload": {
+      "error": "Không thể kiểm tra mã từ nguồn đã cấu hình.",
+      "reason": "REFERENCE_UNAVAILABLE",
+      "success": false,
+      "symbol": "PVD"
+    }
+  },
+  {
+    "symbol": "HPG",
+    "http_status": 503,
+    "seconds": 1.1518217999837361,
+    "payload": {
+      "error": "Không thể kiểm tra mã từ nguồn đã cấu hình.",
+      "reason": "REFERENCE_UNAVAILABLE",
+      "success": false,
+      "symbol": "HPG"
+    }
+  }
+]

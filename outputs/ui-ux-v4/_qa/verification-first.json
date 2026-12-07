@@ -1,0 +1,1174 @@
+{
+  "checks": [
+    {
+      "name": "48 page/viewport combinations, all tabs, quarter/year, sticky code, native table Y and navigation",
+      "pass": true
+    },
+    {
+      "name": "watchlist return preserves nonzero scroll/sort; second return preserves filter",
+      "pass": true,
+      "detail": {
+        "filter": "",
+        "sort": "symbol",
+        "y": 147
+      }
+    },
+    {
+      "name": "contextual suggestion answer and conversation-first layout without FHSC",
+      "pass": true,
+      "detail": {
+        "answer": "RSI của PVD thay đổi thế nào so với phiên trước?Mình tìm thấy RSI(14) của PVD ở phiên 01/12/2026: 50,74, thuộc vùng trung tính; giảm 2,68 so với 53,42 ở phiên 30/11/2026.PVD · 5 phiênXem PVD phiên 2026-12-01",
+        "external_source_requests": 0
+      }
+    },
+    {
+      "name": "screener input/run/filter/sort/partial result and button release",
+      "pass": true,
+      "detail": "HPG/PVD provider replay; ACB simulated failure retained valid results"
+    },
+    {
+      "name": "price/full registered, navigate away, restore and F5 without second analysis",
+      "pass": false,
+      "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\Graduate project\\Graduate project\\outputs\\ui-ux-v4\\_qa\\verify.py\", line 24, in check\n    try:detail=fn();checks.append({'name':name,'pass':True,'detail':detail});print('PASS',name,flush=True)\n               ^^^^\n  File \"D:\\Graduate project\\Graduate project\\outputs\\ui-ux-v4\\_qa\\verify.py\", line 89, in job_lifecycle\n    go(p,PVD,'#analysisQuote .instrument-price');p.locator('#refreshAnalysis').click();p.wait_for_function('document.querySelector(\"#analysisStatus\").textContent.includes(\"Đang tải báo cáo\")');job=p.locator('#analysisStatus').get_attribute('data-job-id');settle(p,'#analysisQuote .instrument-price');p.locator('#sidebar a[href=\"/watchlist\"]').click();p.wait_for_url('**/watchlist',wait_until='domcontentloaded');p.wait_for_timeout(3400);go(p,'/analysis/PVD?chart_days=90&job='+job,'#analysisQuote .instrument-price');p.wait_for_function('document.querySelector(\"#analysisStatus\").textContent.includes(\"Đã khôi phục\")');count=sum(e['step']=='finance-replay' and e['symbol']=='PVD' for e in events);p.reload(wait_until='domcontentloaded');settle(p,'#analysisQuote .instrument-price');assert sum(e['step']=='finance-replay' and e['symbol']=='PVD' for e in events)==count;assert count==1,events;return {'job':job,'profile':sum(e['step']=='profile-replay' for e in events),'finance':count}\n                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-browser-qa\\playwright\\sync_api\\_generated.py\", line 21268, in wait_for_function\n    self._sync(\n  File \"C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-browser-qa\\playwright\\_impl\\_sync_base.py\", line 124, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-browser-qa\\playwright\\_impl\\page.py\", line 1609, in wait_for_function\n    return await self._main_frame.wait_for_function(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-browser-qa\\playwright\\_impl\\frame.py\", line 1209, in wait_for_function\n    result = await self._channel.waitForFunction(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-browser-qa\\playwright\\_impl\\channel_owner.py\", line 398, in _mapped\n    return mapper(await awaitable)\n                  ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-browser-qa\\playwright\\_impl\\channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-browser-qa\\playwright\\_impl\\channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-browser-qa\\playwright\\_impl\\utils\\zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 30000ms exceeded.\n"
+    },
+    {
+      "name": "partial finance error does not remove chart and remains retryable",
+      "pass": true,
+      "detail": "simulated finance error retained chart/previous finance, retry recovered"
+    },
+    {
+      "name": "mobile chat input/send keyboard access and Escape",
+      "pass": true
+    }
+  ],
+  "layout": [
+    {
+      "scroll": 1912,
+      "width": 1920,
+      "height": 1080,
+      "page": "dashboard",
+      "viewport": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "scroll": 1920,
+      "width": 1920,
+      "height": 1080,
+      "page": "screener",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "first_row": {
+        "x": 280,
+        "y": 552.421875,
+        "width": 1592,
+        "height": 57
+      }
+    },
+    {
+      "scroll": 1920,
+      "width": 1920,
+      "height": 1080,
+      "page": "analysis",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "header": {
+        "x": 256,
+        "y": 88,
+        "width": 1640,
+        "height": 192.375
+      },
+      "tabs": {
+        "x": 256,
+        "y": 488.109375,
+        "width": 1640,
+        "height": 48.6875
+      }
+    },
+    {
+      "scroll": 1920,
+      "width": 1920,
+      "height": 1080,
+      "page": "watchlist",
+      "viewport": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "scroll": 1912,
+      "width": 1920,
+      "height": 1080,
+      "page": "portfolio",
+      "viewport": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "scroll": 1912,
+      "width": 1920,
+      "height": 1080,
+      "page": "reports",
+      "viewport": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "scroll": 1920,
+      "width": 1920,
+      "height": 1080,
+      "page": "news",
+      "viewport": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "scroll": 1920,
+      "width": 1920,
+      "height": 1080,
+      "page": "settings",
+      "viewport": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "scroll": 1432,
+      "width": 1440,
+      "height": 900,
+      "page": "dashboard",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "scroll": 1440,
+      "width": 1440,
+      "height": 900,
+      "page": "screener",
+      "viewport": [
+        1440,
+        900
+      ],
+      "first_row": {
+        "x": 280,
+        "y": 552.421875,
+        "width": 1112,
+        "height": 57
+      }
+    },
+    {
+      "scroll": 1432,
+      "width": 1440,
+      "height": 900,
+      "page": "analysis",
+      "viewport": [
+        1440,
+        900
+      ],
+      "header": {
+        "x": 256,
+        "y": 88,
+        "width": 1152,
+        "height": 192.375
+      },
+      "tabs": {
+        "x": 256,
+        "y": 488.109375,
+        "width": 1152,
+        "height": 48.6875
+      }
+    },
+    {
+      "scroll": 1432,
+      "width": 1440,
+      "height": 900,
+      "page": "watchlist",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "scroll": 1432,
+      "width": 1440,
+      "height": 900,
+      "page": "portfolio",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "scroll": 1432,
+      "width": 1440,
+      "height": 900,
+      "page": "reports",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "scroll": 1432,
+      "width": 1440,
+      "height": 900,
+      "page": "news",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "scroll": 1440,
+      "width": 1440,
+      "height": 900,
+      "page": "settings",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "scroll": 1272,
+      "width": 1280,
+      "height": 720,
+      "page": "dashboard",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "scroll": 1280,
+      "width": 1280,
+      "height": 720,
+      "page": "screener",
+      "viewport": [
+        1280,
+        720
+      ],
+      "first_row": {
+        "x": 280,
+        "y": 552.421875,
+        "width": 1000,
+        "height": 57
+      }
+    },
+    {
+      "scroll": 1272,
+      "width": 1280,
+      "height": 720,
+      "page": "analysis",
+      "viewport": [
+        1280,
+        720
+      ],
+      "header": {
+        "x": 256,
+        "y": 88,
+        "width": 992,
+        "height": 192.375
+      },
+      "tabs": {
+        "x": 256,
+        "y": 488.109375,
+        "width": 992,
+        "height": 48.6875
+      }
+    },
+    {
+      "scroll": 1272,
+      "width": 1280,
+      "height": 720,
+      "page": "watchlist",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "scroll": 1272,
+      "width": 1280,
+      "height": 720,
+      "page": "portfolio",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "scroll": 1272,
+      "width": 1280,
+      "height": 720,
+      "page": "reports",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "scroll": 1272,
+      "width": 1280,
+      "height": 720,
+      "page": "news",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "scroll": 1272,
+      "width": 1280,
+      "height": 720,
+      "page": "settings",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "scroll": 760,
+      "width": 768,
+      "height": 1024,
+      "page": "dashboard",
+      "viewport": [
+        768,
+        1024
+      ]
+    },
+    {
+      "scroll": 768,
+      "width": 768,
+      "height": 1024,
+      "page": "screener",
+      "viewport": [
+        768,
+        1024
+      ],
+      "first_row": {
+        "x": 32,
+        "y": 722.921875,
+        "width": 1000,
+        "height": 61
+      }
+    },
+    {
+      "scroll": 760,
+      "width": 768,
+      "height": 1024,
+      "page": "analysis",
+      "viewport": [
+        768,
+        1024
+      ],
+      "header": {
+        "x": 16,
+        "y": 80,
+        "width": 728,
+        "height": 290.875
+      },
+      "tabs": {
+        "x": 16,
+        "y": 674.125,
+        "width": 728,
+        "height": 47.140625
+      }
+    },
+    {
+      "scroll": 760,
+      "width": 768,
+      "height": 1024,
+      "page": "watchlist",
+      "viewport": [
+        768,
+        1024
+      ]
+    },
+    {
+      "scroll": 760,
+      "width": 768,
+      "height": 1024,
+      "page": "portfolio",
+      "viewport": [
+        768,
+        1024
+      ]
+    },
+    {
+      "scroll": 760,
+      "width": 768,
+      "height": 1024,
+      "page": "reports",
+      "viewport": [
+        768,
+        1024
+      ]
+    },
+    {
+      "scroll": 760,
+      "width": 768,
+      "height": 1024,
+      "page": "news",
+      "viewport": [
+        768,
+        1024
+      ]
+    },
+    {
+      "scroll": 760,
+      "width": 768,
+      "height": 1024,
+      "page": "settings",
+      "viewport": [
+        768,
+        1024
+      ]
+    },
+    {
+      "scroll": 382,
+      "width": 390,
+      "height": 844,
+      "page": "dashboard",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "scroll": 382,
+      "width": 390,
+      "height": 844,
+      "page": "screener",
+      "viewport": [
+        390,
+        844
+      ],
+      "first_row": {
+        "x": 32,
+        "y": 778.921875,
+        "width": 1000,
+        "height": 61
+      }
+    },
+    {
+      "scroll": 382,
+      "width": 390,
+      "height": 844,
+      "page": "analysis",
+      "viewport": [
+        390,
+        844
+      ],
+      "header": {
+        "x": 16,
+        "y": 80,
+        "width": 350,
+        "height": 308.875
+      },
+      "tabs": {
+        "x": 16,
+        "y": 692.125,
+        "width": 350,
+        "height": 62.140625
+      }
+    },
+    {
+      "scroll": 382,
+      "width": 390,
+      "height": 844,
+      "page": "watchlist",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "scroll": 382,
+      "width": 390,
+      "height": 844,
+      "page": "portfolio",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "scroll": 382,
+      "width": 390,
+      "height": 844,
+      "page": "reports",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "scroll": 382,
+      "width": 390,
+      "height": 844,
+      "page": "news",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "scroll": 382,
+      "width": 390,
+      "height": 844,
+      "page": "settings",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "scroll": 352,
+      "width": 360,
+      "height": 800,
+      "page": "dashboard",
+      "viewport": [
+        360,
+        800
+      ]
+    },
+    {
+      "scroll": 352,
+      "width": 360,
+      "height": 800,
+      "page": "screener",
+      "viewport": [
+        360,
+        800
+      ],
+      "first_row": {
+        "x": 32,
+        "y": 816.3125,
+        "width": 1000,
+        "height": 61
+      }
+    },
+    {
+      "scroll": 352,
+      "width": 360,
+      "height": 800,
+      "page": "analysis",
+      "viewport": [
+        360,
+        800
+      ],
+      "header": {
+        "x": 16,
+        "y": 80,
+        "width": 320,
+        "height": 308.875
+      },
+      "tabs": {
+        "x": 16,
+        "y": 692.125,
+        "width": 320,
+        "height": 62.140625
+      }
+    },
+    {
+      "scroll": 352,
+      "width": 360,
+      "height": 800,
+      "page": "watchlist",
+      "viewport": [
+        360,
+        800
+      ]
+    },
+    {
+      "scroll": 352,
+      "width": 360,
+      "height": 800,
+      "page": "portfolio",
+      "viewport": [
+        360,
+        800
+      ]
+    },
+    {
+      "scroll": 352,
+      "width": 360,
+      "height": 800,
+      "page": "reports",
+      "viewport": [
+        360,
+        800
+      ]
+    },
+    {
+      "scroll": 352,
+      "width": 360,
+      "height": 800,
+      "page": "news",
+      "viewport": [
+        360,
+        800
+      ]
+    },
+    {
+      "scroll": 352,
+      "width": 360,
+      "height": 800,
+      "page": "settings",
+      "viewport": [
+        360,
+        800
+      ]
+    }
+  ],
+  "js_errors": [],
+  "external_attempts": [],
+  "api_requests": [
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/watchlist"
+    },
+    {
+      "method": "GET",
+      "path": "/api/eod/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/eod/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/eod/status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/recent"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-state/PVD"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/recent"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/watchlist"
+    },
+    {
+      "method": "GET",
+      "path": "/api/eod/status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/eod/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/eod/status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/recent"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-state/PVD"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/recent"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/watchlist"
+    },
+    {
+      "method": "GET",
+      "path": "/api/eod/status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/eod/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/eod/status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/recent"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/6102659202a041488b018a4a984c1783"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/recent"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/turns"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/screener/latest"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/screener/run"
+    },
+    {
+      "method": "POST",
+      "path": "/api/screener/run"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/recent"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/6102659202a041488b018a4a984c1783"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/recent"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/analysis-jobs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/recent"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/f7eb511b9f08466dba3903a02cff84a4"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/f7eb511b9f08466dba3903a02cff84a4"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/f7eb511b9f08466dba3903a02cff84a4"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/f7eb511b9f08466dba3903a02cff84a4"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/f7eb511b9f08466dba3903a02cff84a4"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/f7eb511b9f08466dba3903a02cff84a4"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/recent"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/recent"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/6102659202a041488b018a4a984c1783"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/recent"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/analysis-jobs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/recent"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/53d0c6c621fa4b2caf9eda70df1149e6"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/53d0c6c621fa4b2caf9eda70df1149e6"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/53d0c6c621fa4b2caf9eda70df1149e6"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/recent"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/analysis-jobs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/recent"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/0c3e80dbc2814acb8c10d21dd82f1f21"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/0c3e80dbc2814acb8c10d21dd82f1f21"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/0c3e80dbc2814acb8c10d21dd82f1f21"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/0c3e80dbc2814acb8c10d21dd82f1f21"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/0c3e80dbc2814acb8c10d21dd82f1f21"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/0c3e80dbc2814acb8c10d21dd82f1f21"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/recent"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/recent"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/6102659202a041488b018a4a984c1783"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis-jobs/recent"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e/prompts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chat/conversations/89414719718942bba9b3877d8929145e"
+    }
+  ],
+  "replay_events": [
+    {
+      "step": "price-replay",
+      "symbol": "PVD"
+    },
+    {
+      "step": "profile-replay",
+      "symbol": "PVD"
+    },
+    {
+      "step": "price-replay",
+      "symbol": "PVD"
+    },
+    {
+      "step": "finance-replay",
+      "symbol": "PVD"
+    },
+    {
+      "step": "price-replay",
+      "symbol": "PVD"
+    },
+    {
+      "step": "price-replay",
+      "symbol": "PVD"
+    },
+    {
+      "step": "price-replay",
+      "symbol": "PVD"
+    },
+    {
+      "step": "price-replay",
+      "symbol": "PVD"
+    },
+    {
+      "step": "profile-replay",
+      "symbol": "PVD"
+    },
+    {
+      "step": "price-replay",
+      "symbol": "PVD"
+    },
+    {
+      "step": "finance-replay",
+      "symbol": "PVD"
+    },
+    {
+      "step": "profile-replay",
+      "symbol": "PVD"
+    },
+    {
+      "step": "price-replay",
+      "symbol": "PVD"
+    },
+    {
+      "step": "finance-replay",
+      "symbol": "PVD"
+    },
+    {
+      "step": "price-replay",
+      "symbol": "PVD"
+    },
+    {
+      "step": "price-replay",
+      "symbol": "PVD"
+    },
+    {
+      "step": "price-replay",
+      "symbol": "PVD"
+    }
+  ],
+  "mode": "isolated SQLite snapshot; real Flask/JS/CSS; active run tests explicitly replay saved HPG/PVD provider results"
+}

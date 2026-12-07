@@ -1,0 +1,26 @@
+{
+  "screener_rows": 1,
+  "screener_text": "Kết quả đã lưu · Phân tích lúc 01:56:17 30/11/2026 · Bộ lọc web · 1 mã · Đạt điều kiện 1 · RS 1/1 vs VNINDEX · 1,66s",
+  "analysis_status": 200,
+  "analysis_job": "aedf7967193642768d54685f373f8ee2",
+  "analysis_context": {
+    "timeframe": "1D",
+    "analysis_context_id": "0f299a9baf9ca0879a2f5ed7bf421a4d42c098f8eb0cf2bd17cb7d0fa51cafea",
+    "job_id": "aedf7967193642768d54685f373f8ee2",
+    "symbol": "HPG",
+    "price_date": "2026-11-30",
+    "valuation_mode": "quarter",
+    "valuation_period": "2026-Q3"
+  },
+  "explicit_analysis_status": 202,
+  "explicit_analysis_result": {
+    "created": false,
+    "job_id": "aedf7967193642768d54685f373f8ee2",
+    "success": true,
+    "symbol": "HPG"
+  },
+  "job_bar": "HPG · Đã hoàn tất\nMở kết quả HPG",
+  "errors": [],
+  "analysis_job_count_before": 16,
+  "analysis_job_count_after": 16
+}

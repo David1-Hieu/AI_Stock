@@ -1,0 +1,2405 @@
+{
+  "symbol": "PVD",
+  "endpoint": "/api/analysis-data/PVD?chart_days=90",
+  "status": 200,
+  "seconds": 34.6,
+  "http_count": 20,
+  "rate_wait_seconds": 29.832,
+  "http_seconds": 4.165,
+  "conditions": {
+    "symbol_prevalidated": true,
+    "finance_cache": "cold"
+  },
+  "http": [
+    {
+      "path": "/market/quotes/stocks/PVD/history",
+      "params": {},
+      "identity": "/market/quotes/stocks/PVD/history{}",
+      "attempt": 1,
+      "seconds": 0.279,
+      "status": 200
+    },
+    {
+      "path": "/market/company-financial/analysis",
+      "params": {
+        "symbol": "PVD",
+        "period": "annual"
+      },
+      "identity": "/market/company-financial/analysis{\"period\": \"annual\", \"symbol\": \"PVD\"}",
+      "attempt": 1,
+      "seconds": 0.2,
+      "status": 200
+    },
+    {
+      "path": "/market/company-financial/analysis",
+      "params": {
+        "symbol": "PVD",
+        "period": "annual",
+        "page": "2"
+      },
+      "identity": "/market/company-financial/analysis{\"page\": \"2\", \"period\": \"annual\", \"symbol\": \"PVD\"}",
+      "attempt": 1,
+      "seconds": 0.395,
+      "status": 200
+    },
+    {
+      "path": "/market/company-financial/analysis",
+      "params": {
+        "symbol": "PVD",
+        "period": "annual",
+        "page": "3"
+      },
+      "identity": "/market/company-financial/analysis{\"page\": \"3\", \"period\": \"annual\", \"symbol\": \"PVD\"}",
+      "attempt": 1,
+      "seconds": 0.139,
+      "status": 200
+    },
+    {
+      "path": "/market/company-financial/analysis",
+      "params": {
+        "symbol": "PVD",
+        "period": "annual",
+        "page": "4"
+      },
+      "identity": "/market/company-financial/analysis{\"page\": \"4\", \"period\": \"annual\", \"symbol\": \"PVD\"}",
+      "attempt": 1,
+      "seconds": 0.133,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "PVD",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "1"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"1\", \"period\": \"quarterly\", \"symbol\": \"PVD\", \"type\": \"income-statement\"}",
+      "attempt": 1,
+      "seconds": 0.261,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "PVD",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "2"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"2\", \"period\": \"quarterly\", \"symbol\": \"PVD\", \"type\": \"income-statement\"}",
+      "attempt": 1,
+      "seconds": 0.147,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "PVD",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "3"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"3\", \"period\": \"quarterly\", \"symbol\": \"PVD\", \"type\": \"income-statement\"}",
+      "attempt": 1,
+      "seconds": 0.166,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "PVD",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "4"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"4\", \"period\": \"quarterly\", \"symbol\": \"PVD\", \"type\": \"income-statement\"}",
+      "attempt": 1,
+      "seconds": 0.167,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "PVD",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "5"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"5\", \"period\": \"quarterly\", \"symbol\": \"PVD\", \"type\": \"income-statement\"}",
+      "attempt": 1,
+      "seconds": 0.149,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "PVD",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "6"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"6\", \"period\": \"quarterly\", \"symbol\": \"PVD\", \"type\": \"income-statement\"}",
+      "attempt": 1,
+      "seconds": 0.149,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "PVD",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "7"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"7\", \"period\": \"quarterly\", \"symbol\": \"PVD\", \"type\": \"income-statement\"}",
+      "attempt": 1,
+      "seconds": 0.154,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "PVD",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "8"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"8\", \"period\": \"quarterly\", \"symbol\": \"PVD\", \"type\": \"income-statement\"}",
+      "attempt": 1,
+      "seconds": 0.148,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "PVD",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "9"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"9\", \"period\": \"quarterly\", \"symbol\": \"PVD\", \"type\": \"income-statement\"}",
+      "attempt": 1,
+      "seconds": 0.146,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "PVD",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "10"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"10\", \"period\": \"quarterly\", \"symbol\": \"PVD\", \"type\": \"income-statement\"}",
+      "attempt": 1,
+      "seconds": 0.145,
+      "status": 200
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "PVD",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "11"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"11\", \"period\": \"quarterly\", \"symbol\": \"PVD\", \"type\": \"income-statement\"}",
+      "attempt": 1,
+      "seconds": 0.156,
+      "status": 429
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "PVD",
+        "type": "balance-sheet",
+        "period": "annual",
+        "page": "1"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"1\", \"period\": \"annual\", \"symbol\": \"PVD\", \"type\": \"balance-sheet\"}",
+      "attempt": 1,
+      "seconds": 0.131,
+      "status": 429
+    },
+    {
+      "path": "/market/company-financial/analysis",
+      "params": {
+        "symbol": "PVD",
+        "period": "quarterly"
+      },
+      "identity": "/market/company-financial/analysis{\"period\": \"quarterly\", \"symbol\": \"PVD\"}",
+      "attempt": 1,
+      "seconds": 0.691,
+      "status": 429
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "PVD",
+        "type": "income-statement",
+        "period": "quarterly",
+        "page": "1"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"1\", \"period\": \"quarterly\", \"symbol\": \"PVD\", \"type\": \"income-statement\"}",
+      "attempt": 2,
+      "seconds": 0.184,
+      "status": 429
+    },
+    {
+      "path": "/market/v2/financial-statement/statement",
+      "params": {
+        "symbol": "PVD",
+        "type": "balance-sheet",
+        "period": "quarterly",
+        "page": "1"
+      },
+      "identity": "/market/v2/financial-statement/statement{\"page\": \"1\", \"period\": \"quarterly\", \"symbol\": \"PVD\", \"type\": \"balance-sheet\"}",
+      "attempt": 1,
+      "seconds": 0.225,
+      "status": 429
+    }
+  ],
+  "gateway": [
+    {
+      "symbol": "PVD",
+      "table": "ratio",
+      "period": "year",
+      "cache_hit": false,
+      "http_requests": 4,
+      "seconds": 6.015,
+      "shape": [
+        22,
+        42
+      ],
+      "rate_wait_seconds": 5.13
+    },
+    {
+      "symbol": "PVD",
+      "table": "income",
+      "period": "quarter",
+      "cache_hit": false,
+      "http_requests": 11,
+      "seconds": 18.338,
+      "shape": [
+        0,
+        0
+      ],
+      "rate_wait_seconds": 16.544
+    },
+    {
+      "symbol": "PVD",
+      "table": "balance",
+      "period": "year",
+      "cache_hit": false,
+      "http_requests": 1,
+      "seconds": 1.638,
+      "shape": [
+        0,
+        0
+      ],
+      "rate_wait_seconds": 1.505
+    },
+    {
+      "symbol": "PVD",
+      "table": "cash_flow",
+      "period": "quarter",
+      "cache_hit": false,
+      "http_requests": 0,
+      "seconds": 1.554,
+      "shape": [
+        0,
+        0
+      ],
+      "rate_wait_seconds": 1.531
+    },
+    {
+      "symbol": "PVD",
+      "table": "ratio",
+      "period": "quarter",
+      "cache_hit": false,
+      "http_requests": 1,
+      "seconds": 2.329,
+      "shape": [
+        0,
+        0
+      ],
+      "rate_wait_seconds": 1.636
+    },
+    {
+      "symbol": "PVD",
+      "table": "income",
+      "period": "quarter",
+      "cache_hit": false,
+      "http_requests": 1,
+      "seconds": 1.16,
+      "shape": [
+        0,
+        0
+      ],
+      "rate_wait_seconds": 0.975
+    },
+    {
+      "symbol": "PVD",
+      "table": "balance",
+      "period": "quarter",
+      "cache_hit": false,
+      "http_requests": 1,
+      "seconds": 1.711,
+      "shape": [
+        0,
+        0
+      ],
+      "rate_wait_seconds": 1.484
+    }
+  ],
+  "payload": {
+    "chart": [
+      {
+        "close": 19.9,
+        "date": "2026-07-16",
+        "ema20": 19.32212104413395,
+        "ema50": 19.19153701847422,
+        "high": 19.9,
+        "low": 18.3,
+        "macd": 0.2419785187428367,
+        "open": 19.65,
+        "rsi": 55.89228203242263,
+        "volume": 5220100
+      },
+      {
+        "close": 19.55,
+        "date": "2026-07-17",
+        "ema20": 19.343823801835477,
+        "ema50": 19.20559439029876,
+        "high": 19.7,
+        "low": 19.0,
+        "macd": 0.2292796105910817,
+        "open": 19.7,
+        "rsi": 52.63683773176468,
+        "volume": 3040500
+      },
+      {
+        "close": 19.3,
+        "date": "2026-07-20",
+        "ema20": 19.339650106422575,
+        "ema50": 19.20929657107136,
+        "high": 19.8,
+        "low": 18.8,
+        "macd": 0.19677443057940636,
+        "open": 19.7,
+        "rsi": 50.379637365324896,
+        "volume": 2848300
+      },
+      {
+        "close": 18.5,
+        "date": "2026-07-21",
+        "ema20": 19.259683429620427,
+        "ema50": 19.18148101926464,
+        "high": 19.2,
+        "low": 17.95,
+        "macd": 0.10524730173174746,
+        "open": 18.7,
+        "rsi": 43.893121941273094,
+        "volume": 8027200
+      },
+      {
+        "close": 17.5,
+        "date": "2026-07-22",
+        "ema20": 19.09209453156134,
+        "ema50": 19.115540587136618,
+        "high": 18.55,
+        "low": 17.35,
+        "macd": -0.047433466473474795,
+        "open": 18.5,
+        "rsi": 37.40930488051403,
+        "volume": 3319500
+      },
+      {
+        "close": 18.5,
+        "date": "2026-07-23",
+        "ema20": 19.035704576174545,
+        "ema50": 19.091401740582242,
+        "high": 18.5,
+        "low": 17.5,
+        "macd": -0.0867425188681814,
+        "open": 18.45,
+        "rsi": 45.99973408522371,
+        "volume": 3872300
+      },
+      {
+        "close": 19.0,
+        "date": "2026-07-24",
+        "ema20": 19.032304140348398,
+        "ema50": 19.087817358598627,
+        "high": 19.4,
+        "low": 18.2,
+        "macd": -0.07666565087123445,
+        "open": 18.5,
+        "rsi": 49.71586304354009,
+        "volume": 4292500
+      },
+      {
+        "close": 18.3,
+        "date": "2026-07-27",
+        "ema20": 18.962560888886646,
+        "ema50": 19.056922560222212,
+        "high": 19.0,
+        "low": 18.3,
+        "macd": -0.1237374420317856,
+        "open": 18.5,
+        "rsi": 45.042494495918234,
+        "volume": 1733600
+      },
+      {
+        "close": 18.35,
+        "date": "2026-07-28",
+        "ema20": 18.904221756611726,
+        "ema50": 19.029200106880165,
+        "high": 18.4,
+        "low": 18.05,
+        "macd": -0.15521833320280365,
+        "open": 18.3,
+        "rsi": 45.43703325315142,
+        "volume": 1369800
+      },
+      {
+        "close": 18.4,
+        "date": "2026-07-29",
+        "ema20": 18.85620063693442,
+        "ema50": 19.004525592884864,
+        "high": 18.6,
+        "low": 18.25,
+        "macd": -0.17412537519487614,
+        "open": 18.4,
+        "rsi": 45.855634590555894,
+        "volume": 1568800
+      },
+      {
+        "close": 18.9,
+        "date": "2026-07-30",
+        "ema20": 18.86037200484543,
+        "ema50": 19.000426550026635,
+        "high": 18.9,
+        "low": 18.5,
+        "macd": -0.14706821008672577,
+        "open": 18.5,
+        "rsi": 49.98767327260806,
+        "volume": 2052900
+      },
+      {
+        "close": 18.15,
+        "date": "2026-07-31",
+        "ema20": 18.792717528193485,
+        "ema50": 18.967076489241276,
+        "high": 18.8,
+        "low": 18.0,
+        "macd": -0.18402264528590706,
+        "open": 18.8,
+        "rsi": 44.50158791155787,
+        "volume": 5655400
+      },
+      {
+        "close": 18.1,
+        "date": "2026-08-03",
+        "ema20": 18.726744430270298,
+        "ema50": 18.933073489663187,
+        "high": 18.3,
+        "low": 17.9,
+        "macd": -0.21486703018229392,
+        "open": 18.0,
+        "rsi": 44.1536834467789,
+        "volume": 3733400
+      },
+      {
+        "close": 18.1,
+        "date": "2026-08-04",
+        "ema20": 18.667054484530272,
+        "ema50": 18.900403941048946,
+        "high": 18.3,
+        "low": 18.05,
+        "macd": -0.23658423168023646,
+        "open": 18.3,
+        "rsi": 44.1536834467789,
+        "volume": 1673300
+      },
+      {
+        "close": 17.9,
+        "date": "2026-08-05",
+        "ema20": 18.59400167647977,
+        "ema50": 18.86117241394899,
+        "high": 18.1,
+        "low": 17.7,
+        "macd": -0.26685743249280947,
+        "open": 18.1,
+        "rsi": 42.608396819551686,
+        "volume": 3215300
+      },
+      {
+        "close": 17.75,
+        "date": "2026-08-06",
+        "ema20": 18.513620564434078,
+        "ema50": 18.817597025166677,
+        "high": 18.2,
+        "low": 17.75,
+        "macd": -0.2995004538417696,
+        "open": 18.05,
+        "rsi": 41.43707260976725,
+        "volume": 1830500
+      },
+      {
+        "close": 18.05,
+        "date": "2026-08-07",
+        "ema20": 18.469466224964165,
+        "ema50": 18.787495181042495,
+        "high": 18.55,
+        "low": 17.85,
+        "macd": -0.29773073605144873,
+        "open": 17.85,
+        "rsi": 44.71076013951055,
+        "volume": 5506200
+      },
+      {
+        "close": 18.25,
+        "date": "2026-08-10",
+        "ema20": 18.448564679729483,
+        "ema50": 18.76641693864867,
+        "high": 18.5,
+        "low": 18.05,
+        "macd": -0.27699684620374754,
+        "open": 18.5,
+        "rsi": 46.844096686482914,
+        "volume": 2529500
+      },
+      {
+        "close": 18.2,
+        "date": "2026-08-11",
+        "ema20": 18.42489185308858,
+        "ema50": 18.74420450968206,
+        "high": 18.5,
+        "low": 18.2,
+        "macd": -0.2615842903834249,
+        "open": 18.3,
+        "rsi": 46.36247058286472,
+        "volume": 2509600
+      },
+      {
+        "close": 18.7,
+        "date": "2026-08-12",
+        "ema20": 18.45109262898491,
+        "ema50": 18.74247099949845,
+        "high": 18.9,
+        "low": 18.1,
+        "macd": -0.20664186869646883,
+        "open": 18.3,
+        "rsi": 51.70937763311224,
+        "volume": 5156100
+      },
+      {
+        "close": 18.3,
+        "date": "2026-08-13",
+        "ema20": 18.436702854795872,
+        "ema50": 18.72511919559655,
+        "high": 18.75,
+        "low": 18.3,
+        "macd": -0.1931497506374953,
+        "open": 18.7,
+        "rsi": 47.61964694527914,
+        "volume": 1972800
+      },
+      {
+        "close": 17.95,
+        "date": "2026-08-14",
+        "ema20": 18.39035020195817,
+        "ema50": 18.694722364396686,
+        "high": 18.55,
+        "low": 17.9,
+        "macd": -0.2082980940313206,
+        "open": 18.55,
+        "rsi": 44.316813583787045,
+        "volume": 2975200
+      },
+      {
+        "close": 18.15,
+        "date": "2026-08-17",
+        "ema20": 18.367459706533584,
+        "ema50": 18.673360703047795,
+        "high": 18.25,
+        "low": 17.65,
+        "macd": -0.20183827083239336,
+        "open": 18.1,
+        "rsi": 46.596206700566164,
+        "volume": 1377300
+      },
+      {
+        "close": 18.5,
+        "date": "2026-08-18",
+        "ema20": 18.380082591625623,
+        "ema50": 18.666562244104746,
+        "high": 19.0,
+        "low": 18.2,
+        "macd": -0.1665567766357121,
+        "open": 18.35,
+        "rsi": 50.421062778297085,
+        "volume": 4274600
+      },
+      {
+        "close": 18.4,
+        "date": "2026-08-19",
+        "ema20": 18.38197948766128,
+        "ema50": 18.656108822767308,
+        "high": 18.65,
+        "low": 18.25,
+        "macd": -0.14499370538035805,
+        "open": 18.6,
+        "rsi": 49.33387426931157,
+        "volume": 1528900
+      },
+      {
+        "close": 18.35,
+        "date": "2026-08-20",
+        "ema20": 18.378933822169728,
+        "ema50": 18.644104555207807,
+        "high": 18.55,
+        "low": 18.15,
+        "macd": -0.13043581530416404,
+        "open": 18.45,
+        "rsi": 48.76766173569419,
+        "volume": 1865100
+      },
+      {
+        "close": 18.6,
+        "date": "2026-08-21",
+        "ema20": 18.39998774386785,
+        "ema50": 18.6423749648075,
+        "high": 18.8,
+        "low": 18.3,
+        "macd": -0.09760059299028967,
+        "open": 18.4,
+        "rsi": 51.74954318429618,
+        "volume": 2938800
+      },
+      {
+        "close": 19.35,
+        "date": "2026-08-24",
+        "ema20": 18.490465101594722,
+        "ema50": 18.6701249661876,
+        "high": 19.75,
+        "low": 18.75,
+        "macd": -0.010933674163290164,
+        "open": 18.9,
+        "rsi": 59.38653280762344,
+        "volume": 7193600
+      },
+      {
+        "close": 19.2,
+        "date": "2026-08-25",
+        "ema20": 18.558039853823797,
+        "ema50": 18.690904379278283,
+        "high": 19.4,
+        "low": 18.95,
+        "macd": 0.04512654627567869,
+        "open": 19.4,
+        "rsi": 57.42874867823817,
+        "volume": 3881700
+      },
+      {
+        "close": 19.6,
+        "date": "2026-08-26",
+        "ema20": 18.657274153459625,
+        "ema50": 18.72655518793404,
+        "high": 19.65,
+        "low": 19.1,
+        "macd": 0.12044294067913697,
+        "open": 19.1,
+        "rsi": 61.11056317087213,
+        "volume": 6021400
+      },
+      {
+        "close": 19.2,
+        "date": "2026-08-27",
+        "ema20": 18.708962329320613,
+        "ema50": 18.745121651152314,
+        "high": 19.65,
+        "low": 19.2,
+        "macd": 0.1461701107595772,
+        "open": 19.6,
+        "rsi": 55.90375968620289,
+        "volume": 2436600
+      },
+      {
+        "close": 19.15,
+        "date": "2026-08-28",
+        "ema20": 18.750965917004365,
+        "ema50": 18.760999233460065,
+        "high": 19.4,
+        "low": 19.15,
+        "macd": 0.1606723652583888,
+        "open": 19.2,
+        "rsi": 55.26983485437318,
+        "volume": 3928800
+      },
+      {
+        "close": 19.35,
+        "date": "2026-09-03",
+        "ema20": 18.808016782051567,
+        "ema50": 18.78409730273614,
+        "high": 19.9,
+        "low": 19.3,
+        "macd": 0.1861579223129155,
+        "open": 19.45,
+        "rsi": 57.35302839103554,
+        "volume": 5069800
+      },
+      {
+        "close": 19.2,
+        "date": "2026-09-04",
+        "ema20": 18.845348517094276,
+        "ema50": 18.800407212432763,
+        "high": 19.5,
+        "low": 19.1,
+        "macd": 0.1920379693235823,
+        "open": 19.35,
+        "rsi": 55.27383603198547,
+        "volume": 2075800
+      },
+      {
+        "close": 18.5,
+        "date": "2026-09-07",
+        "ema20": 18.812458182132918,
+        "ema50": 18.788626537435402,
+        "high": 19.15,
+        "low": 18.5,
+        "macd": 0.13861592103480547,
+        "open": 19.1,
+        "rsi": 46.75537195346345,
+        "volume": 6227700
+      },
+      {
+        "close": 18.65,
+        "date": "2026-09-08",
+        "ema20": 18.796985974310733,
+        "ema50": 18.783190202634014,
+        "high": 18.95,
+        "low": 18.2,
+        "macd": 0.10714718324689798,
+        "open": 18.5,
+        "rsi": 48.5839695190811,
+        "volume": 5784200
+      },
+      {
+        "close": 18.65,
+        "date": "2026-09-09",
+        "ema20": 18.78298731009066,
+        "ema50": 18.77796705743268,
+        "high": 19.2,
+        "low": 18.6,
+        "macd": 0.08127113873219471,
+        "open": 18.85,
+        "rsi": 48.5839695190811,
+        "volume": 3488900
+      },
+      {
+        "close": 18.5,
+        "date": "2026-09-10",
+        "ema20": 18.756036137701074,
+        "ema50": 18.76706638851375,
+        "high": 18.95,
+        "low": 18.45,
+        "macd": 0.0481059056938129,
+        "open": 18.8,
+        "rsi": 46.722986949429895,
+        "volume": 4406600
+      },
+      {
+        "close": 18.55,
+        "date": "2026-09-11",
+        "ema20": 18.73641364839621,
+        "ema50": 18.758553981121054,
+        "high": 19.35,
+        "low": 18.55,
+        "macd": 0.025562137294013354,
+        "open": 18.8,
+        "rsi": 47.445626294133184,
+        "volume": 10322000
+      },
+      {
+        "close": 18.95,
+        "date": "2026-09-14",
+        "ema20": 18.756755205691807,
+        "ema50": 18.766061668135915,
+        "high": 19.1,
+        "low": 18.4,
+        "macd": 0.03951716618540502,
+        "open": 18.55,
+        "rsi": 52.94442123994762,
+        "volume": 5875300
+      },
+      {
+        "close": 19.65,
+        "date": "2026-09-15",
+        "ema20": 18.84182613848306,
+        "ema50": 18.80072591644431,
+        "high": 19.95,
+        "low": 18.8,
+        "macd": 0.10584071114378446,
+        "open": 18.95,
+        "rsi": 60.69492634095689,
+        "volume": 12989700
+      },
+      {
+        "close": 19.7,
+        "date": "2026-09-16",
+        "ema20": 18.923556982437056,
+        "ema50": 18.83599156677983,
+        "high": 20.4,
+        "low": 19.65,
+        "macd": 0.16058604453118974,
+        "open": 19.85,
+        "rsi": 61.186689758632596,
+        "volume": 11482600
+      },
+      {
+        "close": 19.25,
+        "date": "2026-09-17",
+        "ema20": 18.954646793633525,
+        "ema50": 18.85222719161199,
+        "high": 19.8,
+        "low": 19.05,
+        "macd": 0.16575021120757683,
+        "open": 19.4,
+        "rsi": 54.56934804376958,
+        "volume": 9521800
+      },
+      {
+        "close": 19.2,
+        "date": "2026-09-18",
+        "ema20": 18.97801376566843,
+        "ema50": 18.865865340960543,
+        "high": 19.4,
+        "low": 19.0,
+        "macd": 0.16391871545594228,
+        "open": 19.25,
+        "rsi": 53.87218656779299,
+        "volume": 6763900
+      },
+      {
+        "close": 19.35,
+        "date": "2026-09-21",
+        "ema20": 19.013441026080958,
+        "ema50": 18.88485101386405,
+        "high": 19.5,
+        "low": 19.0,
+        "macd": 0.17258157530345386,
+        "open": 19.2,
+        "rsi": 55.70065658370638,
+        "volume": 4883000
+      },
+      {
+        "close": 19.15,
+        "date": "2026-09-22",
+        "ema20": 19.026446642644675,
+        "ema50": 18.895249013320363,
+        "high": 19.4,
+        "low": 19.05,
+        "macd": 0.16144755865630955,
+        "open": 19.3,
+        "rsi": 52.701028014202485,
+        "volume": 3561000
+      },
+      {
+        "close": 19.0,
+        "date": "2026-09-23",
+        "ema20": 19.023927914773754,
+        "ema50": 18.899356895150937,
+        "high": 19.2,
+        "low": 19.0,
+        "macd": 0.1389186560563367,
+        "open": 19.15,
+        "rsi": 50.504274885331945,
+        "volume": 3599500
+      },
+      {
+        "close": 18.35,
+        "date": "2026-09-24",
+        "ema20": 18.95974430384292,
+        "ema50": 18.87781348749796,
+        "high": 19.2,
+        "low": 18.35,
+        "macd": 0.06783283600158185,
+        "open": 19.1,
+        "rsi": 42.27989998468083,
+        "volume": 6640000
+      },
+      {
+        "close": 18.0,
+        "date": "2026-09-25",
+        "ema20": 18.86834008442931,
+        "ema50": 18.84338942916471,
+        "high": 18.5,
+        "low": 18.0,
+        "macd": -0.01655443425215708,
+        "open": 18.35,
+        "rsi": 38.63185878182857,
+        "volume": 4969300
+      },
+      {
+        "close": 18.65,
+        "date": "2026-09-28",
+        "ema20": 18.847545790674136,
+        "ema50": 18.83580552998178,
+        "high": 18.65,
+        "low": 17.85,
+        "macd": -0.030629310556346212,
+        "open": 18.1,
+        "rsi": 47.663389652702904,
+        "volume": 4887500
+      },
+      {
+        "close": 18.95,
+        "date": "2026-09-29",
+        "ema20": 18.857303334419456,
+        "ema50": 18.840283744492297,
+        "high": 19.0,
+        "low": 18.55,
+        "macd": -0.017375959392321505,
+        "open": 18.7,
+        "rsi": 51.23082714994962,
+        "volume": 4450400
+      },
+      {
+        "close": 18.3,
+        "date": "2026-09-30",
+        "ema20": 18.80422682637951,
+        "ema50": 18.81909614666907,
+        "high": 18.85,
+        "low": 17.65,
+        "macd": -0.05864611492600602,
+        "open": 18.6,
+        "rsi": 44.200790305273905,
+        "volume": 3242500
+      },
+      {
+        "close": 18.35,
+        "date": "2026-10-01",
+        "ema20": 18.76096712862908,
+        "ema50": 18.800700219348716,
+        "high": 18.75,
+        "low": 18.3,
+        "macd": -0.08632334658429741,
+        "open": 18.3,
+        "rsi": 44.82796220181657,
+        "volume": 2398100
+      },
+      {
+        "close": 18.0,
+        "date": "2026-10-02",
+        "ema20": 18.688494068759645,
+        "ema50": 18.769300210746806,
+        "high": 18.65,
+        "low": 17.95,
+        "macd": -0.13494427342102355,
+        "open": 18.5,
+        "rsi": 41.32634801193872,
+        "volume": 3219800
+      },
+      {
+        "close": 17.85,
+        "date": "2026-10-05",
+        "ema20": 18.608637490782534,
+        "ema50": 18.73324922209007,
+        "high": 18.1,
+        "low": 17.85,
+        "macd": -0.1834655776558307,
+        "open": 17.95,
+        "rsi": 39.8883021220982,
+        "volume": 2699500
+      },
+      {
+        "close": 18.6,
+        "date": "2026-10-06",
+        "ema20": 18.60781487261277,
+        "ema50": 18.728023762400266,
+        "high": 18.6,
+        "low": 17.45,
+        "macd": -0.15956100886365832,
+        "open": 17.95,
+        "rsi": 49.37408702545515,
+        "volume": 4580500
+      },
+      {
+        "close": 18.3,
+        "date": "2026-10-07",
+        "ema20": 18.578499170459175,
+        "ema50": 18.711238516815943,
+        "high": 18.65,
+        "low": 18.3,
+        "macd": -0.16294562295681203,
+        "open": 18.6,
+        "rsi": 46.23143479430931,
+        "volume": 3493000
+      },
+      {
+        "close": 18.25,
+        "date": "2026-10-08",
+        "ema20": 18.54721353517735,
+        "ema50": 18.693150731842767,
+        "high": 18.55,
+        "low": 18.15,
+        "macd": -0.16772905994766774,
+        "open": 18.4,
+        "rsi": 45.709237454302574,
+        "volume": 4001800
+      },
+      {
+        "close": 18.2,
+        "date": "2026-10-09",
+        "ema20": 18.514145579446176,
+        "ema50": 18.673811487456778,
+        "high": 18.8,
+        "low": 18.2,
+        "macd": -0.17355392870178576,
+        "open": 18.45,
+        "rsi": 45.15990533915726,
+        "volume": 5418700
+      },
+      {
+        "close": 17.9,
+        "date": "2026-10-12",
+        "ema20": 18.455655524260827,
+        "ema50": 18.64346593892906,
+        "high": 18.3,
+        "low": 17.85,
+        "macd": -0.20007137369487893,
+        "open": 18.2,
+        "rsi": 41.90573411616226,
+        "volume": 2851000
+      },
+      {
+        "close": 17.8,
+        "date": "2026-10-13",
+        "ema20": 18.393212140997893,
+        "ema50": 18.610388843284785,
+        "high": 18.1,
+        "low": 17.6,
+        "macd": -0.22654434200918416,
+        "open": 17.9,
+        "rsi": 40.84907943873931,
+        "volume": 2994800
+      },
+      {
+        "close": 18.0,
+        "date": "2026-10-14",
+        "ema20": 18.35576336566476,
+        "ema50": 18.586452025901067,
+        "high": 18.25,
+        "low": 17.6,
+        "macd": -0.22874915374250904,
+        "open": 17.85,
+        "rsi": 43.896046581772346,
+        "volume": 2153000
+      },
+      {
+        "close": 17.7,
+        "date": "2026-10-15",
+        "ema20": 18.293309711791927,
+        "ema50": 18.55168920135593,
+        "high": 18.0,
+        "low": 17.6,
+        "macd": -0.25180136631144023,
+        "open": 17.9,
+        "rsi": 40.52399321295797,
+        "volume": 2882200
+      },
+      {
+        "close": 17.65,
+        "date": "2026-10-16",
+        "ema20": 18.232042120192695,
+        "ema50": 18.516328840518444,
+        "high": 17.9,
+        "low": 17.55,
+        "macd": -0.2709812893633199,
+        "open": 17.85,
+        "rsi": 39.972846101118066,
+        "volume": 1687300
+      },
+      {
+        "close": 17.7,
+        "date": "2026-10-19",
+        "ema20": 18.181371442079104,
+        "ema50": 18.48431594481184,
+        "high": 18.05,
+        "low": 17.7,
+        "macd": -0.2789315847530993,
+        "open": 17.85,
+        "rsi": 40.83935472159424,
+        "volume": 2625100
+      },
+      {
+        "close": 18.0,
+        "date": "2026-10-20",
+        "ema20": 18.164097971404907,
+        "ema50": 18.465323162662358,
+        "high": 18.0,
+        "low": 17.65,
+        "macd": -0.25805011721229576,
+        "open": 17.8,
+        "rsi": 45.886722041903134,
+        "volume": 2222400
+      },
+      {
+        "close": 18.0,
+        "date": "2026-10-21",
+        "ema20": 18.148469593175868,
+        "ema50": 18.44707519549913,
+        "high": 18.1,
+        "low": 17.8,
+        "macd": -0.23874925099414668,
+        "open": 17.95,
+        "rsi": 45.88672204190313,
+        "volume": 3081100
+      },
+      {
+        "close": 18.9,
+        "date": "2026-10-22",
+        "ema20": 18.22004391763531,
+        "ema50": 18.464836952538384,
+        "high": 19.0,
+        "low": 18.0,
+        "macd": -0.14911182873213136,
+        "open": 18.15,
+        "rsi": 58.27297736583872,
+        "volume": 9608600
+      },
+      {
+        "close": 18.7,
+        "date": "2026-10-23",
+        "ema20": 18.26575402071766,
+        "ema50": 18.474059032830997,
+        "high": 19.15,
+        "low": 18.55,
+        "macd": -0.09313821495155494,
+        "open": 19.1,
+        "rsi": 55.24666057724682,
+        "volume": 4687800
+      },
+      {
+        "close": 18.75,
+        "date": "2026-10-26",
+        "ema20": 18.311872685411217,
+        "ema50": 18.484880247229782,
+        "high": 19.3,
+        "low": 18.7,
+        "macd": -0.04423423589324926,
+        "open": 18.85,
+        "rsi": 55.86377690485781,
+        "volume": 7172100
+      },
+      {
+        "close": 18.5,
+        "date": "2026-10-27",
+        "ema20": 18.329789572514912,
+        "ema50": 18.48547317871097,
+        "high": 18.85,
+        "low": 18.45,
+        "macd": -0.025358078672148565,
+        "open": 18.8,
+        "rsi": 52.00258646389963,
+        "volume": 3015400
+      },
+      {
+        "close": 18.8,
+        "date": "2026-10-28",
+        "ema20": 18.374571517989683,
+        "ema50": 18.49780756385956,
+        "high": 18.8,
+        "low": 18.25,
+        "macd": 0.013651538280821995,
+        "open": 18.55,
+        "rsi": 55.93825529154628,
+        "volume": 3001900
+      },
+      {
+        "close": 18.35,
+        "date": "2026-10-29",
+        "ema20": 18.372231373419236,
+        "ema50": 18.492011188806245,
+        "high": 18.75,
+        "low": 17.75,
+        "macd": 0.008161619502878636,
+        "open": 18.75,
+        "rsi": 49.39545526141192,
+        "volume": 5362900
+      },
+      {
+        "close": 17.95,
+        "date": "2026-10-30",
+        "ema20": 18.332018861665023,
+        "ema50": 18.470755848068745,
+        "high": 18.25,
+        "low": 17.95,
+        "macd": -0.028141440730582445,
+        "open": 18.25,
+        "rsi": 44.421724156788486,
+        "volume": 2262400
+      },
+      {
+        "close": 17.7,
+        "date": "2026-11-02",
+        "ema20": 18.2718265891255,
+        "ema50": 18.44053012853664,
+        "high": 18.1,
+        "low": 16.7,
+        "macd": -0.07620632905331703,
+        "open": 18.0,
+        "rsi": 41.60219703217774,
+        "volume": 6974600
+      },
+      {
+        "close": 17.45,
+        "date": "2026-11-03",
+        "ema20": 18.193557390161164,
+        "ema50": 18.4016858097705,
+        "high": 17.95,
+        "low": 17.15,
+        "macd": -0.132938576838324,
+        "open": 17.7,
+        "rsi": 38.94045150971509,
+        "volume": 2083000
+      },
+      {
+        "close": 17.6,
+        "date": "2026-11-04",
+        "ema20": 18.13702811490772,
+        "ema50": 18.370247150563813,
+        "high": 17.7,
+        "low": 17.0,
+        "macd": -0.1639061376175981,
+        "open": 17.2,
+        "rsi": 41.364529636117645,
+        "volume": 2801300
+      },
+      {
+        "close": 17.3,
+        "date": "2026-11-05",
+        "ema20": 18.05731115158318,
+        "ema50": 18.328276674071116,
+        "high": 17.65,
+        "low": 17.1,
+        "macd": -0.21023221928092894,
+        "open": 17.45,
+        "rsi": 38.10614244539475,
+        "volume": 3831700
+      },
+      {
+        "close": 17.1,
+        "date": "2026-11-06",
+        "ema20": 17.96613866095621,
+        "ema50": 18.280108961362448,
+        "high": 17.6,
+        "low": 17.05,
+        "macd": -0.2600861895951496,
+        "open": 17.15,
+        "rsi": 36.066420067896885,
+        "volume": 4609300
+      },
+      {
+        "close": 17.2,
+        "date": "2026-11-09",
+        "ema20": 17.89317307419848,
+        "ema50": 18.23775174719137,
+        "high": 17.35,
+        "low": 17.0,
+        "macd": -0.2882044148886891,
+        "open": 17.2,
+        "rsi": 37.85751809762183,
+        "volume": 2500400
+      },
+      {
+        "close": 16.7,
+        "date": "2026-11-10",
+        "ema20": 17.779537543322434,
+        "ema50": 18.177447757105437,
+        "high": 17.3,
+        "low": 16.7,
+        "macd": -0.3468360225700806,
+        "open": 17.15,
+        "rsi": 32.89526997929985,
+        "volume": 5662100
+      },
+      {
+        "close": 16.35,
+        "date": "2026-11-11",
+        "ema20": 17.64339111062506,
+        "ema50": 18.105783139179735,
+        "high": 16.9,
+        "low": 16.1,
+        "macd": -0.4167401479891737,
+        "open": 16.7,
+        "rsi": 29.93712688359756,
+        "volume": 4871400
+      },
+      {
+        "close": 16.5,
+        "date": "2026-11-12",
+        "ema20": 17.53449671913696,
+        "ema50": 18.042811251368768,
+        "high": 16.65,
+        "low": 16.3,
+        "macd": -0.4547933499786154,
+        "open": 16.5,
+        "rsi": 32.72915942591748,
+        "volume": 1968500
+      },
+      {
+        "close": 16.35,
+        "date": "2026-11-13",
+        "ema20": 17.421687507790583,
+        "ema50": 17.97642649641313,
+        "high": 16.65,
+        "low": 16.35,
+        "macd": -0.49139009398767897,
+        "open": 16.65,
+        "rsi": 31.38236031533622,
+        "volume": 1634000
+      },
+      {
+        "close": 16.55,
+        "date": "2026-11-16",
+        "ema20": 17.338669649905768,
+        "ema50": 17.920488202436143,
+        "high": 16.6,
+        "low": 16.3,
+        "macd": -0.49850845360745666,
+        "open": 16.35,
+        "rsi": 35.2105685921782,
+        "volume": 1865700
+      },
+      {
+        "close": 16.2,
+        "date": "2026-11-17",
+        "ema20": 17.230224921343314,
+        "ema50": 17.853018076850415,
+        "high": 16.5,
+        "low": 16.0,
+        "macd": -0.5263247358895313,
+        "open": 16.15,
+        "rsi": 31.86062980487371,
+        "volume": 3046600
+      },
+      {
+        "close": 15.65,
+        "date": "2026-11-18",
+        "ema20": 17.079727309786808,
+        "ema50": 17.766625211091576,
+        "high": 16.3,
+        "low": 15.4,
+        "macd": -0.5859947606303102,
+        "open": 16.2,
+        "rsi": 27.442251464570358,
+        "volume": 4819700
+      },
+      {
+        "close": 15.65,
+        "date": "2026-11-19",
+        "ema20": 16.943562804092828,
+        "ema50": 17.68362030085269,
+        "high": 16.5,
+        "low": 14.65,
+        "macd": -0.6260667770439632,
+        "open": 15.5,
+        "rsi": 27.44225146457036,
+        "volume": 9435300
+      },
+      {
+        "close": 16.2,
+        "date": "2026-11-20",
+        "ema20": 16.87274729894113,
+        "ema50": 17.625439112583962,
+        "high": 16.7,
+        "low": 15.35,
+        "macd": -0.6064529234986047,
+        "open": 15.35,
+        "rsi": 37.49515657205819,
+        "volume": 6340200
+      },
+      {
+        "close": 16.15,
+        "date": "2026-11-23",
+        "ema20": 16.803914222851496,
+        "ema50": 17.56757875522773,
+        "high": 16.6,
+        "low": 16.05,
+        "macd": -0.5881634037864458,
+        "open": 16.2,
+        "rsi": 36.99336470590478,
+        "volume": 837200
+      }
+    ],
+    "error_codes": {},
+    "errors": {
+      "fundamental": "income (quarter): nguồn giới hạn lượt gọi; balance (year): nguồn giới hạn lượt gọi; cash_flow (quarter): NetworkError"
+    },
+    "fundamental": {
+      "balance": {
+        "cash": null,
+        "cash_formatted": "Không có dữ liệu",
+        "current_assets": null,
+        "current_assets_formatted": "Không có dữ liệu",
+        "current_liabilities": null,
+        "current_liabilities_formatted": "Không có dữ liệu",
+        "equity": null,
+        "equity_formatted": "Không có dữ liệu",
+        "total_assets": null,
+        "total_assets_formatted": "Không có dữ liệu",
+        "total_debt": null,
+        "total_debt_formatted": "Không có dữ liệu",
+        "year": null
+      },
+      "cash_flow": [],
+      "cfo_net_income": null,
+      "current_ratio": null,
+      "data_errors": [
+        {
+          "code": "VNSTOCK_SOURCE_RATE_LIMITED",
+          "period": "quarter",
+          "reason": "RateLimitError",
+          "symbol": "PVD",
+          "table": "income"
+        },
+        {
+          "code": "VNSTOCK_SOURCE_RATE_LIMITED",
+          "period": "year",
+          "reason": "RateLimitError",
+          "symbol": "PVD",
+          "table": "balance"
+        },
+        {
+          "code": "VNSTOCK_SOURCE_NETWORK",
+          "period": "quarter",
+          "reason": "NetworkError",
+          "symbol": "PVD",
+          "table": "cash_flow"
+        },
+        {
+          "code": "VNSTOCK_SOURCE_RATE_LIMITED",
+          "period": "quarter",
+          "reason": "RateLimitError",
+          "symbol": "PVD",
+          "table": "ratio"
+        },
+        {
+          "code": "VNSTOCK_SOURCE_RATE_LIMITED",
+          "period": "quarter",
+          "reason": "RateLimitError",
+          "symbol": "PVD",
+          "table": "income"
+        },
+        {
+          "code": "VNSTOCK_SOURCE_RATE_LIMITED",
+          "period": "quarter",
+          "reason": "RateLimitError",
+          "symbol": "PVD",
+          "table": "balance"
+        }
+      ],
+      "debt_equity": null,
+      "derived_metrics": {
+        "cfo_net_income": null,
+        "current_ratio": null,
+        "debt_equity": null,
+        "fcf_margin": null,
+        "free_cash_flow": null,
+        "gross_margin": null,
+        "net_margin": null,
+        "profit_qoq": null,
+        "profit_yoy": null,
+        "revenue_qoq": null,
+        "revenue_yoy": null
+      },
+      "fcf_margin": null,
+      "free_cash_flow": null,
+      "generated_at": "2026-11-23T13:07:31+07:00",
+      "gross_margin": null,
+      "growth_period": null,
+      "income": [],
+      "net_margin": null,
+      "profit_qoq": null,
+      "profit_yoy": null,
+      "quarterly_valuation_ratios": [
+        {
+          "display_valuation": {
+            "backtest_eligible": true,
+            "bvps": {
+              "equity_common_vnd": "17187389532820",
+              "evidence": {
+                "equity": {
+                  "deductions_complete": true,
+                  "effective_date": "2026-09-30",
+                  "line": "400 - Vốn chủ sở hữu; 429 - Lợi ích cổ đông không kiểm soát",
+                  "non_common_equity_vnd": 0,
+                  "noncontrolling_vnd": 287687462290,
+                  "note": "Không có cổ phiếu ưu đãi; cổ phiếu quỹ đã phản ánh trong vốn chủ, không trừ giá trị lần nữa.",
+                  "pdf_page": 34,
+                  "period": "2026-Q3",
+                  "review_correction": "2026-11-23: mã 400 PDF tr.34 = 17.475.076.995.110; sửa lỗi chép thấp hơn 40.000 đồng.",
+                  "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+                  "total_equity_vnd": 17475076995110,
+                  "unit": "VND"
+                },
+                "shares": {
+                  "definition": "ordinary_shares_outstanding_end",
+                  "effective_date": "2026-09-30",
+                  "issued": 928158191,
+                  "note": "V.18(d) - Cổ phiếu; không có cổ phiếu ưu đãi",
+                  "pdf_page": 55,
+                  "period": "2026-Q3",
+                  "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+                  "treasury": 416000,
+                  "unit": "shares",
+                  "value": 927742191
+                }
+              },
+              "formula": "Vốn chủ công ty mẹ sau loại lợi ích không kiểm soát và khoản không thuộc cổ đông phổ thông / cổ phiếu phổ thông lưu hành cuối kỳ",
+              "period": "2026-Q3",
+              "reason": null,
+              "shares_end": "927742191",
+              "source": "Bổ sung từ BCTC đã đối chiếu — PV Drilling",
+              "unit": "VND/share",
+              "value": 18526.04063882657,
+              "value_decimal": "18526.04063882656814515833526"
+            },
+            "eps_ttm": {
+              "caveat": "Ước tính theo cổ phiếu cuối kỳ; chưa xác nhận tử số EPS cơ bản và bình quân gia quyền đã điều chỉnh.",
+              "evidence": {
+                "accounting_basis_id": "PVD-consolidated-VND-FY2025-audited-Q3-2026-comparatives",
+                "corporate_action_note": "Tăng vốn từ nguồn chủ sở hữu trong 2026; dùng cổ phiếu cuối kỳ cho phép ước tính, không thay thế bình quân gia quyền đã hồi tố.",
+                "equity": {
+                  "deductions_complete": true,
+                  "effective_date": "2026-09-30",
+                  "line": "400 - Vốn chủ sở hữu; 429 - Lợi ích cổ đông không kiểm soát",
+                  "non_common_equity_vnd": 0,
+                  "noncontrolling_vnd": 287687462290,
+                  "note": "Không có cổ phiếu ưu đãi; cổ phiếu quỹ đã phản ánh trong vốn chủ, không trừ giá trị lần nữa.",
+                  "pdf_page": 34,
+                  "period": "2026-Q3",
+                  "review_correction": "2026-11-23: mã 400 PDF tr.34 = 17.475.076.995.110; sửa lỗi chép thấp hơn 40.000 đồng.",
+                  "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+                  "total_equity_vnd": 17475076995110,
+                  "unit": "VND"
+                },
+                "flow_basis": "annual_minus_prior_ytd_plus_current_ytd",
+                "input_origin": "reviewed_record",
+                "period": "2026-Q3",
+                "period_end": "2026-09-30",
+                "profit_inputs": [
+                  {
+                    "coefficient": 1,
+                    "definition": "parent_profit_after_tax",
+                    "line": "61 - LNST cổ đông công ty mẹ",
+                    "pdf_page": 9,
+                    "period": "2025-FY",
+                    "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2025/20260330%20-%20PVD%20-%20BCTC%20kiem%20toan%20-%20Hop%20nhat%202025_Signed.pdf",
+                    "value_vnd": 1038634292340
+                  },
+                  {
+                    "coefficient": -1,
+                    "definition": "parent_profit_after_tax",
+                    "line": "61 - lũy kế năm trước",
+                    "pdf_page": 35,
+                    "period": "2025-9M",
+                    "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+                    "value_vnd": 673813308238
+                  },
+                  {
+                    "coefficient": 1,
+                    "definition": "parent_profit_after_tax",
+                    "line": "61 - lũy kế năm nay",
+                    "pdf_page": 35,
+                    "period": "2026-9M",
+                    "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+                    "value_vnd": 540121229775
+                  }
+                ],
+                "published_at": "2026-10-29",
+                "review_note": "Đối chiếu BCTC VND kiểm toán/lũy kế; không xác nhận đây là EPS cơ bản theo thuyết minh. Không trộn chuỗi quý công bố cũ.",
+                "reviewed": true,
+                "scope": "consolidated",
+                "shares": {
+                  "definition": "ordinary_shares_outstanding_end",
+                  "effective_date": "2026-09-30",
+                  "issued": 928158191,
+                  "note": "V.18(d) - Cổ phiếu; không có cổ phiếu ưu đãi",
+                  "pdf_page": 55,
+                  "period": "2026-Q3",
+                  "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+                  "treasury": 416000,
+                  "unit": "shares",
+                  "value": 927742191
+                },
+                "source_label": "Bổ sung từ BCTC đã đối chiếu — PV Drilling",
+                "symbol": "PVD"
+              },
+              "formula": "LNST công ty mẹ 4 quý / cổ phiếu lưu hành cuối kỳ",
+              "kind": "estimated",
+              "label": "EPS TTM ước tính",
+              "period": "2026-Q3",
+              "profit_ttm_vnd": "904942213877",
+              "reason": null,
+              "shares_end": "927742191",
+              "source": "Bổ sung từ BCTC đã đối chiếu — PV Drilling",
+              "unit": "VND/share",
+              "value": 975.4242317055515,
+              "value_decimal": "975.4242317055514833215125386",
+              "window": "2025-Q4 – 2026-Q3"
+            },
+            "input_diagnostics": {},
+            "input_origin": "reviewed_record",
+            "method": "Tự tính cho nhóm hiển thị; không dùng tỷ số quý FHSC làm giá trị thay thế.",
+            "missing_inputs": [],
+            "pb": {
+              "label": "P/B",
+              "reason": null,
+              "value": 0.8717459016123013,
+              "value_decimal": "0.8717459016123012461598239281"
+            },
+            "pe": {
+              "label": "P/E TTM ước tính",
+              "reason": null,
+              "value": 16.556898501241207,
+              "value_decimal": "16.55689850124120579002259730"
+            },
+            "period": "2026-Q3",
+            "period_end": "2026-09-30",
+            "price": {
+              "adjusted": null,
+              "adjustment_note": "Nguồn giá chưa xác nhận trạng thái điều chỉnh.",
+              "as_of_time": null,
+              "date": "2026-11-23",
+              "publication_date": "2026-10-29",
+              "reason": null,
+              "retrospective": false,
+              "selection": "Giá đóng cửa gần nhất có sẵn trong app",
+              "source": "vnstock6:fhsc",
+              "time_note": "Nguồn app chỉ có ngày phiên; chưa xác minh giờ chốt giá.",
+              "time_precision": "date",
+              "unit": "VND/share",
+              "value_decimal": "16150.00",
+              "value_vnd": 16150.0
+            },
+            "published_at": "2026-10-29",
+            "scope": "consolidated",
+            "source_status": {
+              "balance": {
+                "error_type": "RateLimitError",
+                "http_status": null,
+                "origin": "direct_api",
+                "period": "quarter",
+                "status": "source_error",
+                "table": "balance"
+              },
+              "income": {
+                "error_type": "RateLimitError",
+                "http_status": null,
+                "origin": "direct_api",
+                "period": "quarter",
+                "status": "source_error",
+                "table": "income"
+              }
+            },
+            "statement_metadata": {
+              "accounting_basis_id": "PVD-consolidated-VND-FY2025-audited-Q3-2026-comparatives",
+              "eps_type": "estimated_parent_pat_per_end_share",
+              "flow_basis": "annual_minus_prior_ytd_plus_current_ytd",
+              "unit": "VND"
+            }
+          },
+          "eps": null,
+          "eps_ttm": {
+            "caveat": "Ước tính theo cổ phiếu cuối kỳ; chưa xác nhận tử số EPS cơ bản và bình quân gia quyền đã điều chỉnh.",
+            "evidence": {
+              "accounting_basis_id": "PVD-consolidated-VND-FY2025-audited-Q3-2026-comparatives",
+              "corporate_action_note": "Tăng vốn từ nguồn chủ sở hữu trong 2026; dùng cổ phiếu cuối kỳ cho phép ước tính, không thay thế bình quân gia quyền đã hồi tố.",
+              "equity": {
+                "deductions_complete": true,
+                "effective_date": "2026-09-30",
+                "line": "400 - Vốn chủ sở hữu; 429 - Lợi ích cổ đông không kiểm soát",
+                "non_common_equity_vnd": 0,
+                "noncontrolling_vnd": 287687462290,
+                "note": "Không có cổ phiếu ưu đãi; cổ phiếu quỹ đã phản ánh trong vốn chủ, không trừ giá trị lần nữa.",
+                "pdf_page": 34,
+                "period": "2026-Q3",
+                "review_correction": "2026-11-23: mã 400 PDF tr.34 = 17.475.076.995.110; sửa lỗi chép thấp hơn 40.000 đồng.",
+                "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+                "total_equity_vnd": 17475076995110,
+                "unit": "VND"
+              },
+              "flow_basis": "annual_minus_prior_ytd_plus_current_ytd",
+              "input_origin": "reviewed_record",
+              "period": "2026-Q3",
+              "period_end": "2026-09-30",
+              "profit_inputs": [
+                {
+                  "coefficient": 1,
+                  "definition": "parent_profit_after_tax",
+                  "line": "61 - LNST cổ đông công ty mẹ",
+                  "pdf_page": 9,
+                  "period": "2025-FY",
+                  "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2025/20260330%20-%20PVD%20-%20BCTC%20kiem%20toan%20-%20Hop%20nhat%202025_Signed.pdf",
+                  "value_vnd": 1038634292340
+                },
+                {
+                  "coefficient": -1,
+                  "definition": "parent_profit_after_tax",
+                  "line": "61 - lũy kế năm trước",
+                  "pdf_page": 35,
+                  "period": "2025-9M",
+                  "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+                  "value_vnd": 673813308238
+                },
+                {
+                  "coefficient": 1,
+                  "definition": "parent_profit_after_tax",
+                  "line": "61 - lũy kế năm nay",
+                  "pdf_page": 35,
+                  "period": "2026-9M",
+                  "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+                  "value_vnd": 540121229775
+                }
+              ],
+              "published_at": "2026-10-29",
+              "review_note": "Đối chiếu BCTC VND kiểm toán/lũy kế; không xác nhận đây là EPS cơ bản theo thuyết minh. Không trộn chuỗi quý công bố cũ.",
+              "reviewed": true,
+              "scope": "consolidated",
+              "shares": {
+                "definition": "ordinary_shares_outstanding_end",
+                "effective_date": "2026-09-30",
+                "issued": 928158191,
+                "note": "V.18(d) - Cổ phiếu; không có cổ phiếu ưu đãi",
+                "pdf_page": 55,
+                "period": "2026-Q3",
+                "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/bao-cao-tai-chinh/2026/20261029%20-%20PVD%20-%20BCTC%20HN%20Q3%20-%20VND-USD_Signed.pdf",
+                "treasury": 416000,
+                "unit": "shares",
+                "value": 927742191
+              },
+              "source_label": "Bổ sung từ BCTC đã đối chiếu — PV Drilling",
+              "symbol": "PVD"
+            },
+            "formula": "LNST công ty mẹ 4 quý / cổ phiếu lưu hành cuối kỳ",
+            "kind": "estimated",
+            "label": "EPS TTM ước tính",
+            "period": "2026-Q3",
+            "profit_ttm_vnd": "904942213877",
+            "reason": null,
+            "shares_end": "927742191",
+            "source": "Bổ sung từ BCTC đã đối chiếu — PV Drilling",
+            "unit": "VND/share",
+            "value": 975.4242317055515,
+            "value_decimal": "975.4242317055514833215125386",
+            "window": "2025-Q4 – 2026-Q3"
+          },
+          "pb": null,
+          "pe": null,
+          "period": "2026-Q3",
+          "source": "Bổ sung từ BCTC đã đối chiếu — PV Drilling"
+        }
+      ],
+      "quarterly_valuation_status": {
+        "balance": {
+          "error_type": "RateLimitError",
+          "http_status": null,
+          "origin": "direct_api",
+          "period": "quarter",
+          "status": "source_error",
+          "table": "balance"
+        },
+        "income": {
+          "error_type": "RateLimitError",
+          "http_status": null,
+          "origin": "direct_api",
+          "period": "quarter",
+          "status": "source_error",
+          "table": "income"
+        }
+      },
+      "ratios": [
+        {
+          "debt_equity": null,
+          "eps": 1868.45,
+          "net_margin": 9.65,
+          "pb": 0.94,
+          "pe": 15.17,
+          "roa": 4.05,
+          "roe": 6.34,
+          "source": "vnstock6:fhsc",
+          "year": "2025"
+        },
+        {
+          "debt_equity": null,
+          "eps": 1255.4,
+          "net_margin": 7.51,
+          "pb": 0.83,
+          "pe": 18.64,
+          "roa": 3.09,
+          "roe": 4.51,
+          "source": "vnstock6:fhsc",
+          "year": "2024"
+        },
+        {
+          "debt_equity": null,
+          "eps": 1052.08,
+          "net_margin": 9.41,
+          "pb": 1.09,
+          "pe": 26.9,
+          "roa": 2.58,
+          "roe": 3.77,
+          "source": "vnstock6:fhsc",
+          "year": "2023"
+        },
+        {
+          "debt_equity": null,
+          "eps": -185.2,
+          "net_margin": -2.85,
+          "pb": 0.73,
+          "pe": -96.38,
+          "roa": -0.75,
+          "roe": -1.11,
+          "source": "vnstock6:fhsc",
+          "year": "2022"
+        },
+        {
+          "debt_equity": null,
+          "eps": 46.43,
+          "net_margin": 0.92,
+          "pb": 0.93,
+          "pe": 638.57,
+          "roa": 0.18,
+          "roe": 0.26,
+          "source": "vnstock6:fhsc",
+          "year": "2021"
+        },
+        {
+          "debt_equity": null,
+          "eps": 442.41,
+          "net_margin": 3.52,
+          "pb": 0.5,
+          "pe": 36.62,
+          "roa": 0.88,
+          "roe": 1.31,
+          "source": "vnstock6:fhsc",
+          "year": "2020"
+        },
+        {
+          "debt_equity": null,
+          "eps": 437.58,
+          "net_margin": 3.94,
+          "pb": 0.47,
+          "pe": 34.39,
+          "roa": 0.82,
+          "roe": 1.24,
+          "source": "vnstock6:fhsc",
+          "year": "2019"
+        },
+        {
+          "debt_equity": null,
+          "eps": 516.05,
+          "net_margin": 3.14,
+          "pb": 0.42,
+          "pe": 28.29,
+          "roa": 0.81,
+          "roe": 1.26,
+          "source": "vnstock6:fhsc",
+          "year": "2018"
+        },
+        {
+          "debt_equity": null,
+          "eps": 118.14,
+          "net_margin": 0.91,
+          "pb": 0.69,
+          "pe": 197.64,
+          "roa": 0.16,
+          "roe": 0.26,
+          "source": "vnstock6:fhsc",
+          "year": "2017"
+        },
+        {
+          "debt_equity": null,
+          "eps": 337.63,
+          "net_margin": 3.46,
+          "pb": 0.61,
+          "pe": 61.31,
+          "roa": 0.77,
+          "roe": 1.39,
+          "source": "vnstock6:fhsc",
+          "year": "2016"
+        },
+        {
+          "debt_equity": null,
+          "eps": 4775.85,
+          "net_margin": 12.1,
+          "pb": 0.72,
+          "pe": 5.55,
+          "roa": 7.25,
+          "roe": 13.97,
+          "source": "vnstock6:fhsc",
+          "year": "2015"
+        },
+        {
+          "debt_equity": null,
+          "eps": 7982.92,
+          "net_margin": 12.16,
+          "pb": 1.73,
+          "pe": 8.08,
+          "roa": 11.34,
+          "roe": 23.54,
+          "source": "vnstock6:fhsc",
+          "year": "2014"
+        },
+        {
+          "debt_equity": null,
+          "eps": 6835.58,
+          "net_margin": 13.41,
+          "pb": 1.74,
+          "pe": 8.92,
+          "roa": 9.82,
+          "roe": 23.61,
+          "source": "vnstock6:fhsc",
+          "year": "2013"
+        },
+        {
+          "debt_equity": null,
+          "eps": 6836.85,
+          "net_margin": 12.13,
+          "pb": 1.15,
+          "pe": 5.48,
+          "roa": 7.7,
+          "roe": 21.87,
+          "source": "vnstock6:fhsc",
+          "year": "2012"
+        },
+        {
+          "debt_equity": null,
+          "eps": 5068.91,
+          "net_margin": 11.65,
+          "pb": 1.16,
+          "pe": 6.55,
+          "roa": 6.47,
+          "roe": 18.71,
+          "source": "vnstock6:fhsc",
+          "year": "2011"
+        },
+        {
+          "debt_equity": null,
+          "eps": 5586.06,
+          "net_margin": 11.69,
+          "pb": 1.65,
+          "pe": 9.49,
+          "roa": 6.56,
+          "roe": 18.68,
+          "source": "vnstock6:fhsc",
+          "year": "2010"
+        },
+        {
+          "debt_equity": null,
+          "eps": 5159.57,
+          "net_margin": 19.96,
+          "pb": 2.61,
+          "pe": 13.08,
+          "roa": 7.79,
+          "roe": 23.89,
+          "source": "vnstock6:fhsc",
+          "year": "2009"
+        },
+        {
+          "debt_equity": null,
+          "eps": 6749.34,
+          "net_margin": 24.21,
+          "pb": 5.71,
+          "pe": 12.59,
+          "roa": 13.93,
+          "roe": 36.61,
+          "source": "vnstock6:fhsc",
+          "year": "2008"
+        },
+        {
+          "debt_equity": null,
+          "eps": 5192.51,
+          "net_margin": 21.05,
+          "pb": 9.28,
+          "pe": 29.27,
+          "roa": 17.72,
+          "roe": 37.05,
+          "source": "vnstock6:fhsc",
+          "year": "2007"
+        },
+        {
+          "debt_equity": null,
+          "eps": 1712.06,
+          "net_margin": 8.63,
+          "pb": 15.02,
+          "pe": 97.54,
+          "roa": 6.93,
+          "roe": 15.67,
+          "source": "vnstock6:fhsc",
+          "year": "2006"
+        },
+        {
+          "debt_equity": null,
+          "eps": 4553.15,
+          "net_margin": 4.9,
+          "pb": null,
+          "pe": null,
+          "roa": 7.16,
+          "roe": 13.13,
+          "source": "vnstock6:fhsc",
+          "year": "2005"
+        },
+        {
+          "debt_equity": null,
+          "eps": 3671.58,
+          "net_margin": 4.4,
+          "pb": null,
+          "pe": null,
+          "roa": null,
+          "roe": null,
+          "source": "vnstock6:fhsc",
+          "year": "2004"
+        }
+      ],
+      "revenue_qoq": null,
+      "revenue_yoy": null,
+      "score": {
+        "breakdown": {
+          "debt_equity": 0,
+          "net_margin": 0,
+          "pe": 8,
+          "profit_growth_yoy": 0,
+          "revenue_growth_yoy": 0,
+          "roe": 0
+        },
+        "grade": "D",
+        "score": 8,
+        "summary_vi": "PVD đạt 8/100 điểm, xếp hạng D - nền tảng cơ bản yếu hoặc thiếu dữ liệu. ROE gần nhất khoảng 6.34%. P/E gần nhất khoảng 15.17 lần."
+      },
+      "symbol": "PVD"
+    },
+    "monitor": {
+      "analyzer_version": "five-day-v2",
+      "available_common_sessions": 0,
+      "error": "Chưa đủ 5 phiên chung giữa PVD, VNINDEX và VN30.",
+      "required_sessions": 5,
+      "stock_sessions": 0,
+      "success": false,
+      "symbol": "PVD",
+      "timeframe": "1D",
+      "vn30_sessions": 60,
+      "vnindex_sessions": 60
+    },
+    "scoring": {
+      "action": "THẬN TRỌNG",
+      "available": true,
+      "components": {
+        "fundamental": {
+          "available": true,
+          "available_metrics": 4,
+          "breakdown": {
+            "eps": 10,
+            "net_margin": 8,
+            "profit_growth": 0,
+            "revenue_growth": 0,
+            "roa": 8,
+            "roe": 5
+          },
+          "metrics": {
+            "eps": 1868.45,
+            "net_margin": 9.65,
+            "profit_growth_yoy": null,
+            "revenue_growth_yoy": null,
+            "roa": 4.05,
+            "roe": 6.34
+          },
+          "reasons": [
+            "EPS dương"
+          ],
+          "score": 31,
+          "warnings": [
+            "Thiếu tăng trưởng doanh thu YoY",
+            "Thiếu tăng trưởng lợi nhuận YoY"
+          ]
+        },
+        "risk": {
+          "available": true,
+          "available_metrics": 4,
+          "breakdown": {
+            "debt_assets": 8,
+            "leverage": 10,
+            "momentum_risk": 10,
+            "profitability": 7,
+            "trend_risk": 3,
+            "volatility_proxy": 8
+          },
+          "meaning": "Điểm càng cao = mức an toàn quan sát được càng tốt",
+          "metrics": {
+            "bb_width": 0.2187,
+            "cash": null,
+            "debt_assets": null,
+            "debt_equity": null,
+            "net_income": null
+          },
+          "reasons": [],
+          "score": 46,
+          "warnings": [
+            "Thiếu Debt/Equity",
+            "Giá thấp hơn EMA200 đáng kể"
+          ]
+        },
+        "technical": {
+          "available": true,
+          "available_metrics": 5,
+          "breakdown": {
+            "ema_structure": 0,
+            "macd": 5,
+            "rsi": 10,
+            "signals": 0,
+            "trend": 4,
+            "volume": 5
+          },
+          "metrics": {
+            "ema20": 16.8,
+            "ema200": 18.03,
+            "ema50": 17.57,
+            "macd": -0.59,
+            "macd_hist": -0.07,
+            "macd_signal": -0.52,
+            "rsi": 36.99,
+            "trend": "GIẢM"
+          },
+          "reasons": [],
+          "score": 24,
+          "warnings": [
+            "Xu hướng trung hạn giảm",
+            "Cấu trúc EMA giảm rõ"
+          ]
+        },
+        "valuation": {
+          "available": true,
+          "available_metrics": 2,
+          "breakdown": {
+            "pb": 100.0,
+            "pe": 78.11
+          },
+          "industry_profile": "DEFAULT",
+          "metrics": {
+            "pb": 0.94,
+            "pe": 15.17
+          },
+          "reasons": [
+            "P/E 15.17x",
+            "P/B 0.94x"
+          ],
+          "score": 85.77,
+          "warnings": [],
+          "weights": {
+            "pb": 0.35,
+            "pe": 0.65
+          }
+        }
+      },
+      "eligible": true,
+      "explanation": {
+        "negative": [
+          "Thiếu tăng trưởng doanh thu YoY",
+          "Thiếu tăng trưởng lợi nhuận YoY",
+          "Xu hướng trung hạn giảm",
+          "Cấu trúc EMA giảm rõ",
+          "Thiếu Debt/Equity",
+          "Giá thấp hơn EMA200 đáng kể"
+        ],
+        "positive": [
+          "EPS dương",
+          "P/E 15.17x",
+          "P/B 0.94x"
+        ],
+        "summary": "PVD đạt 45.9/100, hạng D. Fundamental 31.0, Valuation 85.8, Technical 24.0, Risk 46.0."
+      },
+      "filters": {
+        "eligible": true,
+        "reasons": [],
+        "warnings": [
+          "Không kiểm tra được lợi nhuận ròng do thiếu dữ liệu"
+        ]
+      },
+      "final_score": 45.94,
+      "grade": "D",
+      "missing_components": [],
+      "scoring_mode": "GENERIC",
+      "scoring_profile_version": "generic-v2",
+      "symbol": "PVD",
+      "version": "2.0",
+      "weighted_contribution": {
+        "fundamental": 9.3,
+        "risk": 9.2,
+        "technical": 6.0,
+        "valuation": 21.4425
+      },
+      "weights": {
+        "fundamental": 0.3,
+        "risk": 0.2,
+        "technical": 0.25,
+        "valuation": 0.25
+      }
+    },
+    "success": true,
+    "symbol": "PVD",
+    "symbol_meta": {
+      "exists": true,
+      "fundamental_mode": "generic",
+      "is_bank": false,
+      "sector_group": "NON_BANK",
+      "symbol": "PVD"
+    },
+    "technical": {
+      "days": 520,
+      "generated_at": "2026-11-23T13:07:04+07:00",
+      "indicators": {
+        "bb_lower": 15.15,
+        "bb_mid": 17.01,
+        "bb_upper": 18.87,
+        "ema20": 16.8,
+        "ema200": 18.03,
+        "ema50": 17.57,
+        "macd": -0.59,
+        "macd_hist": -0.07,
+        "macd_signal": -0.52,
+        "rsi": 36.99,
+        "volume_ma20": 3846180.0
+      },
+      "last_date": "2026-11-23",
+      "last_price": 16.15,
+      "market_source": "vnstock6:fhsc",
+      "price_unit": "thousand_vnd",
+      "signals": {
+        "bb_squeeze": {
+          "active": false,
+          "description": "Bollinger Bands đang co hẹp, có thể báo hiệu giai đoạn tích luỹ trước biến động mạnh.",
+          "value": 0.2187
+        },
+        "death_cross": {
+          "active": false,
+          "description": "EMA50 cắt xuống EMA200 trong 5 nến gần nhất, tín hiệu xu hướng giảm trung hạn.",
+          "value": -0.46
+        },
+        "golden_cross": {
+          "active": false,
+          "description": "EMA50 cắt lên EMA200 trong 5 nến gần nhất, tín hiệu xu hướng tăng trung hạn.",
+          "value": -0.46
+        },
+        "macd_bearish_cross": {
+          "active": false,
+          "description": "MACD line cắt xuống Signal line trong 2 nến gần nhất, tín hiệu động lượng tiêu cực.",
+          "value": -0.07
+        },
+        "macd_bullish_cross": {
+          "active": false,
+          "description": "MACD line cắt lên Signal line trong 2 nến gần nhất, tín hiệu động lượng tích cực.",
+          "value": -0.07
+        },
+        "price_above_ema20": {
+          "active": false,
+          "description": "Giá đóng cửa nằm trên EMA20, xu hướng ngắn hạn đang nghiêng về tích cực.",
+          "value": 16.15
+        },
+        "price_below_ema20": {
+          "active": true,
+          "description": "Giá đóng cửa nằm dưới EMA20, xu hướng ngắn hạn đang yếu hơn.",
+          "value": 16.15
+        },
+        "rsi_overbought": {
+          "active": false,
+          "description": "RSI trên 70, cổ phiếu có thể đang ở vùng quá mua.",
+          "value": 36.99
+        },
+        "rsi_oversold": {
+          "active": false,
+          "description": "RSI dưới 30, cổ phiếu có thể đang rơi vào vùng quá bán.",
+          "value": 36.99
+        },
+        "volume_spike": {
+          "active": false,
+          "description": "Khối lượng hiện tại lớn hơn 2 lần trung bình 20 phiên, cho thấy dòng tiền đột biến.",
+          "value": 0.22
+        }
+      },
+      "symbol": "PVD",
+      "trend": "GIẢM",
+      "volume_unit": "shares"
+    }
+  },
+  "statement_schema": {
+    "income:quarter": {
+      "columns": [],
+      "rows": []
+    },
+    "balance:year": {
+      "columns": [],
+      "rows": []
+    },
+    "cash_flow:quarter": {
+      "columns": [],
+      "rows": []
+    },
+    "balance:quarter": {
+      "columns": [],
+      "rows": []
+    }
+  },
+  "raw_latest_ratios": {
+    "ratio:year": [
+      {
+        "year": 2025,
+        "quarter": null,
+        "pe": 15.173,
+        "pb": 0.944454,
+        "ps": 1.446197,
+        "eps": 1868.450531,
+        "book_value_per_share": 30017.352882,
+        "revenue_per_share": 19603.132256,
+        "roe": 6.3442,
+        "roa": 4.0504,
+        "roic": 5.8919,
+        "beta": null,
+        "enterprise_value": 17658225889089.0,
+        "ev_ebit": 11.196776,
+        "ev_ebitda": 7.246825,
+        "ebit": 1577081290420.0,
+        "ebitda": 2436684521810.0,
+        "free_cash_flow_firm": -1471513969869.0947,
+        "free_cash_flow_equity": -364696770933.0,
+        "nopat": 1196302227797.9053,
+        "market_cap": 15759198170100.0,
+        "gross_margin": 19.0684,
+        "ebit_margin": 14.4726,
+        "ebitda_margin": 22.3611,
+        "pretax_margin": 12.7217,
+        "net_margin": 9.6501,
+        "current_ratio": 1.458931,
+        "quick_ratio": 1.182974,
+        "cash_ratio": 0.275147,
+        "asset_turnover": 0.419725,
+        "inventory_turnover": 6.408146,
+        "receivable_turnover": 2.334269,
+        "payable_turnover": 4.68433,
+        "cash_conversion_days": 135.405224,
+        "debt_to_assets": 0.396031,
+        "liabilities_to_equity": 0.655713,
+        "borrowings_to_equity": 0.257877,
+        "borrowings_to_ebitda": 1.809532,
+        "dividend_yield": null,
+        "capex": -3048283207276.0005,
+        "net_cash": -8701345666226.0,
+        "net_working_capital": 3037789473466.0
+      }
+    ]
+  }
+}

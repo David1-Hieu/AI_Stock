@@ -1,0 +1,25 @@
+/* News cards use server-owned sentiment and original source URLs. */
+(()=>{const link=(url,label)=>{try{const u=new URL(url);if(!['https:','http:'].includes(u.protocol))return null;const a=document.createElement('a');a.href=u.href;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer';return a;}catch(_){return null;}};
+StockApp.renderSources=(parent,sources)=>{const list=document.createElement('ul');sources.forEach(s=>{const a=link(s.url,[s.source,s.title].filter(Boolean).join(' · '));if(a){const li=document.createElement('li');li.append(a);list.append(li);}});if(list.children.length){const title=document.createElement('strong');title.textContent='Nguồn tham khảo';parent.append(title,list);}};
+StockApp.newsCard=(item,{onAskAI}={})=>{const card=document.createElement('article');card.className='news-card';const heading=document.createElement('h3');heading.textContent=item.title||'Chưa có tiêu đề';const meta=document.createElement('p');meta.textContent=[item.symbol,item.source,(item.published_at?new Date(item.published_at).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):'')].filter(Boolean).join(' · ');const sentiment=document.createElement('span');sentiment.className='status-pill '+({positive:'positive',negative:'negative'}[(item.label||item.sentiment)]||'');sentiment.textContent=({positive:'Tích cực',neutral:'Trung tính',negative:'Tiêu cực'})[item.label||item.sentiment]||'Chưa phân loại';const severity=document.createElement('span');severity.className='news-severity';severity.textContent=item.impact_score==null?'Chưa đánh giá':`Tác động ${StockApp.num(item.impact_score,1)} · ${item.severity}`;card.append(meta,heading,sentiment,severity);const a=link(item.url,'Đọc bài gốc');if(a)card.append(a);if(typeof onAskAI==='function'){const btn=document.createElement('button');btn.className='button secondary';btn.textContent='Hỏi AI';btn.addEventListener('click',()=>onAskAI({symbol:item.symbol,news_id:item.news_id||item.id,current_page:document.body.dataset.page}));card.append(btn);}return card;};})();
+(()=>{const root=document.getElementById('newsMonitor');if(!root)return;
+const status=document.getElementById('newsStatus'),cards=document.getElementById('portfolioNews'),distribution=document.getElementById('newsDistribution'),alerts=document.getElementById('newsAlerts');
+async function load(){try{const r=await StockApp.api('/api/portfolio/news');cards.replaceChildren();alerts.replaceChildren();distribution.replaceChildren();status.textContent=!r.available?'Nguồn tin hiện không khả dụng. Bạn có thể thử làm mới sau.':!r.sentiment_status?.available?'Tin đã tải; model cảm xúc chưa sẵn sàng.':'Tin liên quan các vị thế hiện có.';
+for(const [label,key] of [['Tích cực','positive'],['Trung tính','neutral'],['Tiêu cực','negative'],['Chưa phân loại','unclassified']]){const el=document.createElement('span');el.className='status-pill';el.textContent=label+': '+(r.distribution?.[key]||0);distribution.append(el);}
+for(const item of r.data||[])cards.append(StockApp.newsCard(item,{onAskAI:ctx=>document.dispatchEvent(new CustomEvent('stock:ask-news',{detail:{...ctx,title:item.title}}))}));
+if(!(r.data||[]).length){const empty=document.createElement('p');empty.className='empty-state';empty.textContent='Chưa có tin liên quan danh mục được lưu.';cards.append(empty);}
+for(const item of r.alerts||[]){if(item.is_read)continue;const line=document.createElement('p');line.textContent=`${item.symbol} · ${item.severity} · ${item.message} `;const btn=document.createElement('button');btn.className='button secondary';btn.textContent='Đánh dấu đã đọc';btn.onclick=async()=>{try{await StockApp.api(`/api/news/alerts/${item.id}/read`,{method:'POST'});await load();}catch(e){StockApp.toast('Không cập nhật được cảnh báo.',true);}};line.append(btn);alerts.append(line);}
+}catch(e){status.textContent='Không tải được tin tức. Vui lòng thử lại.';}}
+document.getElementById('refreshPortfolioNews').onclick=async e=>{
+const button=e.currentTarget,result=document.getElementById('newsRefreshResult');
+button.disabled=true;result.hidden=false;result.textContent='Đang tải và kiểm tra tin liên quan danh mục…';
+try{
+const r=await StockApp.api('/api/portfolio/news/refresh',{method:'POST',body:'{}'});
+await load();
+if(r.busy)result.textContent='Một lượt cập nhật đang chạy. Vui lòng thử lại sau.';
+else if(!r.available)result.textContent='Không tải được nguồn tin. Vui lòng thử lại sau.';
+else if(!r.fetched)result.textContent='Chưa có bài nào được tải. Kiểm tra danh mục có vị thế với số lượng lớn hơn 0.';
+else if(!r.matched)result.textContent=`Đã tải ${r.fetched} bài từ nguồn tin; chưa tìm thấy bài liên quan danh mục trong lượt này. RSS chỉ cung cấp các bài gần đây, không tìm toàn bộ lịch sử tin của từng mã.`;
+else result.textContent=`Đã tải ${r.fetched} bài; ${r.matched} bài liên quan danh mục, ${r.new_articles||0} bản ghi mới, ${r.analyzed||0} lượt phân tích mới, ${r.alerts_created||0} cảnh báo mới.`;
+}catch(err){result.textContent='Không cập nhật được tin. Vui lòng thử lại.';}finally{button.disabled=false;}};
+document.addEventListener('stock:portfolio-changed',load);load();})();

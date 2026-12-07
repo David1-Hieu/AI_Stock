@@ -1,0 +1,46 @@
+{
+  "15-chatbot-qwen-phan-hoi-dung-luot.png": {
+    "conversation": "64dd7126bad641a69655e11357f002a6",
+    "turn": "a992e8c25e204763b5739e71a2e0f89d",
+    "restored_from_db": true,
+    "note": "Photo after model restored; prior request usage/status proves live/offline outcome"
+  },
+  "17b-chatbot-ai-loi-nhung-giu-noi-dung.png": {
+    "conversation": "a86977fe25fc42838871933747c15973",
+    "turn": "cc5403ab6edf4cf081a967efd63ab7c7",
+    "restored_from_db": true,
+    "note": "Photo after model restored; prior request usage/status proves live/offline outcome"
+  },
+  "/": {
+    "http_status": 200
+  },
+  "/screener": {
+    "http_status": 200
+  },
+  "/analysis/HPG": {
+    "http_status": 200
+  },
+  "/watchlist": {
+    "http_status": 200
+  },
+  "/portfolio": {
+    "http_status": 200
+  },
+  "/news": {
+    "http_status": 200
+  },
+  "/ai-reports": {
+    "http_status": 200
+  },
+  "/settings": {
+    "http_status": 200
+  },
+  "main_chat": {
+    "title": "Trợ lý AI Stock",
+    "suggestions": [
+      "Trong danh sách theo dõi, mã nào có tín hiệu mới trong 7 ngày?",
+      "Gần đây có tin gì về các mã tôi đang nắm giữ?"
+    ]
+  },
+  "js_errors": []
+}

@@ -1,0 +1,392 @@
+{
+  "mode": "fresh FHSC price refresh with final cache profile, then new Python/Flask process reading persisted QA SQLite",
+  "symbol": "HPG",
+  "profile": "fhsc:1D:12:v5",
+  "fresh_refresh_http": [
+    {
+      "path": "/market/quotes/indices/VNINDEX/history",
+      "status": 200
+    },
+    {
+      "path": "/market/quotes/indices/VN30/history",
+      "status": 200
+    },
+    {
+      "path": "/market/quotes/stocks/HPG/history",
+      "status": 200
+    }
+  ],
+  "seconds": 5.566695199930109,
+  "new_process_extra_fhsc_requests": 0,
+  "price": {
+    "adjustment_basis": "provider_default:vnstock6:fhsc",
+    "analyzed_at": "2026-12-01T01:53:29+07:00",
+    "captured_at": "2026-12-01T01:53:29+07:00",
+    "close": 20.05,
+    "eligible": 1,
+    "ema20": 20.54,
+    "ema200": 22.04,
+    "ema50": 20.85,
+    "final_score": 65.12,
+    "fundamental_score": 77.0,
+    "grade": "B",
+    "high": 20.1,
+    "is_benchmark": 0,
+    "low": 19.9,
+    "macd": -0.27,
+    "macd_signal": -0.14,
+    "open": 20.05,
+    "price_unit": "thousand_vnd",
+    "risk_score": 71.0,
+    "rsi": 40.53,
+    "scoring_mode": "GENERIC",
+    "scoring_profile_version": "generic-v2",
+    "scoring_trade_date": "2026-11-30",
+    "session_status": "historical_daily",
+    "source": "vnstock6:fhsc",
+    "symbol": "HPG",
+    "technical_score": 24.0,
+    "trade_date": "2026-11-30",
+    "valuation_score": 87.29,
+    "volume": 10332400.0
+  },
+  "indicators": {
+    "adjustment_basis": "provider_default:vnstock6:fhsc",
+    "adjustment_status": "unverified",
+    "aligned_dates": [
+      "2026-11-20",
+      "2026-11-23",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-30"
+    ],
+    "alignment_mode": "exact_same_endpoint_dates",
+    "analysis_date": "2026-11-30",
+    "analyzed_at": "2026-12-01T01:53:29+07:00",
+    "analyzer_version": "five-day-v3",
+    "available_common_sessions": 12,
+    "available_price_points": 60,
+    "average_close_5d": 20.0,
+    "average_dates": [
+      "2026-11-23",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-30"
+    ],
+    "avg_close_5d": 20.0,
+    "end_close": 20.05,
+    "end_date": "2026-11-30",
+    "error": null,
+    "final_score": 65.12,
+    "grade": "B",
+    "macd_end": -0.27,
+    "macd_signal_end": -0.14,
+    "max_drawdown_5d": -4.156479217603904,
+    "missing": {},
+    "price_source": "vnstock6:fhsc",
+    "price_unit": "thousand_vnd",
+    "relative_strength_vn30": -0.5361652776925685,
+    "relative_strength_vnindex": 0.18459564320230104,
+    "required_price_points": 6,
+    "required_sessions": 5,
+    "return_5d": -1.9559902200488977,
+    "return_definition": "close_t_div_close_t_minus_5_minus_1",
+    "return_interval_count": 5,
+    "rsi_end": 40.53,
+    "rsi_start": null,
+    "scoring_as_of_safe": true,
+    "scoring_mode": "GENERIC",
+    "scoring_profile_version": "generic-v2",
+    "scoring_trade_date": "2026-11-30",
+    "session_status": "historical_daily",
+    "start_close": 20.45,
+    "start_date": "2026-11-20",
+    "stock_sessions": 60,
+    "success": true,
+    "symbol": "HPG",
+    "technical_end_available": true,
+    "technical_score_change": null,
+    "technical_score_end": 24.0,
+    "technical_score_start": null,
+    "technical_start_available": false,
+    "technical_version": "technical-v1",
+    "timeframe": "1D",
+    "vn30_return_5d": -1.4198249423563292,
+    "vn30_sessions": 12,
+    "vnindex_return_5d": -2.1405858632511987,
+    "vnindex_sessions": 12,
+    "volatility_5d": 1.4292763373068638,
+    "window_price_points": 6,
+    "window_sessions": 5
+  },
+  "analysis": {
+    "captured_at": "2026-12-01T01:53:29+07:00",
+    "eligible": 1,
+    "final_score": 65.12,
+    "fundamental_score": 77.0,
+    "grade": "B",
+    "payload": {
+      "action": "THEO DÕI",
+      "available": true,
+      "components": {
+        "fundamental": {
+          "available": true,
+          "available_metrics": 6,
+          "breakdown": {
+            "eps": 10,
+            "net_margin": 8,
+            "profit_growth": 20,
+            "revenue_growth": 20,
+            "roa": 8,
+            "roe": 11
+          },
+          "metrics": {
+            "eps": 2013.32,
+            "net_margin": 9.94,
+            "profit_growth_yoy": 106.01,
+            "revenue_growth_yoy": 70.88,
+            "roa": 6.43,
+            "roe": 12.62
+          },
+          "reasons": [
+            "Doanh thu YoY tăng mạnh 70.9%",
+            "Lợi nhuận YoY tăng mạnh 106.0%",
+            "EPS dương"
+          ],
+          "score": 77,
+          "warnings": []
+        },
+        "risk": {
+          "available": true,
+          "available_metrics": 6,
+          "breakdown": {
+            "debt_assets": 15,
+            "leverage": 10,
+            "momentum_risk": 10,
+            "profitability": 15,
+            "trend_risk": 9,
+            "volatility_proxy": 12
+          },
+          "meaning": "Điểm càng cao = mức an toàn quan sát được càng tốt",
+          "metrics": {
+            "bb_width": 0.1123,
+            "cash": 4602047650138.0,
+            "debt_assets": 0.4912,
+            "debt_equity": null,
+            "net_income": 8265460462966.0
+          },
+          "reasons": [],
+          "score": 71,
+          "warnings": [
+            "Thiếu Debt/Equity"
+          ]
+        },
+        "technical": {
+          "available": true,
+          "available_metrics": 5,
+          "breakdown": {
+            "ema_structure": 0,
+            "macd": 5,
+            "rsi": 10,
+            "signals": 0,
+            "trend": 4,
+            "volume": 5
+          },
+          "metrics": {
+            "ema20": 20.54,
+            "ema200": 22.04,
+            "ema50": 20.85,
+            "macd": -0.27,
+            "macd_hist": -0.12,
+            "macd_signal": -0.14,
+            "rsi": 40.53,
+            "trend": "GIẢM"
+          },
+          "reasons": [],
+          "score": 24,
+          "warnings": [
+            "Xu hướng trung hạn giảm",
+            "Cấu trúc EMA giảm rõ"
+          ]
+        },
+        "valuation": {
+          "available": true,
+          "available_metrics": 2,
+          "breakdown": {
+            "pb": 90.0,
+            "pe": 85.84
+          },
+          "industry_profile": "DEFAULT",
+          "metrics": {
+            "pb": 1.57,
+            "pe": 13.11
+          },
+          "reasons": [
+            "P/E 13.11x",
+            "P/B 1.57x"
+          ],
+          "score": 87.29,
+          "warnings": [],
+          "weights": {
+            "pb": 0.35,
+            "pe": 0.65
+          }
+        }
+      },
+      "eligible": true,
+      "explanation": {
+        "negative": [
+          "Xu hướng trung hạn giảm",
+          "Cấu trúc EMA giảm rõ",
+          "Thiếu Debt/Equity"
+        ],
+        "positive": [
+          "Doanh thu YoY tăng mạnh 70.9%",
+          "Lợi nhuận YoY tăng mạnh 106.0%",
+          "P/E 13.11x",
+          "P/B 1.57x"
+        ],
+        "summary": "HPG đạt 65.1/100, hạng B. Fundamental 77.0, Valuation 87.3, Technical 24.0, Risk 71.0."
+      },
+      "filters": {
+        "eligible": true,
+        "reasons": [],
+        "warnings": []
+      },
+      "final_score": 65.12,
+      "grade": "B",
+      "missing_components": [],
+      "scoring_mode": "GENERIC",
+      "scoring_profile_version": "generic-v2",
+      "symbol": "HPG",
+      "version": "2.0",
+      "weighted_contribution": {
+        "fundamental": 23.1,
+        "risk": 14.2,
+        "technical": 6.0,
+        "valuation": 21.8225
+      },
+      "weights": {
+        "fundamental": 0.3,
+        "risk": 0.2,
+        "technical": 0.25,
+        "valuation": 0.25
+      }
+    },
+    "risk_score": 71.0,
+    "scoring_mode": "GENERIC",
+    "scoring_profile_version": "generic-v2",
+    "scoring_version": "2.0",
+    "symbol": "HPG",
+    "technical_score": 24.0,
+    "trade_date": "2026-11-30",
+    "valuation_score": 87.29
+  },
+  "recommendation": {
+    "action": "WATCH",
+    "analysis_date": "2026-11-30",
+    "confidence": "MEDIUM",
+    "created_at": "2026-12-01T01:53:29+07:00",
+    "id": 1,
+    "payload": {
+      "adjustment_basis": "provider_default:vnstock6:fhsc",
+      "adjustment_status": "unverified",
+      "aligned_dates": [
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27",
+        "2026-11-30"
+      ],
+      "alignment_mode": "exact_same_endpoint_dates",
+      "analysis_date": "2026-11-30",
+      "analyzed_at": "2026-12-01T01:53:29.262313+07:00",
+      "analyzer_version": "five-day-v3",
+      "available_common_sessions": 12,
+      "available_price_points": 60,
+      "average_close_5d": 20.0,
+      "average_dates": [
+        "2026-11-23",
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27",
+        "2026-11-30"
+      ],
+      "avg_close_5d": 20.0,
+      "confidence": "MEDIUM",
+      "disclaimer": "Tín hiệu phục vụ nghiên cứu và hỗ trợ ra quyết định, không phải khuyến nghị đầu tư cá nhân hóa.",
+      "end_close": 20.05,
+      "end_date": "2026-11-30",
+      "error": null,
+      "evidence": {
+        "final_score": true,
+        "macd": true,
+        "max_drawdown_5d": true,
+        "relative_strength_vn30": true,
+        "relative_strength_vnindex": true,
+        "return_5d": true,
+        "rsi": true,
+        "technical_score_change": false
+      },
+      "evidence_count": 7,
+      "final_score": 65.12,
+      "grade": "B",
+      "macd_end": -0.27,
+      "macd_signal_end": -0.14,
+      "max_drawdown_5d": -4.156479217603904,
+      "missing": {},
+      "price_source": "vnstock6:fhsc",
+      "price_unit": "thousand_vnd",
+      "quality_band": "GOOD",
+      "recommendation_version": "recommendation-v2",
+      "relative_strength_vn30": -0.5361652776925685,
+      "relative_strength_vnindex": 0.18459564320230104,
+      "required_price_points": 6,
+      "required_sessions": 5,
+      "return_5d": -1.9559902200488977,
+      "return_definition": "close_t_div_close_t_minus_5_minus_1",
+      "return_interval_count": 5,
+      "risks": [
+        "MACD đang nằm dưới Signal"
+      ],
+      "rsi_end": 40.53,
+      "rsi_start": null,
+      "rule_score": -1,
+      "scoring_analyzed_at": "2026-12-01T01:53:29+07:00",
+      "scoring_as_of_safe": true,
+      "scoring_mode": "GENERIC",
+      "scoring_profile_version": "generic-v2",
+      "scoring_trade_date": "2026-11-30",
+      "session_status": "historical_daily",
+      "signals": [],
+      "start_close": 20.45,
+      "start_date": "2026-11-20",
+      "stock_sessions": 60,
+      "success": true,
+      "symbol": "HPG",
+      "system_action": "WATCH",
+      "tactical_score": -1,
+      "tactical_state": "NEUTRAL",
+      "technical_end_available": true,
+      "technical_score_change": null,
+      "technical_score_end": 24.0,
+      "technical_score_start": null,
+      "technical_start_available": false,
+      "technical_version": "technical-v1",
+      "timeframe": "1D",
+      "vn30_return_5d": -1.4198249423563292,
+      "vn30_sessions": 12,
+      "vnindex_return_5d": -2.1405858632511987,
+      "vnindex_sessions": 12,
+      "volatility_5d": 1.4292763373068638,
+      "window_price_points": 6,
+      "window_sessions": 5
+    },
+    "symbol": "HPG",
+    "window_sessions": 5
+  },
+  "revision_count": 2
+}

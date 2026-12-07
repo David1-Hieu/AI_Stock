@@ -1,0 +1,10 @@
+[
+  {
+    "case": "Native touch pan and horizontal wheel on 390px",
+    "touch_scroll_x": 684,
+    "wheel_scroll_x": 684,
+    "last_action_visible": true,
+    "sticky_symbol_visible": true,
+    "source": "Real Chromium input with frozen actual watchlist; mobile emulation, not a physical phone"
+  }
+]

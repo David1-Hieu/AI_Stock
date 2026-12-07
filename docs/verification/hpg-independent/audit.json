@@ -1,0 +1,321 @@
+{
+  "mode": "live FHSC endpoint; official PDF separately reviewed; UI captured-response rendering",
+  "endpoint": {
+    "status": 200,
+    "seconds": 88.702,
+    "http_count": 51,
+    "rate_wait_seconds": 69.866,
+    "conditions": {
+      "symbol_prevalidated": true,
+      "finance_cache": "cold"
+    },
+    "gateway": [
+      {
+        "symbol": "HPG",
+        "table": "ratio",
+        "period": "year",
+        "cache_hit": false,
+        "http_requests": 3,
+        "seconds": 3.505,
+        "shape": [
+          18,
+          42
+        ],
+        "rate_wait_seconds": 2.485
+      },
+      {
+        "symbol": "HPG",
+        "table": "income",
+        "period": "quarter",
+        "cache_hit": false,
+        "http_requests": 12,
+        "seconds": 20.952,
+        "shape": [
+          22,
+          62
+        ],
+        "rate_wait_seconds": 17.628
+      },
+      {
+        "symbol": "HPG",
+        "table": "balance",
+        "period": "year",
+        "cache_hit": false,
+        "http_requests": 5,
+        "seconds": 7.162,
+        "shape": [
+          117,
+          25
+        ],
+        "rate_wait_seconds": 6.231
+      },
+      {
+        "symbol": "HPG",
+        "table": "cash_flow",
+        "period": "quarter",
+        "cache_hit": false,
+        "http_requests": 12,
+        "seconds": 19.677,
+        "shape": [
+          45,
+          62
+        ],
+        "rate_wait_seconds": 16.896
+      },
+      {
+        "symbol": "HPG",
+        "table": "ratio",
+        "period": "quarter",
+        "cache_hit": false,
+        "http_requests": 6,
+        "seconds": 9.694,
+        "shape": [
+          55,
+          42
+        ],
+        "rate_wait_seconds": 7.83
+      },
+      {
+        "symbol": "HPG",
+        "table": "income",
+        "period": "quarter",
+        "cache_hit": true,
+        "http_requests": 0,
+        "seconds": 0.0,
+        "shape": [
+          22,
+          62
+        ],
+        "rate_wait_seconds": 0
+      },
+      {
+        "symbol": "HPG",
+        "table": "balance",
+        "period": "quarter",
+        "cache_hit": false,
+        "http_requests": 12,
+        "seconds": 19.959,
+        "shape": [
+          117,
+          62
+        ],
+        "rate_wait_seconds": 17.91
+      }
+    ]
+  },
+  "rows": [
+    {
+      "field": "parent_profit_after_tax",
+      "period": "2025-Q4",
+      "raw_value": 3864083625532.0,
+      "normalized_value": "3864083625532.0",
+      "unit": "VND",
+      "origin": "direct_api",
+      "id": "IS_PROFIT_AFTER_TAX_FOR_SHAREHOLDERS_OF_PARENT_COMPANY"
+    },
+    {
+      "field": "parent_profit_after_tax",
+      "period": "2026-Q1",
+      "raw_value": 8994003244142.0,
+      "normalized_value": "8994003244142.0",
+      "unit": "VND",
+      "origin": "direct_api",
+      "id": "IS_PROFIT_AFTER_TAX_FOR_SHAREHOLDERS_OF_PARENT_COMPANY"
+    },
+    {
+      "field": "parent_profit_after_tax",
+      "period": "2026-Q2",
+      "raw_value": 6371019004563.0,
+      "normalized_value": "6371019004563.0",
+      "unit": "VND",
+      "origin": "direct_api",
+      "id": "IS_PROFIT_AFTER_TAX_FOR_SHAREHOLDERS_OF_PARENT_COMPANY"
+    },
+    {
+      "field": "parent_profit_after_tax",
+      "period": "2026-Q3",
+      "raw_value": 8217339610974.0,
+      "normalized_value": "8217339610974.0",
+      "unit": "VND",
+      "origin": "direct_api",
+      "id": "IS_PROFIT_AFTER_TAX_FOR_SHAREHOLDERS_OF_PARENT_COMPANY"
+    },
+    {
+      "field": "total_equity",
+      "period": "2026-Q3",
+      "raw_value": 149568352619326.0,
+      "normalized_value": "149568352619326.0",
+      "unit": "VND",
+      "origin": "direct_api",
+      "id": "BS_EQUITY"
+    },
+    {
+      "field": "noncontrolling",
+      "period": "2026-Q3",
+      "raw_value": 772935036121.0,
+      "normalized_value": "772935036121.0",
+      "unit": "VND",
+      "origin": "direct_api",
+      "id": "BS_MINORITY_INTEREST"
+    },
+    {
+      "field": "preferred_equity",
+      "period": "2026-Q3",
+      "raw_value": 0.0,
+      "normalized_value": "0.0",
+      "unit": "VND",
+      "origin": "direct_api",
+      "id": "BS_PREFERRED_SHARES_EQUITY"
+    },
+    {
+      "field": "ordinary_shares_outstanding_end",
+      "period": "2026-Q3",
+      "raw_value": null,
+      "normalized_value": null,
+      "unit": "shares",
+      "origin": "not_present_in_successful_statement_payload",
+      "official_pdf_value": 8442964520,
+      "official_pdf_page": 29
+    }
+  ],
+  "display": {
+    "backtest_eligible": false,
+    "bvps": {
+      "period": "2026-Q3",
+      "reason": "Thiếu vốn chủ thuộc cổ đông phổ thông công ty mẹ hoặc cổ phiếu cuối kỳ đã xác minh. Chưa xác minh phạm vi BCTC hợp nhất; Chưa xác minh các kỳ cùng cơ sở kế toán/phiên bản điều chỉnh; Chưa xác minh KQKD là quý riêng hay lũy kế; Chưa ánh xạ được khoản mục: BS_ORDINARY_SHARES_OUTSTANDING / ordinary_shares_outstanding_end",
+      "unit": "VND/share",
+      "value": null
+    },
+    "eps_ttm": {
+      "kind": "unavailable",
+      "label": "EPS TTM",
+      "period": "2026-Q3",
+      "reason": "Chưa đủ đầu vào BCTC hợp nhất đã đối chiếu cho cửa sổ này; không dùng EPS riêng quý hoặc số năm thay thế. Chưa xác minh phạm vi BCTC hợp nhất; Chưa xác minh các kỳ cùng cơ sở kế toán/phiên bản điều chỉnh; Chưa xác minh KQKD là quý riêng hay lũy kế; Chưa ánh xạ được khoản mục: BS_ORDINARY_SHARES_OUTSTANDING / ordinary_shares_outstanding_end",
+      "source": null,
+      "unit": "VND/share",
+      "value": null,
+      "window": "2025-Q4 – 2026-Q3"
+    },
+    "input_diagnostics": {
+      "common": {
+        "category": "mapping_unresolved",
+        "reason": "Chưa ánh xạ được khoản mục: BS_COMMON_PARENT_EQUITY / common_parent_equity",
+        "value": null
+      },
+      "equity": {
+        "category": null,
+        "id": "BS_EQUITY",
+        "period": "2026-Q3",
+        "reason": null,
+        "source": "vnstock6:fhsc",
+        "unit": "VNĐ",
+        "value": "149568352619326.0"
+      },
+      "minority": {
+        "category": null,
+        "id": "BS_MINORITY_INTEREST",
+        "period": "2026-Q3",
+        "reason": null,
+        "source": "vnstock6:fhsc",
+        "unit": "VNĐ",
+        "value": "772935036121.0"
+      },
+      "preferred": {
+        "category": null,
+        "id": "BS_PREFERRED_SHARES_EQUITY",
+        "period": "2026-Q3",
+        "reason": null,
+        "source": "vnstock6:fhsc",
+        "unit": "VNĐ",
+        "value": "0.0"
+      },
+      "shares": {
+        "category": "mapping_unresolved",
+        "reason": "Chưa ánh xạ được khoản mục: BS_ORDINARY_SHARES_OUTSTANDING / ordinary_shares_outstanding_end",
+        "value": null
+      }
+    },
+    "input_origin": "gateway",
+    "method": "Tự tính cho nhóm hiển thị; không dùng tỷ số quý FHSC làm giá trị thay thế.",
+    "missing_inputs": [
+      "Chưa xác minh phạm vi BCTC hợp nhất",
+      "Chưa xác minh các kỳ cùng cơ sở kế toán/phiên bản điều chỉnh",
+      "Chưa xác minh KQKD là quý riêng hay lũy kế",
+      "Chưa ánh xạ được khoản mục: BS_ORDINARY_SHARES_OUTSTANDING / ordinary_shares_outstanding_end"
+    ],
+    "pb": {
+      "label": "P/B",
+      "reason": "Thiếu vốn chủ thuộc cổ đông phổ thông công ty mẹ hoặc cổ phiếu cuối kỳ đã xác minh. Chưa xác minh phạm vi BCTC hợp nhất; Chưa xác minh các kỳ cùng cơ sở kế toán/phiên bản điều chỉnh; Chưa xác minh KQKD là quý riêng hay lũy kế; Chưa ánh xạ được khoản mục: BS_ORDINARY_SHARES_OUTSTANDING / ordinary_shares_outstanding_end",
+      "value": null
+    },
+    "pe": {
+      "label": "P/E TTM",
+      "reason": "Chưa đủ đầu vào BCTC hợp nhất đã đối chiếu cho cửa sổ này; không dùng EPS riêng quý hoặc số năm thay thế. Chưa xác minh phạm vi BCTC hợp nhất; Chưa xác minh các kỳ cùng cơ sở kế toán/phiên bản điều chỉnh; Chưa xác minh KQKD là quý riêng hay lũy kế; Chưa ánh xạ được khoản mục: BS_ORDINARY_SHARES_OUTSTANDING / ordinary_shares_outstanding_end",
+      "value": null
+    },
+    "period": "2026-Q3",
+    "period_end": "2026-09-30",
+    "price": {
+      "adjusted": null,
+      "adjustment_note": "Nguồn giá chưa xác nhận trạng thái điều chỉnh.",
+      "as_of_time": null,
+      "date": "2026-11-20",
+      "publication_date": null,
+      "reason": null,
+      "retrospective": null,
+      "selection": "Giá đóng cửa gần nhất có sẵn trong app",
+      "source": "vnstock6:fhsc",
+      "time_note": "Nguồn app chỉ có ngày phiên; chưa xác minh giờ chốt giá.",
+      "time_precision": "date",
+      "unit": "VND/share",
+      "value_decimal": "20450.00",
+      "value_vnd": 20450.0
+    },
+    "published_at": null,
+    "scope": null,
+    "source_status": {
+      "balance": {
+        "origin": "direct_api",
+        "period": "quarter",
+        "status": "success",
+        "table": "balance"
+      },
+      "income": {
+        "origin": "request_cache",
+        "period": "quarter",
+        "status": "success",
+        "table": "income"
+      }
+    },
+    "statement_metadata": {
+      "accounting_basis_id": null,
+      "eps_type": null,
+      "flow_basis": null,
+      "unit": "VND"
+    }
+  },
+  "source_pdf_sha256": {
+    "hpg-fy2025.pdf": "f38c5f75becf7d3f145d27183eec81f119fd4f75e378b983a2763ddc3f7e0c07",
+    "hpg-q3-2026.pdf": "5e06426f238cf639061124556c833659b5336b9cfdb20837ae0a48d117e7bb6e"
+  },
+  "pvd_trace": {
+    "profit_inputs": "config/valuation_statement_evidence.json, reviewed source transcription; evidence_records lru_cache(1)",
+    "shares": "same reviewed record, Q3 PDF page55; not API-derived",
+    "equity": "same reviewed record, Q3 PDF page34 corrected code400",
+    "price": "runtime Market FHSC via technical bundle; regression uses saved FHSC price fixture",
+    "annual_ratios": "FHSC ratio year via gateway/normalized finance cache; test uses recorded payload",
+    "symbol_specific_values_in_generic_logic": false,
+    "hpg_official_fixture_in_production_registry": false
+  },
+  "prior_attempt": {
+    "mode": "observed earlier tool calls in this task, before recovery",
+    "income_http": 503,
+    "balance_http": 503,
+    "ratio_year_http": 503,
+    "price_http": 503
+  },
+  "tests": {
+    "unittest": 106,
+    "mode": "synthetic errors + PVD recorded payload + HPG official PDF replay + live captured-response UI"
+  }
+}

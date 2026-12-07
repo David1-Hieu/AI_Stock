@@ -1,0 +1,511 @@
+(()=>{
+  const symbol = String(window.CURRENT_SYMBOL || '').trim().toUpperCase();
+  let latestBundle = null;
+  let fullLoading = false;
+  let priceLoading = false;
+  let financeNeedsRetry = false;
+  let disposed = false;
+  let requestSequence = 0;
+  let activeController = null;
+  window.addEventListener('pagehide',()=>{disposed=true;requestSequence++;activeController?.abort();});
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => StockApp.escape(v ?? '—');
+  const num = (v, digits=2) => {
+    if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return 'N/A';
+    return Number(v).toLocaleString('vi-VN', {minimumFractionDigits: digits, maximumFractionDigits: digits});
+  };
+  const money = (v, formatted) => formatted || (v === null || v === undefined ? 'N/A' : Number(v).toLocaleString('vi-VN'));
+  const pct = (v, digits=1) => v === null || v === undefined ? 'N/A' : `${num(v,digits)}%`;
+  const pill = (text, tone='') => `<span class="analysis-pill ${tone}">${esc(text)}</span>`;
+  const scoreTone = (v) => Number(v) >= 80 ? 'good' : Number(v) >= 60 ? 'warn' : Number(v) > 0 ? 'bad' : '';
+  const trendTone = (v) => {
+    const x=String(v||'').toUpperCase();
+    return x.includes('TĂNG') || x.includes('UP') || x.includes('BULL') ? 'good' : x.includes('GIẢM') || x.includes('DOWN') || x.includes('BEAR') ? 'bad' : 'warn';
+  };
+
+  const tabs=document.querySelectorAll('.tab');
+  if(symbol){
+    tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab==='overview'));
+    document.querySelectorAll('.tab-content').forEach(t=>t.classList.toggle('active',t.id==='tab-overview'));
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    $(`tab-${t.dataset.tab}`)?.classList.add('active');
+  }));
+
+  function setLoading(on){
+    if ($('analysisLoading')) $('analysisLoading').hidden=!on;
+    if ($('refreshAnalysis')) $('refreshAnalysis').disabled=on;
+  }
+
+  function status(message, error=false, success=false){
+    const box=$('analysisStatus');
+    if(!box) return;
+    if(!message){ box.hidden=true; return; }
+    box.hidden=false;
+    box.className=`analysis-status ${error?'error':success?'success':''}`;
+    box.textContent=message;
+  }
+
+  function metricCard(label,value,help='',tone=''){
+    return `<article class="metric-card"><span>${esc(label)}</span><strong class="${tone}">${value}</strong><small>${esc(help)}</small></article>`;
+  }
+
+  function dataCell(label,value,extra=''){
+    return `<div class="data-cell"><span>${esc(label)}</span><strong>${value}</strong>${extra?`<small>${esc(extra)}</small>`:''}</div>`;
+  }
+
+  function renderSignals(signals={}){
+    const active=Object.entries(signals||{}).filter(([,v])=>v && v.active);
+    if(!active.length) return '<div class="empty-state">Không có tín hiệu kỹ thuật đang kích hoạt ở phiên gần nhất.</div>';
+    return `<div class="signal-grid">${active.map(([key,v])=>{
+      const negative=/bearish|death|below|overbought/.test(key);
+      const positive=/bullish|golden|above|oversold|volume/.test(key) && !negative;
+      const tone=negative?'bad':positive?'good':'warn';
+      return `<article class="signal-card ${tone}"><div class="signal-name">${esc(key.replaceAll('_',' ').toUpperCase())}</div><div class="signal-value">${v.value===null||v.value===undefined?'':num(v.value,2)}</div><p>${esc(v.description||'')}</p></article>`;
+    }).join('')}</div>`;
+  }
+
+  function renderMiniChart(rows=[], meta={}){
+    const clean=rows.filter(r=>['open','high','low','close','volume'].every(k=>r[k]!=null && Number.isFinite(Number(r[k]))));
+    if(!clean.length)return '<div class="empty-state">Nguồn chưa trả nến và khối lượng hợp lệ.</div>';
+    const w=Math.max(300,Math.min(960,($('scoreStrip')?.clientWidth||1000)-40)),h=390,left=68,right=18,top=20,bottom=264,volumeTop=300,volumeBottom=362;
+    const low=Math.min(...clean.map(r=>Number(r.low))),high=Math.max(...clean.map(r=>Number(r.high)));
+    const span=(high-low)||1,min=low-span*.05,max=high+span*.05;
+    const y=v=>bottom-(v-min)*(bottom-top)/(max-min),step=(w-left-right)/clean.length,bw=Math.max(1,step*.65);
+    const maxVolume=Math.max(1,...clean.map(r=>Number(r.volume)));
+    const bars=clean.map((r,i)=>{
+      const x=left+step*(i+.5),color=Number(r.close)>=Number(r.open)?'#34d399':'#fb7185';
+      const bodyTop=y(Math.max(r.open,r.close)),bodyHeight=Math.max(1,Math.abs(y(r.open)-y(r.close)));
+      const vh=Number(r.volume)/maxVolume*(volumeBottom-volumeTop);
+      const title=esc(`${symbol} · ${r.date} · O ${r.open} H ${r.high} L ${r.low} C ${r.close} · KL ${r.volume}`);
+      return `<g class="ohlcv-candle"><title>${title}</title><line x1="${x}" x2="${x}" y1="${y(r.high)}" y2="${y(r.low)}" stroke="${color}"/><rect x="${x-bw/2}" y="${bodyTop}" width="${bw}" height="${bodyHeight}" fill="${color}"/></g><rect class="ohlcv-volume" x="${x-bw/2}" y="${volumeBottom-vh}" width="${bw}" height="${vh}" fill="${color}" opacity=".65"><title>${title}</title></rect>`;
+    }).join('');
+    const ticks=[0,.25,.5,.75,1].map(t=>{const value=min+t*(max-min),py=y(value);return `<line x1="${left}" x2="${w-right}" y1="${py}" y2="${py}" stroke="#334155"/><text x="${left-8}" y="${py+4}" text-anchor="end" fill="#94a3b8" font-size="12">${num(value,2)}</text>`;}).join('');
+    return `<div class="analysis-chart-wrap"><div class="chart-meta"><div><strong>${esc(symbol)} · Nến ngày và khối lượng</strong><small>${esc(meta.market_source||'Nguồn chưa xác định')} · Giá: nghìn đồng · Khối lượng: cổ phiếu</small></div></div><svg class="analysis-price-chart ohlcv-chart" style="height:auto;min-height:260px;width:100%" viewBox="0 0 ${w} ${h}" role="img" aria-label="Nến ngày và khối lượng ${esc(symbol)}">${ticks}${bars}<text x="${left}" y="${volumeTop-8}" fill="#94a3b8" font-size="12">Khối lượng · tối đa ${num(maxVolume,0)}</text><text x="${left}" y="385" fill="#94a3b8" font-size="12">${esc(clean[0].date)}</text><text x="${w-right}" y="385" text-anchor="end" fill="#94a3b8" font-size="12">${esc(clean[clean.length-1].date)}</text></svg></div>`;
+  }
+
+  function renderTechnical(t, chartRows){
+    const i=t.indicators||{};
+    return `
+      <div class="analysis-section-head"><div><h2>Phân tích kỹ thuật</h2></div><div>${pill(t.trend||'SIDEWAY',trendTone(t.trend))}</div></div>
+      ${renderMiniChart(chartRows,t)}
+      <div class="data-grid analysis-kpi-grid">
+        ${dataCell('Giá gần nhất', num(t.last_price,2))}
+        ${dataCell('Ngày dữ liệu', esc(t.last_date||'N/A'))}
+        ${dataCell('RSI (14)', num(i.rsi,2), Number(i.rsi)>70?'Vùng quá mua':Number(i.rsi)<30?'Vùng quá bán':'Vùng trung tính')}
+        ${dataCell('MACD', num(i.macd,3))}
+        ${dataCell('Đường tín hiệu MACD', num(i.macd_signal,3))}
+        ${dataCell('Độ lệch MACD', num(i.macd_hist,3))}
+      </div>
+      <div class="analysis-two-col">
+        <section class="analysis-subpanel">
+          <h3>Xu hướng & đường trung bình</h3>
+          <table class="analysis-table"><tbody>
+            <tr><td>EMA20</td><td>${num(i.ema20,2)}</td></tr>
+            <tr><td>EMA50</td><td>${num(i.ema50,2)}</td></tr>
+            <tr><td>EMA200</td><td>${num(i.ema200,2)}</td></tr>
+            <tr><td>Volume MA20</td><td>${num(i.volume_ma20,0)}</td></tr>
+          </tbody></table>
+        </section>
+        <section class="analysis-subpanel">
+          <h3>Bollinger Bands</h3>
+          <table class="analysis-table"><tbody>
+            <tr><td>Upper Band</td><td>${num(i.bb_upper,2)}</td></tr>
+            <tr><td>Middle Band</td><td>${num(i.bb_mid,2)}</td></tr>
+            <tr><td>Lower Band</td><td>${num(i.bb_lower,2)}</td></tr>
+            <tr><td>Vị trí giá</td><td>${t.last_price!=null&&i.bb_upper!=null&&Number(t.last_price)>Number(i.bb_upper)?pill('Trên Upper','warn'):t.last_price!=null&&i.bb_lower!=null&&Number(t.last_price)<Number(i.bb_lower)?pill('Dưới Lower','warn'):pill('Trong dải','good')}</td></tr>
+          </tbody></table>
+        </section>
+      </div>
+      <section class="analysis-subpanel signal-section"><h3>Tín hiệu kích hoạt hiện tại</h3>${renderSignals(t.signals)}</section>`;
+  }
+
+  function bankMoney(v){
+    if(v===null || v===undefined || v==='' || Number.isNaN(Number(v))) return 'N/A';
+    const n=Number(v);
+    const sign=n<0?'-':'';
+    const a=Math.abs(n);
+    if(a>=1e12) return `${sign}${num(a/1e12,2)} nghìn tỷ đ`;
+    if(a>=1e9) return `${sign}${num(a/1e9,2)} tỷ đ`;
+    if(a>=1e6) return `${sign}${num(a/1e6,2)} triệu đ`;
+    return `${sign}${num(a,0)} đ`;
+  }
+
+  function renderBankIncomeTable(income=[]){
+    if(!income.length) return '<div class="empty-state">Chưa lấy được dữ liệu kết quả kinh doanh ngân hàng.</div>';
+    return `<div class="analysis-table-wrap">
+      <table class="analysis-table wide">
+        <thead>
+          <tr>
+            <th>Kỳ</th>
+            <th>TOI</th>
+            <th>Thu nhập lãi thuần</th>
+            <th>LN trước dự phòng</th>
+            <th>Dự phòng tín dụng</th>
+            <th>LNTT</th>
+            <th>LNST</th>
+          </tr>
+        </thead>
+        <tbody>${income.map(r=>`<tr>
+          <td>${esc(r.period)}</td>
+          <td>${esc(bankMoney(r.toi))}</td>
+          <td>${esc(bankMoney(r.nii))}</td>
+          <td>${esc(bankMoney(r.pre_provision_profit))}</td>
+          <td>${esc(bankMoney(r.provision_expense))}</td>
+          <td>${esc(bankMoney(r.profit_before_tax))}</td>
+          <td>${esc(bankMoney(r.profit_after_tax_parent ?? r.profit_after_tax_total))}</td>
+        </tr>`).join('')}</tbody>
+      </table>
+      <p class="subtle compact">TOI = Tổng thu nhập hoạt động. Chi phí/dự phòng giữ nguyên dấu theo nguồn dữ liệu.</p>
+    </div>`;
+  }
+
+  function renderIncomeTable(income=[]){
+    if(!income.length) return '<div class="empty-state">Chưa lấy được dữ liệu kết quả kinh doanh.</div>';
+    return `<div class="analysis-table-wrap"><table class="analysis-table wide"><thead><tr><th>Kỳ</th><th>Doanh thu</th><th>LN gộp</th><th>LN ròng</th><th>DT YoY</th><th>LN YoY</th></tr></thead><tbody>${income.map(r=>`<tr><td>${esc(r.period)}</td><td>${esc(money(r.revenue,r.revenue_formatted))}</td><td>${esc(money(r.gross_profit,r.gross_profit_formatted))}</td><td>${esc(money(r.net_income,r.net_income_formatted))}</td><td>${pct(r.revenue_growth_yoy)}</td><td>${pct(r.profit_growth_yoy)}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+
+  function renderBankBalanceTable(rows=[]){
+    if(!rows.length) return '<div class="empty-state">Chưa lấy được dữ liệu bảng cân đối ngân hàng.</div>';
+    return `<div class="analysis-table-wrap">
+      <table class="analysis-table wide">
+        <thead>
+          <tr>
+            <th>Kỳ</th>
+            <th>Tổng tài sản</th>
+            <th>Cho vay KH</th>
+            <th>Dự phòng cho vay</th>
+            <th>Tiền gửi KH</th>
+            <th>Tổng nợ phải trả</th>
+            <th>Vốn chủ sở hữu</th>
+            <th>CK đầu tư</th>
+            <th>Liên ngân hàng</th>
+            <th>Giấy tờ có giá</th>
+          </tr>
+        </thead>
+        <tbody>${rows.map(r=>`<tr>
+          <td>${esc(r.period)}</td>
+          <td>${esc(bankMoney(r.total_assets))}</td>
+          <td>${esc(bankMoney(r.customer_loans_gross))}</td>
+          <td>${esc(bankMoney(r.loan_loss_allowance))}</td>
+          <td>${esc(bankMoney(r.customer_deposits))}</td>
+          <td>${esc(bankMoney(r.total_liabilities))}</td>
+          <td>${esc(bankMoney(r.owners_equity))}</td>
+          <td>${esc(bankMoney(r.investment_securities))}</td>
+          <td>${esc(bankMoney(r.interbank_liabilities))}</td>
+          <td>${esc(bankMoney(r.issued_papers))}</td>
+        </tr>`).join('')}</tbody>
+      </table>
+      <p class="subtle compact">Cho vay KH dùng dư nợ gộp; dự phòng giữ nguyên dấu theo nguồn. Tiền gửi khách hàng là nguồn vốn huy động, không được diễn giải như nợ vay doanh nghiệp thông thường.</p>
+    </div>`;
+  }
+
+  function renderBankCashFlowTable(rows=[]){
+    if(!rows.length) return '<div class="empty-state">Chưa lấy được dữ liệu lưu chuyển tiền tệ ngân hàng.</div>';
+    return `<div class="analysis-table-wrap">
+      <table class="analysis-table wide">
+        <thead>
+          <tr>
+            <th>Kỳ</th>
+            <th>Dòng tiền HĐKD</th>
+            <th>Dòng tiền HĐĐT</th>
+            <th>Dòng tiền HĐTC</th>
+            <th>Biến động tiền ròng</th>
+            <th>Δ Cho vay KH</th>
+            <th>Δ Tiền gửi KH</th>
+          </tr>
+        </thead>
+        <tbody>${rows.map(r=>{
+          const cff=r.financing_cash_flow_explicit ?? (r.financing_cash_flow_validated?r.financing_cash_flow:null);
+          return `<tr>
+            <td>${esc(r.period)}</td>
+            <td>${esc(bankMoney(r.operating_cash_flow))}</td>
+            <td>${esc(bankMoney(r.investing_cash_flow))}</td>
+            <td>${esc(bankMoney(cff))}</td>
+            <td>${esc(bankMoney(r.net_change_in_cash))}</td>
+            <td>${esc(bankMoney(r.change_customer_loans))}</td>
+            <td>${esc(bankMoney(r.change_customer_deposits))}</td>
+          </tr>`;
+        }).join('')}</tbody>
+      </table>
+      <p class="subtle compact">HĐTC dùng subtotal VAS khi nguồn trả rõ; candidate cũ chỉ dùng khi đối chiếu tiền đầu kỳ và cuối kỳ khớp. Không tính Free Cash Flow hay CFO/LNST cho ngân hàng.</p>
+    </div>`;
+  }
+
+  function renderFundamental(f, scoring={}){
+    const r=(f.ratios||[])[0]||{};
+    const genericScore=f.score||{};
+    const b=f.balance||{};
+    const cf=(f.cash_flow||[])[0]||{};
+    const bank=(f.bank_metrics&&f.bank_metrics.available)?f.bank_metrics:null;
+    const bankFundamental=scoring.components?.fundamental||{};
+    const score=scoring.components?.fundamental||genericScore;
+    const bankIncome=Array.isArray(f.bank_income)?f.bank_income:[];
+    const bankBalance=Array.isArray(f.bank_balance)?f.bank_balance:[];
+    const bankCashFlow=Array.isArray(f.bank_cash_flow)?f.bank_cash_flow:[];
+    const displayRatio=bank||r;
+
+    const metricBlock=bank?`
+      <section class="analysis-subpanel">
+        <h3>Chỉ số tài chính ngân hàng${bank.period?` — ${esc(bank.period)}`:''}</h3>
+        <div class="data-grid analysis-kpi-grid">
+          ${dataCell('NIM', pct(bank.nim),'Biên lãi ròng')}
+          ${dataCell('CIR', pct(bank.cir),'Chi phí hoạt động / thu nhập')}
+          ${dataCell('LDR', pct(bank.ldr),'Dư nợ cho vay / huy động')}
+          ${dataCell('NII Growth', pct(bank.nii_growth),'Tăng trưởng thu nhập lãi thuần')}
+          ${dataCell('Credit Growth', pct(bank.credit_growth),'Tăng trưởng dư nợ cho vay')}
+          ${dataCell('Deposit Growth', pct(bank.deposit_growth),'Tăng trưởng huy động khách hàng')}
+          ${dataCell('Profit Growth', pct(bank.profit_growth),'Tăng trưởng lợi nhuận')}
+          ${dataCell('Provision Growth', pct(bank.provision_growth),'Tăng trưởng dự phòng rủi ro tín dụng')}
+        </div>
+      </section>`:`
+      <section class="analysis-subpanel">
+        <h3>Cấu trúc vốn & khả năng sinh lời</h3>
+        <div class="data-grid analysis-kpi-grid">
+          ${dataCell('Debt / Equity', num(f.debt_equity,2),'lần')}
+          ${dataCell('Current Ratio', num(f.current_ratio,2),'lần')}
+          ${dataCell('Net Margin', pct(f.net_margin),'Biên lợi nhuận ròng')}
+          ${dataCell('Gross Margin', pct(f.gross_margin),'Biên lợi nhuận gộp')}
+          </div></section>
+        <section class="analysis-subpanel"><h3>Tăng trưởng</h3><div class="data-grid analysis-kpi-grid">
+          ${dataCell('Revenue QoQ', pct(f.revenue_qoq),'Tăng trưởng doanh thu so với quý trước')}
+          ${dataCell('Profit QoQ', pct(f.profit_qoq),'Tăng trưởng lợi nhuận so với quý trước')}
+          ${dataCell('Revenue YoY', pct(f.revenue_yoy),'N/A nếu chưa đủ lịch sử cùng kỳ')}
+          ${dataCell('Profit YoY', pct(f.profit_yoy),'N/A nếu chưa đủ lịch sử cùng kỳ')}
+          </div></section>
+        <section class="analysis-subpanel"><h3>Dòng tiền</h3><div class="data-grid analysis-kpi-grid">
+          ${dataCell('CFO / Net Income', num(f.cfo_net_income,2),'lần')}
+          ${dataCell('Free Cash Flow', money(f.free_cash_flow,cf.free_cash_flow_formatted),'Dòng tiền tự do')}
+          ${dataCell('FCF Margin', pct(f.fcf_margin),'FCF / Doanh thu')}
+
+        </div>
+      </section>`;
+
+    return `
+      <div class="analysis-section-head">
+        <div>
+          
+          <h2>Phân tích cơ bản</h2><p>${esc(bank?.period_note||'')}</p><p>${bank?.partial_assessment?'Đánh giá một phần — còn thiếu chỉ tiêu ngân hàng.':''}</p><p>${esc(Object.entries(bank?.missing_reasons||{}).map(([k,v])=>`${k}: ${v}`).join('; '))}</p><p>${esc((score.warnings||[]).join('; '))}</p>
+        </div>
+        <div>${pill(score.grade?`Grade ${score.grade}`:'Chưa đủ dữ liệu',scoreTone(score.score))}</div>
+      </div>
+
+      <h3>Định giá & hiệu quả sinh lời</h3>
+        <div class="data-grid analysis-kpi-grid">
+        ${dataCell('P/E', num(displayRatio.pe,2),'lần')}
+        ${dataCell('P/B', num(displayRatio.pb,2),'lần')}
+        ${dataCell('ROE', pct(displayRatio.roe), 'Khả năng sinh lời trên VCSH')}
+        ${dataCell('ROA', pct(displayRatio.roa), 'Khả năng sinh lời trên tài sản')}
+        ${dataCell('EPS', num(displayRatio.eps,0),'đồng/cp')}
+        ${dataCell('Điểm cơ bản', (score.score==null?'N/A':`${num(score.score,0)}/100`), esc(score.grade||'N/A'))}
+      </div>
+
+      ${metricBlock}
+
+      <section class="analysis-subpanel">
+        <h3>${bank?'Bảng cân đối ngân hàng':'Bảng cân đối kế toán'}</h3>
+        ${bank?renderBankBalanceTable(bankBalance):`
+        <table class="analysis-table">
+          <tbody>
+            <tr><td>Năm / kỳ</td><td>${esc(b.year||'N/A')}</td></tr>
+            <tr><td>Tổng tài sản</td><td>${esc(money(b.total_assets,b.total_assets_formatted))}</td></tr>
+            <tr><td>Tổng nợ</td><td>${esc(money(b.total_debt,b.total_debt_formatted))}</td></tr>
+            <tr><td>Vốn chủ sở hữu</td><td>${esc(money(b.equity,b.equity_formatted))}</td></tr>
+            <tr><td>Tiền & tương đương tiền</td><td>${esc(money(b.cash,b.cash_formatted))}</td></tr>
+          </tbody>
+        </table>`}
+      </section>
+      ${bank?`
+      <section class="analysis-subpanel">
+        <h3>Dòng tiền ngân hàng</h3>
+        ${renderBankCashFlowTable(bankCashFlow)}
+      </section>`:''}
+
+      <section class="analysis-subpanel">
+        <h3>Kết quả kinh doanh các kỳ gần nhất</h3>
+        ${bank?renderBankIncomeTable(bankIncome):renderIncomeTable(f.income||[])}
+      </section>`;
+  }
+
+  function renderOverview(t,f,row,monitor){
+    const r=(f.ratios||[])[0]||{};
+    const overviewBank=(f.bank_metrics&&f.bank_metrics.available)?f.bank_metrics:null;
+    const overviewRatio=overviewBank||r;
+    const score=f.score||{};
+    const finalScore=row.final_score ?? row.screening_score;
+    const pending=latestBundle?.scope==='technical';
+    const monitorData=(monitor&&monitor.success)?monitor:null;
+    return `
+      <div class="analysis-section-head"><div><h2>Các chỉ số chính</h2></div></div>
+      <div class="data-grid overview-ratios">
+        ${dataCell('RSI',num(t.indicators?.rsi,2))}
+        ${dataCell('P/E',pending?'Đang tải':num(overviewRatio.pe,2),'lần')}
+        ${dataCell('ROE',pending?'Đang tải':pct(overviewRatio.roe))}
+      </div>
+      <div class="analysis-two-col overview-lower">
+        <section class="analysis-summary-box"><h3>Đánh giá cơ bản</h3><p>${esc(pending?'Biểu đồ đã sẵn sàng. Báo cáo tài chính đang được tải nền để tính P/E, ROE và điểm tổng hợp.':(score.summary_vi||'Chưa có đánh giá cơ bản.'))}</p>${pending?'<button type="button" class="button secondary" id="loadFinancialOverview">Xem tiến độ tài chính</button>':''}</section>
+        <section class="analysis-summary-box"><h3>Theo dõi 5 phiên</h3>${monitorData?`<p>Return 5 phiên: <strong>${pct(monitorData.return_5d,2)}</strong></p><p>RS vs VNIndex: <strong>${pct(monitorData.relative_strength_vnindex,2)}</strong></p><p>Action: ${pill(monitorData.system_action||'WATCH','warn')}</p>`:'<p>Chưa đủ snapshot 5 phiên hoặc chưa chạy EOD monitor.</p>'}</section>
+      </div>`;
+  }
+
+  function renderMonitor(m){
+    if(!m || !m.success) return '<div class="empty-state">Chưa đủ 5 phiên snapshot. Chạy <code>python -m monitoring.run_eod</code> sau mỗi phiên để tích lũy dữ liệu.</div>';
+    const fields=[
+      ['Return 5 phiên',pct(m.return_5d,2)],
+      ['Volatility 5 phiên',pct(m.volatility_5d,2)],
+      ['Max Drawdown',pct(m.max_drawdown_5d,2)],
+      ['RS vs VNIndex',pct(m.relative_strength_vnindex,2)],
+      ['RS vs VN30',pct(m.relative_strength_vn30,2)],
+      ['Technical Score thay đổi',num(m.technical_score_change,1)],
+      ['Tổng điểm',num(m.final_score,1)],
+      ['System Action',pill(m.system_action||'WATCH','warn')],
+    ];
+    return `<div class="analysis-section-head"><div><h2>Theo dõi 5 phiên giao dịch</h2></div></div><div class="data-grid">${fields.map(([a,b])=>dataCell(a,b)).join('')}</div>`;
+  }
+
+  function renderAI(){
+    $('tab-ai').innerHTML=`<div class="analysis-section-head"><div><h2>Nhận định AI</h2><p class="subtle compact">Dữ liệu kỹ thuật/cơ bản tải độc lập. Chỉ gọi Ollama khi bạn yêu cầu.</p></div></div><button id="runAI" class="button">Tạo Nhận định AI</button><div id="aiOut" class="analysis-ai-output"><p>Chưa chạy Nhận định AI.</p></div>`;
+    $('runAI')?.addEventListener('click',async e=>{
+      const btn=e.currentTarget,out=$('aiOut');btn.disabled=true;out.innerHTML='<p>AI đang phân tích dữ liệu…</p>';
+      try{
+        const full=await StockApp.api(`/api/analysis/${encodeURIComponent(symbol)}?type=full`);
+        const text=full.comprehensive_analysis||full.llm_analysis||'Chưa có nhận định. Kiểm tra Ollama và thử lại.';
+        StockApp.markdown(out,text);
+      }catch(err){out.innerHTML=`<div class="empty-state error">${esc(err.message)}<br>Nếu liên quan Ollama, chạy <code>ollama serve</code>.</div>`;}finally{btn.disabled=false;}
+    });
+  }
+
+  async function load(full=false){
+    full = full === true;
+    if(disposed || fullLoading || priceLoading)return;
+    if(full && latestBundle?.scope!=='technical' && !financeNeedsRetry)return;
+    fullLoading = full;priceLoading = !full;
+    const sequence=++requestSequence;
+    activeController=new AbortController();
+    if(full){
+      performance.mark('analysis-finance-start');
+      $('tab-fundamental').innerHTML='<p role="status" class="finance-loading">Đang tải báo cáo tài chính. Bạn có thể tiếp tục xem biểu đồ trong lúc chờ.</p>';
+    }else{setLoading(true);status('');}
+    try{
+      // Reuse the existing aggregate endpoint: price-only first, full analysis on financial-tab intent.
+      const bundle=await StockApp.api(`/api/analysis-data/${encodeURIComponent(symbol)}?chart_days=90${full?'':'&scope=technical'}`,{signal:activeController.signal});
+      if(disposed || sequence!==requestSequence || String(bundle.symbol||symbol).toUpperCase()!==symbol)return;
+      latestBundle = bundle;
+      const t=bundle.technical||{};
+      const f=bundle.fundamental||{};
+      const scoring=bundle.scoring||{};
+      const components=scoring.components||{};
+      const row={
+        final_score: scoring.final_score,
+        screening_score: scoring.final_score,
+        fundamental_score: components.fundamental?.score ?? f.score?.score,
+        valuation_score: components.valuation?.score,
+        technical_score: components.technical?.score,
+        risk_score: components.risk?.score,
+        grade: scoring.grade,
+        eligible: scoring.eligible,
+        action: scoring.action,
+      };
+      const m=bundle.monitor||null;
+      const chartRows=bundle.chart||[];
+
+      const componentScores=[
+        ['Tổng điểm',row.final_score??row.screening_score,'Điểm tổng hợp'],
+        ['Cơ bản',row.fundamental_score,'Chất lượng doanh nghiệp'],
+        ['Định giá',row.valuation_score,'Định giá'],
+        ['Kỹ thuật',row.technical_score,'Xu hướng & động lượng'],
+        ['An toàn',row.risk_score,components.fundamental?.available===false?'Đánh giá một phần; thiếu dữ liệu tài chính':'Cao = an toàn hơn'],
+      ];
+      if($('analysisQuote')) $('analysisQuote').innerHTML=`<strong class="instrument-price">${num(t.last_price,2)}</strong><div class="instrument-session"><span>nghìn đồng/cp</span><time datetime="${esc(t.last_date||'')}">Phiên ${esc(t.last_date?StockApp.formatDate(t.last_date):'chưa có dữ liệu')}</time></div>${pill(t.trend||'Chưa có xu hướng',trendTone(t.trend))}`;
+      $('scoreStrip').hidden=false;
+      document.querySelector('.analysis-main-panel').hidden=false;
+      $('scoreStrip').innerHTML=componentScores.map(([label,value,help])=>metricCard(label,value==null?(bundle.scope==='technical'?'Đang tải':'N/A'):num(value,1),help,scoreTone(value))).join('');
+
+      $('tab-overview').innerHTML=renderOverview(t,f,row,m);
+      $('loadFinancialOverview')?.addEventListener('click',()=>document.querySelector('[data-tab="fundamental"]')?.click());
+      $('tab-technical').innerHTML=bundle.technical?renderTechnical(t,chartRows):`<div class="empty-state error">${esc(bundle.errors?.technical||'Technical chưa tải được')}</div>`;
+      $('tab-fundamental').innerHTML=bundle.fundamental?renderFundamental(f,scoring):`<div class="empty-state error">${esc(bundle.errors?.fundamental||(bundle.scope==='technical'?'Đang chuẩn bị tải báo cáo tài chính…':'Fundamental chưa tải được'))}</div>`;
+      $('tab-monitor').innerHTML=renderMonitor(m);
+      renderAI();
+
+      const failures=[];
+      if(bundle.errors?.technical) failures.push(`kỹ thuật: ${bundle.errors.technical}`);
+      if(bundle.errors?.fundamental) failures.push(`cơ bản: ${bundle.errors.fundamental}`);
+      if(bundle.errors?.scoring) failures.push(`chấm điểm: ${bundle.errors.scoring}`);
+      // Monitor can legitimately be unavailable until 5 EOD snapshots exist, so it
+      // should not make the whole Analysis page look broken.
+      if(full){
+        const note=document.createElement('p');note.setAttribute('role','status');
+        note.className=failures.length?'finance-status error':'finance-status';
+        note.textContent=failures.length?`Tài chính tải chưa đầy đủ: ${failures.join(' | ')}`:'Đã tải báo cáo tài chính.';
+        financeNeedsRetry=Boolean(bundle.errors?.fundamental || bundle.errors?.bank_income || bundle.errors?.bank_balance || bundle.errors?.bank_cash_flow);
+        if(financeNeedsRetry){
+          const retry=document.createElement('button');retry.type='button';retry.className='button secondary';retry.textContent='Thử tải lại tài chính';retry.onclick=()=>load(true);note.append(document.createTextNode(' '),retry);
+        }
+        $('tab-fundamental').prepend(note);
+        status(financeNeedsRetry?'Phân tích chưa đầy đủ: phần cơ bản có lỗi. Bạn có thể thử lại riêng trong tab Phân tích cơ bản.':'Đã hoàn tất phân tích kỹ thuật và cơ bản. Kết quả Tổng quan đã cập nhật.',financeNeedsRetry,!financeNeedsRetry);
+        performance.mark('analysis-finance-ready');
+      }else if(failures.length)status(`Không tải được dữ liệu giá: ${failures.join(' | ')}`,true);
+      else status('Đã tải biểu đồ giá. Báo cáo tài chính đang tải nền; bạn có thể tiếp tục xem biểu đồ.',false,true);
+    }catch(err){
+      if(disposed || sequence!==requestSequence || err.name==='AbortError')return;
+      if(full){
+        financeNeedsRetry=true;
+        status('Phân tích kỹ thuật đã sẵn sàng; phần cơ bản gặp lỗi. Mở tab Phân tích cơ bản để thử lại.',true);
+        const box=$('tab-fundamental');box.replaceChildren();
+        const message=document.createElement('p');message.setAttribute('role','alert');message.textContent=`Không tải được tài chính ${symbol}: ${err.message}`;
+        const retry=document.createElement('button');retry.type='button';retry.className='button secondary';retry.textContent='Thử tải lại tài chính';retry.onclick=()=>load(true);box.append(message,retry);
+      }else status(`Không thể tải phân tích ${symbol}: ${err.message}`,true);
+    }finally{if(sequence===requestSequence){fullLoading=false;priceLoading=false;if(!full){setLoading(false);if(latestBundle?.scope==='technical'){requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!disposed && sequence===requestSequence){performance.mark('analysis-price-rendered');load(true);}}));}}}}
+  }
+
+  $('analysisSymbolForm')?.addEventListener('submit',(e)=>{
+    e.preventDefault();
+    const next=String($('analysisSymbolInput')?.value||'').trim().toUpperCase();
+    if(!/^[A-Z]{3}$/.test(next)){StockApp.toast('Mã cổ phiếu phải gồm đúng 3 chữ cái A-Z.',true);return;}
+    if(next===symbol && (priceLoading || fullLoading)){StockApp.toast('Mã này đang được phân tích. Vui lòng chờ.',false);return;}
+    window.location.href=`/analysis/${encodeURIComponent(next)}`;
+  });
+  $('refreshAnalysis')?.addEventListener('click',load);
+  function snapshotFromBundle(bundle){
+    if(!bundle?.technical) return null;
+    const t=bundle.technical||{};
+    const i=t.indicators||{};
+    const scoring=bundle.scoring||{};
+    const c=scoring.components||{};
+    const chart=Array.isArray(bundle.chart)?bundle.chart:[];
+    const bar=chart.length?chart[chart.length-1]:{};
+    const score=(name)=>c?.[name]?.score ?? null;
+    const tradeDate=String(t.last_date||bar.date||'').slice(0,10);
+    if(!tradeDate) return null;
+    return {
+      trade_date: tradeDate,
+      open: bar.open ?? null, high: bar.high ?? null, low: bar.low ?? null,
+      close: t.last_price ?? bar.close ?? null, volume: bar.volume ?? null,
+      rsi: i.rsi ?? null, macd: i.macd ?? null, macd_signal: i.macd_signal ?? null,
+      ema20: i.ema20 ?? null, ema50: i.ema50 ?? null, ema200: i.ema200 ?? null,
+      technical_score: score('technical'), fundamental_score: score('fundamental'),
+      valuation_score: score('valuation'), risk_score: score('risk'),
+      final_score: scoring.final_score ?? null,
+      captured_at: new Date().toISOString()
+    };
+  }
+
+  $('addCurrentWatch')?.addEventListener('click',async()=>{
+    try{
+      const snapshot=snapshotFromBundle(latestBundle);
+      await StockApp.api('/api/watchlist',{method:'POST',body:JSON.stringify({symbol,snapshot})});
+      StockApp.toast(snapshot ? `${symbol} đã vào Watchlist và lưu dữ liệu phân tích mới nhất` : `${symbol} đã vào Watchlist; chạy EOD để có giá/score`);
+    }catch(e){StockApp.toast(e.message,true);}
+  });
+  if(symbol){
+    load();
+  }else{
+    setLoading(false);
+    status('Nhập mã cổ phiếu để bắt đầu phân tích.');
+    $('analysisSymbolInput')?.focus();
+  }
+})();

@@ -1,0 +1,399 @@
+{
+  "counts": {
+    "Đạt": 36,
+    "Lỗi": 2,
+    "Chưa kiểm được": 1
+  },
+  "cases": [
+    {
+      "id": "P01",
+      "group": "Danh mục",
+      "operation": "Thêm vị thế rồi sửa số lượng/giá vốn; tạo app mới đọc lại",
+      "expected": "Giữ đúng dữ liệu qua vòng đời ứng dụng",
+      "observed": "Thêm/sửa 25 cp, giá vốn19, đọc lại bằng Flask app mới còn nguyên",
+      "status": "Đạt",
+      "kind": "API thật, DB QA",
+      "proof": "api/P01.json"
+    },
+    {
+      "id": "P02",
+      "group": "Danh mục",
+      "operation": "Nhập số lượng sai; xóa vị thế",
+      "expected": "400 và danh mục trống hợp lệ",
+      "observed": "Số lượng sai bị400, xóa vị thế về danh mục trống",
+      "status": "Đạt",
+      "kind": "API thật, DB QA",
+      "proof": "api/P02.json"
+    },
+    {
+      "id": "W01",
+      "group": "Theo dõi",
+      "operation": "Thêm SHS; đọc lại; xóa",
+      "expected": "Mã đúng, tác vụ cập nhật đăng ký ở backend",
+      "observed": "Thêm/đọc lại/xóa SHS; bootstrap queued, không lấy giá trong request",
+      "status": "Đạt",
+      "kind": "API thật, DB QA",
+      "proof": "api/W01.json"
+    },
+    {
+      "id": "S01",
+      "group": "Bộ lọc",
+      "operation": "Chạy HPG/PVD/ZZZ qua route thật",
+      "expected": "Bảng từng phần; không đổi điểm giữa bộ lọc/phân tích",
+      "observed": "2 mã hợp lệ giữ kết quả, ZZZ thiếu; điểm HPG bằng endpoint cùng kỳ",
+      "status": "Đạt",
+      "kind": "Payload nguồn phát lại, route/scorer thật",
+      "proof": "api/S01.json"
+    },
+    {
+      "id": "S02",
+      "group": "Bộ lọc",
+      "operation": "Tất cả nguồn lỗi; nhập mã sai",
+      "expected": "Giữ kết quả cũ; không giả bảng rỗng thành thành công",
+      "observed": "Nguồn lỗi toàn bộ giữ file kết quả tốt, mã sai trả400",
+      "status": "Đạt",
+      "kind": "Lỗi nguồn mô phỏng",
+      "proof": "api/S02.json"
+    },
+    {
+      "id": "A02",
+      "group": "Phân tích",
+      "operation": "Nguồn lỗi xác thực lần đầu; Thử lại; hai lần bấm nhanh",
+      "expected": "Lượt mới vượt xác thực, job đang chạy được dùng chung",
+      "observed": "Retry có ID mới, bấm trùng cùng ID; hồ sơ gọi2 lần, kỹ thuật/cơ bản1 lần",
+      "status": "Đạt",
+      "kind": "Nguồn mô phỏng, worker/API thật",
+      "proof": "api/A02.json"
+    },
+    {
+      "id": "M01",
+      "group": "Theo dõi 5 phiên",
+      "operation": "Đọc 6 giá chốt với chỉ số cùng hai ngày",
+      "expected": "TB5, biến động6 giá, RS đúng; thiếu VN30 không mất VNINDEX",
+      "observed": "TB103; lợi suất5%; RS VNINDEX2 điểm%; VN30 thiếu giữ null",
+      "status": "Đạt",
+      "kind": "OHLCV mô phỏng",
+      "proof": "api/M01.json"
+    },
+    {
+      "id": "M02",
+      "group": "Theo dõi 5 phiên",
+      "operation": "Hai điểm bằng0 rồi bỏ mốc đầu",
+      "expected": "0 là dữ liệu hợp lệ; thiếu lịch sử là null",
+      "observed": "Thay đổi0 điểm hợp lệ; thiếu mốc đầu trảnull kèm ngày thiếu",
+      "status": "Đạt",
+      "kind": "Điểm/OHLCV mô phỏng",
+      "proof": "api/M02.json"
+    },
+    {
+      "id": "M03",
+      "group": "Báo cáo & tín hiệu",
+      "operation": "Bản ghi sau nửa đêm; không kích hoạt; lỗi bộ quy tắc",
+      "expected": "Tra theo ngày dữ liệu và phân biệt ba trạng thái",
+      "observed": "Ngày dữ liệu30/11 khớp bản tạo01/12; không kích hoạt và lỗi là hai trạng thái",
+      "status": "Đạt",
+      "kind": "Bản ghi QA mô phỏng",
+      "proof": "api/M03.json"
+    },
+    {
+      "id": "E01",
+      "group": "Scheduler",
+      "operation": "Chạy 14:44/14:45/14:59/15:00; restart và ngày nghỉ",
+      "expected": "Đúng sàn, một mã nhiều danh sách không tải trùng",
+      "observed": "14:45 HOSE;15:00 HNX/UPCOM và đối soát HOSE; union chống trùng; restart/nghỉ không gọi thêm",
+      "status": "Đạt",
+      "kind": "Đồng hồ/lịch/nguồn mô phỏng",
+      "proof": "api/E01.json"
+    },
+    {
+      "id": "E02",
+      "group": "Scheduler",
+      "operation": "Khởi động sau giờ; nguồn trả phiên cũ rồi trả phiên mới",
+      "expected": "Không gắn ngày mới cho giá cũ; thử lại có trạng thái",
+      "observed": "Khởi động14:50 xử lý bùHOSE; nguồn phiên cũ chờ, phiên mới hoàn tất",
+      "status": "Đạt",
+      "kind": "Đồng hồ/nguồn mô phỏng",
+      "proof": "api/E02.json"
+    },
+    {
+      "id": "N02",
+      "group": "RSS/PhoBERT",
+      "operation": "Một bài gắn HPG/PVD; URL tracking trùng; suy luận lỗi",
+      "expected": "Chống trùng URL, nhiều mã, tin vẫn hiển thị",
+      "observed": "Một URL chuẩn gắn2mã; cập nhật lại không sinh trùng; model lỗi vẫn hiện tin",
+      "status": "Đạt",
+      "kind": "RSS/model mô phỏng",
+      "proof": "api/N02.json"
+    },
+    {
+      "id": "N03",
+      "group": "RSS/PhoBERT",
+      "operation": "Nguồn RSS timeout sau khi đã có tin",
+      "expected": "Giữ tin và phân biệt lỗi nguồn",
+      "observed": "RSS timeout giữ một bài gắn hai mã đã lưu",
+      "status": "Đạt",
+      "kind": "Nguồn mô phỏng",
+      "proof": "api/N03.json"
+    },
+    {
+      "id": "C03",
+      "group": "Chat AI",
+      "operation": "Hỏi kỳ số liệu khi chỉ có mô tả RSS",
+      "expected": "Giữ đúng mức đọc và nguồn của bài",
+      "observed": "Câu trả lời ghi rõ chỉ dựa mô tả RSS, không giả đã đọc thân bài",
+      "status": "Đạt",
+      "kind": "RSS/model mô phỏng",
+      "proof": "api/C03.json"
+    },
+    {
+      "id": "S03",
+      "group": "Bộ lọc",
+      "operation": "Nhập3mã, bấm chạy, lọc đạt điều kiện, sắp xếp/đặt lại",
+      "expected": "Giữ mã hợp lệ, hiển thị lỗi từng mã, bộ lọc làm việc trên kết quả",
+      "observed": "3 dòng, ZZZ bị loại khi bật lọc, nút chạy thoát trạng thái bận",
+      "status": "Đạt",
+      "kind": "UI Flask, response từ route/scorer phát lại",
+      "proof": "images/02b-bo-loc-tung-phan-qa.png"
+    },
+    {
+      "id": "S04",
+      "group": "Bộ lọc",
+      "operation": "Thêm HPG từ dòng kết quả vào Theo dõi",
+      "expected": "POST thành công và mã xuất hiện đúng1lần",
+      "observed": "Mã xuất hiện ở GETwatchlist trên DB QA",
+      "status": "Đạt",
+      "kind": "UI thật / QA DB",
+      "proof": "api/ui-mutations.json"
+    },
+    {
+      "id": "W02",
+      "group": "Theo dõi",
+      "operation": "Thêm SHS, F5, xóa qua nút trên dòng",
+      "expected": "Giữ mã sau F5; xóa đúng mã",
+      "observed": "Thêm/đọc lại/xóa đạt; mã thiếu giá hiển thị chưa có",
+      "status": "Đạt",
+      "kind": "UI thật / QA DB",
+      "proof": "api/ui-mutations.json"
+    },
+    {
+      "id": "P03",
+      "group": "Danh mục",
+      "operation": "Thêm/sửa HPG qua form, F5, kiểm tra lãi lỗ, xóa",
+      "expected": "Số lượng/giá vốn/P&L khớp phép tính; không nhầm vị thế",
+      "observed": "25cp ×(giá−18,5), đọc lại đúng rồi xóa",
+      "status": "Đạt",
+      "kind": "UI thật / QA DB",
+      "proof": "images/08b-danh-muc-sua-vi-the-qa.png"
+    },
+    {
+      "id": "W03",
+      "group": "Theo dõi",
+      "operation": "Nguồn/API503 lúc mở trang rồi bấm Thử lại",
+      "expected": "Thông báo lỗi rõ, thử lại phục hồi bảng",
+      "observed": "Có lỗi tải rồi phục hồi7mã, không giả giá0",
+      "status": "Đạt",
+      "kind": "HTTP mô phỏng trên UI Flask",
+      "proof": "api/ui-mutations.json"
+    },
+    {
+      "id": "M04",
+      "group": "Báo cáo & tín hiệu",
+      "operation": "Hiển thị bản ghi success=true, signals=[], không có system_action",
+      "expected": "Không có tín hiệu kích hoạt, khớp monitor.signal_status=no_trigger",
+      "observed": "UI hiển thị Theo dõi do fallback x.action mặc định WATCH ở database.save_recommendation",
+      "status": "Lỗi",
+      "kind": "Bản ghi tạo bởi helper SQLite thật trên DB QA, phát lại JSON lên UI",
+      "proof": "images/90-loi-nhan-tin-hieu-khong-kich-hoat.png"
+    },
+    {
+      "id": "D01",
+      "group": "Tổng quan",
+      "operation": "Mở dashboard đã lưu",
+      "expected": "Ngày, đơn vị, chỉ số và danh mục đúng",
+      "observed": "VNINDEX 1.669,74; VN30 1.772,48 ngày 02/12, cùng vùng nhìn với lãi/lỗ",
+      "status": "Đạt",
+      "proof": "images/01-tong-quan-desktop.png",
+      "kind": "Thật đã lưu"
+    },
+    {
+      "id": "D02",
+      "group": "Tổng quan",
+      "operation": "Phát lại dashboard thiếu VN30",
+      "expected": "Giữ null; chỉ số khác vẫn hiện",
+      "observed": "VN30 —; VNINDEX vẫn 1.669,74; không NaN",
+      "status": "Đạt",
+      "proof": "api/final-ui-checks.json",
+      "kind": "Mô phỏng thiếu trường trên UI"
+    },
+    {
+      "id": "A01",
+      "group": "Phân tích",
+      "operation": "Bấm HPG; rời trang khi BCTC đang chạy; quay lại/F5/hai tab",
+      "expected": "Giá trước; worker tiếp tục; cùng job",
+      "observed": "202 sau 0,635s; giá 12,172s; complete 96,030s; 51 HTTP FHSC; cùng ID",
+      "status": "Đạt",
+      "proof": "api/hpg-live.json",
+      "kind": "FHSC thật / Flask QA qua run.ps1"
+    },
+    {
+      "id": "F01",
+      "group": "BCTC/định giá",
+      "operation": "Phát lại PVD lịch sử, chuyển Quý/Năm",
+      "expected": "Đúng mốc và YoY, không đổi số năm",
+      "observed": "EPS 975,424…; PE 16,608…; PB 0,87444…; YoY 25,01/-70,5; năm giữ 15,17/0,94/1.868",
+      "status": "Đạt",
+      "proof": "api/pvd-replay-trace.json",
+      "kind": "Frame FHSC phát lại + BCTC đã đối chiếu"
+    },
+    {
+      "id": "F02",
+      "group": "BCTC/định giá",
+      "operation": "Đọc JSON và UI HPG vừa hoàn tất",
+      "expected": "Kỳ/nguồn/ước tính khớp",
+      "observed": "Giá 20.100đ ngày03/12; EPS ước tính3.250,80668, UI3.251; PE6,18/PB1,14; điểm77",
+      "status": "Đạt",
+      "proof": "images/04b-dinh-gia-hpg-live.png",
+      "kind": "Giá/BCTC FHSC thật + bản ghi định giá đã đối chiếu"
+    },
+    {
+      "id": "F03",
+      "group": "BCTC ngân hàng",
+      "operation": "Mở ACB đã lưu, kiểm tra đầu vào thiếu",
+      "expected": "Không điền số năm vào ô quý; null có lý do",
+      "observed": "Quý N/A thiếu cơ sở/CP cuối kỳ; ROE17,5577% năm2025; điểm65 đánh giá một phần; NIM/CIR/LDR/growth null",
+      "status": "Đạt",
+      "proof": "api/acb-saved.json",
+      "kind": "Thật đã lưu, không gọi mới"
+    },
+    {
+      "id": "F04",
+      "group": "Nhất quán điểm",
+      "operation": "Mở Tổng quan PVD cùng job",
+      "expected": "Nhận xét khớp bộ điểm đang dùng",
+      "observed": "Dải điểm dùng scoring.components.fundamental.score=51; nhận xét dùng fundamental.score.summary_vi=28/100",
+      "status": "Lỗi",
+      "proof": "images/91-loi-hai-diem-co-ban-pvd.png",
+      "kind": "Cùng JSON phát lại / UI thật"
+    },
+    {
+      "id": "N01",
+      "group": "RSS",
+      "operation": "Cập nhật feed thật hai lần",
+      "expected": "Một lần/feed/lượt; chống trùng",
+      "observed": "7 feed đều200/retry0; 300bài/lượt; mới1 rồi0, matched3, analyzed0",
+      "status": "Đạt",
+      "proof": "api/rss-live-2.json",
+      "kind": "RSS HTTP thật, kho QA"
+    },
+    {
+      "id": "N04",
+      "group": "PhoBERT",
+      "operation": "Ba tiêu đề và đầu vào rỗng",
+      "expected": "Checkpoint thật; nhãn và lỗi rỗng đúng",
+      "observed": "Tích cực/Trung tính/Tiêu cực; rỗng400; UI có kết quả",
+      "status": "Đạt",
+      "proof": "api/phobert-real.json",
+      "kind": "Checkpoint thật, mẫu minh họa"
+    },
+    {
+      "id": "N05",
+      "group": "Đánh giá model",
+      "operation": "Tìm test độc lập gắn checkpoint",
+      "expected": "Có n/macro-F1 khi đủ căn cứ",
+      "observed": "Chỉ thấy hai notebook, train đọc final_dataset.csv nhưng file không có; chưa đủ để tính macro-F1",
+      "status": "Chưa kiểm được",
+      "proof": "api/dataset-audit.json",
+      "kind": "Kiểm tra file"
+    },
+    {
+      "id": "C01",
+      "group": "Chat AI",
+      "operation": "Mở/bấm gợi ý PVD; Enter VN30; xem mobile",
+      "expected": "Đúng1turn, giữ mã/kỳ, không gọi nguồn/model",
+      "observed": "Bấm1turn; Enter giữ13/11–20/11; 0FHSC/0Ollama; mobile có câu hỏi/nút",
+      "status": "Đạt",
+      "proof": "api/ui-screens-chat.json",
+      "kind": "PVD phát lại đã lưu / browser thật"
+    },
+    {
+      "id": "C02",
+      "group": "Chat AI",
+      "operation": "Tắt Ollama; hỏi giá/RSI, hỏi tiếp VN30/HPG; xem bản cũ/mới",
+      "expected": "Tra cứu vẫn chạy, tách ngày",
+      "observed": "RSI20/11=37,50; mới nhất02/12=50,20; HPG đúng mã; các lượt0FHSC/0Ollama",
+      "status": "Đạt",
+      "proof": "api/offline-chat.json",
+      "kind": "Giá thật đã lưu; dừng Ollama thật"
+    },
+    {
+      "id": "C04",
+      "group": "Chat bài báo",
+      "operation": "Hỏi bài100tỷ rồi đổi bài khi chờ",
+      "expected": "Phản hồi giữ đúng lượt/bài",
+      "observed": "Qwen13,625s:100tỷ là vốn điều lệ; đổi bài1 không gán phản hồi bài11 sang bài1;0FHSC/1Ollama",
+      "status": "Đạt",
+      "proof": "api/chat-article-real.json",
+      "kind": "Bài thật đã lưu; Qwen thật, cache tách riêng"
+    },
+    {
+      "id": "C05",
+      "group": "Chat AI lỗi",
+      "operation": "Hỏi tự do khi Ollama đã dừng",
+      "expected": "Lỗi dễ hiểu, thử lại được, giữ tin",
+      "observed": "retryable=true;0FHSC/1HTTP Ollama lỗi/0generation; RSS vẫn còn",
+      "status": "Đạt",
+      "proof": "api/offline-chat.json",
+      "kind": "Ollama tắt thật"
+    },
+    {
+      "id": "C06",
+      "group": "Chat đang tải",
+      "operation": "Giữ GETjob lịch sử, hỏi RSI phiên này",
+      "expected": "Không rơi sang dữ liệu latest khác ngày",
+      "observed": "data_pending=true; báo đợi bản PVD;0FHSC/0Ollama; sau đó tải cùng job",
+      "status": "Đạt",
+      "proof": "api/final-ui-checks.json",
+      "kind": "Độ trễ mạng mô phỏng / backend thật"
+    },
+    {
+      "id": "C07",
+      "group": "Chat Quý/Năm",
+      "operation": "Hỏi PE/PB/EPS rồi chuyển Năm hỏi lại",
+      "expected": "Khớp UI, kỳ, phương pháp",
+      "observed": "Quý16,61/0,87/975 ước tính; Năm15,17/0,94/1.868;0FHSC/0Ollama",
+      "status": "Đạt",
+      "proof": "api/final-ui-checks.json",
+      "kind": "Job lịch sử phát lại đã lưu"
+    },
+    {
+      "id": "C08",
+      "group": "Chat thao tác",
+      "operation": "Bấm gợi ý hai lần cùng event loop",
+      "expected": "Một POST/một lượt",
+      "observed": "Đúng1POST và1turn mới",
+      "status": "Đạt",
+      "proof": "api/final-ui-checks.json",
+      "kind": "Browser thật / DB QA"
+    },
+    {
+      "id": "U01",
+      "group": "Giao diện/vận hành",
+      "operation": "1440/1024/390/desktop thấp;1/40dòng; phím/kéo/vuốt/forced-colors",
+      "expected": "Không tràn trang/mất cột; cuộn đúng vùng",
+      "observed": "35 kiểm tra đạt; drag296px/touch185px; JSerrors=[]; forced-colors auto",
+      "status": "Đạt",
+      "proof": "api/scrollbars-final.json",
+      "kind": "UI thật, dòng nhân bản chỉ cho layout"
+    },
+    {
+      "id": "U02",
+      "group": "Giao diện/vận hành",
+      "operation": "Mở các màn hình, chụp cùng Edge/zoom",
+      "expected": "Không lỗiJS/tràn ngang ở bộ màn hình chụp",
+      "observed": "14ảnh lượt chính, thêm ảnh focus;1440×900/390×844,zoom1; pageerrors=[]",
+      "status": "Đạt",
+      "proof": "api/ui-screens-chat.json",
+      "kind": "UI Flask, nguồn theo từng ảnh"
+    }
+  ]
+}

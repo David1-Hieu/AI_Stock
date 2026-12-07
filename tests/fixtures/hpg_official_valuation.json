@@ -1,0 +1,64 @@
+{
+  "mode": "official_pdf_input_replay_with_saved_FHSC_price_NOT_live_API",
+  "record": {
+    "symbol": "HPG",
+    "period": "2026-Q3",
+    "scope": "consolidated",
+    "reviewed": true,
+    "input_origin": "official_pdf_replay",
+    "source_label": "BCTC hợp nhất Hòa Phát — đối chiếu PDF, phát lại kiểm thử",
+    "published_at": "2026-10-29",
+    "profit_inputs": [
+      {
+        "period": "2025-FY",
+        "value_vnd": 15453174006223,
+        "coefficient": 1,
+        "definition": "parent_profit_after_tax",
+        "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/03/20260327-hpg-bctc-hop-nhat-nam-2025-sau-kiem-toan.pdf",
+        "pdf_page": 10
+      },
+      {
+        "period": "2025-9M",
+        "value_vnd": 11589090380691,
+        "coefficient": -1,
+        "definition": "parent_profit_after_tax",
+        "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+        "pdf_page": 6
+      },
+      {
+        "period": "2026-9M",
+        "value_vnd": 23582361859679,
+        "coefficient": 1,
+        "definition": "parent_profit_after_tax",
+        "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+        "pdf_page": 6
+      }
+    ],
+    "shares": {
+      "period": "2026-Q3",
+      "value": 8442964520,
+      "definition": "ordinary_shares_outstanding_end",
+      "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+      "pdf_page": 29,
+      "issued": 8442964520,
+      "treasury": 0
+    },
+    "equity": {
+      "period": "2026-Q3",
+      "unit": "VND",
+      "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+      "pdf_page": 5,
+      "total_equity_vnd": 149568352619326,
+      "noncontrolling_vnd": 772935036121,
+      "non_common_equity_vnd": 0,
+      "deductions_complete": true
+    },
+    "review_note": "FY2025 LNST mẹ kiểm toán tr.10 khớp số lợi nhuận FY2025 trong bảng biến động vốn chủ tr.27 Q3/2026. 9T so sánh và hiện hành lấy cùng BCTC Q3. Không coi là EPS cơ bản; dùng cổ phiếu cuối kỳ, phát hành thêm 767.498.665 cp."
+  },
+  "price": {
+    "last_price": 20.45,
+    "last_date": "2026-11-20",
+    "price_unit": "thousand_vnd",
+    "market_source": "vnstock6:fhsc"
+  }
+}

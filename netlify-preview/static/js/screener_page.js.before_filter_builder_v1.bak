@@ -1,0 +1,255 @@
+(()=>{
+  const MAX_SYMBOLS=15;
+  const DEFAULT_SYMBOLS=['FPT','VCB','MBB','HPG','VNM'];
+
+  const body=document.getElementById('screeningBody');
+  const meta=document.getElementById('screeningMeta');
+  const field=document.getElementById('screenerChipField');
+  const chipsEl=document.getElementById('screenerChips');
+  const input=document.getElementById('screenerSymbolInput');
+  const countEl=document.getElementById('screenerTickerCount');
+  const errorEl=document.getElementById('screenerInputError');
+  const runBtn=document.getElementById('runScreening');
+  const reloadBtn=document.getElementById('reloadScreening');
+  const forceRefresh=document.getElementById('screenerForceRefresh');
+
+  let symbols=[...DEFAULT_SYMBOLS];
+
+  const normalize=(value)=>String(value||'').trim().toUpperCase();
+  const valid=(symbol)=>/^[A-Z]{3}$/.test(symbol);
+
+  const setError=(message='')=>{
+    errorEl.textContent=message;
+  };
+
+  const updateCount=()=>{
+    countEl.textContent=`${symbols.length} / ${MAX_SYMBOLS} mã`;
+    countEl.classList.toggle('is-full',symbols.length>=MAX_SYMBOLS);
+    input.disabled=symbols.length>=MAX_SYMBOLS;
+  };
+
+  const renderChips=()=>{
+    chipsEl.innerHTML=symbols.map(symbol=>`
+      <span class="screener-chip">
+        ${StockApp.escape(symbol)}
+        <button
+          type="button"
+          class="remove-screener-chip"
+          data-symbol="${StockApp.escape(symbol)}"
+          aria-label="Xóa ${StockApp.escape(symbol)}"
+          title="Xóa ${StockApp.escape(symbol)}"
+        >×</button>
+      </span>
+    `).join('');
+
+    document.querySelectorAll('.remove-screener-chip').forEach(btn=>{
+      btn.addEventListener('click',(event)=>{
+        event.stopPropagation();
+        symbols=symbols.filter(symbol=>symbol!==btn.dataset.symbol);
+        setError('');
+        renderChips();
+        input.focus();
+      });
+    });
+
+    updateCount();
+  };
+
+  const addTokens=(raw)=>{
+    const tokens=String(raw||'')
+      .split(/[\s,;]+/)
+      .map(normalize)
+      .filter(Boolean);
+
+    if(!tokens.length) return;
+
+    const invalid=tokens.filter(symbol=>!valid(symbol));
+    if(invalid.length){
+      setError(`Mã không hợp lệ: ${invalid.slice(0,5).join(', ')}. Mã cổ phiếu phải gồm 3 chữ cái.`);
+    }else{
+      setError('');
+    }
+
+    for(const symbol of tokens){
+      if(!valid(symbol) || symbols.includes(symbol)) continue;
+      if(symbols.length>=MAX_SYMBOLS){
+        setError(`Tối đa ${MAX_SYMBOLS} mã mỗi lần chạy.`);
+        break;
+      }
+      symbols.push(symbol);
+    }
+
+    input.value='';
+    renderChips();
+  };
+
+  field?.addEventListener('click',()=>input?.focus());
+
+  input?.addEventListener('keydown',(event)=>{
+    if(['Enter',',',';',' '].includes(event.key)){
+      event.preventDefault();
+      addTokens(input.value);
+      return;
+    }
+
+    if(event.key==='Backspace' && !input.value && symbols.length){
+      symbols.pop();
+      renderChips();
+    }
+
+    if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){
+      event.preventDefault();
+      run();
+    }
+  });
+
+  input?.addEventListener('input',()=>{
+    if(/[,\s;]/.test(input.value)){
+      addTokens(input.value);
+    }
+  });
+
+  input?.addEventListener('paste',(event)=>{
+    const pasted=event.clipboardData?.getData('text')||'';
+    if(/[\s,;]/.test(pasted)){
+      event.preventDefault();
+      addTokens(pasted);
+    }
+  });
+
+  input?.addEventListener('blur',()=>{
+    if(input.value.trim()) addTokens(input.value);
+  });
+
+  const formatRs=(value)=>{
+    if(value===null || value===undefined || value===''){
+      return '<span class="rs-value rs-na">—</span>';
+    }
+    const number=Number(value);
+    if(Number.isNaN(number)){
+      return '<span class="rs-value rs-na">—</span>';
+    }
+    const cls=number>0?'rs-positive':number<0?'rs-negative':'rs-neutral';
+    const sign=number>0?'+':'';
+    return `<span class="rs-value ${cls}">${sign}${number.toFixed(2)}%</span>`;
+  };
+
+  const loading=(text)=>{
+    meta.textContent=text;
+    body.innerHTML='<tr><td colspan="12" class="subtle">Đang xử lý...</td></tr>';
+  };
+
+  const attachWatchlist=()=>{
+    document.querySelectorAll('.add-watch').forEach(btn=>{
+      btn.addEventListener('click',async()=>{
+        try{
+          await StockApp.api('/api/watchlist',{
+            method:'POST',
+            body:JSON.stringify({symbol:btn.dataset.symbol})
+          });
+          StockApp.toast(`${btn.dataset.symbol} đã vào Watchlist`);
+        }catch(e){
+          StockApp.toast(e.message,true);
+        }
+      });
+    });
+  };
+
+  const render=(r)=>{
+    const rows=r.data||[];
+    const elapsed=r.elapsed_seconds!=null?` · ${StockApp.num(r.elapsed_seconds)}s`:'';
+    const source=r.source==='web_screener'?'Web Screener':'Batch gần nhất';
+    const errors=(r.errors||[]).length;
+    const rsCoverage=r.rs_coverage_count;
+    const rsBenchmark=r.rs_benchmark||'VNINDEX';
+    const rsMeta=rsCoverage!=null?` · RS ${rsCoverage}/${rows.length} vs ${rsBenchmark}`:'';
+
+    meta.textContent=`${source} · ${rows.length} mã · Eligible ${r.eligible_count??'—'}${rsMeta}${elapsed}${errors?` · ${errors} lỗi`:''}`;
+
+    if(!rows.length){
+      body.innerHTML='<tr><td colspan="12" class="subtle">Chưa có kết quả screening.</td></tr>';
+      return;
+    }
+
+    body.innerHTML=rows.map((x,i)=>`
+      <tr>
+        <td>${x.rank||i+1}</td>
+        <td>
+          <a class="ticker-link" href="/analysis/${StockApp.escape(x.symbol)}">
+            ${StockApp.escape(x.symbol)}
+          </a>
+          ${x.error?`<span class="screener-row-warning" title="${StockApp.escape(x.error)}">⚠</span>`:''}
+        </td>
+        <td><strong>${StockApp.num(x.final_score??x.screening_score)}</strong></td>
+        <td>${StockApp.num(x.fundamental_score)}</td>
+        <td>${StockApp.num(x.valuation_score)}</td>
+        <td>${StockApp.num(x.technical_score)}</td>
+        <td>${StockApp.num(x.risk_score)}</td>
+        <td class="rs-col">${formatRs(x.rs_1d)}</td>
+        <td class="rs-col">${formatRs(x.rs_1w)}</td>
+        <td class="rs-col">${formatRs(x.rs_1m)}</td>
+        <td><span class="score-pill">${StockApp.escape(x.grade||'—')}</span></td>
+        <td>
+          <button class="button secondary add-watch" data-symbol="${StockApp.escape(x.symbol)}">
+            + Watchlist
+          </button>
+        </td>
+      </tr>
+    `).join('');
+
+    attachWatchlist();
+  };
+
+  const loadLatest=async()=>{
+    loading('Đang tải kết quả gần nhất...');
+    try{
+      const r=await StockApp.api('/api/screener/latest');
+      render(r);
+    }catch(e){
+      body.innerHTML=`<tr><td colspan="12" class="subtle">${StockApp.escape(e.message)}</td></tr>`;
+      meta.textContent='Không tải được kết quả Screener.';
+    }
+  };
+
+  async function run(){
+    if(input?.value.trim()) addTokens(input.value);
+
+    if(!symbols.length){
+      setError('Hãy nhập ít nhất 1 mã cổ phiếu.');
+      input?.focus();
+      return;
+    }
+
+    const oldText=runBtn.textContent;
+    runBtn.disabled=true;
+    reloadBtn.disabled=true;
+    runBtn.textContent='Đang chạy...';
+    loading('Đang phân tích danh sách mã. Lần đầu có thể mất một lúc nếu chưa có cache...');
+
+    try{
+      const r=await StockApp.api('/api/screener/run',{
+        method:'POST',
+        body:JSON.stringify({
+          symbols:symbols.join(','),
+          force_refresh:Boolean(forceRefresh?.checked)
+        })
+      });
+      render(r);
+      StockApp.toast(`Screener hoàn tất ${r.count||0} mã`);
+    }catch(e){
+      body.innerHTML=`<tr><td colspan="12" class="subtle">${StockApp.escape(e.message)}</td></tr>`;
+      meta.textContent='Screener chạy thất bại.';
+      StockApp.toast(e.message,true);
+    }finally{
+      runBtn.disabled=false;
+      reloadBtn.disabled=false;
+      runBtn.textContent=oldText;
+    }
+  }
+
+  runBtn?.addEventListener('click',run);
+  reloadBtn?.addEventListener('click',loadLatest);
+
+  renderChips();
+  loadLatest();
+})();

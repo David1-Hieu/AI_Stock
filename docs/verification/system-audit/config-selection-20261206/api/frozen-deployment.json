@@ -1,0 +1,38 @@
+{
+  "head": "cd0f683ce7074e1d4b2401729d39cb8a8996c772",
+  "dirty": true,
+  "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+  "source_lineage_verified": false,
+  "selected_by": "reconstructed validation comparison, not independent test",
+  "selected_segmentation": true,
+  "underthesea_reproduction_version": "8.3.0",
+  "pipeline_version": "91471c36af3af9d0d2f1ccb77df57a086d53a9ec43ee47f2002ecf5e4a97afef",
+  "changed_files_this_task": [
+    "ai/sentiment/phobert_metadata.json",
+    "requirements.txt",
+    ".env (non-secret segmentation flag only; ignored by git)",
+    ".env.example",
+    "README.md",
+    "docs/verification/system-audit/report.md",
+    "docs/SESSION_HANDOFF.txt"
+  ],
+  "artifact_hashes": {
+    "ai/sentiment/phobert_metadata.json": "8b78229d12f220c938cedbef053e294b2123e3f4f95a48c14178c8ef2d3b2b66",
+    "requirements.txt": "5553ea14f95af7c664ef2e86ab777921367c12c15587f9e0d6fbca636cbe0af8",
+    ".env.example": "fc1baed2e78f85b801aedf482ebbc15549d4c7244ea69f8120c0f51f5afde4f0",
+    "README.md": "100207fb24325a3fc5b1f94531b7db40190167264f4a74c3d0791949297cdac3"
+  },
+  "production_flask_restarted": false,
+  "qa_flask_started_via_run_ps1_and_stopped": true,
+  "m04_f04_unchanged": {
+    "static/js/common.js": true,
+    "static/js/dashboard_page.js": true,
+    "static/js/reports_page.js": true,
+    "static/js/analysis_page.js": true,
+    "tests/test_display_result_consistency.py": true,
+    "docs\\verification\\system-audit\\fixes-20261203\\images\\F04-after.png": true,
+    "docs\\verification\\system-audit\\fixes-20261203\\images\\F04-before.png": true,
+    "docs\\verification\\system-audit\\fixes-20261203\\images\\M04-after.png": true,
+    "docs\\verification\\system-audit\\fixes-20261203\\images\\M04-before.png": true
+  }
+}

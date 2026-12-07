@@ -1,0 +1,23 @@
+{
+  "raw_path": "D:\\Sentiment VietNam\\raw_dataset.csv",
+  "raw_sha256": "70379193201532b379c7c4a5421cf0d8514d7292cb10b987e5d61eb074f11b0c",
+  "raw_rows": 10036,
+  "raw_columns": [
+    "title",
+    "url",
+    "label"
+  ],
+  "final_path": "D:\\Sentiment VietNam\\final_dataset.csv",
+  "final_sha256": "24fdb2fb04b4a7552bbdd0f5ba317137c0c2e14b278fd1866568b30f6b6e4fdf",
+  "final_rows": 9903,
+  "final_columns": [
+    "text",
+    "label"
+  ],
+  "final_pairs_found_in_cleaned_raw": 9903,
+  "final_rows_changed_by_current_cleaner": 0,
+  "scope": "Current files only; no checkpoint-bound export/execution manifest. No train/test split recreated.",
+  "replayed_eda_rows": 9903,
+  "replayed_eda_ordered_text_label_equal": true,
+  "recipe": "clean; remove blank text/label; exclude conflicting labels; drop duplicate(cleaned text,label) keep first, preserve raw order"
+}

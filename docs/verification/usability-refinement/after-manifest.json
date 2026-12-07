@@ -1,0 +1,427 @@
+{
+  "phase": "after",
+  "mode": "QA Flask; stock provider replay of reviewed HPG/PVD fixtures; isolated SQLite backup; no fresh FHSC claims",
+  "pages": [
+    {
+      "name": "dashboard",
+      "width": 1440,
+      "document_height": 1708,
+      "overflow": false
+    },
+    {
+      "name": "screener",
+      "width": 1440,
+      "document_height": 900,
+      "overflow": false
+    },
+    {
+      "name": "analysis-empty",
+      "width": 1440,
+      "document_height": 900,
+      "overflow": false
+    },
+    {
+      "name": "watchlist",
+      "width": 1440,
+      "document_height": 900,
+      "overflow": false
+    },
+    {
+      "name": "portfolio",
+      "width": 1440,
+      "document_height": 1760,
+      "overflow": false
+    },
+    {
+      "name": "reports",
+      "width": 1440,
+      "document_height": 1355,
+      "overflow": false
+    },
+    {
+      "name": "news",
+      "width": 1440,
+      "document_height": 952,
+      "overflow": false
+    },
+    {
+      "name": "settings",
+      "width": 1440,
+      "document_height": 900,
+      "overflow": false
+    },
+    {
+      "name": "analysis-HPG",
+      "width": 1440,
+      "document_height": 997,
+      "overflow": false
+    },
+    {
+      "name": "dashboard",
+      "width": 1024,
+      "document_height": 2044,
+      "overflow": false
+    },
+    {
+      "name": "screener",
+      "width": 1024,
+      "document_height": 900,
+      "overflow": false
+    },
+    {
+      "name": "analysis-empty",
+      "width": 1024,
+      "document_height": 900,
+      "overflow": false
+    },
+    {
+      "name": "watchlist",
+      "width": 1024,
+      "document_height": 900,
+      "overflow": false
+    },
+    {
+      "name": "portfolio",
+      "width": 1024,
+      "document_height": 1942,
+      "overflow": false
+    },
+    {
+      "name": "reports",
+      "width": 1024,
+      "document_height": 1696,
+      "overflow": false
+    },
+    {
+      "name": "news",
+      "width": 1024,
+      "document_height": 996,
+      "overflow": false
+    },
+    {
+      "name": "settings",
+      "width": 1024,
+      "document_height": 900,
+      "overflow": false
+    },
+    {
+      "name": "analysis-HPG",
+      "width": 1024,
+      "document_height": 1052,
+      "overflow": false
+    },
+    {
+      "name": "dashboard",
+      "width": 390,
+      "document_height": 2733,
+      "overflow": false
+    },
+    {
+      "name": "screener",
+      "width": 390,
+      "document_height": 1010,
+      "overflow": false
+    },
+    {
+      "name": "analysis-empty",
+      "width": 390,
+      "document_height": 844,
+      "overflow": false
+    },
+    {
+      "name": "watchlist",
+      "width": 390,
+      "document_height": 844,
+      "overflow": false
+    },
+    {
+      "name": "portfolio",
+      "width": 390,
+      "document_height": 2305,
+      "overflow": false
+    },
+    {
+      "name": "reports",
+      "width": 390,
+      "document_height": 1897,
+      "overflow": false
+    },
+    {
+      "name": "news",
+      "width": 390,
+      "document_height": 1131,
+      "overflow": false
+    },
+    {
+      "name": "settings",
+      "width": 390,
+      "document_height": 1154,
+      "overflow": false
+    },
+    {
+      "name": "analysis-HPG",
+      "width": 390,
+      "document_height": 1461,
+      "overflow": false
+    }
+  ],
+  "checks": [
+    "screener one/multiple symbols, partial source result, sorting and filter persistence",
+    "automatic price/full, early chart, loading states, no duplicate tab request, keyboard tabs, HPG/PVD quarter/year values",
+    "per-field N/A, finance failure keeps chart, retry, late response after symbol switch",
+    "private portfolio add/edit/delete, one/multiple/empty; watchlist add/delete",
+    "report evidence expansion, preserved history through show-more and correct analysis links",
+    "mobile first article visible, retained filters, news detail/Ask AI, sidebar navigation/Escape and header Chat AI without overlay",
+    "controlled RSS source error, busy update, long title, multi-symbol and unclassified news remain visible"
+  ],
+  "events": [
+    {
+      "step": "finance",
+      "symbol": "HPG",
+      "at": 1795979114.450373
+    },
+    {
+      "step": "finance",
+      "symbol": "PVD",
+      "at": 1795979118.4288085
+    },
+    {
+      "step": "finance",
+      "symbol": "HPG",
+      "at": 1795979121.3165483
+    },
+    {
+      "step": "finance",
+      "symbol": "HPG",
+      "at": 1795979124.1151474
+    },
+    {
+      "step": "finance",
+      "symbol": "HPG",
+      "at": 1795979126.6418111
+    },
+    {
+      "step": "finance",
+      "symbol": "HPG",
+      "at": 1795979127.650773
+    },
+    {
+      "step": "finance",
+      "symbol": "PVD",
+      "at": 1795979127.9413352
+    }
+  ],
+  "news_mobile_first_title": {
+    "x": 33,
+    "y": 375.5625,
+    "width": 324,
+    "height": 51
+  },
+  "js_errors": [],
+  "network": [
+    {
+      "url": "http://127.0.0.1:56259/api/screener/latest",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/screener/run",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/screener/run",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/analysis-data/HPG?chart_days=90",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/analysis-data/PVD?chart_days=90&scope=technical",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/analysis-data/PVD?chart_days=90",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/analysis-data/HPG?chart_days=90",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/analysis-data/HPG?chart_days=90",
+      "status": 500
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/analysis-data/HPG?chart_days=90",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/analysis-data/PVD?chart_days=90&scope=technical",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/analysis-data/PVD?chart_days=90",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/portfolio",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/portfolio",
+      "status": 201
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/portfolio",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/portfolio",
+      "status": 201
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/portfolio",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/portfolio/HPG",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/portfolio",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/portfolio",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/watchlist",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/watchlist",
+      "status": 201
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/watchlist",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/recommendations/latest",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/recommendations/latest",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:56259/api/agent/status",
+      "status": 200
+    }
+  ]
+}

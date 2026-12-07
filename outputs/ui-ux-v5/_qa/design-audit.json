@@ -1,0 +1,88 @@
+{
+  "markup": [
+    {
+      "file": "templates\\base.html",
+      "new_classes": [
+        "chat-launch-icon"
+      ],
+      "new_attributes": [
+        "aria-hidden=\"true\""
+      ]
+    },
+    {
+      "file": "templates\\dashboard.html",
+      "new_classes": [
+        "page-actions"
+      ],
+      "new_attributes": []
+    },
+    {
+      "file": "templates\\portfolio.html",
+      "new_classes": [
+        "sync-meta-host",
+        "page-actions",
+        "empty-state"
+      ],
+      "new_attributes": []
+    },
+    {
+      "file": "templates\\watchlist.html",
+      "new_classes": [
+        "sync-meta-host",
+        "page-actions",
+        "watch-toolbar"
+      ],
+      "new_attributes": []
+    },
+    {
+      "file": "templates\\components\\chatbot.html",
+      "new_classes": [],
+      "new_attributes": []
+    }
+  ],
+  "component_hex_remaining": [
+    {
+      "file": "static\\css\\dashboard.css",
+      "hex": [
+        "#0284c7",
+        "#047857",
+        "#05070c",
+        "#059669",
+        "#0b0f19",
+        "#0ea5e9",
+        "#10b981",
+        "#1d4ed8",
+        "#2563eb",
+        "#38bdf8",
+        "#3b82f6",
+        "#4f46e5",
+        "#6366f1",
+        "#6b7280",
+        "#8b5cf6",
+        "#94a3b8",
+        "#9ca3af",
+        "#a78bfa",
+        "#a7f3d0",
+        "#be123c",
+        "#c084fc",
+        "#d97706",
+        "#e11d48",
+        "#e2e8f0",
+        "#eab308",
+        "#f3f4f6",
+        "#f43f5e",
+        "#ffffff"
+      ]
+    }
+  ],
+  "contrast_surface": {
+    "e6edf5": 14.233588469065761,
+    "a9b8cc": 8.329852260257015,
+    "8b9bb1": 5.935355020399539,
+    "52d7ea": 9.810988431219682,
+    "34d399": 8.736602331391348,
+    "f87171": 6.071795914006564,
+    "fbbf24": 10.060997605526763
+  },
+  "primary_button": 9.659182259300279
+}

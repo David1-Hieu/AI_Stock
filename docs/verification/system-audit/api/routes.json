@@ -1,0 +1,415 @@
+[
+  {
+    "path": "/static/<path:filename>",
+    "endpoint": "static",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/diagnostics/runtime",
+    "endpoint": "runtime_diagnostics",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/agent/status",
+    "endpoint": "ai_routes.api_agent_status",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/analysis/<symbol>",
+    "endpoint": "ai_routes.api_analysis",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/report/<symbol>",
+    "endpoint": "ai_routes.api_report",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/reports/<path:filename>",
+    "endpoint": "ai_routes.serve_report_file",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/portfolio/overview",
+    "endpoint": "ai_routes.api_portfolio_overview",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "path": "/api/screening/latest",
+    "endpoint": "ai_routes.api_screening_latest",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/watchlist",
+    "endpoint": "features.api_watchlist_get",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/watchlist",
+    "endpoint": "features.api_watchlist_add",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "path": "/api/watchlist/<symbol>",
+    "endpoint": "features.api_watchlist_delete",
+    "methods": [
+      "DELETE"
+    ]
+  },
+  {
+    "path": "/api/portfolio",
+    "endpoint": "features.api_portfolio_get",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/portfolio",
+    "endpoint": "features.api_portfolio_upsert",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "path": "/api/portfolio/<symbol>",
+    "endpoint": "features.api_portfolio_delete",
+    "methods": [
+      "DELETE"
+    ]
+  },
+  {
+    "path": "/api/monitor/<symbol>/history",
+    "endpoint": "features.api_monitor_history",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/monitor/<symbol>/5d",
+    "endpoint": "features.api_monitor_5d",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/monitor/run",
+    "endpoint": "features.api_monitor_run",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "path": "/api/recommendations/latest",
+    "endpoint": "features.api_recommendations",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/analysis-data/<symbol>",
+    "endpoint": "features.api_analysis_data",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/raw-analysis/<symbol>",
+    "endpoint": "features.api_raw_analysis",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/chart/<symbol>",
+    "endpoint": "features.api_chart",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/chat/conversations",
+    "endpoint": "features.create_chat_conversation",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "path": "/api/chat/conversations/<conversation_id>",
+    "endpoint": "features.read_chat_conversation",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/chat/conversations/<conversation_id>/turns",
+    "endpoint": "features.submit_chat_turn",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "path": "/api/chat/conversations/<conversation_id>/prompts",
+    "endpoint": "features.chat_prompts",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "path": "/api/chat/conversations/<conversation_id>/analyze",
+    "endpoint": "features.chat_request_analysis",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "path": "/chat/source/<source_id>",
+    "endpoint": "features.chat_source",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/news/article-chat",
+    "endpoint": "features.api_article_chat",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "path": "/api/chat",
+    "endpoint": "features.api_chat",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "path": "/api/screener/run",
+    "endpoint": "features.api_screener_run",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "path": "/api/screener/latest",
+    "endpoint": "features.api_screener_latest",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/dashboard/summary",
+    "endpoint": "features.api_dashboard_summary",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/prices/refresh",
+    "endpoint": "features.api_prices_refresh",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "path": "/api/monitor/<symbol>/analysis-history",
+    "endpoint": "features.api_analysis_history",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/eod/status",
+    "endpoint": "features.api_exchange_eod_status",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/eod/refresh",
+    "endpoint": "features.api_exchange_eod_refresh",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "path": "/",
+    "endpoint": "pages.dashboard_page",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/screener",
+    "endpoint": "pages.screener_page",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/analysis",
+    "endpoint": "pages.analysis_home_page",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/analysis/<symbol>",
+    "endpoint": "pages.analysis_page",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/watchlist",
+    "endpoint": "pages.watchlist_page",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/portfolio",
+    "endpoint": "pages.portfolio_page",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/ai-reports",
+    "endpoint": "pages.reports_page",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/settings",
+    "endpoint": "pages.settings_page",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/legacy",
+    "endpoint": "pages.legacy_page",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/news",
+    "endpoint": "pages.news_page",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/analysis-jobs",
+    "endpoint": "analysis_jobs.register_analysis",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "path": "/api/analysis-state/<symbol>",
+    "endpoint": "analysis_jobs.analysis_state",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/analysis-jobs/recent",
+    "endpoint": "analysis_jobs.recent_analysis",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/analysis-jobs/<job_id>",
+    "endpoint": "analysis_jobs.job_status",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/ai/sentiment/status",
+    "endpoint": "intelligence.sentiment_status",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/ai/sentiment/predict",
+    "endpoint": "intelligence.predict_sentiment",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "path": "/api/news/<symbol>",
+    "endpoint": "intelligence.symbol_news",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/portfolio/news",
+    "endpoint": "intelligence.portfolio_news",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/portfolio/news/refresh",
+    "endpoint": "intelligence.refresh_news",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "path": "/api/news/refresh",
+    "endpoint": "intelligence.refresh_news",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "path": "/api/portfolio/news/alerts",
+    "endpoint": "intelligence.portfolio_alerts",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/news/alerts/<int:alert_id>/read",
+    "endpoint": "intelligence.read_alert",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "path": "/api/portfolio/risk",
+    "endpoint": "intelligence.portfolio_risk",
+    "methods": [
+      "GET"
+    ]
+  }
+]

@@ -1,0 +1,132 @@
+{
+  "ps_before": {
+    "models": []
+  },
+  "other_routes": [
+    {
+      "path": "/api/portfolio",
+      "status": 200,
+      "seconds": 0.079
+    },
+    {
+      "path": "/screener",
+      "status": 200,
+      "seconds": 0.015
+    }
+  ],
+  "cold": {
+    "status": 200,
+    "wall_seconds": 53.921,
+    "payload": {
+      "answer": "1. Khối ngoại mua ròng 607,5 tỷ đồng trên HOSE trong phiên giao dịch ngày 27/11, trong đó FPT được mua ròng mạnh nhất với 181,9 tỷ đồng.  \n2. VN-Index tăng 24,22 điểm (1,49%) nhờ lực kéo từ nhóm cổ phiếu vốn hóa lớn, đặc biệt là VIC đóng góp 8,02 điểm, trong khi các mã như PGV, VNM và SAB làm giảm chỉ số.  \n3. Trong giao dịch tự doanh, BID dẫn đầu được mua ròng với 25,5 tỷ đồng, nhưng GMD bị bán ròng mạnh nhất với 46,1 tỷ đồng, trong khi FPT và HDB bị bán ròng lần lượt 27,4 tỷ đồng và 27,5 tỷ đồng.",
+      "article": {
+        "content_hash": "d3db944c3136bf8e78f14820d30bc29de00fc9a544620ed27e8069cebc664251",
+        "id": 1,
+        "level": "body",
+        "published_at": "2026-11-28T08:17:29+07:00",
+        "read_error": null,
+        "source": "VnEconomy",
+        "title": "Khối ngoại bất ngờ mua ròng hơn 600 tỷ trên HoSE, FPT được gom bao nhiêu?",
+        "url": "https://vneconomy.vn/khoi-ngoai-bat-ngo-mua-rong-hon-600-ty-tren-hose-fpt-duoc-gom-bao-nhieu.htm"
+      },
+      "cache_hit": false,
+      "content_label": "Đã đọc thân bài",
+      "excerpt_used": false,
+      "fetch_seconds": 0.859,
+      "generation_seconds": 53.0,
+      "metrics": {
+        "eval_count": 194,
+        "eval_duration": 10602544000,
+        "load_duration": 6470806100,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "prompt_eval_count": 1566,
+        "prompt_eval_duration": 33846405000,
+        "total_duration": 50949987300
+      },
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "success": true
+    }
+  },
+  "warm": {
+    "question": "Trong bài, khối tự doanh bán ròng bao nhiêu tỷ đồng và thuộc phiên ngày nào? Trích số và ngày được nêu.",
+    "status": 200,
+    "wall_seconds": 3.344,
+    "payload": {
+      "answer": "Khối tự doanh bán ròng 65,9 tỷ đồng trên sàn HOSE trong phiên giao dịch ngày 27/11.",
+      "article": {
+        "content_hash": "d3db944c3136bf8e78f14820d30bc29de00fc9a544620ed27e8069cebc664251",
+        "id": 1,
+        "level": "body",
+        "published_at": "2026-11-28T08:17:29+07:00",
+        "read_error": null,
+        "source": "VnEconomy",
+        "title": "Khối ngoại bất ngờ mua ròng hơn 600 tỷ trên HoSE, FPT được gom bao nhiêu?",
+        "url": "https://vneconomy.vn/khoi-ngoai-bat-ngo-mua-rong-hon-600-ty-tren-hose-fpt-duoc-gom-bao-nhieu.htm"
+      },
+      "cache_hit": false,
+      "content_label": "Đã đọc thân bài",
+      "excerpt_used": false,
+      "fetch_seconds": 0,
+      "generation_seconds": 3.25,
+      "metrics": {
+        "eval_count": 33,
+        "eval_duration": 1936728000,
+        "load_duration": 5455000,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "prompt_eval_count": 1800,
+        "prompt_eval_duration": 1199604000,
+        "total_duration": 3255152000
+      },
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "success": true
+    }
+  },
+  "cache": {
+    "status": 200,
+    "wall_seconds": 0.109,
+    "payload": {
+      "answer": "1. Khối ngoại mua ròng 607,5 tỷ đồng trên HOSE trong phiên giao dịch ngày 27/11, trong đó FPT được mua ròng mạnh nhất với 181,9 tỷ đồng.  \n2. VN-Index tăng 24,22 điểm (1,49%) nhờ lực kéo từ nhóm cổ phiếu vốn hóa lớn, đặc biệt là VIC đóng góp 8,02 điểm, trong khi các mã như PGV, VNM và SAB làm giảm chỉ số.  \n3. Trong giao dịch tự doanh, BID dẫn đầu được mua ròng với 25,5 tỷ đồng, nhưng GMD bị bán ròng mạnh nhất với 46,1 tỷ đồng, trong khi FPT và HDB bị bán ròng lần lượt 27,4 tỷ đồng và 27,5 tỷ đồng.",
+      "article": {
+        "content_hash": "d3db944c3136bf8e78f14820d30bc29de00fc9a544620ed27e8069cebc664251",
+        "id": 1,
+        "level": "body",
+        "published_at": "2026-11-28T08:17:29+07:00",
+        "read_error": null,
+        "source": "VnEconomy",
+        "title": "Khối ngoại bất ngờ mua ròng hơn 600 tỷ trên HoSE, FPT được gom bao nhiêu?",
+        "url": "https://vneconomy.vn/khoi-ngoai-bat-ngo-mua-rong-hon-600-ty-tren-hose-fpt-duoc-gom-bao-nhieu.htm"
+      },
+      "cache_hit": true,
+      "content_label": "Đã đọc thân bài",
+      "fetch_seconds": 0,
+      "generation_seconds": 0,
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "success": true
+    }
+  },
+  "ps_after": {
+    "models": [
+      {
+        "name": "qwen3:4b-instruct-2507-q4_K_M",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "size": 3534917467,
+        "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-03T02:49:45.1271053+07:00",
+        "size_vram": 2344636907,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "js_errors": []
+}

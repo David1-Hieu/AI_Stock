@@ -1,0 +1,349 @@
+2026-12-03 03:00:04,747 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:04,769 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+..2026-12-03 03:00:05,046 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+...........2026-12-03 03:00:05,397 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:05,436 | INFO | services.analysis_jobs | analysis_job registered id=26c6253b97bd4aa5a3bcdab5958190c6 symbol=HPG request_id=c1507378c619
+2026-12-03 03:00:05,440 | INFO | app | stock_request id=c1507378c619 pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.032
+2026-12-03 03:00:05,445 | INFO | services.analysis_jobs | analysis_job start id=26c6253b97bd4aa5a3bcdab5958190c6 symbol=HPG request_id=c1507378c619
+2026-12-03 03:00:05,451 | INFO | services.analysis_jobs | analysis_job phase id=26c6253b97bd4aa5a3bcdab5958190c6 symbol=HPG phase=technical status=complete
+2026-12-03 03:00:05,481 | INFO | services.analysis_jobs | analysis_job finish id=26c6253b97bd4aa5a3bcdab5958190c6 symbol=HPG state=complete
+.2026-12-03 03:00:05,562 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:05,590 | INFO | services.analysis_jobs | analysis_job registered id=b1a4fb7e67ec4337847b688174010413 symbol=PVD request_id=None
+2026-12-03 03:00:05,621 | INFO | services.analysis_jobs | analysis_job registered id=a8e1f084bec2411ea1f6b1423a34b44e symbol=PVD request_id=4f55a3660c2a
+2026-12-03 03:00:05,625 | INFO | services.analysis_jobs | analysis_job start id=a8e1f084bec2411ea1f6b1423a34b44e symbol=PVD request_id=4f55a3660c2a
+2026-12-03 03:00:05,634 | INFO | services.analysis_jobs | analysis_job phase id=a8e1f084bec2411ea1f6b1423a34b44e symbol=PVD phase=technical status=complete
+2026-12-03 03:00:05,640 | INFO | app | stock_request id=4f55a3660c2a pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.036
+2026-12-03 03:00:05,681 | INFO | services.analysis_jobs | analysis_job finish id=a8e1f084bec2411ea1f6b1423a34b44e symbol=PVD state=complete
+.2026-12-03 03:00:05,760 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:05,796 | INFO | services.analysis_jobs | analysis_job registered id=81c50a826d764489ac211e59d4e9853d symbol=HPG request_id=5574ffe11f6d
+2026-12-03 03:00:05,800 | INFO | services.analysis_jobs | analysis_job start id=81c50a826d764489ac211e59d4e9853d symbol=HPG request_id=5574ffe11f6d
+2026-12-03 03:00:05,813 | INFO | app | stock_request id=5574ffe11f6d pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.044
+2026-12-03 03:00:05,819 | INFO | services.analysis_jobs | analysis_job phase id=81c50a826d764489ac211e59d4e9853d symbol=HPG phase=technical status=complete
+2026-12-03 03:00:05,828 | INFO | services.analysis_jobs | analysis_job finish id=81c50a826d764489ac211e59d4e9853d symbol=HPG state=complete
+2026-12-03 03:00:05,869 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:00:05,958 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:05,988 | INFO | services.analysis_jobs | analysis_job registered id=dcc865f569c14a698f818feb75bed825 symbol=HPG request_id=2ac6231406d2
+2026-12-03 03:00:05,992 | INFO | services.analysis_jobs | analysis_job start id=dcc865f569c14a698f818feb75bed825 symbol=HPG request_id=2ac6231406d2
+2026-12-03 03:00:06,002 | INFO | app | stock_request id=2ac6231406d2 pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.034
+2026-12-03 03:00:06,007 | INFO | services.analysis_jobs | analysis_job phase id=dcc865f569c14a698f818feb75bed825 symbol=HPG phase=technical status=complete
+2026-12-03 03:00:06,147 | INFO | services.analysis_jobs | analysis_job finish id=dcc865f569c14a698f818feb75bed825 symbol=HPG state=complete
+.2026-12-03 03:00:06,221 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:06,250 | INFO | services.analysis_jobs | analysis_job registered id=dbf75abb7c9c4c4890728d910daa2599 symbol=HPG request_id=b0926b9e7027
+2026-12-03 03:00:06,255 | INFO | app | stock_request id=b0926b9e7027 pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.025
+2026-12-03 03:00:06,258 | INFO | services.analysis_jobs | analysis_job start id=dbf75abb7c9c4c4890728d910daa2599 symbol=HPG request_id=b0926b9e7027
+2026-12-03 03:00:06,273 | INFO | services.analysis_jobs | analysis_job phase id=dbf75abb7c9c4c4890728d910daa2599 symbol=HPG phase=technical status=complete
+2026-12-03 03:00:06,283 | INFO | services.analysis_jobs | analysis_job finish id=dbf75abb7c9c4c4890728d910daa2599 symbol=HPG state=complete
+2026-12-03 03:00:06,337 | INFO | services.analysis_jobs | analysis_job registered id=ea2d092f1aa94740876db62c65e1797b symbol=HPG request_id=31a3ea7cd73b
+2026-12-03 03:00:06,342 | INFO | services.analysis_jobs | analysis_job start id=ea2d092f1aa94740876db62c65e1797b symbol=HPG request_id=31a3ea7cd73b
+2026-12-03 03:00:06,347 | INFO | app | stock_request id=31a3ea7cd73b pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.020
+2026-12-03 03:00:06,358 | INFO | services.analysis_jobs | analysis_job phase id=ea2d092f1aa94740876db62c65e1797b symbol=HPG phase=technical status=complete
+2026-12-03 03:00:06,380 | INFO | services.analysis_jobs | analysis_job finish id=ea2d092f1aa94740876db62c65e1797b symbol=HPG state=partial
+.2026-12-03 03:00:06,450 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:00:06,656 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:06,684 | INFO | services.analysis_jobs | analysis_job registered id=84f969e9605040cb860042d77435fe00 symbol=HPG request_id=ad9e618a8b10
+2026-12-03 03:00:06,690 | INFO | services.analysis_jobs | analysis_job start id=84f969e9605040cb860042d77435fe00 symbol=HPG request_id=ad9e618a8b10
+2026-12-03 03:00:06,704 | INFO | app | stock_request id=ad9e618a8b10 pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.038
+2026-12-03 03:00:06,709 | INFO | services.analysis_jobs | analysis_job phase id=84f969e9605040cb860042d77435fe00 symbol=HPG phase=technical status=complete
+2026-12-03 03:00:06,726 | INFO | services.analysis_jobs | analysis_job registered id=eeeca19a303a489990eef4d1aeb1635d symbol=ACB request_id=9b6bcfa7ff64
+2026-12-03 03:00:06,731 | INFO | app | stock_request id=9b6bcfa7ff64 pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.026
+2026-12-03 03:00:06,741 | INFO | services.analysis_jobs | analysis_job registered id=ca8cdda210a94548a97c97d616b6f21c symbol=HPG request_id=bd522d63cae9
+2026-12-03 03:00:06,746 | INFO | app | stock_request id=bd522d63cae9 pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.015
+2026-12-03 03:00:06,850 | INFO | services.analysis_jobs | analysis_job finish id=84f969e9605040cb860042d77435fe00 symbol=HPG state=complete
+2026-12-03 03:00:06,868 | INFO | services.analysis_jobs | analysis_job start id=eeeca19a303a489990eef4d1aeb1635d symbol=ACB request_id=9b6bcfa7ff64
+2026-12-03 03:00:06,876 | INFO | services.analysis_jobs | analysis_job phase id=eeeca19a303a489990eef4d1aeb1635d symbol=ACB phase=technical status=complete
+2026-12-03 03:00:06,900 | INFO | services.analysis_jobs | analysis_job finish id=eeeca19a303a489990eef4d1aeb1635d symbol=ACB state=complete
+2026-12-03 03:00:06,913 | INFO | services.analysis_jobs | analysis_job start id=ca8cdda210a94548a97c97d616b6f21c symbol=HPG request_id=bd522d63cae9
+2026-12-03 03:00:06,925 | INFO | services.analysis_jobs | analysis_job phase id=ca8cdda210a94548a97c97d616b6f21c symbol=HPG phase=technical status=complete
+2026-12-03 03:00:06,948 | INFO | services.analysis_jobs | analysis_job finish id=ca8cdda210a94548a97c97d616b6f21c symbol=HPG state=complete
+.2026-12-03 03:00:07,170 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:07,189 | INFO | fundamental | D�ng cache ratio HPG period=year
+.2026-12-03 03:00:07,245 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:07,283 | INFO | services.analysis_jobs | analysis_job registered id=469cd8d8f3b1489698ba896d491bf264 symbol=HPG request_id=f19f2f503ac6
+2026-12-03 03:00:07,290 | INFO | app | stock_request id=f19f2f503ac6 pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.032
+2026-12-03 03:00:07,294 | INFO | services.analysis_jobs | analysis_job start id=469cd8d8f3b1489698ba896d491bf264 symbol=HPG request_id=f19f2f503ac6
+2026-12-03 03:00:07,314 | INFO | services.analysis_jobs | analysis_job phase id=469cd8d8f3b1489698ba896d491bf264 symbol=HPG phase=technical status=complete
+2026-12-03 03:00:07,328 | INFO | services.analysis_jobs | analysis_job finish id=469cd8d8f3b1489698ba896d491bf264 symbol=HPG state=complete
+2026-12-03 03:00:07,405 | INFO | services.analysis_jobs | analysis_job registered id=6d282bf0db894fbca454ffc219eb423e symbol=HPG request_id=765abdd41058
+2026-12-03 03:00:07,410 | INFO | services.analysis_jobs | analysis_job start id=6d282bf0db894fbca454ffc219eb423e symbol=HPG request_id=765abdd41058
+2026-12-03 03:00:07,421 | INFO | services.analysis_jobs | analysis_job phase id=6d282bf0db894fbca454ffc219eb423e symbol=HPG phase=technical status=complete
+2026-12-03 03:00:07,423 | INFO | app | stock_request id=765abdd41058 pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.031
+2026-12-03 03:00:07,447 | INFO | services.analysis_jobs | analysis_job finish id=6d282bf0db894fbca454ffc219eb423e symbol=HPG state=partial
+.2026-12-03 03:00:07,562 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:07,618 | INFO | services.analysis_jobs | analysis_job registered id=550aa83a313f46a88c554ba58e314116 symbol=PVD request_id=46bf7c2d76c3
+2026-12-03 03:00:07,626 | INFO | services.analysis_jobs | analysis_job start id=550aa83a313f46a88c554ba58e314116 symbol=PVD request_id=46bf7c2d76c3
+2026-12-03 03:00:07,627 | WARNING | services.symbol_validation_service | symbol_validation id=46bf7c2d76c3 symbol=PVD stage=reference/profile error=NetworkError upstream_status=None
+2026-12-03 03:00:07,630 | INFO | app | stock_request id=46bf7c2d76c3 pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.049
+2026-12-03 03:00:07,725 | INFO | services.analysis_jobs | analysis_job registered id=3d81dccc1ceb4853848e63005ad8d108 symbol=PVD request_id=421e96f0f9ae
+2026-12-03 03:00:07,732 | INFO | app | stock_request id=421e96f0f9ae pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.027
+2026-12-03 03:00:07,738 | INFO | services.analysis_jobs | analysis_job start id=3d81dccc1ceb4853848e63005ad8d108 symbol=PVD request_id=421e96f0f9ae
+2026-12-03 03:00:07,757 | INFO | services.analysis_jobs | analysis_job phase id=3d81dccc1ceb4853848e63005ad8d108 symbol=PVD phase=technical status=complete
+2026-12-03 03:00:07,786 | INFO | services.analysis_jobs | analysis_job finish id=3d81dccc1ceb4853848e63005ad8d108 symbol=PVD state=complete
+.2026-12-03 03:00:07,908 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:07,946 | INFO | app | stock_request id=cefb160f922e pid=6816 method=POST path=/api/analysis-jobs status=400 seconds=0.022
+2026-12-03 03:00:07,953 | INFO | app | stock_request id=4e2b4b8176d0 pid=6816 method=POST path=/api/analysis-jobs status=400 seconds=0.006
+2026-12-03 03:00:07,969 | INFO | app | stock_request id=183946807a33 pid=6816 method=GET path=/api/analysis-jobs/no-such-job status=404 seconds=0.016
+.2026-12-03 03:00:08,038 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:08,077 | INFO | services.analysis_jobs | analysis_job registered id=466f3f12637747adb79f5dcea880be2d symbol=HPG request_id=None
+2026-12-03 03:00:08,100 | INFO | services.analysis_jobs | analysis_job start id=466f3f12637747adb79f5dcea880be2d symbol=HPG request_id=None
+2026-12-03 03:00:08,107 | INFO | services.analysis_jobs | analysis_job phase id=466f3f12637747adb79f5dcea880be2d symbol=HPG phase=technical status=complete
+2026-12-03 03:00:08,129 | INFO | services.analysis_jobs | analysis_job finish id=466f3f12637747adb79f5dcea880be2d symbol=HPG state=complete
+.2026-12-03 03:00:08,252 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:08,309 | INFO | services.analysis_jobs | analysis_job registered id=d43d4d48ba2c4bf3a8e06bdfe0096dd3 symbol=HPG request_id=fe394c3311eb
+2026-12-03 03:00:08,316 | INFO | services.analysis_jobs | analysis_job start id=d43d4d48ba2c4bf3a8e06bdfe0096dd3 symbol=HPG request_id=fe394c3311eb
+2026-12-03 03:00:08,323 | INFO | app | stock_request id=fe394c3311eb pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.052
+2026-12-03 03:00:08,334 | INFO | services.analysis_jobs | analysis_job phase id=d43d4d48ba2c4bf3a8e06bdfe0096dd3 symbol=HPG phase=technical status=complete
+2026-12-03 03:00:08,360 | INFO | services.analysis_jobs | analysis_job finish id=d43d4d48ba2c4bf3a8e06bdfe0096dd3 symbol=HPG state=complete
+2026-12-03 03:00:08,498 | INFO | app | stock_request id=b26dd7a2bb1f pid=6816 method=GET path=/api/analysis-jobs/d43d4d48ba2c4bf3a8e06bdfe0096dd3 status=200 seconds=0.012
+2026-12-03 03:00:08,577 | INFO | app | stock_request id=34fb7763bea0 pid=6816 method=GET path=/api/analysis-jobs/d43d4d48ba2c4bf3a8e06bdfe0096dd3 status=200 seconds=0.014
+2026-12-03 03:00:08,661 | INFO | app | stock_request id=fd176c7b9860 pid=6816 method=GET path=/api/analysis-jobs/d43d4d48ba2c4bf3a8e06bdfe0096dd3 status=200 seconds=0.014
+2026-12-03 03:00:08,744 | INFO | app | stock_request id=6a23aa285881 pid=6816 method=GET path=/api/analysis-jobs/d43d4d48ba2c4bf3a8e06bdfe0096dd3 status=200 seconds=0.013
+2026-12-03 03:00:08,826 | INFO | app | stock_request id=d0918ef81b13 pid=6816 method=GET path=/api/analysis-jobs/d43d4d48ba2c4bf3a8e06bdfe0096dd3 status=200 seconds=0.016
+2026-12-03 03:00:08,909 | INFO | app | stock_request id=68be8c0707b8 pid=6816 method=GET path=/api/analysis-jobs/d43d4d48ba2c4bf3a8e06bdfe0096dd3 status=200 seconds=0.014
+2026-12-03 03:00:08,993 | INFO | app | stock_request id=3daf9eb9d484 pid=6816 method=GET path=/api/analysis-jobs/d43d4d48ba2c4bf3a8e06bdfe0096dd3 status=200 seconds=0.016
+2026-12-03 03:00:09,077 | INFO | app | stock_request id=dd53bead47ca pid=6816 method=GET path=/api/analysis-jobs/d43d4d48ba2c4bf3a8e06bdfe0096dd3 status=200 seconds=0.018
+2026-12-03 03:00:09,142 | INFO | app | stock_request id=02612ace1f11 pid=6816 method=POST path=/api/analysis-jobs status=200 seconds=0.063
+.2026-12-03 03:00:09,210 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:09,241 | INFO | services.analysis_jobs | analysis_job registered id=ca45bb93ff694cbe8aa752dc686b6d01 symbol=HPG request_id=None
+2026-12-03 03:00:09,255 | WARNING | services.analysis_jobs | analysis_job interrupted id=ca45bb93ff694cbe8aa752dc686b6d01 previous_owner=dead-process
+.2026-12-03 03:00:09,349 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:09,402 | INFO | services.analysis_jobs | analysis_job registered id=8a9f12e44b13417e955df996741ee00a symbol=HPG request_id=38d21170d8f3
+2026-12-03 03:00:09,409 | INFO | services.analysis_jobs | analysis_job start id=8a9f12e44b13417e955df996741ee00a symbol=HPG request_id=38d21170d8f3
+2026-12-03 03:00:09,420 | INFO | app | stock_request id=38d21170d8f3 pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.052
+2026-12-03 03:00:09,423 | INFO | services.analysis_jobs | analysis_job phase id=8a9f12e44b13417e955df996741ee00a symbol=HPG phase=technical status=complete
+2026-12-03 03:00:09,448 | INFO | services.analysis_jobs | analysis_job finish id=8a9f12e44b13417e955df996741ee00a symbol=HPG state=complete
+2026-12-03 03:00:09,523 | INFO | app | stock_request id=09dd23fc46b9 pid=6816 method=GET path=/api/analysis-jobs/recent status=200 seconds=0.010
+.2026-12-03 03:00:09,591 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:09,649 | INFO | services.analysis_jobs | analysis_job registered id=5e9c79ef5c5e48029c0978868e857eaf symbol=HPG request_id=0c5986532a88
+2026-12-03 03:00:09,656 | INFO | services.analysis_jobs | analysis_job start id=5e9c79ef5c5e48029c0978868e857eaf symbol=HPG request_id=0c5986532a88
+2026-12-03 03:00:09,662 | INFO | app | stock_request id=0c5986532a88 pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.051
+2026-12-03 03:00:09,674 | INFO | services.analysis_jobs | analysis_job phase id=5e9c79ef5c5e48029c0978868e857eaf symbol=HPG phase=technical status=complete
+2026-12-03 03:00:09,701 | INFO | services.analysis_jobs | analysis_job finish id=5e9c79ef5c5e48029c0978868e857eaf symbol=HPG state=complete
+2026-12-03 03:00:09,783 | INFO | services.analysis_jobs | analysis_job registered id=e0c554e4168047bdbce44ba94db2a55e symbol=HPG request_id=696c531b1b94
+2026-12-03 03:00:09,790 | INFO | app | stock_request id=696c531b1b94 pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.023
+2026-12-03 03:00:09,798 | INFO | services.analysis_jobs | analysis_job start id=e0c554e4168047bdbce44ba94db2a55e symbol=HPG request_id=696c531b1b94
+2026-12-03 03:00:09,821 | INFO | services.analysis_jobs | analysis_job phase id=e0c554e4168047bdbce44ba94db2a55e symbol=HPG phase=technical status=complete
+2026-12-03 03:00:09,844 | INFO | services.analysis_jobs | analysis_job finish id=e0c554e4168047bdbce44ba94db2a55e symbol=HPG state=complete
+.2026-12-03 03:00:09,992 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:10,028 | INFO | services.analysis_jobs | analysis_job registered id=71c6f0daa9004b6fb15cbb8478c46934 symbol=HPG request_id=None
+2026-12-03 03:00:10,062 | INFO | app | stock_request id=ada0156b8031 pid=6816 method=GET path=/api/analysis-jobs/71c6f0daa9004b6fb15cbb8478c46934 status=200 seconds=0.025
+.2026-12-03 03:00:10,132 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:10,197 | INFO | services.analysis_jobs | analysis_job registered id=e8c47159dce14d5e93c73bda95dd02c0 symbol=HPG request_id=c9b639465641
+2026-12-03 03:00:10,212 | INFO | app | stock_request id=10f020e7ee81 pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.057
+2026-12-03 03:00:10,216 | INFO | app | stock_request id=c9b639465641 pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.062
+2026-12-03 03:00:10,223 | INFO | app | stock_request id=e308de3ada59 pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.067
+2026-12-03 03:00:10,228 | INFO | app | stock_request id=7298239fce4e pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.076
+2026-12-03 03:00:10,229 | INFO | services.analysis_jobs | analysis_job start id=e8c47159dce14d5e93c73bda95dd02c0 symbol=HPG request_id=c9b639465641
+2026-12-03 03:00:10,241 | INFO | app | stock_request id=665aa2bf8479 pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.028
+2026-12-03 03:00:10,241 | INFO | app | stock_request id=529597401c74 pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.025
+2026-12-03 03:00:10,244 | INFO | services.analysis_jobs | analysis_job phase id=e8c47159dce14d5e93c73bda95dd02c0 symbol=HPG phase=technical status=complete
+2026-12-03 03:00:10,271 | INFO | services.analysis_jobs | analysis_job finish id=e8c47159dce14d5e93c73bda95dd02c0 symbol=HPG state=complete
+.2026-12-03 03:00:10,384 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:10,424 | INFO | services.analysis_jobs | analysis_job registered id=dd682055a42a4ed89dd3f3097c1df5c5 symbol=HPG request_id=3a95d1d59b8e
+2026-12-03 03:00:10,430 | INFO | services.analysis_jobs | analysis_job start id=dd682055a42a4ed89dd3f3097c1df5c5 symbol=HPG request_id=3a95d1d59b8e
+2026-12-03 03:00:10,443 | INFO | app | stock_request id=3a95d1d59b8e pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.047
+.2026-12-03 03:00:10,514 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:10,562 | INFO | services.analysis_jobs | analysis_job registered id=f6ea81839b5048d08315f6fd8b485939 symbol=HPG request_id=bf5447258fb1
+2026-12-03 03:00:10,568 | INFO | services.analysis_jobs | analysis_job start id=f6ea81839b5048d08315f6fd8b485939 symbol=HPG request_id=bf5447258fb1
+2026-12-03 03:00:10,574 | INFO | app | stock_request id=bf5447258fb1 pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.046
+2026-12-03 03:00:10,591 | INFO | services.analysis_jobs | analysis_job phase id=f6ea81839b5048d08315f6fd8b485939 symbol=HPG phase=technical status=complete
+2026-12-03 03:00:10,598 | ERROR | services.analysis_jobs | analysis_job failed id=f6ea81839b5048d08315f6fd8b485939 symbol=HPG type=TimeoutError
+.2026-12-03 03:00:10,671 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:10,720 | INFO | services.analysis_jobs | analysis_job registered id=b5910d0dcdc440a3bca5c3bc4eeffd94 symbol=HPG request_id=5d5217bb925a
+2026-12-03 03:00:10,725 | INFO | services.analysis_jobs | analysis_job start id=b5910d0dcdc440a3bca5c3bc4eeffd94 symbol=HPG request_id=5d5217bb925a
+2026-12-03 03:00:10,739 | INFO | services.analysis_jobs | analysis_job phase id=b5910d0dcdc440a3bca5c3bc4eeffd94 symbol=HPG phase=technical status=complete
+2026-12-03 03:00:10,746 | INFO | app | stock_request id=5d5217bb925a pid=6816 method=POST path=/api/analysis-jobs status=202 seconds=0.056
+2026-12-03 03:00:10,760 | INFO | services.analysis_jobs | analysis_job finish id=b5910d0dcdc440a3bca5c3bc4eeffd94 symbol=HPG state=complete
+..2026-12-03 03:00:10,927 | INFO | agent.ollama_client | G\u1eedi request Ollama chat, attempt=1, model=qwen3:4b-instruct-2507-q4_K_M
+.......................2026-12-03 03:00:12,833 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+..........2026-12-03 03:00:15,924 | WARNING | services.portfolio_news_service | News inference failed type=RuntimeError
+....2026-12-03 03:00:17,134 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.........2026-12-03 03:00:19,414 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=HPG session=2026-12-02 attempt=1
+2026-12-03 03:00:19,531 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=HPG session=2026-12-02 attempt=2
+2026-12-03 03:00:19,673 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=HPG session=2026-12-02 attempt=3
+2026-12-03 03:00:19,708 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=SHS session=2026-12-02 attempt=1
+2026-12-03 03:00:19,755 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=VGI session=2026-12-02 attempt=1
+..2026-12-03 03:00:20,777 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=HPG session=2026-12-02 attempt=1
+.2026-12-03 03:00:21,235 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=HPG session=2026-12-02 attempt=1
+2026-12-03 03:00:21,593 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=HPG session=2026-12-02 attempt=1
+2026-12-03 03:00:21,794 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=SHS session=2026-12-02 attempt=1
+2026-12-03 03:00:22,017 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=VGI session=2026-12-02 attempt=1
+..2026-12-03 03:00:23,131 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=HPG session=2026-12-02 attempt=1
+2026-12-03 03:00:23,397 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=SHS session=2026-12-02 attempt=1
+2026-12-03 03:00:23,641 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=VGI session=2026-12-02 attempt=1
+2026-12-03 03:00:24,095 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=HPG session=2026-12-02 attempt=1
+2026-12-03 03:00:24,313 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=SHS session=2026-12-02 attempt=1
+2026-12-03 03:00:24,509 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=VGI session=2026-12-02 attempt=1
+.2026-12-03 03:00:24,975 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:00:25,535 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=HPG session=2026-12-02 attempt=1
+2026-12-03 03:00:25,574 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=SHS session=2026-12-02 attempt=1
+2026-12-03 03:00:25,623 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=VGI session=2026-12-02 attempt=1
+.2026-12-03 03:00:26,051 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=HPG session=2026-12-02 attempt=1
+2026-12-03 03:00:26,137 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=SHS session=2026-12-02 attempt=1
+2026-12-03 03:00:26,220 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=VGI session=2026-12-02 attempt=1
+2026-12-03 03:00:26,399 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=HPG session=2026-12-02 attempt=1
+2026-12-03 03:00:26,595 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=SHS session=2026-12-02 attempt=1
+2026-12-03 03:00:26,805 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=VGI session=2026-12-02 attempt=1
+.2026-12-03 03:00:27,405 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=HPG session=2026-12-02 attempt=1
+2026-12-03 03:00:27,539 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=HPG session=2026-12-02 attempt=2
+.2026-12-03 03:00:28,093 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=HPG session=2026-12-02 attempt=1
+2026-12-03 03:00:28,123 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=SHS session=2026-12-02 attempt=1
+2026-12-03 03:00:28,314 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=VGI session=2026-12-02 attempt=1
+..2026-12-03 03:00:29,310 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=HPG session=2026-12-02 attempt=1
+.2026-12-03 03:00:29,816 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=HPG session=2026-12-02 attempt=1
+.2026-12-03 03:00:30,456 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=HPG session=2026-12-02 attempt=1
+2026-12-03 03:00:30,500 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=SHS session=2026-12-02 attempt=1
+2026-12-03 03:00:30,548 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=VGI session=2026-12-02 attempt=1
+.2026-12-03 03:00:30,985 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=HPG session=2026-12-02 attempt=1
+2026-12-03 03:00:31,172 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=SHS session=2026-12-02 attempt=1
+2026-12-03 03:00:31,366 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=6816 symbol=VGI session=2026-12-02 attempt=1
+......2026-12-03 03:00:31,619 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=CredentialError upstream_status=None
+2026-12-03 03:00:31,623 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=AuthError upstream_status=None
+2026-12-03 03:00:31,624 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=RateLimitError upstream_status=None
+2026-12-03 03:00:31,626 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=RuntimeError upstream_status=None
+..2026-12-03 03:00:31,782 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:00:31,806 | INFO | app | stock_request id=0be4da3f7ae0 pid=6816 method=GET path=/api/analysis-data/HPG status=200 seconds=0.007
+....2026-12-03 03:00:32,525 | INFO | services.fundamental_data_service | Fundamental provider not configured
+.2026-12-03 03:00:32,694 | WARNING | ai.sentiment.predictor | Sentiment load failed type=JSONDecodeError
+...2026-12-03 03:00:34,064 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+..........2026-12-03 03:00:36,276 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:00:36,416 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:00:36,583 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:00:36,721 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+........C:\Users\ASUS-PRO\.venv\Lib\site-packages\pandas_ta\utils\_time.py:91: Pandas4Warning: Timestamp.dayofyear is deprecated and will be removed in a future version. Use Timestamp.day_of_year instead.
+  doy = f"Day {today.dayofyear}/365 ({100 * round(today.dayofyear/365, 2):.2f}%)"
+C:\Users\ASUS-PRO\.venv\Lib\site-packages\pandas_ta\core.py:19: Pandas4Warning: The 'mode.copy_on_write' option is deprecated. Copy-on-Write can no longer be disabled (it is always enabled with pandas >= 3.0), and setting the option has no impact. This option will be removed in pandas 4.0.
+  pd_options.mode.copy_on_write = True
+C:\Users\ASUS-PRO\.venv\Lib\site-packages\pandas_ta\utils\_time.py:91: Pandas4Warning: Timestamp.dayofyear is deprecated and will be removed in a future version. Use Timestamp.day_of_year instead.
+  doy = f"Day {today.dayofyear}/365 ({100 * round(today.dayofyear/365, 2):.2f}%)"
+.............2026-12-03 03:00:59,009 | WARNING | services.portfolio_news_service | News inference failed type=RuntimeError
+.......2026-12-03 03:01:05,915 | INFO | apscheduler.scheduler | Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-03 03:01:05,915 | INFO | apscheduler.scheduler | Added job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda>" to job store "default"
+2026-12-03 03:01:05,915 | INFO | apscheduler.scheduler | Scheduler started
+2026-12-03 03:01:05,916 | INFO | apscheduler.executors.default | Running job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-03 03:01:05 +07)" (scheduled at 2026-12-03 03:01:05.914173+07:00)
+2026-12-03 03:01:05,916 | INFO | apscheduler.executors.default | Job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-03 03:01:05 +07)" executed successfully
+2026-12-03 03:01:05,943 | INFO | services.news_scheduler | RSS scheduler leader pid=6816 interval=0.2s
+2026-12-03 03:01:06,115 | INFO | apscheduler.executors.default | Running job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-03 03:01:06 +07)" (scheduled at 2026-12-03 03:01:06.114173+07:00)
+2026-12-03 03:01:06,115 | INFO | apscheduler.executors.default | Job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-03 03:01:06 +07)" executed successfully
+2026-12-03 03:01:06,316 | INFO | apscheduler.executors.default | Running job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-03 03:01:06 +07)" (scheduled at 2026-12-03 03:01:06.314173+07:00)
+2026-12-03 03:01:06,316 | INFO | apscheduler.executors.default | Job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-03 03:01:06 +07)" executed successfully
+2026-12-03 03:01:06,358 | INFO | apscheduler.scheduler | Paused scheduler job processing
+2026-12-03 03:01:06,358 | INFO | apscheduler.scheduler | Scheduler has been shut down
+....2026-12-03 03:01:07,020 | INFO | agent.ollama_client | G\u1eedi request Ollama chat, attempt=1, model=qwen3:4b-instruct-2507-q4_K_M
+...2026-12-03 03:01:07,022 | INFO | agent.ollama_client | G\u1eedi request Ollama chat, attempt=1, model=installed
+2026-12-03 03:01:07,023 | WARNING | agent.ollama_client | Ollama timeout \u1edf l\u1ea7n 1/1
+.......2026-12-03 03:01:07,265 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:01:08,691 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:01:09,868 | INFO | app | stock_request id=bc52dc5df3a5 pid=6816 method=GET path=/api/analysis-data/SSI status=200 seconds=1.162
+.2026-12-03 03:01:10,069 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:01:10,294 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:01:11,562 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:01:12,030 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:01:12,267 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:01:12,504 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:01:12,823 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:01:14,828 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:01:15,120 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:01:15,751 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:01:17,315 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:01:19,953 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:01:22,961 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:01:23,597 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:01:24,474 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:01:26,425 | WARNING | services.price_history_refresh | Price refresh failed symbol=SSI type=TimeoutError
+.2026-12-03 03:01:27,474 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:01:27,951 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+.2026-12-03 03:01:28,055 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+............2026-12-03 03:01:28,160 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:01:28,348 | INFO | fundamental | Chu\u1ea9n ho� b\u1ea3ng income t\u1eeb d\u1ea1ng ch\u1ec9 ti�u x k\u1ef3 sang k\u1ef3 x ch\u1ec9 ti�u: 55 d�ng, 23 c\u1ed9t
+2026-12-03 03:01:28,640 | INFO | fundamental | Chu\u1ea9n ho� b\u1ea3ng balance t\u1eeb d\u1ea1ng ch\u1ec9 ti�u x k\u1ef3 sang k\u1ef3 x ch\u1ec9 ti�u: 22 d�ng, 106 c\u1ed9t
+2026-12-03 03:01:29,022 | INFO | fundamental | Chu\u1ea9n ho� b\u1ea3ng cash_flow t\u1eeb d\u1ea1ng ch\u1ec9 ti�u x k\u1ef3 sang k\u1ef3 x ch\u1ec9 ti�u: 55 d�ng, 46 c\u1ed9t
+2026-12-03 03:01:31,883 | INFO | app | stock_request id=6997f0c50213 pid=6816 method=GET path=/api/analysis-data/PVD status=200 seconds=3.705
+........................2026-12-03 03:01:40,406 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:01:40,432 | WARNING | services.symbol_validation_service | symbol_validation id=76b3a24ab8c2 symbol=HPG stage=reference/profile error=RuntimeError upstream_status=503
+2026-12-03 03:01:40,433 | INFO | app | stock_request id=76b3a24ab8c2 pid=6816 method=GET path=/api/analysis-data/HPG status=503 seconds=0.006
+..2026-12-03 03:01:40,441 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=RuntimeError upstream_status=503
+....2026-12-03 03:01:40,462 | INFO | batch_collect | D�ng cache fundamental cho HPG
+..2026-12-03 03:01:40,550 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:01:40,576 | INFO | app | stock_request id=32ccc84f02bc pid=6816 method=GET path=/api/analysis-data/HPG status=502 seconds=0.005
+2026-12-03 03:01:40,583 | INFO | app | stock_request id=355cb7f29975 pid=6816 method=GET path=/api/analysis-data/HPG status=502 seconds=0.006
+2026-12-03 03:01:40,590 | INFO | app | stock_request id=eb1c214bf297 pid=6816 method=GET path=/api/analysis-data/HPG status=502 seconds=0.006
+..2026-12-03 03:01:42,039 | WARNING | app | Stock runtime incompatible: {'vnstock': '4.0.7', 'vnstock-oapi': '0.1.2'}
+2026-12-03 03:01:42,092 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:01:42,116 | INFO | app | stock_request id=15d28a2bf12e pid=6816 method=GET path=/api/analysis-data/HPG status=503 seconds=0.000
+2026-12-03 03:01:42,118 | INFO | app | stock_request id=c7de93fc276b pid=6816 method=POST path=/api/screener/run status=503 seconds=0.000
+.2026-12-03 03:01:42,125 | WARNING | services.fundamental_data_service | Fundamental unavailable id=None symbol=HPG table=ratio period=year error=RuntimeError upstream_status=503
+.2026-12-03 03:01:42,204 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:01:42,228 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=RuntimeError upstream_status=503
+2026-12-03 03:01:42,228 | INFO | app | stock_request id=986db78d9ee1 pid=6816 method=GET path=/api/analysis-data/HPG status=502 seconds=0.005
+.2026-12-03 03:01:42,295 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:01:42,318 | INFO | app | stock_request id=1453d5d25198 pid=6816 method=GET path=/api/raw-analysis/HPG status=502 seconds=0.002
+.2026-12-03 03:01:42,394 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:01:42,421 | INFO | app | stock_request id=1f2519307f55 pid=6816 method=GET path=/api/raw-analysis/HPG status=200 seconds=0.002
+.2026-12-03 03:01:42,427 | WARNING | services.symbol_validation_service | symbol_validation id=None symbol=HPG stage=reference/profile error=RuntimeError upstream_status=503
+2026-12-03 03:01:42,507 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:01:42,546 | WARNING | services.symbol_validation_service | symbol_validation id=b1219470ac93 symbol=HPG stage=reference/profile error=RuntimeError upstream_status=503
+2026-12-03 03:01:42,546 | INFO | app | stock_request id=b1219470ac93 pid=6816 method=GET path=/api/analysis-data/HPG status=503 seconds=0.009
+.2026-12-03 03:01:42,637 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+...2026-12-03 03:01:42,674 | WARNING | services.symbol_validation_service | symbol_validation id=None symbol=ACB stage=reference/profile error=RuntimeError upstream_status=None
+..2026-12-03 03:01:43,983 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:01:46,648 | INFO | app | stock_request id=cf0fb3f814c2 pid=6816 method=GET path=/api/analysis-data/HPG status=200 seconds=2.644
+..2026-12-03 03:01:46,659 | WARNING | services.fundamental_data_service | Fundamental unavailable id=None symbol=HPG table=income period=quarter error=SourceError upstream_status=503
+.2026-12-03 03:01:46,731 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:01:49,208 | INFO | app | stock_request id=5667d42d28f4 pid=6816 method=GET path=/api/analysis-data/HPG status=200 seconds=2.459
+...2026-12-03 03:01:49,292 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:01:51,769 | INFO | app | stock_request id=03a7b2d8ef4f pid=6816 method=GET path=/api/analysis-data/HPG status=200 seconds=2.457
+...................2026-12-03 03:01:51,926 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-12-03 03:01:52,155 | INFO | fundamental | Chu\u1ea9n ho� b\u1ea3ng income t\u1eeb d\u1ea1ng ch\u1ec9 ti�u x k\u1ef3 sang k\u1ef3 x ch\u1ec9 ti�u: 55 d�ng, 23 c\u1ed9t
+2026-12-03 03:01:52,459 | INFO | fundamental | Chu\u1ea9n ho� b\u1ea3ng balance t\u1eeb d\u1ea1ng ch\u1ec9 ti�u x k\u1ef3 sang k\u1ef3 x ch\u1ec9 ti�u: 22 d�ng, 106 c\u1ed9t
+2026-12-03 03:01:52,785 | INFO | fundamental | Chu\u1ea9n ho� b\u1ea3ng cash_flow t\u1eeb d\u1ea1ng ch\u1ec9 ti�u x k\u1ef3 sang k\u1ef3 x ch\u1ec9 ti�u: 55 d�ng, 46 c\u1ed9t
+2026-12-03 03:01:55,264 | INFO | app | stock_request id=aa606fd8e9e3 pid=6816 method=GET path=/api/analysis-data/PVD status=200 seconds=3.314
+...
+----------------------------------------------------------------------
+Ran 270 tests in 110.351s
+
+OK
+PASS | Analysis bank balance UI contract v1
+BANK -> bank-specific balance table
+REGULAR -> existing generic balance panel preserved
+PASS | Analysis bank cash flow UI contract v1
+BANK -> CFO/CFI/reconciled CFF/net cash change/loan-deposit flows
+BANK -> no conventional FCF field or CFO-Net Income metric
+BANK -> disclaimer about not calculating FCF is allowed
+REGULAR -> existing generic cash-flow presentation preserved
+PASS | Analysis bank income UI contract v1
+BANK -> TOI/NII/PPOP/Provision/PBT/PAT table
+REGULAR -> existing Revenue/Gross Profit/Net Income table
+PASS | Analysis bank score/ratio consistency v1
+BANK Fundamental tab -> bank scoring component
+BANK Overview P/E/ROE -> bank_metrics current period
+BANK Overview Fundamental Score -> scoring component
+REGULAR fallback -> legacy fundamental score/ratios preserved
+PASS | analysis entry UX v1
+/analysis -> restore last symbol or neutral landing
+default FPT -> REMOVED
+loading copy -> single generic line
+loading hidden state -> FIXED
+success status -> separate price/financial completion
+durable registration -> both stages owned by backend; legacy API retained
+PASS | analysis template syntax regression v1
+/analysis -> HTTP 200
+/analysis/HPG -> HTTP 200
+Jinja symbol input -> valid
+PASS | screener filter builder v1
+client-side only = YES
+score filters = Final/Fundamental/Valuation/Technical/Safety
+RS filters = 1D/1W/1M
+eligible-only = YES
+server scoring / ranking / DB = UNCHANGED
+PASS | screener incremental comparison UX v1
+successful run -> pending ticker chips cleared
+new ticker run -> existing result universe preserved
+combined universe -> server reranks consistently
+failed incremental run -> previous table preserved
+new comparison button -> client-side reset only
+backend API / scoring / ranking rules / DB = UNCHANGED
+PASS | screener phase 5.5.4 + 5.5.5
+Quick Select presets = Quality / Momentum / Value / Strong Candidates
+Sorting = Server Rank + score + RS + symbol
+client-side only = YES
+server rank / scoring / DB / Recommendation = UNCHANGED

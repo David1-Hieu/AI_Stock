@@ -1,0 +1,43 @@
+2026-12-03 21:25:43,457 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-03 21:25:43,497 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-03 21:25:43,547 | INFO | ai_routes | Đã đăng ký AI routes
+P01 Đạt
+P02 Đạt
+2026-12-03 21:25:43,640 | INFO | ai_routes | Đã đăng ký AI routes
+W01 Đạt
+2026-12-03 21:25:45,246 | INFO | app | stock_request id=b9bd612c3ddd pid=9720 method=POST path=/api/screener/run status=200 seconds=1.517
+S01 Đạt
+2026-12-03 21:25:46,018 | INFO | app | stock_request id=f91900c9b1d2 pid=9720 method=POST path=/api/screener/run status=200 seconds=0.757
+2026-12-03 21:25:46,023 | INFO | app | stock_request id=215e33376bed pid=9720 method=POST path=/api/screener/run status=400 seconds=0.004
+S02 Đạt
+2026-12-03 21:25:46,064 | INFO | services.analysis_jobs | analysis_job registered id=37af7115f2e24c11a3e83fb736678ac0 symbol=HPG request_id=e4d4dd3727de
+2026-12-03 21:25:46,064 | INFO | services.analysis_jobs | analysis_job start id=37af7115f2e24c11a3e83fb736678ac0 symbol=HPG request_id=e4d4dd3727de
+2026-12-03 21:25:46,074 | INFO | app | stock_request id=e4d4dd3727de pid=9720 method=POST path=/api/analysis-jobs status=202 seconds=0.043
+2026-12-03 21:25:46,104 | INFO | app | stock_request id=3611f76a0840 pid=9720 method=GET path=/api/analysis-jobs/37af7115f2e24c11a3e83fb736678ac0 status=200 seconds=0.029
+2026-12-03 21:25:46,119 | INFO | services.analysis_jobs | analysis_job registered id=39a4c44ab6c947a1b8cd97f362d57dcc symbol=HPG request_id=fe3c551c5a91
+2026-12-03 21:25:46,123 | INFO | app | stock_request id=fe3c551c5a91 pid=9720 method=POST path=/api/analysis-jobs status=202 seconds=0.019
+2026-12-03 21:25:46,131 | INFO | services.analysis_jobs | analysis_job start id=39a4c44ab6c947a1b8cd97f362d57dcc symbol=HPG request_id=fe3c551c5a91
+2026-12-03 21:25:46,140 | INFO | services.analysis_jobs | analysis_job phase id=39a4c44ab6c947a1b8cd97f362d57dcc symbol=HPG phase=technical status=complete
+2026-12-03 21:25:46,186 | INFO | app | stock_request id=d7b6cc9be378 pid=9720 method=POST path=/api/analysis-jobs status=202 seconds=0.062
+2026-12-03 21:25:46,204 | INFO | app | stock_request id=55d0e16f95a9 pid=9720 method=GET path=/api/analysis-jobs/39a4c44ab6c947a1b8cd97f362d57dcc status=200 seconds=0.026
+2026-12-03 21:25:46,234 | INFO | services.analysis_jobs | analysis_job finish id=39a4c44ab6c947a1b8cd97f362d57dcc symbol=HPG state=complete
+2026-12-03 21:25:46,313 | INFO | app | stock_request id=f635d9391376 pid=9720 method=GET path=/api/analysis-jobs/39a4c44ab6c947a1b8cd97f362d57dcc status=200 seconds=0.096
+A02 Đạt
+M01 Đạt
+M02 Đạt
+M03 Đạt
+2026-12-03 21:25:47,232 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=9720 symbol=HPG session=2026-12-02 attempt=1
+2026-12-03 21:25:47,475 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=9720 symbol=HPG session=2026-12-02 attempt=1
+2026-12-03 21:25:47,584 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=9720 symbol=SHS session=2026-12-02 attempt=1
+2026-12-03 21:25:47,704 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=9720 symbol=VGI session=2026-12-02 attempt=1
+E01 Đạt
+2026-12-03 21:25:47,989 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=9720 symbol=HPG session=2026-12-02 attempt=1
+2026-12-03 21:25:48,042 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=9720 symbol=HPG session=2026-12-02 attempt=2
+E02 Đạt
+2026-12-03 21:25:48,218 | WARNING | services.portfolio_news_service | News inference failed type=RuntimeError
+2026-12-03 21:25:48,293 | WARNING | services.portfolio_news_service | News inference failed type=RuntimeError
+N02 Đạt
+2026-12-03 21:25:48,360 | WARNING | services.portfolio_news_service | News provider failed type=TimeoutError
+N03 Đạt
+C03 Đạt
+API UAT 14 pass 14 fail 0

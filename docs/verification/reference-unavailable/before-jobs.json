@@ -1,0 +1,50 @@
+[
+  {
+    "id": "dbcd222793544eb98cbb49ce5ccce63c",
+    "symbol": "PVD",
+    "params_json": "{\"chart_days\": 90, \"market_source\": \"fhsc\", \"financial_source\": \"fhsc\", \"analysis_version\": \"durable-v1\", \"configuration_sha256\": \"cf943b485ef02e29f079599483517579c9b2167d774e19f5d9946fb0852c4459\"}",
+    "state": "failed",
+    "technical_state": "failed",
+    "financial_state": "blocked",
+    "errors_json": "{\"validation\": \"Không thể kiểm tra mã từ nguồn đã cấu hình.\", \"reason\": \"REFERENCE_UNAVAILABLE\", \"upstream_status\": null}",
+    "created_at": "2026-12-01T09:38:11.020+07:00",
+    "finished_at": "2026-12-01T09:38:11.063+07:00",
+    "request_id": "4668ee71d169"
+  },
+  {
+    "id": "f4eb5b7fee7e44c8a085372c016c334b",
+    "symbol": "SSI",
+    "params_json": "{\"chart_days\": 90, \"market_source\": \"fhsc\", \"financial_source\": \"fhsc\", \"analysis_version\": \"durable-v1\", \"configuration_sha256\": \"cf943b485ef02e29f079599483517579c9b2167d774e19f5d9946fb0852c4459\"}",
+    "state": "failed",
+    "technical_state": "failed",
+    "financial_state": "blocked",
+    "errors_json": "{\"validation\": \"Không thể kiểm tra mã từ nguồn đã cấu hình.\", \"reason\": \"REFERENCE_UNAVAILABLE\", \"upstream_status\": null}",
+    "created_at": "2026-12-01T09:37:13.818+07:00",
+    "finished_at": "2026-12-01T09:37:13.857+07:00",
+    "request_id": "11dedcb3ab5b"
+  },
+  {
+    "id": "08f3ea76e5f34e39a9e66c28f98d6384",
+    "symbol": "ACB",
+    "params_json": "{\"chart_days\": 90, \"market_source\": \"fhsc\", \"financial_source\": \"fhsc\", \"analysis_version\": \"durable-v1\", \"configuration_sha256\": \"cf943b485ef02e29f079599483517579c9b2167d774e19f5d9946fb0852c4459\"}",
+    "state": "failed",
+    "technical_state": "failed",
+    "financial_state": "blocked",
+    "errors_json": "{\"validation\": \"Không thể kiểm tra mã từ nguồn đã cấu hình.\", \"reason\": \"REFERENCE_UNAVAILABLE\", \"upstream_status\": null}",
+    "created_at": "2026-12-01T09:37:08.994+07:00",
+    "finished_at": "2026-12-01T09:37:09.094+07:00",
+    "request_id": "2c3f449c798d"
+  },
+  {
+    "id": "aedf7967193642768d54685f373f8ee2",
+    "symbol": "HPG",
+    "params_json": "{\"chart_days\": 90, \"market_source\": \"fhsc\", \"financial_source\": \"fhsc\", \"analysis_version\": \"durable-v1\", \"configuration_sha256\": \"cf943b485ef02e29f079599483517579c9b2167d774e19f5d9946fb0852c4459\"}",
+    "state": "complete",
+    "technical_state": "complete",
+    "financial_state": "complete",
+    "errors_json": "{}",
+    "created_at": "2026-12-01T03:50:27.836+07:00",
+    "finished_at": "2026-12-01T03:51:57.636+07:00",
+    "request_id": "13881760a378"
+  }
+]

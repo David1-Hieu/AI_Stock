@@ -1,0 +1,7087 @@
+{
+  "layout": [
+    {
+      "width": 1920,
+      "body": 1912,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 1518.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1794.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 348,
+        "y": 86,
+        "w": 1440,
+        "h": 1613.5,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": {
+        "x": 348,
+        "y": 167,
+        "w": 1440,
+        "h": 527,
+        "font": "14px",
+        "grid": "871.375px 544.625px",
+        "pad": "0px",
+        "align": "start"
+      },
+      "research": {
+        "x": 348,
+        "y": 714,
+        "w": 1440,
+        "h": 342.5,
+        "font": "14px",
+        "grid": "871.375px 544.625px",
+        "pad": "0px",
+        "align": "start"
+      },
+      "sync": null,
+      "heading": {
+        "x": 348,
+        "y": 86,
+        "w": 1440,
+        "h": 57,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "dashboard",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "body": 1912,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 1518.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1794.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 348,
+        "y": 86,
+        "w": 1440,
+        "h": 590.5,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": {
+        "x": 349,
+        "y": 591,
+        "w": 1438,
+        "h": 60,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 348,
+        "y": 86,
+        "w": 1440,
+        "h": 60,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "screener",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "body": 1912,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 1518.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1794.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 348,
+        "y": 86,
+        "w": 1440,
+        "h": 1052.6875,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": null,
+      "overflow": [],
+      "page": "analysis",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "issues": [],
+      "valuation": {
+        "q": [
+          "17,38",
+          "0,91",
+          "975"
+        ],
+        "y": [
+          "15,17",
+          "0,94",
+          "1.868"
+        ]
+      },
+      "chartApiDelta": 0,
+      "chatOpen": {
+        "drawer": {
+          "x": 1512,
+          "y": 62,
+          "w": 400,
+          "h": 1018
+        },
+        "heroRight": 1488,
+        "overflow": false
+      },
+      "chatTab": true
+    },
+    {
+      "width": 1920,
+      "body": 1912,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 1518.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1794.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 348,
+        "y": 86,
+        "w": 1440,
+        "h": 898.1875,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": {
+        "x": 348,
+        "y": 146,
+        "w": 465.75,
+        "h": 48,
+        "font": "12px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "heading": {
+        "x": 348,
+        "y": 86,
+        "w": 1440,
+        "h": 124,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "watchlist",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "body": 1912,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 1518.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1794.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 348,
+        "y": 86,
+        "w": 1440,
+        "h": 1649.859375,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": {
+        "x": 348,
+        "y": 154,
+        "w": 391.9375,
+        "h": 40,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "heading": {
+        "x": 348,
+        "y": 86,
+        "w": 1440,
+        "h": 108,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "portfolio",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "body": 1912,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 1518.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1794.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 348,
+        "y": 86,
+        "w": 1440,
+        "h": 1210,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 348,
+        "y": 86,
+        "w": 1440,
+        "h": 60,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "reports",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "issues": [],
+      "chip": [
+        {
+          "text": "Thận trọng",
+          "w": 82.359375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Nắm giữ / theo dõi",
+          "w": 126.515625,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Xem xét giảm / thoát vị thế",
+          "w": 170.890625,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Nắm giữ / theo dõi",
+          "w": 126.515625,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Thận trọng",
+          "w": 82.359375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "body": 1912,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 1518.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1794.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 348,
+        "y": 86,
+        "w": 1440,
+        "h": 713.359375,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 348,
+        "y": 86,
+        "w": 1440,
+        "h": 60,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "news",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "body": 1912,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 1518.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1794.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 348,
+        "y": 86,
+        "w": 1440,
+        "h": 789.78125,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 348,
+        "y": 86,
+        "w": 1440,
+        "h": 60,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "settings",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "body": 1432,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 1038.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1314.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 248,
+        "y": 86,
+        "w": 1160,
+        "h": 1581.5,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": {
+        "x": 248,
+        "y": 167,
+        "w": 1160,
+        "h": 495,
+        "font": "14px",
+        "grid": "699.062px 436.938px",
+        "pad": "0px",
+        "align": "start"
+      },
+      "research": {
+        "x": 248,
+        "y": 682,
+        "w": 1160,
+        "h": 342.5,
+        "font": "14px",
+        "grid": "699.062px 436.938px",
+        "pad": "0px",
+        "align": "start"
+      },
+      "sync": null,
+      "heading": {
+        "x": 248,
+        "y": 86,
+        "w": 1160,
+        "h": 57,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "dashboard",
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "body": 1432,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 1038.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1314.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 248,
+        "y": 86,
+        "w": 1160,
+        "h": 590.5,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": {
+        "x": 249,
+        "y": 591,
+        "w": 1158,
+        "h": 60,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 248,
+        "y": 86,
+        "w": 1160,
+        "h": 60,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "screener",
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "body": 1432,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 1038.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1314.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 248,
+        "y": 86,
+        "w": 1160,
+        "h": 1052.6875,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": null,
+      "overflow": [],
+      "page": "analysis",
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "valuation": {
+        "q": [
+          "17,38",
+          "0,91",
+          "975"
+        ],
+        "y": [
+          "15,17",
+          "0,94",
+          "1.868"
+        ]
+      },
+      "chartApiDelta": 0,
+      "chatOpen": {
+        "drawer": {
+          "x": 1032,
+          "y": 62,
+          "w": 400,
+          "h": 838
+        },
+        "heroRight": 1008,
+        "overflow": false
+      },
+      "chatTab": true
+    },
+    {
+      "width": 1440,
+      "body": 1432,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 1038.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1314.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 248,
+        "y": 86,
+        "w": 1160,
+        "h": 898.1875,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": {
+        "x": 248,
+        "y": 146,
+        "w": 465.75,
+        "h": 48,
+        "font": "12px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "heading": {
+        "x": 248,
+        "y": 86,
+        "w": 1160,
+        "h": 124,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "watchlist",
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "body": 1432,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 1038.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1314.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 248,
+        "y": 86,
+        "w": 1160,
+        "h": 2014.03125,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": {
+        "x": 248,
+        "y": 154,
+        "w": 391.9375,
+        "h": 40,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "heading": {
+        "x": 248,
+        "y": 86,
+        "w": 1160,
+        "h": 108,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "portfolio",
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "body": 1432,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 1038.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1314.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 248,
+        "y": 86,
+        "w": 1160,
+        "h": 1210,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 248,
+        "y": 86,
+        "w": 1160,
+        "h": 60,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "reports",
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": [],
+      "chip": [
+        {
+          "text": "Thận trọng",
+          "w": 82.359375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Nắm giữ / theo dõi",
+          "w": 126.515625,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Xem xét giảm / thoát vị thế",
+          "w": 170.890625,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Nắm giữ / theo dõi",
+          "w": 126.515625,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Thận trọng",
+          "w": 82.359375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "body": 1432,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 1038.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1314.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 248,
+        "y": 86,
+        "w": 1160,
+        "h": 1077.53125,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 248,
+        "y": 86,
+        "w": 1160,
+        "h": 60,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "news",
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "body": 1432,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 1038.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1314.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 248,
+        "y": 86,
+        "w": 1160,
+        "h": 789.78125,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 248,
+        "y": 86,
+        "w": 1160,
+        "h": 60,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "settings",
+      "viewport": [
+        1440,
+        900
+      ],
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "body": 1272,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 878.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1154.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 248,
+        "y": 86,
+        "w": 1000,
+        "h": 1543.5,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": {
+        "x": 248,
+        "y": 167,
+        "w": 1000,
+        "h": 447,
+        "font": "14px",
+        "grid": "600.609px 375.391px",
+        "pad": "0px",
+        "align": "start"
+      },
+      "research": {
+        "x": 248,
+        "y": 634,
+        "w": 1000,
+        "h": 352.5,
+        "font": "14px",
+        "grid": "600.609px 375.391px",
+        "pad": "0px",
+        "align": "start"
+      },
+      "sync": null,
+      "heading": {
+        "x": 248,
+        "y": 86,
+        "w": 1000,
+        "h": 57,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "dashboard",
+      "viewport": [
+        1280,
+        720
+      ],
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "body": 1272,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 878.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1154.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 248,
+        "y": 86,
+        "w": 1000,
+        "h": 600.5,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": {
+        "x": 249,
+        "y": 591,
+        "w": 1000,
+        "h": 60,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 248,
+        "y": 86,
+        "w": 1000,
+        "h": 60,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "screener",
+      "viewport": [
+        1280,
+        720
+      ],
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "body": 1272,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 878.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1154.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 248,
+        "y": 86,
+        "w": 1000,
+        "h": 1052.6875,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": null,
+      "overflow": [],
+      "page": "analysis",
+      "viewport": [
+        1280,
+        720
+      ],
+      "issues": [],
+      "valuation": {
+        "q": [
+          "17,38",
+          "0,91",
+          "975"
+        ],
+        "y": [
+          "15,17",
+          "0,94",
+          "1.868"
+        ]
+      },
+      "chartApiDelta": 0,
+      "chatOpen": {
+        "drawer": {
+          "x": 872,
+          "y": 62,
+          "w": 400,
+          "h": 658
+        },
+        "heroRight": 848,
+        "overflow": false
+      },
+      "chatTab": true
+    },
+    {
+      "width": 1280,
+      "body": 1272,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 878.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1154.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 248,
+        "y": 86,
+        "w": 1000,
+        "h": 953.1875,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": {
+        "x": 248,
+        "y": 146,
+        "w": 465.75,
+        "h": 48,
+        "font": "12px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "heading": {
+        "x": 248,
+        "y": 86,
+        "w": 1000,
+        "h": 124,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "watchlist",
+      "viewport": [
+        1280,
+        720
+      ],
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "body": 1272,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 878.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1154.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 248,
+        "y": 86,
+        "w": 1000,
+        "h": 2024.03125,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": {
+        "x": 248,
+        "y": 154,
+        "w": 391.9375,
+        "h": 40,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "heading": {
+        "x": 248,
+        "y": 86,
+        "w": 1000,
+        "h": 108,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "portfolio",
+      "viewport": [
+        1280,
+        720
+      ],
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "body": 1272,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 878.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1154.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 248,
+        "y": 86,
+        "w": 1000,
+        "h": 1210,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 248,
+        "y": 86,
+        "w": 1000,
+        "h": 60,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "reports",
+      "viewport": [
+        1280,
+        720
+      ],
+      "issues": [],
+      "chip": [
+        {
+          "text": "Thận trọng",
+          "w": 82.359375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Nắm giữ / theo dõi",
+          "w": 126.515625,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Xem xét giảm / thoát vị thế",
+          "w": 170.890625,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Nắm giữ / theo dõi",
+          "w": 126.515625,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Thận trọng",
+          "w": 82.359375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "body": 1272,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 878.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1154.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 248,
+        "y": 86,
+        "w": 1000,
+        "h": 1077.53125,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 248,
+        "y": 86,
+        "w": 1000,
+        "h": 60,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "news",
+      "viewport": [
+        1280,
+        720
+      ],
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "body": 1272,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 878.78125,
+        "y": 9.5,
+        "w": 260,
+        "h": 42,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 1154.78125,
+        "y": 10.5,
+        "w": 93.21875,
+        "h": 40,
+        "font": "13px",
+        "grid": "none",
+        "pad": "8px 12px",
+        "align": "center"
+      },
+      "content": {
+        "x": 248,
+        "y": 86,
+        "w": 1000,
+        "h": 812.171875,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 248,
+        "y": 86,
+        "w": 1000,
+        "h": 60,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "settings",
+      "viewport": [
+        1280,
+        720
+      ],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "body": 760,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 588,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 664,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 728,
+        "h": 2435,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": {
+        "x": 16,
+        "y": 207,
+        "w": 728,
+        "h": 969,
+        "font": "14px",
+        "grid": "728px",
+        "pad": "0px",
+        "align": "start"
+      },
+      "research": {
+        "x": 16,
+        "y": 1192,
+        "w": 728,
+        "h": 589,
+        "font": "14px",
+        "grid": "728px",
+        "pad": "0px",
+        "align": "start"
+      },
+      "sync": null,
+      "heading": {
+        "x": 16,
+        "y": 86,
+        "w": 728,
+        "h": 101,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "dashboard",
+      "viewport": [
+        768,
+        1024
+      ],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "body": 760,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 588,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 664,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 728,
+        "h": 747.5,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": {
+        "x": 17,
+        "y": 745,
+        "w": 1000,
+        "h": 61,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 16,
+        "y": 86,
+        "w": 728,
+        "h": 56,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "screener",
+      "viewport": [
+        768,
+        1024
+      ],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "body": 760,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 588,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 664,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 728,
+        "h": 1365.28125,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": null,
+      "overflow": [],
+      "page": "analysis",
+      "viewport": [
+        768,
+        1024
+      ],
+      "issues": [],
+      "valuation": {
+        "q": [
+          "17,38",
+          "0,91",
+          "975"
+        ],
+        "y": [
+          "15,17",
+          "0,94",
+          "1.868"
+        ]
+      },
+      "chartApiDelta": 0,
+      "chatOpen": {
+        "drawer": {
+          "x": 360,
+          "y": 62,
+          "w": 400,
+          "h": 962
+        },
+        "heroRight": 344,
+        "overflow": false
+      },
+      "chatTab": true
+    },
+    {
+      "width": 768,
+      "body": 760,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 588,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 664,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 728,
+        "h": 1064.1875,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": {
+        "x": 16,
+        "y": 142,
+        "w": 465.75,
+        "h": 48,
+        "font": "12px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "heading": {
+        "x": 16,
+        "y": 86,
+        "w": 728,
+        "h": 180,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "watchlist",
+      "viewport": [
+        768,
+        1024
+      ],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "body": 760,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 588,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 664,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 728,
+        "h": 2572.203125,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": {
+        "x": 16,
+        "y": 150,
+        "w": 391.9375,
+        "h": 40,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "heading": {
+        "x": 16,
+        "y": 86,
+        "w": 728,
+        "h": 164,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "portfolio",
+      "viewport": [
+        768,
+        1024
+      ],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "body": 760,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 588,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 664,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 728,
+        "h": 2791.90625,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 16,
+        "y": 86,
+        "w": 728,
+        "h": 56,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "reports",
+      "viewport": [
+        768,
+        1024
+      ],
+      "issues": [],
+      "chip": [
+        {
+          "text": "Thận trọng",
+          "w": 82.359375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Nắm giữ / theo dõi",
+          "w": 126.515625,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Xem xét giảm / thoát vị thế",
+          "w": 170.890625,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Nắm giữ / theo dõi",
+          "w": 126.515625,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Thận trọng",
+          "w": 82.359375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "body": 760,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 588,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 664,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 728,
+        "h": 1401.703125,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 16,
+        "y": 86,
+        "w": 728,
+        "h": 56,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "news",
+      "viewport": [
+        768,
+        1024
+      ],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "body": 760,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 588,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 664,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 728,
+        "h": 1300.5625,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 16,
+        "y": 86,
+        "w": 728,
+        "h": 56,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "settings",
+      "viewport": [
+        768,
+        1024
+      ],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "body": 382,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 210,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 286,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 350,
+        "h": 2525.078125,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": {
+        "x": 16,
+        "y": 207,
+        "w": 350,
+        "h": 937.078125,
+        "font": "14px",
+        "grid": "350px",
+        "pad": "0px",
+        "align": "start"
+      },
+      "research": {
+        "x": 16,
+        "y": 1160.078125,
+        "w": 350,
+        "h": 639,
+        "font": "14px",
+        "grid": "350px",
+        "pad": "0px",
+        "align": "start"
+      },
+      "sync": null,
+      "heading": {
+        "x": 16,
+        "y": 86,
+        "w": 350,
+        "h": 101,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "dashboard",
+      "viewport": [
+        390,
+        844
+      ],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "body": 382,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 210,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 286,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 350,
+        "h": 837.5,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": {
+        "x": 17,
+        "y": 835,
+        "w": 1000,
+        "h": 61,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 16,
+        "y": 86,
+        "w": 350,
+        "h": 56,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "screener",
+      "viewport": [
+        390,
+        844
+      ],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "body": 382,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 210,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 286,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 350,
+        "h": 1460.375,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": null,
+      "overflow": [],
+      "page": "analysis",
+      "viewport": [
+        390,
+        844
+      ],
+      "issues": [],
+      "valuation": {
+        "q": [
+          "17,38",
+          "0,91",
+          "975"
+        ],
+        "y": [
+          "15,17",
+          "0,94",
+          "1.868"
+        ]
+      },
+      "chartApiDelta": 0,
+      "chatOpen": {
+        "drawer": {
+          "x": 0,
+          "y": 0,
+          "w": 382,
+          "h": 844
+        },
+        "heroRight": 366,
+        "overflow": false
+      },
+      "chatTab": true
+    },
+    {
+      "width": 390,
+      "body": 382,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 210,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 286,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 350,
+        "h": 1084.1875,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": {
+        "x": 16,
+        "y": 162,
+        "w": 350,
+        "h": 48,
+        "font": "12px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "heading": {
+        "x": 16,
+        "y": 86,
+        "w": 350,
+        "h": 200,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "watchlist",
+      "viewport": [
+        390,
+        844
+      ],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "body": 382,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 210,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 286,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 350,
+        "h": 3041.796875,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": {
+        "x": 16,
+        "y": 170,
+        "w": 350,
+        "h": 40,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "heading": {
+        "x": 16,
+        "y": 86,
+        "w": 350,
+        "h": 184,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "portfolio",
+      "viewport": [
+        390,
+        844
+      ],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "body": 382,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 210,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 286,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 350,
+        "h": 2811.90625,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 16,
+        "y": 86,
+        "w": 350,
+        "h": 76,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "reports",
+      "viewport": [
+        390,
+        844
+      ],
+      "issues": [],
+      "chip": [
+        {
+          "text": "Thận trọng",
+          "w": 82.359375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Nắm giữ / theo dõi",
+          "w": 126.515625,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Xem xét giảm / thoát vị thế",
+          "w": 170.890625,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Nắm giữ / theo dõi",
+          "w": 126.515625,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Thận trọng",
+          "w": 82.359375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "body": 382,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 210,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 286,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 350,
+        "h": 1739.296875,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 16,
+        "y": 86,
+        "w": 350,
+        "h": 56,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "news",
+      "viewport": [
+        390,
+        844
+      ],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "body": 382,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 210,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 286,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 350,
+        "h": 1345.34375,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 16,
+        "y": 86,
+        "w": 350,
+        "h": 56,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "settings",
+      "viewport": [
+        390,
+        844
+      ],
+      "issues": []
+    },
+    {
+      "width": 360,
+      "body": 352,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 180,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 256,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 320,
+        "h": 2606.1875,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": {
+        "x": 16,
+        "y": 207,
+        "w": 320,
+        "h": 923,
+        "font": "14px",
+        "grid": "320px",
+        "pad": "0px",
+        "align": "start"
+      },
+      "research": {
+        "x": 16,
+        "y": 1146,
+        "w": 320,
+        "h": 639,
+        "font": "14px",
+        "grid": "320px",
+        "pad": "0px",
+        "align": "start"
+      },
+      "sync": null,
+      "heading": {
+        "x": 16,
+        "y": 86,
+        "w": 320,
+        "h": 101,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "dashboard",
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": []
+    },
+    {
+      "width": 360,
+      "body": 352,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 180,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 256,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 320,
+        "h": 837.5,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": {
+        "x": 17,
+        "y": 835,
+        "w": 1000,
+        "h": 61,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 16,
+        "y": 86,
+        "w": 320,
+        "h": 56,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "screener",
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": []
+    },
+    {
+      "width": 360,
+      "body": 352,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 180,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 256,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 320,
+        "h": 1519.46875,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": null,
+      "overflow": [],
+      "page": "analysis",
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "valuation": {
+        "q": [
+          "17,38",
+          "0,91",
+          "975"
+        ],
+        "y": [
+          "15,17",
+          "0,94",
+          "1.868"
+        ]
+      },
+      "chartApiDelta": 0,
+      "chatOpen": {
+        "drawer": {
+          "x": 0,
+          "y": 0,
+          "w": 352,
+          "h": 800
+        },
+        "heroRight": 336,
+        "overflow": false
+      },
+      "chatTab": true
+    },
+    {
+      "width": 360,
+      "body": 352,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 180,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 256,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 320,
+        "h": 1084.1875,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": {
+        "x": 16,
+        "y": 162,
+        "w": 320,
+        "h": 48,
+        "font": "12px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "heading": {
+        "x": 16,
+        "y": 86,
+        "w": 320,
+        "h": 200,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "watchlist",
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": []
+    },
+    {
+      "width": 360,
+      "body": 352,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 180,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 256,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 320,
+        "h": 3192.984375,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": {
+        "x": 16,
+        "y": 170,
+        "w": 320,
+        "h": 60,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "heading": {
+        "x": 16,
+        "y": 86,
+        "w": 320,
+        "h": 204,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "portfolio",
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": []
+    },
+    {
+      "width": 360,
+      "body": 352,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 180,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 256,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 320,
+        "h": 2847.90625,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 16,
+        "y": 86,
+        "w": 320,
+        "h": 76,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "reports",
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": [],
+      "chip": [
+        {
+          "text": "Thận trọng",
+          "w": 82.359375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Nắm giữ / theo dõi",
+          "w": 126.515625,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Xem xét giảm / thoát vị thế",
+          "w": 170.890625,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Nắm giữ / theo dõi",
+          "w": 126.515625,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Thận trọng",
+          "w": 82.359375,
+          "h": 24,
+          "white": "nowrap"
+        },
+        {
+          "text": "Theo dõi",
+          "w": 69.984375,
+          "h": 24,
+          "white": "nowrap"
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "body": 352,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 180,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 256,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 320,
+        "h": 1782.484375,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 16,
+        "y": 86,
+        "w": 320,
+        "h": 56,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "news",
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": []
+    },
+    {
+      "width": 360,
+      "body": 352,
+      "h1": 1,
+      "tiny": [],
+      "search": {
+        "x": 68,
+        "y": 7.5,
+        "w": 180,
+        "h": 46,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "chat": {
+        "x": 256,
+        "y": 8.5,
+        "w": 80,
+        "h": 44,
+        "font": "12px",
+        "grid": "none",
+        "pad": "8px",
+        "align": "center"
+      },
+      "content": {
+        "x": 16,
+        "y": 86,
+        "w": 320,
+        "h": 1345.34375,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "row": null,
+      "lead": null,
+      "research": null,
+      "sync": null,
+      "heading": {
+        "x": 16,
+        "y": 86,
+        "w": 320,
+        "h": 56,
+        "font": "14px",
+        "grid": "none",
+        "pad": "0px",
+        "align": "start"
+      },
+      "overflow": [],
+      "page": "settings",
+      "viewport": [
+        360,
+        800
+      ],
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "checks": [],
+  "source": {
+    "events": [
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "profile",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "finance",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "profile",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "finance",
+        "symbol": "PVD"
+      },
+      {
+        "step": "profile",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "finance",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "profile",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "finance",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "profile",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "finance",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "profile",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "finance",
+        "symbol": "PVD"
+      },
+      {
+        "step": "profile",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "finance",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "profile",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "finance",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "HPG"
+      },
+      {
+        "step": "price",
+        "symbol": "SSI"
+      },
+      {
+        "step": "price",
+        "symbol": "ACB"
+      },
+      {
+        "step": "price",
+        "symbol": "PVD"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "FRT"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "MWG"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      },
+      {
+        "step": "price",
+        "symbol": "DGW"
+      }
+    ],
+    "external": [],
+    "state": {
+      "delay": 3,
+      "error": false
+    }
+  }
+}

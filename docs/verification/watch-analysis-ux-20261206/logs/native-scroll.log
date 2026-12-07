@@ -1,0 +1,2 @@
+touch 684 box {'x': 17, 'y': 199.65625, 'width': 356, 'height': 553.09375} hit <a class="button secondary" href="/analysis/HPG?from=watchlist">Phân tích</a>
+[{'case': 'Native touch pan and horizontal wheel on 390px', 'touch_scroll_x': 684, 'wheel_scroll_x': 684, 'last_action_visible': True, 'sticky_symbol_visible': True, 'source': 'Real Chromium input with frozen actual watchlist; mobile emulation, not a physical phone'}]

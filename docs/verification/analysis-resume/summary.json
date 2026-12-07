@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-01T03:54:47.929969+07:00",
+  "baseline": {
+    "chart_seconds": 3.489042400033213,
+    "waited_seconds": 91.7160862000892,
+    "first_pass_fhsc_requests": 55,
+    "early_full_request_count": 0,
+    "sidebar_symbol_after_return": ""
+  },
+  "live": [
+    {
+      "case": "HPG QA lạnh",
+      "id": "cdfbfe6380514972a5cbe3511962b324",
+      "request_id": "e9f54479be71",
+      "requests": 54,
+      "elapsed_seconds": 89.87758979992941,
+      "state": "complete",
+      "price": 20.05,
+      "price_date": "2026-11-30",
+      "fundamental_score": 77,
+      "final_score": 65.12,
+      "technical_saved_seconds": 3.188,
+      "run_seconds": 89.145,
+      "queue_seconds": 0.009
+    },
+    {
+      "case": "ACB QA sau HPG",
+      "id": "32f9f41f0623483d8bd79c8f4d682639",
+      "request_id": "ee31ad8b52e5",
+      "requests": 62,
+      "elapsed_seconds": null,
+      "state": "complete",
+      "price": 19.6,
+      "price_date": "2026-11-30",
+      "fundamental_score": 65.0,
+      "final_score": 59.73,
+      "technical_saved_seconds": 2.056,
+      "run_seconds": 102.868,
+      "queue_seconds": 40.592
+    },
+    {
+      "case": "HPG QA làm mới cuối",
+      "id": "bc0ebc25b6a244c286990e322f9e89f3",
+      "request_id": "fdd614d62c1c",
+      "requests": 54,
+      "elapsed_seconds": 90.26876320003066,
+      "state": "complete",
+      "price": 20.05,
+      "price_date": "2026-11-30",
+      "fundamental_score": 77,
+      "final_score": 65.12,
+      "technical_saved_seconds": 3.22,
+      "run_seconds": 89.583,
+      "queue_seconds": 0.018
+    },
+    {
+      "case": "HPG localhost:5000",
+      "id": "aedf7967193642768d54685f373f8ee2",
+      "request_id": "13881760a378",
+      "requests": 54,
+      "elapsed_seconds": 90.428709999891,
+      "state": "complete",
+      "price": 20.05,
+      "price_date": "2026-11-30",
+      "fundamental_score": 77,
+      "final_score": 65.12,
+      "technical_saved_seconds": 3.928,
+      "run_seconds": 89.784,
+      "queue_seconds": 0.016
+    }
+  ],
+  "ack_seconds": {
+    "cold_QA": 0.14200190000701696,
+    "refresh_QA": 0.06396220007445663,
+    "release_5000": 0.127214299980551
+  },
+  "resume_extra_fhsc": 0,
+  "replay_cases": {
+    "leave_before_price_no_callback": {
+      "job": "493021a625e04cb39cb57e6644643355",
+      "service_calls": [
+        [
+          "technical",
+          "HPG",
+          90
+        ],
+        [
+          "full",
+          "HPG",
+          90
+        ]
+      ]
+    },
+    "f5_cached_tab_and_year": {
+      "job": "493021a625e04cb39cb57e6644643355",
+      "service_calls": 2
+    },
+    "bfcache_pageshow_reconnect_without_source": true,
+    "two_tabs_and_hpg_acb": {
+      "HPG": "787eee00f5984ab4bca0d84008d104b5",
+      "ACB": "66459e7e3f924b1f8ec4e1de2255c61c",
+      "max_parallel_full_services": 1
+    },
+    "financial_503_preserves_chart_and_good_finance": {
+      "annual_values": "P/E\n7,89\nlần\nP/B\n1,34\nlần\nEPS\n3.042\nđồng/cp",
+      "state": "partial"
+    },
+    "retry_completed": true,
+    "recent_and_sidebar_no_service_calls": true
+  },
+  "restart": {
+    "mode": "real run.ps1 process killed/restarted mid-FHSC financial run",
+    "state": "interrupted",
+    "retained_price": true,
+    "retained_last_success": true,
+    "auto_registration_posts": [],
+    "js_errors": []
+  },
+  "real_network_failure": {
+    "job_id": "a506f9708dd247489ce16b32aa47d17a",
+    "state": "partial",
+    "errors": {
+      "fundamental": "balance (quarter): NetworkError"
+    },
+    "requests": 40,
+    "last_success": "e056e145311f4b62842ce896c8347ff9"
+  },
+  "tests": {
+    "count": 216,
+    "seconds": 29.171,
+    "status": "OK"
+  },
+  "production_pid": 34252,
+  "production_db_states": {
+    "complete": 1
+  },
+  "preserved_watchlist_holdings": true,
+  "existing_files": [
+    ".gitignore",
+    "app.py",
+    "database/__init__.py",
+    "fundamental.py",
+    "services/analysis_service.py",
+    "templates/stock_analysis.html",
+    "static/js/analysis_page.js",
+    "static/css/usability.css",
+    "tests/test_analysis_entry_ux_v1.py"
+  ],
+  "new_files": [
+    "services/analysis_jobs.py",
+    "routes/analysis_jobs.py",
+    "tests/test_analysis_jobs.py",
+    "scripts/verify_analysis_resume_live.py",
+    "scripts/verify_analysis_refresh_live.py",
+    "scripts/verify_analysis_resume_ui.py",
+    "scripts/verify_analysis_job_regression.py",
+    "scripts/verify_analysis_resume_release.py"
+  ]
+}

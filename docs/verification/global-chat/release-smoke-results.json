@@ -1,0 +1,314 @@
+[
+  {
+    "conversation_id": "7f4a940591024a53b00e0be476e343d0",
+    "created_at": "2026-12-03T15:23:43.231+07:00",
+    "finished_at": "2026-12-03T15:23:43.231+07:00",
+    "id": "50d8ddb1234d4ff9b6b3b9531280c6ed",
+    "response": {
+      "actions": [
+        {
+          "kind": "link",
+          "label": "Xem nguồn PVD · 2026-12-02",
+          "url": "/chat/source/9a2865ad1084f0707f27cffc17cceaea0252174ecc3e867aff5aad82e54e9bd0"
+        }
+      ],
+      "answer": "EPS TTM ước tính 975 đồng/cp, cửa sổ 2025-Q4 – 2026-Q3, kỳ BCTC 2026-Q3. P/E TTM ước tính 17,33 lần; P/B 0,91 lần, ngày giá 2026-12-02, nguồn vnstock6:fhsc. Ước tính bằng LNST công ty mẹ 4 quý / cổ phiếu lưu hành cuối kỳ; P/E dùng EPS TTM chưa làm tròn và P/B dùng BVPS cuối quý chưa làm tròn.",
+      "context_label": "PVD · Quý · 2026-Q3",
+      "evidence": {
+        "financial_origin_job": "6102659202a041488b018a4a984c1783",
+        "financial_state": "complete",
+        "job_id": "6102659202a041488b018a4a984c1783",
+        "mode": "quarter",
+        "period": "2026-Q3",
+        "price": {
+          "last_date": "2026-12-02",
+          "last_price": 16.9,
+          "market_source": "vnstock6:fhsc",
+          "price_unit": "thousand_vnd",
+          "session_change": {
+            "available": true,
+            "bar_final": null,
+            "basis": "previous_session_close",
+            "close": 16.9,
+            "date": "2026-12-02",
+            "delta": -0.05,
+            "delta_pct": -0.2949852507374631,
+            "delta_vnd": -50.0,
+            "direction": "down",
+            "previous_close": 16.95,
+            "previous_date": "2026-12-01",
+            "price_unit": "thousand_vnd",
+            "reason": null,
+            "source": "vnstock6:fhsc",
+            "symbol": "PVD",
+            "timezone": "Asia/Ho_Chi_Minh"
+          }
+        },
+        "record_missing": false,
+        "revision": null,
+        "state": "complete",
+        "symbol": "PVD",
+        "valuation": {
+          "bvps": {
+            "reason": null,
+            "source": "Bổ sung từ BCTC đã đối chiếu — PV Drilling",
+            "value": 18526.04063882657,
+            "value_decimal": "18526.04063882656814515833526"
+          },
+          "eps_ttm": {
+            "kind": "estimated",
+            "label": "EPS TTM ước tính",
+            "reason": null,
+            "source": "Bổ sung từ BCTC đã đối chiếu — PV Drilling",
+            "value": 975.4242317055515,
+            "value_decimal": "975.4242317055514833215125386",
+            "window": "2025-Q4 – 2026-Q3"
+          },
+          "input_origin": "reviewed_record",
+          "pb": {
+            "label": "P/B",
+            "reason": null,
+            "value": 0.91222945741473,
+            "value_decimal": "0.9149283611348920199634065376"
+          },
+          "pe": {
+            "label": "P/E TTM ước tính",
+            "reason": null,
+            "value": 17.325794716469126,
+            "value_decimal": "17.37705446415098688178842256"
+          },
+          "period_end": "2026-09-30",
+          "price": {
+            "adjustment_note": "Nguồn giá chưa xác nhận trạng thái điều chỉnh.",
+            "date": "2026-12-02",
+            "reason": null,
+            "retrospective": false,
+            "selection": "saved_exchange_eod",
+            "source": "vnstock6:fhsc",
+            "value_decimal": "16950.00",
+            "value_vnd": "16900.0"
+          },
+          "published_at": "2026-10-29",
+          "scope": "consolidated"
+        }
+      },
+      "lookup_seconds": 0.172,
+      "method": "lookup",
+      "success": true,
+      "usage": {
+        "fhsc_http": 0,
+        "ollama_generation": 0,
+        "ollama_http": 0,
+        "other_http": 0
+      }
+    },
+    "status": "complete",
+    "user_text": "EPS P/E P/B mới nhất của PVD theo quý?"
+  },
+  {
+    "conversation_id": "7f4a940591024a53b00e0be476e343d0",
+    "created_at": "2026-12-03T15:23:43.410+07:00",
+    "finished_at": "2026-12-03T15:23:43.410+07:00",
+    "id": "9c82d47858144165a54b03068bea2ad0",
+    "response": {
+      "actions": [
+        {
+          "kind": "link",
+          "label": "Xem nguồn PVD · 2026-12-02",
+          "url": "/chat/source/9a2865ad1084f0707f27cffc17cceaea0252174ecc3e867aff5aad82e54e9bd0"
+        }
+      ],
+      "answer": "Điểm kỹ thuật 24,0 tại 2026-11-25 → 50,0 tại 2026-12-02, thay đổi 26,0 điểm. Chưa có đóng góp điểm từng chỉ báo ở cả hai mốc để giải thích nguyên nhân. Tín hiệu của phiên: Theo dõi. Biến động giá 5 phiên: 6,29% (khác thay đổi điểm kỹ thuật). Tổng điểm 63,4 thuộc phiên 2026-12-02. Điểm kỹ thuật 50,0 thuộc phiên 2026-12-02.",
+      "context_label": "PVD · 5 phiên",
+      "evidence": {
+        "attribution": "Chưa có bằng chứng đóng góp điểm từng chỉ báo tại hai mốc; không kết luận chỉ báo nào gây thay đổi.",
+        "financial_origin_job": "6102659202a041488b018a4a984c1783",
+        "financial_state": "complete",
+        "job_id": "6102659202a041488b018a4a984c1783",
+        "monitor": {
+          "end_date": "2026-12-02",
+          "final_score": 63.44,
+          "missing": {},
+          "return_5d": 6.2893081761006275,
+          "scoring_trade_date": "2026-12-02",
+          "signal_status": "complete",
+          "start_date": "2026-11-25",
+          "system_action": "WATCH",
+          "technical_score_change": 26.0,
+          "technical_score_end": 50.0,
+          "technical_score_origins": {
+            "end": "snapshot",
+            "start": "recomputed_ohlcv"
+          },
+          "technical_score_start": 24,
+          "technical_version": "technical-v1"
+        },
+        "price": {
+          "last_date": "2026-12-02",
+          "last_price": 16.9,
+          "market_source": "vnstock6:fhsc",
+          "price_unit": "thousand_vnd",
+          "session_change": {
+            "available": true,
+            "bar_final": null,
+            "basis": "previous_session_close",
+            "close": 16.9,
+            "date": "2026-12-02",
+            "delta": -0.05,
+            "delta_pct": -0.2949852507374631,
+            "delta_vnd": -50.0,
+            "direction": "down",
+            "previous_close": 16.95,
+            "previous_date": "2026-12-01",
+            "price_unit": "thousand_vnd",
+            "reason": null,
+            "source": "vnstock6:fhsc",
+            "symbol": "PVD",
+            "timezone": "Asia/Ho_Chi_Minh"
+          }
+        },
+        "revision": null,
+        "state": "complete",
+        "symbol": "PVD",
+        "technical_score_latest": {
+          "bb_lower": null,
+          "bb_mid": null,
+          "bb_upper": null,
+          "captured_at": "2026-12-03T00:05:55+07:00",
+          "ema20": 16.71,
+          "ema200": 17.94,
+          "ema50": 17.35,
+          "macd": -0.29,
+          "macd_hist": null,
+          "macd_signal": -0.45,
+          "rsi": 50.2,
+          "symbol": "PVD",
+          "technical_score": 50.0,
+          "technical_version": "technical-v1",
+          "trade_date": "2026-12-02"
+        }
+      },
+      "lookup_seconds": 0.125,
+      "method": "lookup",
+      "success": true,
+      "usage": {
+        "fhsc_http": 0,
+        "ollama_generation": 0,
+        "ollama_http": 0,
+        "other_http": 0
+      }
+    },
+    "status": "complete",
+    "user_text": "Điểm kỹ thuật và tín hiệu của PVD trong 5 phiên?"
+  },
+  {
+    "conversation_id": "7f4a940591024a53b00e0be476e343d0",
+    "created_at": "2026-12-03T15:23:43.600+07:00",
+    "finished_at": "2026-12-03T15:23:43.600+07:00",
+    "id": "7753eb5bcb5e40dabed9c73dd6741140",
+    "response": {
+      "actions": [
+        {
+          "kind": "link",
+          "label": "Xem nguồn PVD · 2026-12-02",
+          "url": "/chat/source/9a2865ad1084f0707f27cffc17cceaea0252174ecc3e867aff5aad82e54e9bd0"
+        }
+      ],
+      "answer": "Kỳ BCTC: năm 2025, nguồn vnstock6:fhsc: P/E 15,17 lần, P/B 0,94 lần, EPS 1.868 đồng/cp. Ngày giá FHSC chưa xác minh. EPS thuộc kỳ tài chính năm theo nguồn; loại EPS chưa xác minh.",
+      "context_label": "PVD · Năm · 2025",
+      "evidence": {
+        "annual_price_policy": "Ngày giá FHSC chưa xác minh nếu price_date=null. Không gắn P/E/P/B năm với giá trên màn hình hoặc giá cuối năm suy đoán.",
+        "financial_origin_job": "6102659202a041488b018a4a984c1783",
+        "financial_state": "complete",
+        "job_id": "6102659202a041488b018a4a984c1783",
+        "mode": "year",
+        "period": "2025",
+        "price": {
+          "last_date": null,
+          "last_price": null,
+          "market_source": "vnstock6:fhsc",
+          "price_unit": null
+        },
+        "record_missing": false,
+        "revision": null,
+        "state": "complete",
+        "symbol": "PVD",
+        "valuation": {
+          "eps": 1868.45,
+          "eps_definition": null,
+          "pb": 0.94,
+          "pe": 15.17,
+          "price_date": null,
+          "source": "vnstock6:fhsc",
+          "year": "2025"
+        }
+      },
+      "lookup_seconds": 0.141,
+      "method": "lookup",
+      "success": true,
+      "usage": {
+        "fhsc_http": 0,
+        "ollama_generation": 0,
+        "ollama_http": 0,
+        "other_http": 0
+      }
+    },
+    "status": "complete",
+    "user_text": "EPS của PVD theo năm 2025?"
+  },
+  {
+    "conversation_id": "7f4a940591024a53b00e0be476e343d0",
+    "created_at": "2026-12-03T15:23:43.777+07:00",
+    "finished_at": "2026-12-03T15:23:43.777+07:00",
+    "id": "c35c2e230e104fdea8ae9770fd561301",
+    "response": {
+      "actions": [
+        {
+          "kind": "link",
+          "label": "Xem nguồn HPG · 2026-12-02",
+          "url": "/chat/source/2f0dba77f2592b08b3b7b89b43264117465b5b65980e40a1c5d554c38477efa4"
+        }
+      ],
+      "answer": "Kỳ BCTC: năm 2025, nguồn vnstock6:fhsc: P/E 13,11 lần, P/B 1,57 lần, EPS 2.013 đồng/cp. Ngày giá FHSC chưa xác minh. EPS thuộc kỳ tài chính năm theo nguồn; loại EPS chưa xác minh.",
+      "context_label": "HPG · Năm · 2025",
+      "evidence": {
+        "annual_price_policy": "Ngày giá FHSC chưa xác minh nếu price_date=null. Không gắn P/E/P/B năm với giá trên màn hình hoặc giá cuối năm suy đoán.",
+        "financial_origin_job": "aedf7967193642768d54685f373f8ee2",
+        "financial_state": "complete",
+        "job_id": "aedf7967193642768d54685f373f8ee2",
+        "mode": "year",
+        "period": "2025",
+        "price": {
+          "last_date": null,
+          "last_price": null,
+          "market_source": "vnstock6:fhsc",
+          "price_unit": null
+        },
+        "record_missing": false,
+        "revision": null,
+        "state": "complete",
+        "symbol": "HPG",
+        "valuation": {
+          "eps": 2013.32,
+          "eps_definition": null,
+          "pb": 1.57,
+          "pe": 13.11,
+          "price_date": null,
+          "source": "vnstock6:fhsc",
+          "year": "2025"
+        }
+      },
+      "lookup_seconds": 0.125,
+      "method": "lookup",
+      "success": true,
+      "usage": {
+        "fhsc_http": 0,
+        "ollama_generation": 0,
+        "ollama_http": 0,
+        "other_http": 0
+      }
+    },
+    "status": "complete",
+    "user_text": "Còn HPG?"
+  }
+]

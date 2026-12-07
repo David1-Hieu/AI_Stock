@@ -1,0 +1,543 @@
+{
+  "alerts": [],
+  "available": true,
+  "catalog_total": 295,
+  "collection_running": true,
+  "collection_runs": [
+    {
+      "finished_at": null,
+      "id": "1d8f9172625440a29da9bf4343ca7f18",
+      "payload": "{}",
+      "result": {},
+      "started_at": "2026-11-29T23:48:44+07:00",
+      "status": "running",
+      "trigger": "scheduler"
+    }
+  ],
+  "data": [
+    {
+      "external_id": "https://cafef.vn/fpt-bat-tay-doi-tac-nhat-ban-de-xuat-dua-phuong-tien-di-chuyen-nhu-phim-vien-tuong-den-quang-ninh-188261129084859934.chn",
+      "fetched_at": "2026-11-29T23:48:46.884722+07:00",
+      "id": 2,
+      "original_url": "https://cafef.vn/fpt-bat-tay-doi-tac-nhat-ban-de-xuat-dua-phuong-tien-di-chuyen-nhu-phim-vien-tuong-den-quang-ninh-188261129084859934.chn",
+      "possible_duplicate_of": null,
+      "provenance": [],
+      "published_at": "2026-11-29T01:48:00+00:00",
+      "related_symbols": [
+        "FPT"
+      ],
+      "source": "CafeF",
+      "summary": "Dự kiến, quá trình thử nghiệm sẽ diễn ra vào năm 2027.",
+      "symbol": "FPT",
+      "symbols": [
+        "FPT"
+      ],
+      "title": "FPT bắt tay đối tác Nhật Bản, đề xuất đưa phương tiện di chuyển như phim viễn tưởng đến Quảng Ninh",
+      "url": "https://cafef.vn/fpt-bat-tay-doi-tac-nhat-ban-de-xuat-dua-phuong-tien-di-chuyen-nhu-phim-vien-tuong-den-quang-ninh-188261129084859934.chn"
+    },
+    {
+      "external_id": "https://cafef.vn/buc-tranh-dong-von-ngoai-sau-gan-mot-nam-ban-rong-hon-5-ty-usd-vhm-fpt-bi-ban-hang-chuc-nghin-ty-pnj-khong-con-kin-room-ty-phu-tran-dinh-long-don-dong-tien-nghin-ty-188261126102904815.chn",
+      "fetched_at": "2026-11-29T23:48:46.884722+07:00",
+      "id": 3,
+      "original_url": "https://cafef.vn/buc-tranh-dong-von-ngoai-sau-gan-mot-nam-ban-rong-hon-5-ty-usd-vhm-fpt-bi-ban-hang-chuc-nghin-ty-pnj-khong-con-kin-room-ty-phu-tran-dinh-long-don-dong-tien-nghin-ty-188261126102904815.chn",
+      "possible_duplicate_of": null,
+      "provenance": [],
+      "published_at": "2026-11-28T03:33:00+00:00",
+      "related_symbols": [
+        "FPT"
+      ],
+      "source": "CafeF",
+      "summary": "Làn sóng bán ròng kéo dài đang làm thay đổi đáng kể cơ cấu sở hữu tại nhiều doanh nghiệp đầu ngành trên thị trường chứng khoán Việt Nam.",
+      "symbol": "FPT",
+      "symbols": [
+        "FPT"
+      ],
+      "title": "Bức tranh dòng vốn ngoại sau gần một năm bán ròng hơn 5 tỷ USD: FPT bị bán hàng chục nghìn tỷ, PNJ không còn kín room, tỷ phú Trần Đình Long đón dòng tiền nghìn tỷ",
+      "url": "https://cafef.vn/buc-tranh-dong-von-ngoai-sau-gan-mot-nam-ban-rong-hon-5-ty-usd-vhm-fpt-bi-ban-hang-chuc-nghin-ty-pnj-khong-con-kin-room-ty-phu-tran-dinh-long-don-dong-tien-nghin-ty-188261126102904815.chn"
+    },
+    {
+      "external_id": "https://vneconomy.vn/khoi-ngoai-bat-ngo-mua-rong-hon-600-ty-tren-hose-fpt-duoc-gom-bao-nhieu.htm",
+      "fetched_at": "2026-11-29T23:48:48.810875+07:00",
+      "id": 9,
+      "original_url": "https://vneconomy.vn/khoi-ngoai-bat-ngo-mua-rong-hon-600-ty-tren-hose-fpt-duoc-gom-bao-nhieu.htm",
+      "possible_duplicate_of": null,
+      "provenance": [],
+      "published_at": "2026-11-28T01:17:29+00:00",
+      "related_symbols": [
+        "FPT",
+        "HPG",
+        "MBB"
+      ],
+      "source": "VnEconomy",
+      "summary": "Giao dịch của nhà đầu tư nước ngoài tiếp tục là điểm đáng chú ý. Khối ngoại mua ròng 607,5 tỷ đồng trên HOSE. FPT được mua ròng mạnh nhất với 181,9 tỷ đồng, tiếp theo là MBB với 79,6 tỷ đồng, BSR 55,5 tỷ đồng và HPG 52,3 tỷ đồng.",
+      "symbol": "FPT",
+      "symbols": [
+        "FPT",
+        "HPG",
+        "MBB"
+      ],
+      "title": "Khối ngoại bất ngờ mua ròng hơn 600 tỷ trên HoSE, FPT được gom bao nhiêu?",
+      "url": "https://vneconomy.vn/khoi-ngoai-bat-ngo-mua-rong-hon-600-ty-tren-hose-fpt-duoc-gom-bao-nhieu.htm"
+    },
+    {
+      "external_id": "https://cafef.vn/tu-cau-chuyen-long-chau-chu-tich-fpt-retail-noi-ve-cach-chon-doi-tac-dau-tu-188261127173905234.chn",
+      "fetched_at": "2026-11-29T23:48:46.884722+07:00",
+      "id": 4,
+      "original_url": "https://cafef.vn/tu-cau-chuyen-long-chau-chu-tich-fpt-retail-noi-ve-cach-chon-doi-tac-dau-tu-188261127173905234.chn",
+      "possible_duplicate_of": null,
+      "provenance": [],
+      "published_at": "2026-11-27T10:38:00+00:00",
+      "related_symbols": [
+        "FPT"
+      ],
+      "source": "CafeF",
+      "summary": "Tại Vietnam Future Economy Summit 2026, bà Nguyễn Bạch Điệp, Chủ tịch Hội đồng Quản trị FPT Retail, chia sẻ cách doanh nghiệp đánh giá cơ hội mở rộng Long Châu dựa trên hiệu quả vận hành, dư địa thị trường và cơ hội phát triển thêm các dịch vụ chăm sóc sức khỏe.",
+      "symbol": "FPT",
+      "symbols": [
+        "FPT"
+      ],
+      "title": "Từ câu chuyện Long Châu, Chủ tịch FPT Retail nói về cách chọn đối tác đầu tư",
+      "url": "https://cafef.vn/tu-cau-chuyen-long-chau-chu-tich-fpt-retail-noi-ve-cach-chon-doi-tac-dau-tu-188261127173905234.chn"
+    },
+    {
+      "external_id": "https://vietstock.vn/2026/11/nhat-ban-thi-truong-ty-usd-va-co-hoi-tang-truong-moi-cho-doanh-nghiep-cong-nghe-viet-737-1518492.htm",
+      "fetched_at": "2026-11-29T23:48:48.110685+07:00",
+      "id": 7,
+      "original_url": "http://vietstock.vn/2026/11/nhat-ban-thi-truong-ty-usd-va-co-hoi-tang-truong-moi-cho-doanh-nghiep-cong-nghe-viet-737-1518492.htm",
+      "possible_duplicate_of": null,
+      "provenance": [],
+      "published_at": "2026-11-27T09:02:00+00:00",
+      "related_symbols": [
+        "FPT"
+      ],
+      "source": "Vietstock",
+      "summary": "Đầu tháng 11, Nhật Bản chọn 28 công nghệ ưu tiên, trong đó có AI và bán dẫn, để tập trung đầu tư trong 5 năm tới. Dòng vốn này mở rộng nhu cầu dịch vụ CNTT, nhưng AI cũng buộc các nhà cung cấp như FPT xem lại mô hình kinh doanh tại thị trường đóng góp tới gần 50% doanh thu của doanh nghiệp.",
+      "symbol": "FPT",
+      "symbols": [
+        "FPT"
+      ],
+      "title": "Nhật Bản: Thị trường tỷ USD và cơ hội tăng trưởng mới cho doanh nghiệp công nghệ Việt",
+      "url": "http://vietstock.vn/2026/11/nhat-ban-thi-truong-ty-usd-va-co-hoi-tang-truong-moi-cho-doanh-nghiep-cong-nghe-viet-737-1518492.htm"
+    },
+    {
+      "external_id": "https://cafef.vn/con-trai-sn-1996-cua-ty-phu-tran-dinh-long-nhan-nhiem-vu-moi-tai-mot-cong-ty-dac-biet-cua-hoa-phat-188261127153639004.chn",
+      "fetched_at": "2026-11-29T23:48:46.884722+07:00",
+      "id": 5,
+      "original_url": "https://cafef.vn/con-trai-sn-1996-cua-ty-phu-tran-dinh-long-nhan-nhiem-vu-moi-tai-mot-cong-ty-dac-biet-cua-hoa-phat-188261127153639004.chn",
+      "possible_duplicate_of": null,
+      "provenance": [],
+      "published_at": "2026-11-27T08:57:00+00:00",
+      "related_symbols": [
+        "HPG"
+      ],
+      "source": "CafeF",
+      "summary": "Hòa Phát tiếp tục mở rộng hệ sinh thái doanh nghiệp với việc thành lập thêm công ty trong lĩnh vực nguyên vật liệu.",
+      "symbol": "HPG",
+      "symbols": [
+        "HPG"
+      ],
+      "title": "Con trai SN 1996 của tỷ phú Trần Đình Long nhận nhiệm vụ mới tại một công ty đặc biệt của Hòa Phát",
+      "url": "https://cafef.vn/con-trai-sn-1996-cua-ty-phu-tran-dinh-long-nhan-nhiem-vu-moi-tai-mot-cong-ty-dac-biet-cua-hoa-phat-188261127153639004.chn"
+    },
+    {
+      "external_id": "https://vnexpress.net/co-phieu-dau-khi-bung-no-5149677.html",
+      "fetched_at": "2026-11-29T23:48:50.058168+07:00",
+      "id": 14,
+      "original_url": "https://vnexpress.net/co-phieu-dau-khi-bung-no-5149677.html",
+      "possible_duplicate_of": null,
+      "provenance": [],
+      "published_at": "2026-11-27T08:35:14+00:00",
+      "related_symbols": [
+        "PVD"
+      ],
+      "source": "VnExpress",
+      "summary": "BSR, PVS và PVD tăng trần, cùng nhiều cổ phiếu dầu khí ghi nhận lực cầu lớn, trở thành nhóm dẫn dắt giúp chứng khoán cải thiện hơn 24 điểm.",
+      "symbol": "PVD",
+      "symbols": [
+        "PVD"
+      ],
+      "title": "Cổ phiếu dầu khí bùng nổ",
+      "url": "https://vnexpress.net/co-phieu-dau-khi-bung-no-5149677.html"
+    },
+    {
+      "external_id": "https://cafef.vn/con-trai-ty-phu-tran-dinh-long-nhan-trong-trach-dac-biet-188261127143320101.chn",
+      "fetched_at": "2026-11-29T23:48:45.936671+07:00",
+      "id": 1,
+      "original_url": "https://cafef.vn/con-trai-ty-phu-tran-dinh-long-nhan-trong-trach-dac-biet-188261127143320101.chn",
+      "possible_duplicate_of": null,
+      "provenance": [],
+      "published_at": "2026-11-27T07:34:00+00:00",
+      "related_symbols": [
+        "HPG"
+      ],
+      "source": "CafeF",
+      "summary": "Theo nghị quyết ngày 26/11/2026, doanh nghiệp mới có vốn điều lệ dự kiến 100 tỷ đồng, trong đó Hòa Phát góp 99,9 tỷ đồng, tương ứng tỷ lệ sở hữu 99,9%.",
+      "symbol": "HPG",
+      "symbols": [
+        "HPG"
+      ],
+      "title": "Con trai tỷ phú Trần Đình Long nhận trọng trách đặc biệt",
+      "url": "https://cafef.vn/con-trai-ty-phu-tran-dinh-long-nhan-trong-trach-dac-biet-188261127143320101.chn"
+    },
+    {
+      "external_id": "https://cafef.vn/fpt-muon-dua-taxi-bay-12-canh-quat-toc-do-100-km-h-khong-can-duong-bang-den-quang-ninh-du-kien-thu-nghiem-giua-nam-2027-188261127102449523.chn",
+      "fetched_at": "2026-11-29T23:48:46.884722+07:00",
+      "id": 6,
+      "original_url": "https://cafef.vn/fpt-muon-dua-taxi-bay-12-canh-quat-toc-do-100-km-h-khong-can-duong-bang-den-quang-ninh-du-kien-thu-nghiem-giua-nam-2027-188261127102449523.chn",
+      "possible_duplicate_of": null,
+      "provenance": [],
+      "published_at": "2026-11-27T06:47:00+00:00",
+      "related_symbols": [
+        "FPT"
+      ],
+      "source": "CafeF",
+      "summary": "FPT và SkyDrive đề xuất thử nghiệm phương tiện bay điện có tốc độ tối đa khoảng 100 km/h, hướng tới phát triển dịch vụ taxi bay tại Quảng Ninh.",
+      "symbol": "FPT",
+      "symbols": [
+        "FPT"
+      ],
+      "title": "FPT muốn đưa taxi bay 12 cánh quạt, tốc độ 100 km/h không cần đường băng đến Quảng Ninh: Dự kiến thử nghiệm giữa năm 2027",
+      "url": "https://cafef.vn/fpt-muon-dua-taxi-bay-12-canh-quat-toc-do-100-km-h-khong-can-duong-bang-den-quang-ninh-du-kien-thu-nghiem-giua-nam-2027-188261127102449523.chn"
+    },
+    {
+      "external_id": "https://vietstock.vn/2026/11/mot-cong-ty-chung-khoan-vua-bat-day-hpg-va-nvl-737-1518040.htm",
+      "fetched_at": "2026-11-29T23:48:48.110685+07:00",
+      "id": 8,
+      "original_url": "http://vietstock.vn/2026/11/mot-cong-ty-chung-khoan-vua-bat-day-hpg-va-nvl-737-1518040.htm",
+      "possible_duplicate_of": null,
+      "provenance": [],
+      "published_at": "2026-11-26T09:25:22+00:00",
+      "related_symbols": [
+        "HPG"
+      ],
+      "source": "Vietstock",
+      "summary": "Công ty TNHH Chứng khoán Kỷ Nguyên Mới (NESC) vừa quyết định mua cổ phiếu HPG và NVL, nối tiếp loạt khoản đầu tư vào trái phiếu CII và chứng chỉ tiền gửi gần đây, trong bối cảnh Công ty vừa tăng vốn điều lệ lên 300 tỷ đồng.",
+      "symbol": "HPG",
+      "symbols": [
+        "HPG"
+      ],
+      "title": "Một công ty chứng khoán vừa 'bắt đáy' HPG và NVL",
+      "url": "http://vietstock.vn/2026/11/mot-cong-ty-chung-khoan-vua-bat-day-hpg-va-nvl-737-1518040.htm"
+    },
+    {
+      "external_id": "https://vneconomy.vn/8-ngan-hang-muon-thanh-lap-cong-ty-con-tai-trung-tam-tai-chinh-quoc-te-viet-nam.htm",
+      "fetched_at": "2026-11-29T23:48:48.810875+07:00",
+      "id": 12,
+      "original_url": "https://vneconomy.vn/8-ngan-hang-muon-thanh-lap-cong-ty-con-tai-trung-tam-tai-chinh-quoc-te-viet-nam.htm",
+      "possible_duplicate_of": null,
+      "provenance": [],
+      "published_at": "2026-11-25T02:25:12+00:00",
+      "related_symbols": [
+        "ACB",
+        "MBB"
+      ],
+      "source": "VnEconomy",
+      "summary": "Các ngân hàng Việt Nam đang xúc tiến thành lập công ty con tại Trung tâm Tài chính quốc tế Việt Nam. Tám ngân hàng (VCB, HDB, LPB, SHB, NAB, TPB, MBB và MSB) đã được cổ đông thông qua chủ trương, trong khi ACB và TCB đang xin chủ trương. Tuy nhiên, chưa ngân hàng nào được cấp phép.",
+      "symbol": "ACB",
+      "symbols": [
+        "ACB",
+        "MBB"
+      ],
+      "title": "8 ngân hàng muốn thành lập công ty con tại Trung tâm Tài chính quốc tế Việt Nam",
+      "url": "https://vneconomy.vn/8-ngan-hang-muon-thanh-lap-cong-ty-con-tai-trung-tam-tai-chinh-quoc-te-viet-nam.htm"
+    }
+  ],
+  "distribution": {
+    "negative": 0,
+    "neutral": 0,
+    "positive": 0,
+    "unclassified": 11
+  },
+  "feeds": [
+    {
+      "available": true,
+      "elapsed_seconds": 1.42,
+      "etag": null,
+      "feed_id": "cafef_market",
+      "fetched": 50,
+      "http_requests": 1,
+      "http_status": 200,
+      "last_attempt_at": "2026-11-29T23:48:44.520282+07:00",
+      "last_modified": null,
+      "last_success_at": "2026-11-29T23:48:45.938671+07:00",
+      "normalized": 50,
+      "not_modified": false,
+      "reason": null,
+      "retry_count": 0,
+      "retry_not_before": 0,
+      "rss_rejected": 0,
+      "source": "CafeF",
+      "url": "https://cafef.vn/thi-truong-chung-khoan.rss"
+    },
+    {
+      "available": true,
+      "elapsed_seconds": 0.943,
+      "etag": null,
+      "feed_id": "cafef_business",
+      "fetched": 50,
+      "http_requests": 1,
+      "http_status": 200,
+      "last_attempt_at": "2026-11-29T23:48:45.945605+07:00",
+      "last_modified": null,
+      "last_success_at": "2026-11-29T23:48:46.887154+07:00",
+      "normalized": 50,
+      "not_modified": false,
+      "reason": null,
+      "retry_count": 0,
+      "retry_not_before": 0,
+      "rss_rejected": 0,
+      "source": "CafeF",
+      "url": "https://cafef.vn/doanh-nghiep.rss"
+    },
+    {
+      "available": true,
+      "elapsed_seconds": 0.627,
+      "etag": null,
+      "feed_id": "vietstock_stocks",
+      "fetched": 20,
+      "http_requests": 1,
+      "http_status": 200,
+      "last_attempt_at": "2026-11-29T23:48:46.892503+07:00",
+      "last_modified": null,
+      "last_success_at": "2026-11-29T23:48:47.516853+07:00",
+      "normalized": 20,
+      "not_modified": false,
+      "reason": null,
+      "retry_count": 0,
+      "retry_not_before": 0,
+      "rss_rejected": 0,
+      "source": "Vietstock",
+      "url": "https://vietstock.vn/830/chung-khoan/co-phieu.rss"
+    },
+    {
+      "available": true,
+      "elapsed_seconds": 0.587,
+      "etag": null,
+      "feed_id": "vietstock_business",
+      "fetched": 20,
+      "http_requests": 1,
+      "http_status": 200,
+      "last_attempt_at": "2026-11-29T23:48:47.523381+07:00",
+      "last_modified": null,
+      "last_success_at": "2026-11-29T23:48:48.111683+07:00",
+      "normalized": 20,
+      "not_modified": false,
+      "reason": null,
+      "retry_count": 0,
+      "retry_not_before": 0,
+      "rss_rejected": 0,
+      "source": "Vietstock",
+      "url": "https://vietstock.vn/737/doanh-nghiep/hoat-dong-kinh-doanh.rss"
+    },
+    {
+      "available": true,
+      "elapsed_seconds": 0.696,
+      "etag": null,
+      "feed_id": "vneconomy_stocks",
+      "fetched": 50,
+      "http_requests": 1,
+      "http_status": 200,
+      "last_attempt_at": "2026-11-29T23:48:48.114053+07:00",
+      "last_modified": null,
+      "last_success_at": "2026-11-29T23:48:48.812874+07:00",
+      "normalized": 50,
+      "not_modified": false,
+      "reason": null,
+      "retry_count": 0,
+      "retry_not_before": 0,
+      "rss_rejected": 0,
+      "source": "VnEconomy",
+      "url": "https://vneconomy.vn/chung-khoan.rss"
+    },
+    {
+      "available": true,
+      "elapsed_seconds": 0.69,
+      "etag": null,
+      "feed_id": "vneconomy_finance",
+      "fetched": 50,
+      "http_requests": 1,
+      "http_status": 200,
+      "last_attempt_at": "2026-11-29T23:48:48.820748+07:00",
+      "last_modified": null,
+      "last_success_at": "2026-11-29T23:48:49.509990+07:00",
+      "normalized": 50,
+      "not_modified": false,
+      "reason": null,
+      "retry_count": 0,
+      "retry_not_before": 0,
+      "rss_rejected": 0,
+      "source": "VnEconomy",
+      "url": "https://vneconomy.vn/tai-chinh.rss"
+    },
+    {
+      "available": true,
+      "elapsed_seconds": 0.552,
+      "etag": null,
+      "feed_id": "vnexpress_business",
+      "fetched": 60,
+      "http_requests": 1,
+      "http_status": 200,
+      "last_attempt_at": "2026-11-29T23:48:49.517280+07:00",
+      "last_modified": null,
+      "last_success_at": "2026-11-29T23:48:50.066767+07:00",
+      "normalized": 60,
+      "not_modified": false,
+      "reason": null,
+      "retry_count": 0,
+      "retry_not_before": 0,
+      "rss_rejected": 0,
+      "source": "VnExpress",
+      "url": "https://vnexpress.net/rss/kinh-doanh.rss"
+    }
+  ],
+  "fetched": 300,
+  "high_impact": [],
+  "http_requests": 7,
+  "last_success_at": null,
+  "normalized": 300,
+  "partial": false,
+  "provider": "multi_source_rss",
+  "reason": null,
+  "retryable": true,
+  "rss_rejected": 0,
+  "scheduler": {
+    "enabled": true,
+    "heartbeat_at": "2026-11-29T23:49:04.488599+07:00",
+    "interval_seconds": 60.0,
+    "leader_pid": 22000,
+    "next_run_at": "2026-11-29T23:49:44.457058+07:00"
+  },
+  "sentiment_status": {
+    "available": false,
+    "checkpoint_sha256": null,
+    "device": null,
+    "labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "loaded": false,
+    "missing_dependency": null,
+    "model_version": null,
+    "preprocessing": null,
+    "reason": "not_loaded",
+    "word_segmentation": false
+  },
+  "sources": [
+    {
+      "enabled": true,
+      "feeds": [
+        {
+          "enabled": true,
+          "entries_at_verification": 50,
+          "id": "cafef_market",
+          "url": "https://cafef.vn/thi-truong-chung-khoan.rss",
+          "verified": true,
+          "verified_at": "2026-11-29T23:36:39.814379+07:00"
+        },
+        {
+          "enabled": true,
+          "entries_at_verification": 50,
+          "id": "cafef_business",
+          "url": "https://cafef.vn/doanh-nghiep.rss",
+          "verified": true,
+          "verified_at": "2026-11-29T23:36:40.589284+07:00"
+        }
+      ],
+      "id": "cafef",
+      "label": "CafeF",
+      "published_page": "https://cafef.vn/index.rss",
+      "terms_note": "Ghi rõ CafeF và liên kết bài gốc; chỉ đọc metadata RSS.",
+      "terms_url": "https://cafef.vn/index.rss"
+    },
+    {
+      "enabled": true,
+      "feeds": [
+        {
+          "enabled": true,
+          "entries_at_verification": 20,
+          "id": "vietstock_stocks",
+          "url": "https://vietstock.vn/830/chung-khoan/co-phieu.rss",
+          "verified": true,
+          "verified_at": "2026-11-29T23:36:41.397571+07:00"
+        },
+        {
+          "enabled": true,
+          "entries_at_verification": 20,
+          "id": "vietstock_business",
+          "url": "https://vietstock.vn/737/doanh-nghiep/hoat-dong-kinh-doanh.rss",
+          "verified": true,
+          "verified_at": "2026-11-29T23:36:42.105308+07:00"
+        }
+      ],
+      "id": "vietstock",
+      "label": "Vietstock",
+      "published_page": "https://vietstock.vn/rss",
+      "terms_note": "RSS dành cho người đọc theo dõi tin; ghi nguồn và URL gốc; không tải nội dung bài.",
+      "terms_url": "https://vietstock.vn/rss"
+    },
+    {
+      "enabled": true,
+      "feeds": [
+        {
+          "enabled": true,
+          "entries_at_verification": 50,
+          "id": "vneconomy_stocks",
+          "url": "https://vneconomy.vn/chung-khoan.rss",
+          "verified": true,
+          "verified_at": "2026-11-29T23:36:42.745043+07:00"
+        },
+        {
+          "enabled": true,
+          "entries_at_verification": 50,
+          "id": "vneconomy_finance",
+          "url": "https://vneconomy.vn/tai-chinh.rss",
+          "verified": true,
+          "verified_at": "2026-11-29T23:36:43.547267+07:00"
+        }
+      ],
+      "id": "vneconomy",
+      "label": "VnEconomy",
+      "published_page": "https://vneconomy.vn/rss.html",
+      "terms_note": "RSS miễn phí cho cá nhân/phi lợi nhuận; ghi nguồn và liên kết. Dự án local học thuật.",
+      "terms_url": "https://vneconomy.vn/rss.html"
+    },
+    {
+      "enabled": true,
+      "feeds": [
+        {
+          "enabled": true,
+          "entries_at_verification": 60,
+          "id": "vnexpress_business",
+          "url": "https://vnexpress.net/rss/kinh-doanh.rss",
+          "verified": true,
+          "verified_at": "2026-11-29T23:36:44.161162+07:00"
+        }
+      ],
+      "id": "vnexpress",
+      "label": "VnExpress",
+      "published_page": "https://vnexpress.net/rss",
+      "terms_note": "RSS miễn phí cho cá nhân/phi lợi nhuận; ghi nguồn và liên kết. Dự án local học thuật.",
+      "terms_url": "https://vnexpress.net/rss"
+    },
+    {
+      "enabled": false,
+      "feeds": [],
+      "id": "dtck",
+      "label": "Đầu tư Chứng khoán",
+      "published_page": "https://www.tinnhanhchungkhoan.vn/",
+      "terms_note": "Chưa tìm thấy URL RSS được công bố trong trang chính thức đã kiểm tra. Không tự đoán feed.",
+      "terms_url": "https://www.tinnhanhchungkhoan.vn/"
+    },
+    {
+      "enabled": false,
+      "feeds": [],
+      "id": "vietnamfinance",
+      "label": "VietnamFinance",
+      "published_page": "https://vietnamfinance.vn/",
+      "terms_note": "Chưa tìm thấy URL RSS được công bố trong trang chính thức đã kiểm tra. Không tự đoán feed.",
+      "terms_url": "https://vietnamfinance.vn/"
+    }
+  ],
+  "total": 11
+}

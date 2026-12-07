@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard_overview.css') }}">{% endblock %}
+{% block content %}
+<section class="page-heading"><div><h1>Tổng quan thị trường</h1><p>Giá cuối phiên, danh mục và tín hiệu đã lưu</p></div><button id="runMonitor" class="button secondary">Cập nhật cuối phiên</button></section>
+<div class="metric-grid market-strip"><article class="metric-card"><span>VNINDEX</span><strong id="vnindexValue">—</strong><small id="vnindexDate">Đang tải…</small></article><article class="metric-card"><span>VN30</span><strong id="vn30Value">—</strong><small id="vn30Date">Đang tải…</small></article><article class="metric-card"><span>Mã theo dõi</span><strong id="watchCount">—</strong></article><article class="metric-card"><span>Vị thế</span><strong id="portfolioCount">—</strong></article></div>
+<div id="dashboardStatus" role="status"></div>
+<div class="dashboard-lead">
+<section class="panel dashboard-market"><div class="panel-head"><div><h2>Diễn biến VNINDEX</h2><span class="section-meta">30 phiên gần nhất đã lưu</span></div></div><div id="marketChart" class="chart-container"></div></section>
+<section class="panel portfolio-primary"><div class="panel-head"><h2>Danh mục đầu tư</h2><a href="/portfolio">Quản lý</a></div>{% include 'components/portfolio_summary.html' %}<h3>Phân bổ theo giá trị</h3><div id="dashboardAllocation"></div></section>
+</div>
+<div class="dashboard-research">
+<section class="panel dashboard-stocks"><div class="panel-head"><div><h2>Cổ phiếu đáng chú ý</h2><span class="section-meta" id="screeningUpdated">Kết quả sàng lọc gần nhất</span></div><a href="/screener">Mở bộ lọc</a></div><div id="topStocks"></div></section>
+<section class="panel dashboard-signals"><div class="panel-head"><h2>Tín hiệu cần chú ý</h2><a href="/ai-reports">Xem tất cả</a></div><div id="recentRecommendations"></div></section>
+</div>
+<section class="panel dashboard-watch"><div class="panel-head"><h2>Danh sách theo dõi</h2><a href="/watchlist">Quản lý</a></div><div id="dashboardWatchlist"></div></section>
+<section class="panel intelligence-preview"><div class="panel-head"><h2>Nghiên cứu cùng AI</h2><div class="button-row"><a href="/analysis" class="button secondary">Phân tích cổ phiếu</a><a href="/portfolio" class="button secondary">Nhận định danh mục</a></div></div><p class="context-note">AI diễn giải dữ liệu đã có; tín hiệu được tính bằng quy tắc hệ thống.</p></section>
+{% include 'components/news_monitor.html' %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static',filename='js/dashboard_page.js') }}"></script>{% endblock %}

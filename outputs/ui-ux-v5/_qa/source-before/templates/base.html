@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title }} · Stock Analyze</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/intelligence.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/workspace.css') }}">
+  {% block page_styles %}{% endblock %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/cyan_workspace.css', v='20261122-2') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/usability.css', v='20261130-1') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/refinement_v4.css', v='20261207-1') }}">
+</head>
+<body data-page="{{ page or '' }}" data-symbol="{{ symbol or '' }}">
+  {% include 'components/sidebar.html' %}
+  {% set page_names={'dashboard':'Tổng quan','screener':'Bộ lọc cổ phiếu','analysis':'Phân tích cổ phiếu','watchlist':'Danh sách theo dõi','portfolio':'Danh mục đầu tư','ai_reports':'Báo cáo & tín hiệu','settings':'Cài đặt'} %}
+  <header class="workspace-header"><button id="navToggle" class="button secondary" aria-controls="sidebar" aria-expanded="true" aria-label="Thu gọn điều hướng">☰</button><div class="breadcrumb"><span>Không gian đầu tư /</span><strong>{{ page_names.get(page,title) }}</strong></div>{% if demo_mode %}<details class="demo-disclosure"><summary>Bản demo</summary><div>Dữ liệu giá và BCTC đã lưu; vị thế là giả lập. Không kết nối FHSC, Ollama hoặc PhoBERT. Thao tác thêm/xóa chỉ lưu trên trình duyệt.</div></details>{% endif %}<form id="globalSearch" class="global-search" role="search"><label class="sr-only" for="globalSymbol">Tìm mã cổ phiếu</label><input id="globalSymbol" placeholder="Tìm mã cổ phiếu…" maxlength="3" autocomplete="off" pattern="[A-Za-z]{3}" required><button aria-label="Phân tích mã cổ phiếu">⌕</button></form><button id="chatBubble" class="chat-bubble" type="button" aria-label="Mở Chat AI" aria-controls="chatPanel" aria-expanded="false">Chat AI</button></header>
+  <button id="navBackdrop" class="nav-backdrop" aria-label="Đóng điều hướng" hidden></button>
+  <main class="page-shell">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include 'components/chatbot.html' %}
+  <div id="toast" class="toast" hidden></div>
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/ui_components.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/shell.js') }}"></script>
+<script src="{{ url_for('static', filename='js/news_components.js') }}?v=usability-1"></script>
+  <script src="{{ url_for('static', filename='js/article_chat.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

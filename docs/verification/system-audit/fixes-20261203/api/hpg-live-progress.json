@@ -1,0 +1,864 @@
+{
+  "job": "69f8e10aaec145a3a76ba1bf16d297c3",
+  "ack_seconds": 0.41,
+  "trace": [
+    {
+      "state": "running",
+      "tech": "running",
+      "financial": "pending",
+      "elapsed": 0.434
+    },
+    {
+      "state": "running",
+      "tech": "running",
+      "financial": "pending",
+      "elapsed": 1.083
+    },
+    {
+      "state": "running",
+      "tech": "running",
+      "financial": "pending",
+      "elapsed": 1.715
+    },
+    {
+      "state": "running",
+      "tech": "running",
+      "financial": "pending",
+      "elapsed": 2.366
+    },
+    {
+      "state": "running",
+      "tech": "running",
+      "financial": "pending",
+      "elapsed": 3.012
+    },
+    {
+      "state": "running",
+      "tech": "running",
+      "financial": "pending",
+      "elapsed": 3.663
+    },
+    {
+      "state": "running",
+      "tech": "running",
+      "financial": "pending",
+      "elapsed": 4.294
+    },
+    {
+      "state": "running",
+      "tech": "running",
+      "financial": "pending",
+      "elapsed": 4.932
+    },
+    {
+      "state": "running",
+      "tech": "running",
+      "financial": "pending",
+      "elapsed": 5.572
+    },
+    {
+      "state": "running",
+      "tech": "running",
+      "financial": "pending",
+      "elapsed": 6.199
+    },
+    {
+      "state": "running",
+      "tech": "running",
+      "financial": "pending",
+      "elapsed": 6.845
+    },
+    {
+      "state": "running",
+      "tech": "running",
+      "financial": "pending",
+      "elapsed": 7.482
+    },
+    {
+      "state": "running",
+      "tech": "running",
+      "financial": "pending",
+      "elapsed": 8.099
+    },
+    {
+      "state": "running",
+      "tech": "running",
+      "financial": "pending",
+      "elapsed": 8.723
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 9.381
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 10.615
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 11.259
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 11.909
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 12.63
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 13.376
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 14.122
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 14.788
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 15.438
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 16.068
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 16.703
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 17.337
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 18.011
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 18.645
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 19.3
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 19.936
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 20.706
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 21.365
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 22.037
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 22.663
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 23.309
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 23.956
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 24.61
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 25.244
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 25.886
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 26.596
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 27.234
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 27.971
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 28.628
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 29.265
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 29.91
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 30.588
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 31.226
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 31.865
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 32.503
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 33.151
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 33.781
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 34.429
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 35.069
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 35.702
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 36.354
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 37.033
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 37.681
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 38.329
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 38.985
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 39.648
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 40.298
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 41.568
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 42.23
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 42.901
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 43.576
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 44.238
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 44.911
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 45.596
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 46.246
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 46.892
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 47.546
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 48.348
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 48.977
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 49.618
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 50.266
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 50.925
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 51.57
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 52.213
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 52.861
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 53.524
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 54.159
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 54.803
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 55.454
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 56.097
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 56.724
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 57.353
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 57.999
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 58.643
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 59.287
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 59.927
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 60.573
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 61.262
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 61.903
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 62.542
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 63.172
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 63.811
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 64.466
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 65.104
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 65.747
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 66.385
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 67.023
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 67.664
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 68.307
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 68.952
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 69.6
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 70.241
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 70.877
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 71.518
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 72.161
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 72.811
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 73.443
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 74.066
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 74.709
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 75.346
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 75.989
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 76.632
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 77.276
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 77.917
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 78.56
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 79.202
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 79.84
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 80.478
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 81.113
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 81.746
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 82.368
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 83.018
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 83.652
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 84.295
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 84.945
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 85.582
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 86.229
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 86.854
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 87.501
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 88.15
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 88.778
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 89.418
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 90.066
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 90.719
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 91.426
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 92.127
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 92.784
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 93.433
+    },
+    {
+      "state": "running",
+      "tech": "complete",
+      "financial": "running",
+      "elapsed": 94.073
+    }
+  ]
+}

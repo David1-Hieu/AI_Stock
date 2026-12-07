@@ -1,0 +1,17 @@
+[
+  {
+    "step": "technical",
+    "symbol": "HPG",
+    "at": 1796564807.0234876
+  },
+  {
+    "step": "financial-start",
+    "symbol": "HPG",
+    "at": 1796564807.0498805
+  },
+  {
+    "step": "financial-finish",
+    "symbol": "HPG",
+    "at": 1796564807.4646342
+  }
+]

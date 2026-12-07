@@ -1,0 +1,31 @@
+{
+  "runtime": {
+    "cwd": "D:\\Graduate project\\Graduate project",
+    "imported_vnstock": {
+      "file": "C:\\Users\\ASUS-PRO\\.venv\\Lib\\site-packages\\vnstock\\__init__.py",
+      "version": "6.0.1"
+    },
+    "parent_pid": 22984,
+    "pid": 24284,
+    "prefix": "C:\\Users\\ASUS-PRO\\.venv",
+    "python": "C:\\Users\\ASUS-PRO\\.venv\\Scripts\\python.exe",
+    "repo": "D:\\Graduate project\\Graduate project",
+    "request_id": "d55bbb9adca7",
+    "versions": {
+      "vnstock": "6.0.1",
+      "vnstock-oapi": "0.1.2"
+    }
+  },
+  "news_scheduler": {
+    "enabled": true,
+    "heartbeat_at": "2026-11-30T02:10:54.082844+07:00",
+    "interval_seconds": 900.0,
+    "leader_pid": 24284,
+    "next_run_at": "2026-11-30T02:24:06.515120+07:00"
+  },
+  "holding_symbols": [
+    "MBB"
+  ],
+  "news_total": 2,
+  "links_valid": true
+}

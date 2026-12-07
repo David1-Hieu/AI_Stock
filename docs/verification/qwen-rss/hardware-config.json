@@ -1,0 +1,50 @@
+{
+  "cpu": "12th Gen Intel Core i5-12500H,16 logical processors",
+  "gpu": "NVIDIA GeForce RTX3050 Laptop GPU,4GiB; Intel Iris Xe",
+  "measured_ps": {
+    "models": [
+      {
+        "name": "qwen3:4b-instruct-2507-q4_K_M",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "size": 3534917467,
+        "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-03T02:46:02.0616718+07:00",
+        "size_vram": 2344636907,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "runner_working_set_observed_bytes": 1630556160,
+  "runner_sample_scope": "Observed during real cold article generation; not a continuous utilization measurement",
+  "glm_retained": {
+    "manifest": "C:\\Users\\ASUS-PRO\\.ollama\\models\\manifests\\registry.ollama.ai\\library\\glm-4.7-flash\\latest",
+    "all_blobs_exist": true,
+    "total_layer_bytes": 19019270411
+  },
+  "config": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "base_url": "http://localhost:11434",
+    "num_ctx": 4096,
+    "num_predict": 512,
+    "keep_alive": "2m",
+    "timeout_seconds": 120,
+    "max_parallel_generations": 1
+  },
+  "registry_model_store": "D:/AIStock-Ollama/models",
+  "slot_evidence": [
+    "srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'",
+    "slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1566",
+    "slot   operator(): id  0 | task 198 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1800"
+  ]
+}

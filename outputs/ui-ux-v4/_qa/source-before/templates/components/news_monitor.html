@@ -1,0 +1,17 @@
+<section class="panel news-workspace" id="newsMonitor">
+  <div class="panel-head news-heading"><div><h2 class="news-section-title">{{ 'Tin liên quan danh mục' if page == 'news' else 'Tin tức & cảm xúc danh mục' }}</h2><span id="newsTotal" class="section-meta">Đang đọc kho tin…</span></div><button class="button secondary" id="refreshPortfolioNews" type="button">Cập nhật tin</button></div>
+  <p id="newsStatus" class="news-status-line" role="status">Đang kiểm tra nguồn tin…</p>
+  <p id="newsRefreshResult" role="status" hidden></p>
+  <div id="newsDistribution" class="news-distribution" aria-label="Phân bố cảm xúc"></div>
+  <details class="news-filter-disclosure" id="newsFilters"><summary>Lọc tin <span id="newsActiveFilters">Tất cả tin</span></summary>
+    <div class="news-filters" aria-label="Lọc tin đã lưu">
+      <label>Mã cổ phiếu<select id="newsFilterSymbol"><option value="">Tất cả mã</option></select></label>
+      <label>Nguồn<select id="newsFilterSource"><option value="">Tất cả nguồn</option></select></label>
+      <label>Thời gian<select id="newsFilterTime"><option value="all">Toàn bộ tin đã lưu</option><option value="1">24 giờ qua</option><option value="7">7 ngày qua</option><option value="30">30 ngày qua</option></select></label>
+      <label>Cảm xúc<select id="newsFilterLabel"><option value="">Tất cả nhãn</option><option value="positive">Tích cực</option><option value="neutral">Trung tính</option><option value="negative">Tiêu cực</option><option value="unclassified">Chưa phân loại</option></select></label>
+    </div><button class="button secondary" id="resetNewsFilters" type="button">Xóa bộ lọc</button>
+  </details>
+  <p id="newsFilterCount" class="context-note"></p>
+  <div id="newsAlerts"></div><div id="portfolioNews" class="report-grid"></div>
+  <details class="news-source-details"><summary>Nguồn RSS & lịch cập nhật</summary><p id="newsSchedule"></p><div id="newsSourceStatus"></div><div id="newsLastRun"></div><p class="context-note">PhoBERT phân loại tiêu đề. Xác suất cảm xúc không phải xác suất giá tăng hoặc giảm.</p></details>
+</section>

@@ -1,0 +1,30 @@
+{
+  "current_status": {
+    "available": true,
+    "cache_signature": "88ef4715a990830712509b7634b58e6868e63a6fa419308fc9d139ea7d24a4b8",
+    "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+    "device": "cpu",
+    "labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "loaded": true,
+    "missing_dependency": null,
+    "model_version": "91471c36af3af9d0d2f1ccb77df57a086d53a9ec43ee47f2002ecf5e4a97afef",
+    "preprocessing": "clean_text_v1",
+    "reason": null,
+    "word_segmentation": true
+  },
+  "compared_to_previous_mode_versions": {
+    "off": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+    "on": "7b2420f742aeeea5314d122e18a49fef697747754fe0c02c81ec69aeb3648713"
+  },
+  "version_changed_after_metadata_selection": true,
+  "manual_and_rss_equal_replayed_notebook_token_ids_and_masks": true,
+  "token_count": 21,
+  "checkpoint_weights_unchanged": true,
+  "trained_historical_environment_not_verified": true,
+  "configuration_selected_by_validation": true,
+  "rss_final_gold_used": false
+}

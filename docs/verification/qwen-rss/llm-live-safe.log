@@ -1,0 +1,4 @@
+2026-12-03 02:47:41,521 | INFO | agent.ollama_client | LLM completed model=qwen3:4b-instruct-2507-q4_K_M total_ns=50949987300
+2026-12-03 02:47:45,128 | INFO | agent.ollama_client | LLM completed model=qwen3:4b-instruct-2507-q4_K_M total_ns=3255152000
+2026-12-03 02:51:33,903 | INFO | app | stock_request id=5f5859a01210 pid=27604 method=GET path=/api/screener/latest status=200 seconds=0.010
+2026-12-03 02:56:53,690 | INFO | agent.ollama_client | LLM completed model=qwen3:4b-instruct-2507-q4_K_M total_ns=5081425100

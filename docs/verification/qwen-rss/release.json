@@ -1,0 +1,43 @@
+{
+  "runtime": {
+    "cwd": "D:\\Graduate project\\Graduate project",
+    "imported_vnstock": {
+      "file": null,
+      "version": null
+    },
+    "parent_pid": 44700,
+    "pid": 46632,
+    "prefix": "C:\\Users\\ASUS-PRO\\.venv",
+    "python": "C:\\Users\\ASUS-PRO\\.venv\\Scripts\\python.exe",
+    "repo": "D:\\Graduate project\\Graduate project",
+    "request_id": "3608d9ff957d",
+    "versions": {
+      "vnstock": "6.0.1",
+      "vnstock-oapi": "0.1.2"
+    }
+  },
+  "status": {
+    "active_config": {
+      "base_url": "http://localhost:11434",
+      "keep_alive": "2m",
+      "max_parallel_generations": 1,
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "num_ctx": 4096,
+      "num_predict": 512,
+      "timeout_seconds": 120
+    },
+    "base_url": "http://localhost:11434",
+    "configured_model_installed": true,
+    "generated_at": "2026-12-03T03:03:30",
+    "models": [
+      "qwen3:4b-instruct-2507-q4_K_M"
+    ],
+    "online": true,
+    "recommended_model": "qwen3:4b-instruct-2507-q4_K_M"
+  },
+  "ps_after_startup_status_and_cached_summary": {
+    "models": []
+  },
+  "js_errors": [],
+  "mobile_overflow": false
+}

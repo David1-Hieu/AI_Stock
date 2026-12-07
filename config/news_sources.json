@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "scope": "local_personal_nonprofit_rss_reader",
+  "sources": [
+    {
+      "id": "cafef",
+      "label": "CafeF",
+      "enabled": true,
+      "published_page": "https://cafef.vn/index.rss",
+      "terms_url": "https://cafef.vn/index.rss",
+      "terms_note": "Ghi rõ CafeF và liên kết bài gốc; chỉ đọc metadata RSS.",
+      "feeds": [
+        {
+          "id": "cafef_market",
+          "url": "https://cafef.vn/thi-truong-chung-khoan.rss",
+          "enabled": true,
+          "verified": true,
+          "verified_at": "2026-11-29T23:36:39.814379+07:00",
+          "entries_at_verification": 50
+        },
+        {
+          "id": "cafef_business",
+          "url": "https://cafef.vn/doanh-nghiep.rss",
+          "enabled": true,
+          "verified": true,
+          "verified_at": "2026-11-29T23:36:40.589284+07:00",
+          "entries_at_verification": 50
+        }
+      ],
+      "article_reading": "on_demand_public_only",
+      "article_reading_note": "Chỉ tải trang bài công khai khi người dùng chọn; giữ nguồn và URL gốc. Scheduler tiếp tục chỉ RSS."
+    },
+    {
+      "id": "vietstock",
+      "label": "Vietstock",
+      "enabled": true,
+      "published_page": "https://vietstock.vn/rss",
+      "terms_url": "https://vietstock.vn/rss",
+      "terms_note": "RSS dành cho người đọc theo dõi tin; ghi nguồn và URL gốc; không tải nội dung bài.",
+      "feeds": [
+        {
+          "id": "vietstock_stocks",
+          "url": "https://vietstock.vn/830/chung-khoan/co-phieu.rss",
+          "enabled": true,
+          "verified": true,
+          "verified_at": "2026-11-29T23:36:41.397571+07:00",
+          "entries_at_verification": 20
+        },
+        {
+          "id": "vietstock_business",
+          "url": "https://vietstock.vn/737/doanh-nghiep/hoat-dong-kinh-doanh.rss",
+          "enabled": true,
+          "verified": true,
+          "verified_at": "2026-11-29T23:36:42.105308+07:00",
+          "entries_at_verification": 20
+        }
+      ],
+      "article_reading": "on_demand_public_only",
+      "article_reading_note": "Chỉ tải trang bài công khai khi người dùng chọn; giữ nguồn và URL gốc. Scheduler tiếp tục chỉ RSS."
+    },
+    {
+      "id": "vneconomy",
+      "label": "VnEconomy",
+      "enabled": true,
+      "published_page": "https://vneconomy.vn/rss.html",
+      "terms_url": "https://vneconomy.vn/rss.html",
+      "terms_note": "RSS miễn phí cho cá nhân/phi lợi nhuận; ghi nguồn và liên kết. Dự án local học thuật.",
+      "feeds": [
+        {
+          "id": "vneconomy_stocks",
+          "url": "https://vneconomy.vn/chung-khoan.rss",
+          "enabled": true,
+          "verified": true,
+          "verified_at": "2026-11-29T23:36:42.745043+07:00",
+          "entries_at_verification": 50
+        },
+        {
+          "id": "vneconomy_finance",
+          "url": "https://vneconomy.vn/tai-chinh.rss",
+          "enabled": true,
+          "verified": true,
+          "verified_at": "2026-11-29T23:36:43.547267+07:00",
+          "entries_at_verification": 50
+        }
+      ],
+      "article_reading": "on_demand_public_only",
+      "article_reading_note": "Chỉ tải trang bài công khai khi người dùng chọn; giữ nguồn và URL gốc. Scheduler tiếp tục chỉ RSS."
+    },
+    {
+      "id": "vnexpress",
+      "label": "VnExpress",
+      "enabled": true,
+      "published_page": "https://vnexpress.net/rss",
+      "terms_url": "https://vnexpress.net/rss",
+      "terms_note": "RSS miễn phí cho cá nhân/phi lợi nhuận; ghi nguồn và liên kết. Dự án local học thuật.",
+      "feeds": [
+        {
+          "id": "vnexpress_business",
+          "url": "https://vnexpress.net/rss/kinh-doanh.rss",
+          "enabled": true,
+          "verified": true,
+          "verified_at": "2026-11-29T23:36:44.161162+07:00",
+          "entries_at_verification": 60
+        }
+      ],
+      "article_reading": "on_demand_public_only",
+      "article_reading_note": "Chỉ tải trang bài công khai khi người dùng chọn; giữ nguồn và URL gốc. Scheduler tiếp tục chỉ RSS."
+    },
+    {
+      "id": "dtck",
+      "label": "Đầu tư Chứng khoán",
+      "enabled": false,
+      "published_page": "https://www.tinnhanhchungkhoan.vn/",
+      "terms_url": "https://www.tinnhanhchungkhoan.vn/",
+      "terms_note": "Chưa tìm thấy URL RSS được công bố trong trang chính thức đã kiểm tra. Không tự đoán feed.",
+      "feeds": []
+    },
+    {
+      "id": "vietnamfinance",
+      "label": "VietnamFinance",
+      "enabled": false,
+      "published_page": "https://vietnamfinance.vn/",
+      "terms_url": "https://vietnamfinance.vn/",
+      "terms_note": "Chưa tìm thấy URL RSS được công bố trong trang chính thức đã kiểm tra. Không tự đoán feed.",
+      "feeds": []
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+.......2026-12-02 16:19:37,406 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-02 16:19:37,433 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-02 16:19:37,677 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=HPG session=2026-12-02 attempt=1
+2026-12-02 16:19:37,693 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=SHS session=2026-12-02 attempt=1
+2026-12-02 16:19:37,703 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=VGI session=2026-12-02 attempt=1
+.2026-12-02 16:19:37,856 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=HPG session=2026-12-02 attempt=1
+2026-12-02 16:19:37,889 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=SHS session=2026-12-02 attempt=1
+2026-12-02 16:19:37,919 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=VGI session=2026-12-02 attempt=1
+2026-12-02 16:19:37,989 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=HPG session=2026-12-02 attempt=1
+2026-12-02 16:19:38,086 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=SHS session=2026-12-02 attempt=1
+2026-12-02 16:19:38,190 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=VGI session=2026-12-02 attempt=1
+.2026-12-02 16:19:38,453 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=HPG session=2026-12-02 attempt=1
+2026-12-02 16:19:38,512 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=HPG session=2026-12-02 attempt=2
+.2026-12-02 16:19:38,703 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=HPG session=2026-12-02 attempt=1
+2026-12-02 16:19:38,716 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=SHS session=2026-12-02 attempt=1
+2026-12-02 16:19:38,815 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=VGI session=2026-12-02 attempt=1
+..2026-12-02 16:19:39,181 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=HPG session=2026-12-02 attempt=1
+.2026-12-02 16:19:39,350 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=HPG session=2026-12-02 attempt=1
+.2026-12-02 16:19:39,557 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=HPG session=2026-12-02 attempt=1
+2026-12-02 16:19:39,581 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=SHS session=2026-12-02 attempt=1
+2026-12-02 16:19:39,597 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=VGI session=2026-12-02 attempt=1
+.2026-12-02 16:19:39,740 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=HPG session=2026-12-02 attempt=1
+2026-12-02 16:19:39,828 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=SHS session=2026-12-02 attempt=1
+2026-12-02 16:19:39,915 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=32120 symbol=VGI session=2026-12-02 attempt=1
+.
+----------------------------------------------------------------------
+Ran 17 tests in 5.016s
+
+OK

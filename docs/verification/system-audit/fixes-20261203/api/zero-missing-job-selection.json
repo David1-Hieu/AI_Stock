@@ -1,0 +1,55 @@
+{
+  "audit-pvd-competing": {
+    "summary": "Các chỉ số chính\nRSI\n37,50\nP/E\n15,17\nlần\nROE\n6,3%\nĐánh giá cơ bản\n\nĐiểm cơ bản 88/100. Doanh thu YoY tăng mạnh 25.0%; EPS dương; Lợi nhuận YoY giảm 70.5%.\n\nTheo dõi 5 phiên\n\nBiến động 5 phiên: -0,92%\n\nRS / VNINDEX: 1,74 điểm %\n\nTín hiệu: Chưa chạy bộ quy tắc",
+    "context": {
+      "timeframe": "1D",
+      "analysis_context_id": "b0fe62d872b83aa03940d201d8ddc7a18a47dec406db6dd0dbb29daf5dc43c00",
+      "job_id": "audit-pvd-competing",
+      "symbol": "PVD",
+      "price_date": "2026-11-20",
+      "valuation_mode": "quarter",
+      "valuation_period": "2026-Q3"
+    },
+    "strip": "Tổng điểm\n54,9\nĐiểm tổng hợp\nCơ bản\n88,0\nChất lượng doanh nghiệp\nĐịnh giá\n85,8\nĐịnh giá\nKỹ thuật\n24,0\nXu hướng & động lượng\nAn toàn\n61,0\nCao = an toàn hơn"
+  },
+  "audit-pvd-zero": {
+    "summary": "Các chỉ số chính\nRSI\n37,50\nP/E\n15,17\nlần\nROE\n6,3%\nĐánh giá cơ bản\n\nĐiểm cơ bản 0/100. Doanh thu YoY tăng mạnh 25.0%; EPS dương; Lợi nhuận YoY giảm 70.5%.\n\nTheo dõi 5 phiên\n\nBiến động 5 phiên: -0,92%\n\nRS / VNINDEX: 1,74 điểm %\n\nTín hiệu: Chưa chạy bộ quy tắc",
+    "context": {
+      "timeframe": "1D",
+      "analysis_context_id": "55fcd830db9c8a1b70f1ddeb719c02c20e4986dd275d114ddc1d56f3f13b94d1",
+      "job_id": "audit-pvd-zero",
+      "symbol": "PVD",
+      "price_date": "2026-11-20",
+      "valuation_mode": "quarter",
+      "valuation_period": "2026-Q3"
+    },
+    "strip": "Tổng điểm\n54,9\nĐiểm tổng hợp\nCơ bản\n0,0\nChất lượng doanh nghiệp\nĐịnh giá\n85,8\nĐịnh giá\nKỹ thuật\n24,0\nXu hướng & động lượng\nAn toàn\n61,0\nCao = an toàn hơn"
+  },
+  "audit-pvd-missing": {
+    "summary": "Các chỉ số chính\nRSI\n37,50\nP/E\n15,17\nlần\nROE\n6,3%\nĐánh giá cơ bản\n\nChưa đủ dữ liệu để đánh giá điểm cơ bản.\n\nTheo dõi 5 phiên\n\nBiến động 5 phiên: -0,92%\n\nRS / VNINDEX: 1,74 điểm %\n\nTín hiệu: Chưa chạy bộ quy tắc",
+    "context": {
+      "timeframe": "1D",
+      "analysis_context_id": "7c20212b2518170f209a5e82d81fc6aedf19acb6ff25b1b2ddde18787b2974c6",
+      "job_id": "audit-pvd-missing",
+      "symbol": "PVD",
+      "price_date": "2026-11-20",
+      "valuation_mode": "quarter",
+      "valuation_period": "2026-Q3"
+    },
+    "strip": "Tổng điểm\n54,9\nĐiểm tổng hợp\nCơ bản\nN/A\nChất lượng doanh nghiệp\nĐịnh giá\n85,8\nĐịnh giá\nKỹ thuật\n24,0\nXu hướng & động lượng\nAn toàn\n61,0\nĐánh giá một phần; thiếu dữ liệu tài chính"
+  },
+  "audit-pvd-20261120": {
+    "summary": "Các chỉ số chính\nRSI\n37,50\nP/E\n15,17\nlần\nROE\n6,3%\nĐánh giá cơ bản\n\nĐiểm cơ bản 51/100. Doanh thu YoY tăng mạnh 25.0%; EPS dương; Lợi nhuận YoY giảm 70.5%.\n\nTheo dõi 5 phiên\n\nBiến động 5 phiên: -0,92%\n\nRS / VNINDEX: 1,74 điểm %\n\nTín hiệu: Chưa chạy bộ quy tắc",
+    "context": {
+      "timeframe": "1D",
+      "analysis_context_id": "0edb16d56b33f21d7dab193bc0ce59ce5de305fafdbaf3c3b0ee505c5826b9a4",
+      "job_id": "audit-pvd-20261120",
+      "symbol": "PVD",
+      "price_date": "2026-11-20",
+      "valuation_mode": "quarter",
+      "valuation_period": "2026-Q3"
+    },
+    "strip": "Tổng điểm\n54,9\nĐiểm tổng hợp\nCơ bản\n51,0\nChất lượng doanh nghiệp\nĐịnh giá\n85,8\nĐịnh giá\nKỹ thuật\n24,0\nXu hướng & động lượng\nAn toàn\n61,0\nCao = an toàn hơn"
+  },
+  "original_result_json_unchanged": true
+}

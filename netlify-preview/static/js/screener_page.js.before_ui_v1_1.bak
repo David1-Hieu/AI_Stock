@@ -1,0 +1,124 @@
+(()=>{
+  const body=document.getElementById('screeningBody');
+  const meta=document.getElementById('screeningMeta');
+  const input=document.getElementById('screenerSymbols');
+  const runBtn=document.getElementById('runScreening');
+  const reloadBtn=document.getElementById('reloadScreening');
+  const forceRefresh=document.getElementById('screenerForceRefresh');
+
+  const loading=(text)=>{
+    meta.textContent=text;
+    body.innerHTML='<tr><td colspan="9" class="subtle">Đang xử lý...</td></tr>';
+  };
+
+  const attachWatchlist=()=>{
+    document.querySelectorAll('.add-watch').forEach(btn=>{
+      btn.addEventListener('click',async()=>{
+        try{
+          await StockApp.api('/api/watchlist',{
+            method:'POST',
+            body:JSON.stringify({symbol:btn.dataset.symbol})
+          });
+          StockApp.toast(`${btn.dataset.symbol} đã vào Watchlist`);
+        }catch(e){
+          StockApp.toast(e.message,true);
+        }
+      });
+    });
+  };
+
+  const render=(r)=>{
+    const rows=r.data||[];
+    const elapsed=r.elapsed_seconds!=null?` · ${StockApp.num(r.elapsed_seconds)}s`:'';
+    const source=r.source==='web_screener'?'Web Screener':'Batch gần nhất';
+    const errors=(r.errors||[]).length;
+    meta.textContent=`${source} · ${rows.length} mã · Eligible ${r.eligible_count??'—'}${elapsed}${errors?` · ${errors} lỗi`:''}`;
+
+    if(!rows.length){
+      body.innerHTML='<tr><td colspan="9" class="subtle">Chưa có kết quả screening.</td></tr>';
+      return;
+    }
+
+    body.innerHTML=rows.map((x,i)=>`
+      <tr>
+        <td>${x.rank||i+1}</td>
+        <td>
+          <a class="ticker-link" href="/analysis/${StockApp.escape(x.symbol)}">
+            ${StockApp.escape(x.symbol)}
+          </a>
+          ${x.error?'<span title="'+StockApp.escape(x.error)+'"> ⚠</span>':''}
+        </td>
+        <td><strong>${StockApp.num(x.final_score??x.screening_score)}</strong></td>
+        <td>${StockApp.num(x.fundamental_score)}</td>
+        <td>${StockApp.num(x.valuation_score)}</td>
+        <td>${StockApp.num(x.technical_score)}</td>
+        <td>${StockApp.num(x.risk_score)}</td>
+        <td><span class="score-pill">${StockApp.escape(x.grade||'—')}</span></td>
+        <td>
+          <button class="button secondary add-watch" data-symbol="${StockApp.escape(x.symbol)}">
+            + Watchlist
+          </button>
+        </td>
+      </tr>
+    `).join('');
+
+    attachWatchlist();
+  };
+
+  const loadLatest=async()=>{
+    loading('Đang tải kết quả gần nhất...');
+    try{
+      const r=await StockApp.api('/api/screener/latest');
+      render(r);
+    }catch(e){
+      body.innerHTML=`<tr><td colspan="9" class="subtle">${StockApp.escape(e.message)}</td></tr>`;
+      meta.textContent='Không tải được kết quả Screener.';
+    }
+  };
+
+  const run=async()=>{
+    const symbols=(input?.value||'').trim();
+    if(!symbols){
+      StockApp.toast('Hãy nhập ít nhất 1 mã cổ phiếu.',true);
+      return;
+    }
+
+    const oldText=runBtn.textContent;
+    runBtn.disabled=true;
+    reloadBtn.disabled=true;
+    runBtn.textContent='Đang chạy...';
+    loading('Đang phân tích danh sách mã. Lần chạy đầu có thể mất một lúc nếu chưa có cache...');
+
+    try{
+      const r=await StockApp.api('/api/screener/run',{
+        method:'POST',
+        body:JSON.stringify({
+          symbols,
+          force_refresh:Boolean(forceRefresh?.checked)
+        })
+      });
+      render(r);
+      StockApp.toast(`Screener hoàn tất ${r.count||0} mã`);
+    }catch(e){
+      body.innerHTML=`<tr><td colspan="9" class="subtle">${StockApp.escape(e.message)}</td></tr>`;
+      meta.textContent='Screener chạy thất bại.';
+      StockApp.toast(e.message,true);
+    }finally{
+      runBtn.disabled=false;
+      reloadBtn.disabled=false;
+      runBtn.textContent=oldText;
+    }
+  };
+
+  runBtn?.addEventListener('click',run);
+  reloadBtn?.addEventListener('click',loadLatest);
+
+  input?.addEventListener('keydown',(event)=>{
+    if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){
+      event.preventDefault();
+      run();
+    }
+  });
+
+  loadLatest();
+})();

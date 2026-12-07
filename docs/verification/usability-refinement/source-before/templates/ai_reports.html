@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-heading"><div><h1>Báo cáo & tín hiệu</h1><p>Tín hiệu đã lưu, lý do đánh giá và diễn biến 5 phiên.</p></div></section>
+<section class="reports-section"><div id="reportList" class="list-stack loading-text">Đang tải...</div></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/reports_page.js') }}"></script>{% endblock %}

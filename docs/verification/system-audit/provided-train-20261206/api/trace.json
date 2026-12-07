@@ -1,0 +1,213 @@
+{
+  "source_hashes": {
+    "train": "7794cc827e5c301b6144389ad1e76a11f685a79a516b605136de436051335f69",
+    "eda": "8e84a42b57003be2a627751bcc800cd9cbcfb2d800b52cd6856ffd865e840f52",
+    "dataset": "24fdb2fb04b4a7552bbdd0f5ba317137c0c2e14b278fd1866568b30f6b6e4fdf"
+  },
+  "sample": {
+    "csv_data_index": 1210,
+    "csv_line": 1212,
+    "text": "Chứng khoán ngày 11/2: FPT, HPG tăng trở lại, VN-Index chốt phiên trong sắc xanh",
+    "label": 2
+  },
+  "raw_csv_data_indices": [
+    1211
+  ],
+  "raw_csv_lines": [
+    1213
+  ],
+  "raw_text": "Chứng khoán ngày 11/2: FPT, HPG tăng trở lại, VN-Index chốt phiên trong sắc xanh",
+  "eda_cleaned": "Chứng khoán ngày 11/2: FPT, HPG tăng trở lại, VN-Index chốt phiên trong sắc xanh",
+  "eda_export_column": "text_clean renamed text; label unchanged; cell24",
+  "csv_text": "Chứng khoán ngày 11/2: FPT, HPG tăng trở lại, VN-Index chốt phiên trong sắc xanh",
+  "train_after_word_tokenize": "Chứng_khoán ngày 11/2 : FPT , HPG tăng trở_lại , VN-Index_chốt phiên trong sắc xanh",
+  "train_tokenizer_text": "Chứng_khoán ngày 11/2 : FPT , HPG tăng trở_lại , VN-Index_chốt phiên trong sắc xanh",
+  "candidate_train_input_ids": [
+    0,
+    5149,
+    43,
+    26146,
+    27,
+    4062,
+    4,
+    18214,
+    128,
+    607,
+    4,
+    19627,
+    47741,
+    1600,
+    8781,
+    10587,
+    894,
+    12,
+    2104,
+    656,
+    2
+  ],
+  "candidate_train_attention_mask": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "train_replay_scope": "Only supplied notebook cell8 assignment on rows0/1210 + cell13 tokenizer function with deployed local tokenizer; not retraining or proof of checkpoint lineage.",
+  "underthesea_replay_version": "8.3.0",
+  "first_row_replayed": "Fed hạ lãi_suất : Kênh đầu_tư nào hấp_dẫn ?",
+  "first_row_recorded_head": "Fed hạ lãi_suất : Kênh đầu_tư nào hấp_dẫn ?",
+  "first_row_matches_recorded_output": true,
+  "checkpoint_link_verified": false,
+  "evaluation_partition": {
+    "name": "test_dataset",
+    "recorded_count": 1981,
+    "used_as_eval_dataset_during_training": true,
+    "evaluation_each_epoch": true,
+    "load_best_model_at_end": true,
+    "independent_test": false,
+    "macro_f1_allowed_as_independent": false
+  },
+  "notebook_evidence": {
+    "eda": [
+      {
+        "cell_index_zero_based": 8,
+        "source": "URL_PATTERN = re.compile(r\"(?i)\\b(?:https?://|www\\.)\\S+\")\nEMAIL_PATTERN = re.compile(r\"(?i)\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b\")\nHTML_TAG_PATTERN = re.compile(r\"<[^>]+>\")\nINVISIBLE_PATTERN = re.compile(r\"[\\u200b-\\u200d\\ufeff]\")\nCONTROL_PATTERN = re.compile(r\"[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f]\")\nREPEAT_PUNCT_PATTERN = re.compile(r\"([!?.;,])\\1{2,}\")\nWHITESPACE_PATTERN = re.compile(r\"\\s+\")\n\n\ndef clean_text(value):\n    if pd.isna(value):\n        return \"\"\n    s = unicodedata.normalize(\"NFC\", html.unescape(str(value)))\n    s = INVISIBLE_PATTERN.sub(\"\", s)\n    s = CONTROL_PATTERN.sub(\" \", s)\n    s = HTML_TAG_PATTERN.sub(\" \", s)\n    s = URL_PATTERN.sub(\" url \", s)\n    s = EMAIL_PATTERN.sub(\" email \", s)\n    s = s.replace(\"_\", \" \")\n    s = REPEAT_PUNCT_PATTERN.sub(r\"\\1\", s)\n    s = WHITESPACE_PATTERN.sub(\" \", s).strip()\n    return s\n\n\n# Kiểm thử nhỏ giúp tránh xóa nhầm từ phủ định và từ đã word-segment.\nprobe = clean_text(\"  Không   giảm 5% tại thị_trường!  https://example.com \")\nassert \"Không\" in probe and \"giảm\" in probe and \"5%\" in probe\nassert \"thị trường\" in probe and \"url\" in probe\nprint(\"Ví dụ:\", probe)\n\nworking = raw.copy()\nworking[\"text_clean\"] = working[\"text\"].map(clean_text)\nworking[\"is_empty\"] = working[\"text_clean\"].eq(\"\")\nworking[\"is_label_missing\"] = working[\"label\"].isna() | working[\"label\"].eq(\"\")\nworking[\"char_count\"] = working[\"text_clean\"].str.len()\nworking[\"token_count\"] = working[\"text_clean\"].str.split().str.len()\nworking[\"unique_token_ratio\"] = working[\"text_clean\"].map(\n    lambda s: len(set(s.split())) / len(s.split()) if s.split() else 0.0\n)\nworking[\"has_underscore\"] = working[\"text_clean\"].str.contains(\"_\", regex=False)\nworking[\"digit_fraction\"] = working[\"text_clean\"].map(\n    lambda s: sum(ch.isdigit() for ch in s) / len(s) if s else 0.0\n)\nworking[\"changed_by_cleaning\"] = working[\"text\"].fillna(\"\").ne(working[\"text_clean\"])\n\ndisplay(working[[\"label\", \"char_count\", \"token_count\", \"unique_token_ratio\", \"has_underscore\"]].describe(include=\"all\").T)\nprint(\"Số dòng thay đổi sau chuẩn hóa:\", int(working[\"changed_by_cleaning\"].sum()))",
+        "execution_count": null,
+        "outputs": []
+      },
+      {
+        "cell_index_zero_based": 10,
+        "source": "eligible = working.loc[~working[\"is_empty\"] & ~working[\"is_label_missing\"]].copy()\nlabel_cardinality = eligible.groupby(\"text_clean\")[\"label\"].nunique()\nconflicting_texts = label_cardinality[label_cardinality > 1].index\nconflicts = eligible[eligible[\"text_clean\"].isin(conflicting_texts)].copy()\nnonconflicting = eligible.loc[~eligible[\"text_clean\"].isin(conflicting_texts)].copy()\n\nremoved_duplicates = int(nonconflicting.duplicated(subset=[\"text_clean\", \"label\"]).sum())\ndf_clean = nonconflicting.drop_duplicates(subset=[\"text_clean\", \"label\"], keep=\"first\").copy()\n# Thứ tự ban đầu được giữ lại qua source_row.\ndf_clean = df_clean.sort_values(\"source_row\").reset_index(drop=True)\n\nquality_summary = pd.DataFrame({\n    \"Trạng thái\": [\"Nguồn ban đầu\", \"Dòng text/label rỗng\", \"Dòng có label mâu thuẫn\", \"Dòng trùng lặp sau chuẩn hóa\", \"Dữ liệu cuối cùng\"],\n    \"Số dòng\": [len(working), int((working[\"is_empty\"] | working[\"is_label_missing\"]).sum()), len(conflicts), removed_duplicates, len(df_clean)],\n})\ndisplay(quality_summary)\nassert not df_clean[[\"text_clean\", \"label\"]].isna().any().any()\nassert not df_clean.duplicated(subset=[\"text_clean\", \"label\"]).any()\nprint(\"Số nội dung có nhãn mâu thuẫn:\", len(conflicting_texts))\nif len(conflicts):\n    display(conflicts[[\"source_row\", \"text_clean\", \"label\"]].head(10))\nif df_clean.empty:\n    raise ValueError(\"Không còn bản ghi hợp lệ sau làm sạch. Xem bảng kiểm tra phía trên.\")\n",
+        "execution_count": null,
+        "outputs": []
+      },
+      {
+        "cell_index_zero_based": 24,
+        "source": "model_ready = df_clean[[\"text_clean\", \"label\"]].rename(columns={\"text_clean\": \"text\"})\nmodel_ready.to_csv(OUTPUT_PATH, index=False, encoding=\"utf-8-sig\")\nprint(f\"Đã xuất {len(model_ready):,} dòng vào {OUTPUT_PATH.resolve()}\")\ndisplay(model_ready.head(5))\nif IN_COLAB:\n    files.download(str(OUTPUT_PATH))\n",
+        "execution_count": null,
+        "outputs": []
+      }
+    ],
+    "train": [
+      {
+        "cell_index_zero_based": 5,
+        "source": "DATA_PATH = Path(\"/content/final_dataset.csv\") if IN_COLAB else Path(\"final_dataset.csv\")\nif IN_COLAB and not DATA_PATH.exists():\n    print(\"Chọn final_dataset.csv\")\n    uploaded = files.upload()\n    if \"final_dataset.csv\" not in uploaded:\n        raise FileNotFoundError(\"Cần tải lên final_dataset.csv rồi chạy lại cell này.\")\n    DATA_PATH.write_bytes(uploaded[\"final_dataset.csv\"])\n    del uploaded\n\ndf = pd.read_csv(DATA_PATH, encoding=\"utf-8-sig\")\ndf.columns = df.columns.str.strip()\nif not {\"text\", \"label\"}.issubset(df.columns):\n    raise ValueError(\"Dataset cần hai cột text và label.\")\nif df[[\"text\", \"label\"]].isna().any().any() or df[\"text\"].astype(str).str.strip().eq(\"\").any():\n    raise ValueError(\"Dataset có text hoặc label rỗng.\")\nlabels = pd.to_numeric(df[\"label\"], errors=\"raise\")\nif not labels.isin([0, 1, 2]).all():\n    raise ValueError(\"Nhãn phải là 0 = negative, 1 = neutral, 2 = positive.\")\ndf[\"label\"] = labels.astype(\"int64\")\nif df[\"label\"].value_counts().reindex([0, 1, 2], fill_value=0).min() < 2:\n    raise ValueError(\"Cần ít nhất hai mẫu mỗi nhãn để chia tập stratify.\")\nprint(f\"Đã đọc {len(df):,} mẫu.\")\n",
+        "execution_count": null,
+        "outputs": [
+          "Đã đọc 9,903 mẫu.\n"
+        ]
+      },
+      {
+        "cell_index_zero_based": 6,
+        "source": "df[\"label\"].value_counts()",
+        "execution_count": null,
+        "outputs": [
+          "label\n1    4397\n2    3484\n0    2022\nName: count, dtype: int64"
+        ]
+      },
+      {
+        "cell_index_zero_based": 8,
+        "source": "!pip install -q underthesea\nfrom underthesea import word_tokenize\n\ndf[\"text\"] = df[\"text\"].apply(lambda s: word_tokenize(s, format=\"text\"))",
+        "execution_count": null,
+        "outputs": []
+      },
+      {
+        "cell_index_zero_based": 9,
+        "source": "df.head()",
+        "execution_count": null,
+        "outputs": [
+          "                                                text  label\n0        Fed hạ lãi_suất : Kênh đầu_tư nào hấp_dẫn ?      2\n1  Chứng_khoán tuần 15 - 19/9 : VN-Index chưa_thể...      1\n2       Kỳ_vọng làn gió mới từ bước chuyển nâng hạng      2\n3  Chứng_khoán phái sinh ngày 19/9 : Các hợp_đồng...      2\n4  Công_ty Chế_biến Gỗ Đức_Thành bị xử_phạt do vi...      0"
+        ]
+      },
+      {
+        "cell_index_zero_based": 11,
+        "source": "text_col = \"text\"\nlabel_col = \"label\"\ndf[text_col] = df[text_col].astype(str)\n",
+        "execution_count": null,
+        "outputs": []
+      },
+      {
+        "cell_index_zero_based": 12,
+        "source": "train_df, test_df = train_test_split(df, test_size = 0.2, stratify = df[label_col], random_state = 42)",
+        "execution_count": null,
+        "outputs": []
+      },
+      {
+        "cell_index_zero_based": 13,
+        "source": "model_name = \"vinai/phobert-base\"\ntokenizer = AutoTokenizer.from_pretrained(model_name)\n#token hóa\ndef tokenizer_function(x):\n  return tokenizer(x[text_col], truncation = True, padding = False, max_length = 256)\n\ntrain_dataset = Dataset.from_pandas(train_df, preserve_index=False).map(tokenizer_function, batched = True)\ntest_dataset = Dataset.from_pandas(test_df, preserve_index=False).map(tokenizer_function, batched = True)\n\ntrain_dataset = train_dataset.rename_column(label_col, \"labels\")\ntest_dataset = test_dataset.rename_column(label_col, \"labels\")\n\ntrain_dataset.set_format(\"torch\", columns = [\"input_ids\", \"attention_mask\", \"labels\"])\ntest_dataset.set_format(\"torch\", columns = [\"input_ids\", \"attention_mask\", \"labels\"])\n# Padding theo batch thực tế của Trainer, kể cả lúc predict.\ndata_collator = DataCollatorWithPadding(tokenizer=tokenizer, return_tensors=\"pt\")\n",
+        "execution_count": null,
+        "outputs": [
+          "/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:94: UserWarning: \nThe secret `HF_TOKEN` does not exist in your Colab secrets.\nTo authenticate with the Hugging Face Hub, create a token in your settings tab (https://huggingface.co/settings/tokens), set it as secret in your Google Colab and restart your session.\nYou will be able to reuse this secret in all of your notebooks.\nPlease note that authentication is recommended but still optional to access public models or datasets.\n  warnings.warn(\n",
+          "config.json:   0%|          | 0.00/557 [00:00<?, ?B/s]",
+          "vocab.txt: 0.00B [00:00, ?B/s]",
+          "bpe.codes: 0.00B [00:00, ?B/s]",
+          "tokenizer.json: 0.00B [00:00, ?B/s]",
+          "Map:   0%|          | 0/7922 [00:00<?, ? examples/s]",
+          "Map:   0%|          | 0/1981 [00:00<?, ? examples/s]"
+        ]
+      },
+      {
+        "cell_index_zero_based": 14,
+        "source": "model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=3, id2label={0: \"negative\", 1: \"neutral\", 2: \"positive\"}, label2id={\"negative\": 0, \"neutral\": 1, \"positive\": 2})\n",
+        "execution_count": null,
+        "outputs": [
+          "pytorch_model.bin:   0%|          | 0.00/543M [00:00<?, ?B/s]",
+          "Some weights of RobertaForSequenceClassification were not initialized from the model checkpoint at vinai/phobert-base and are newly initialized: ['classifier.dense.bias', 'classifier.dense.weight', 'classifier.out_proj.bias', 'classifier.out_proj.weight']\nYou should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.\n"
+        ]
+      },
+      {
+        "cell_index_zero_based": 17,
+        "source": "#TrainingArguments\ntraining_args = TrainingArguments(\n    output_dir=\"./phobert_finetuned\", #Lưu lại mô\n    eval_strategy=\"epoch\",\n    save_strategy=\"epoch\", # Changed save_strategy to match eval_strategy\n    learning_rate=hyperparams[\"learning_rate\"],\n    per_device_train_batch_size=hyperparams[\"batch_size\"], #\n    per_device_eval_batch_size=hyperparams[\"batch_size\"], #\n    num_train_epochs=hyperparams[\"num_train_epochs\"],#\n    load_best_model_at_end=True,\n    report_to=\"none\" # Disable wandb logging\n)\n#Trainer\ntrainer = Trainer(\n    model=model,\n    args=training_args,\n    train_dataset=train_dataset,\n    eval_dataset=test_dataset,\n    processing_class=tokenizer,\n    data_collator=data_collator\n)\n# Train\ntrainer.train()",
+        "execution_count": null,
+        "outputs": [
+          "<IPython.core.display.HTML object>",
+          "\n    <div>\n      \n      <progress value='2973' max='2973' style='width:300px; height:20px; vertical-align: middle;'></progress>\n      [2973/2973 04:52, Epoch 3/3]\n    </div>\n    <table border=\"1\" class=\"dataframe\">\n  <thead>\n <tr style=\"text-align: left;\">\n      <th>Epoch</th>\n      <th>Training Loss</th>\n      <th>Validation Loss</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>1</td>\n      <td>0.475300</td>\n      <td>0.173369</td>\n    </tr>\n    <tr>\n      <td>2</td>\n      <td>0.108600</td>\n      <td>0.182531</td>\n    </tr>\n    <tr>\n      <td>3</td>\n      <td>0.045800</td>\n      <td>0.127592</td>\n    </tr>\n  </tbody>\n</table><p>",
+          "TrainOutput(global_step=2973, training_loss=0.16353325341792768, metrics={'train_runtime': 295.5301, 'train_samples_per_second': 80.418, 'train_steps_per_second': 10.06, 'total_flos': 240827916803796.0, 'train_loss': 0.16353325341792768, 'epoch': 3.0})"
+        ]
+      },
+      {
+        "cell_index_zero_based": 19,
+        "source": "predictions_test = trainer.predict(test_dataset)\n\ny_pred_test = predictions_test.predictions.argmax(axis=-1)\ny_true_test = predictions_test.label_ids\n\nlabel_ids = [0, 1, 2]\nlabel_names = [\"negative\", \"neutral\", \"positive\"]\n\nprint(\"Accuracy trên tập test:\", accuracy_score(y_true_test, y_pred_test))\nprint(\n    \"\\nClassification trên tập test:\\n\",\n    classification_report(\n        y_true_test,\n        y_pred_test,\n        labels=label_ids,\n        target_names=label_names,\n        zero_division=0,\n    ),\n)\n\ncm_test = confusion_matrix(\n    y_true_test, y_pred_test, labels=label_ids\n)\n\nplt.figure(figsize=(7, 5))\nsns.heatmap(\n    cm_test,\n    annot=True,\n    fmt=\"d\",\n    xticklabels=label_names,\n    yticklabels=label_names,\n    cmap=\"Blues\",\n)\nplt.xlabel(\"Predicted\")\nplt.ylabel(\"True\")\nplt.title(\"Confusion Matrix trên tập test\")\nplt.tight_layout()\nplt.show()",
+        "execution_count": null,
+        "outputs": [
+          "<IPython.core.display.HTML object>",
+          "Accuracy trên tập test: 0.9798081776880363\n\nClassification trên tập test:\n               precision    recall  f1-score   support\n\n    negative       0.97      0.98      0.98       404\n     neutral       0.98      0.97      0.98       880\n    positive       0.98      0.99      0.99       697\n\n    accuracy                           0.98      1981\n   macro avg       0.98      0.98      0.98      1981\nweighted avg       0.98      0.98      0.98      1981\n\n",
+          "<Figure size 700x500 with 2 Axes>"
+        ]
+      },
+      {
+        "cell_index_zero_based": 20,
+        "source": "MODEL_DIR = DATA_PATH.parent / \"phobert_finetuned\"\nMODEL_DIR.mkdir(parents=True, exist_ok=True)\n# Lưu trọng số .pth và cấu hình/tokenizer để có thể nạp lại mô hình.\ntorch.save(trainer.model.state_dict(), MODEL_DIR / \"phobert_finetuned.pth\")\ntrainer.save_model(str(MODEL_DIR))\ntokenizer.save_pretrained(str(MODEL_DIR))\nprint(\"Đã lưu mô hình:\", MODEL_DIR.resolve())\nprint(\"Trong Colab, tải file từ bảng Files hoặc sao chép thư mục này vào Google Drive.\")\n",
+        "execution_count": null,
+        "outputs": [
+          "Đã lưu mô hình: /content/phobert_finetuned\nTrong Colab, tải file từ bảng Files hoặc sao chép thư mục này vào Google Drive.\n"
+        ]
+      },
+      {
+        "cell_index_zero_based": 22,
+        "source": "!cd /content && zip -r phobert_model.zip phobert_finetuned \\\n  -x \"phobert_finetuned/checkpoint-*\" \"phobert_finetuned/*.pth\" \"phobert_finetuned/training_args.bin\"\n\nfrom google.colab import files\nfiles.download(\"/content/phobert_model.zip\")",
+        "execution_count": null,
+        "outputs": [
+          "  adding: phobert_finetuned/ (stored 0%)\n  adding: phobert_finetuned/tokenizer_config.json (deflated 77%)\n  adding: phobert_finetuned/config.json (deflated 52%)\n  adding: phobert_finetuned/model.safetensors (deflated 18%)\n  adding: phobert_finetuned/special_tokens_map.json (deflated 57%)\n  adding: phobert_finetuned/vocab.txt (deflated 55%)\n  adding: phobert_finetuned/bpe.codes (deflated 59%)\n  adding: phobert_finetuned/added_tokens.json (stored 0%)\n",
+          "<IPython.core.display.Javascript object>",
+          "<IPython.core.display.Javascript object>"
+        ]
+      }
+    ]
+  }
+}

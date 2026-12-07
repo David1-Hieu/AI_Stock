@@ -1,0 +1,1126 @@
+--- before/.env.example
++++ after/.env.example
+@@ -60,3 +60,6 @@
+ SENTIMENT_BATCH_SIZE=2
+ 
+ SENTIMENT_CPU_THREADS=2
++
++# OHLCV refresh freshness in SQLite; does not cache financial statements
++PRICE_REFRESH_SECONDS=300
+--- before/database/__init__.py
++++ after/database/__init__.py
+@@ -190,6 +190,26 @@
+                 ON scoring_snapshots(symbol, trade_date DESC);
+             """
+         )
++    # Price metadata is separate from point-in-time analysis and its revisions.
++    with _db() as conn:
++        columns = {row[1] for row in conn.execute("PRAGMA table_info(daily_prices)")}
++        for column in ("price_unit", "adjustment_basis", "session_status"):
++            if column not in columns:
++                conn.execute(f"ALTER TABLE daily_prices ADD COLUMN {column} TEXT")
++        conn.executescript("""
++            CREATE TABLE IF NOT EXISTS price_refresh_state (
++                symbol TEXT PRIMARY KEY, attempted_at TEXT, succeeded_at TEXT,
++                result_json TEXT NOT NULL DEFAULT '{}'
++            );
++            CREATE TABLE IF NOT EXISTS analysis_revisions (
++                id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL,
++                symbol TEXT NOT NULL, trade_date TEXT NOT NULL,
++                analyzed_at TEXT NOT NULL, fingerprint TEXT NOT NULL UNIQUE,
++                payload_json TEXT NOT NULL
++            );
++            CREATE INDEX IF NOT EXISTS idx_analysis_revisions_symbol
++                ON analysis_revisions(symbol, trade_date DESC, id DESC);
++        """)
+     from database.news import init_news_db
+     init_news_db()
+     return path
+@@ -348,6 +368,9 @@
+     now = _now()
+     serialized = json.dumps(payload, ensure_ascii=False)
+     with _db() as conn:
++        previous = conn.execute("SELECT * FROM recommendations WHERE symbol=? AND analysis_date=? AND window_sessions=?", (symbol,analysis_date,window)).fetchone()
++        if previous: _archive_revision(conn,"recommendation",dict(previous),"analysis_date","created_at")
++        _archive_revision(conn,"recommendation",{"symbol":symbol,"analysis_date":analysis_date,"created_at":now,"payload_json":serialized},"analysis_date","created_at")
+         conn.execute(
+             """INSERT INTO recommendations(symbol, analysis_date, window_sessions, action, confidence, payload_json, created_at)
+                VALUES(?, ?, ?, ?, ?, ?, ?)
+@@ -501,6 +524,8 @@
+                 str(payload.get("captured_at") or _now()),
+             ),
+         )
++        conn.execute("UPDATE daily_prices SET price_unit=coalesce(?,price_unit),adjustment_basis=coalesce(?,adjustment_basis),session_status=coalesce(?,session_status) WHERE symbol=? AND trade_date=?",
++                     (payload.get("price_unit"),payload.get("adjustment_basis"),payload.get("session_status"),symbol,trade_date))
+         row = conn.execute(
+             "SELECT * FROM daily_prices WHERE symbol=? AND trade_date=?",
+             (symbol, trade_date),
+@@ -663,6 +688,9 @@
+     )
+ 
+     with _db() as conn:
++        previous = conn.execute("SELECT * FROM scoring_snapshots WHERE symbol=? AND trade_date=? AND scoring_profile_version=?", (symbol,trade_date,profile)).fetchone()
++        if previous: _archive_revision(conn,"scoring",dict(previous))
++        _archive_revision(conn,"scoring",normalized)
+         conn.execute(
+             f"""
+             INSERT INTO scoring_snapshots({','.join(fields)})
+@@ -939,7 +967,8 @@
+     symbol = str(symbol or "").upper().strip()
+     limit = max(int(limit), 1)
+ 
+-    prices = get_daily_prices(symbol, limit)
++    from services.session_history import closed_rows
++    prices = closed_rows(get_daily_prices(symbol, max(limit+10,30)))[-limit:]
+     if not prices:
+         return []
+ 
+@@ -1018,6 +1047,11 @@
+                 "scoring_profile_version": scoring.get("scoring_profile_version"),
+                 "is_benchmark": is_benchmark,
+                 "source": price.get("source"),
++                "price_unit": price.get("price_unit"),
++                "adjustment_basis": price.get("adjustment_basis"),
++                "session_status": price.get("session_status"),
++                "scoring_trade_date": scoring.get("trade_date"),
++                "analyzed_at": scoring.get("captured_at"),
+                 "captured_at": (
+                     scoring.get("captured_at")
+                     or tech.get("captured_at")
+@@ -1070,6 +1104,9 @@
+                 "low": snapshot.get("low"),
+                 "close": snapshot.get("close"),
+                 "volume": snapshot.get("volume"),
++                "price_unit": snapshot.get("price_unit"),
++                "adjustment_basis": snapshot.get("adjustment_basis"),
++                "session_status": snapshot.get("session_status"),
+                 "source": str(snapshot.get("source") or "analysis_page"),
+                 "captured_at": snapshot.get("captured_at") or _now(),
+             }
+@@ -1150,3 +1187,46 @@
+         "symbol": symbol,
+         "trade_date": trade_date,
+     }
++
++
++def _archive_revision(conn, kind, payload, date_key="trade_date", time_key="captured_at"):
++    """Append before/after upserts; never rewrite old analysis as backfilled prices."""
++    import hashlib
++    serialized=json.dumps(payload,ensure_ascii=False,sort_keys=True,default=str)
++    fingerprint=hashlib.sha256((kind+serialized).encode()).hexdigest()
++    conn.execute("INSERT OR IGNORE INTO analysis_revisions(kind,symbol,trade_date,analyzed_at,fingerprint,payload_json) VALUES(?,?,?,?,?,?)",
++                 (kind,payload["symbol"],str(payload.get(date_key) or ""),str(payload.get(time_key) or _now()),fingerprint,serialized))
++
++
++def get_analysis_revisions(symbol,limit=20):
++    init_db()
++    with _db() as conn:
++        # Existing dated records are real historical analyses, not OHLCV backfill.
++        for row in conn.execute("SELECT * FROM scoring_snapshots WHERE symbol=?",(symbol.upper(),)).fetchall():
++            data=dict(row)
++            exists=conn.execute("SELECT 1 FROM analysis_revisions WHERE kind='scoring' AND symbol=? AND trade_date=? AND analyzed_at=?",(data["symbol"],data["trade_date"],data["captured_at"])).fetchone()
++            if not exists:_archive_revision(conn,"scoring",data)
++        for row in conn.execute("SELECT * FROM recommendations WHERE symbol=?",(symbol.upper(),)).fetchall():
++            data=dict(row)
++            exists=conn.execute("SELECT 1 FROM analysis_revisions WHERE kind='recommendation' AND symbol=? AND trade_date=? AND analyzed_at=?",(data["symbol"],data["analysis_date"],data["created_at"])).fetchone()
++            if not exists:_archive_revision(conn,"recommendation",data,"analysis_date","created_at")
++        rows=conn.execute("SELECT * FROM analysis_revisions WHERE symbol=? ORDER BY analyzed_at DESC,id DESC LIMIT ?",(symbol.upper(),min(max(int(limit),1),100))).fetchall()
++    result=[]
++    for row in rows:
++        item=dict(row);item["payload"]=json.loads(item.pop("payload_json"));result.append(item)
++    return result
++
++
++def get_price_refresh_state(symbol):
++    init_db()
++    with _db() as conn:
++        row=conn.execute("SELECT * FROM price_refresh_state WHERE symbol=?",(symbol.upper(),)).fetchone()
++    if not row:return None
++    item=dict(row);item["result"]=json.loads(item.pop("result_json"));return item
++
++
++def save_price_refresh_state(symbol,result,attempted_at,succeeded_at=None):
++    init_db()
++    with _db() as conn:
++        conn.execute("INSERT INTO price_refresh_state(symbol,attempted_at,succeeded_at,result_json) VALUES(?,?,?,?) ON CONFLICT(symbol) DO UPDATE SET attempted_at=excluded.attempted_at,succeeded_at=coalesce(excluded.succeeded_at,price_refresh_state.succeeded_at),result_json=excluded.result_json",
++                     (symbol.upper(),attempted_at,succeeded_at,json.dumps(result,ensure_ascii=False)))
+--- before/monitoring/five_day_analyzer.py
++++ after/monitoring/five_day_analyzer.py
+@@ -1,256 +1,30 @@
+-"""Five-session analysis using Database v2, aligned by exact trading dates.
++"""Price windows from OHLCV; point-in-time scores remain separate and as-of safe."""
++from database import get_daily_prices_as_of,get_scoring_snapshot_as_of,get_snapshots,get_technical_snapshots_as_of
++from services.session_history import price_window,closed_rows
+ 
+-Phase 5 v2 principles:
+-- Read prices from daily_prices.
+-- Read technical evidence from technical_snapshots.
+-- Read structural Final Score from scoring_snapshots as-of analysis end date.
+-- Align stock, VNINDEX and VN30 on the exact same trading dates.
+-- No network access.
+-- No look-ahead for scoring snapshots.
+-- Preserve Recommendation v2 input contract.
+-- Keep timeframe explicit so multi-timeframe support can be added later.
+-"""
+-from __future__ import annotations
++ANALYZER_VERSION="five-day-v3"
++TECHNICAL_VERSION="technical-v1"
++DEFAULT_TIMEFRAME="1D"
++SUPPORTED_TIMEFRAMES={"1D"}
+ 
+-from statistics import pstdev
+-from typing import Any, Dict, List, Optional
+-
+-from database import (
+-    get_daily_prices_as_of,
+-    get_scoring_snapshot_as_of,
+-    get_snapshots,
+-    get_technical_snapshots_as_of,
+-)
+-
+-ANALYZER_VERSION = "five-day-v2"
+-DEFAULT_TIMEFRAME = "1D"
+-SUPPORTED_TIMEFRAMES = {"1D"}
+-BENCHMARKS = ("VNINDEX", "VN30")
+-TECHNICAL_VERSION = "technical-v1"
+-
+-
+-def _num(value: Any) -> Optional[float]:
+-    try:
+-        return None if value is None else float(value)
+-    except (TypeError, ValueError):
+-        return None
+-
+-
+-def _return_pct(first: Optional[float], last: Optional[float]) -> Optional[float]:
+-    if first in (None, 0) or last is None:
+-        return None
+-    return (last / first - 1.0) * 100.0
+-
+-
+-def _daily_returns(closes: List[float]) -> List[float]:
+-    result: List[float] = []
+-    for a, b in zip(closes, closes[1:]):
+-        if a:
+-            result.append((b / a - 1.0) * 100.0)
++def analyze_symbol(symbol,sessions=5,*,analysis_date=None,timeframe="1D"):
++    symbol=str(symbol or "").strip().upper();sessions=int(sessions)
++    if not symbol or sessions<2 or timeframe!="1D":
++        return {"success":False,"symbol":symbol,"error":"Mã, số phiên hoặc khung thời gian không hợp lệ","requested_timeframe":timeframe,"supported_timeframes":["1D"]}
++    limit=max(60,sessions*4)
++    def prices(code):return get_daily_prices_as_of(code,end_date=analysis_date,limit=limit) or get_snapshots(code,limit=limit)
++    result=price_window(prices(symbol),{code:prices(code) for code in ("VNINDEX","VN30")},sessions)
++    result.update(symbol=symbol,analyzer_version=ANALYZER_VERSION,timeframe=timeframe,alignment_mode="exact_same_endpoint_dates")
++    end=result.get("end_date");start=result.get("start_date")
++    tech=get_technical_snapshots_as_of(symbol,end_date=end,limit=limit,technical_version=TECHNICAL_VERSION) if end else []
++    bydate={str(x["trade_date"])[:10]:x for x in tech};first=bydate.get(start,{}) if start else {};last=bydate.get(end,{})
++    # Legacy snapshots are read-only compatibility data, never backfilled scores.
++    legacy={str(x["trade_date"])[:10]:x for x in get_snapshots(symbol,limit=limit)}
++    first=first or legacy.get(start,{}) or {};last=last or legacy.get(end,{}) or {}
++    scoring=(get_scoring_snapshot_as_of(symbol,end_date=end) or legacy.get(end,{}) or {}) if end else {}
++    a=first.get("technical_score");b=last.get("technical_score")
++    result.update(technical_score_start=a,technical_score_end=b,technical_score_change=b-a if a is not None and b is not None else None,rsi_start=first.get("rsi"),rsi_end=last.get("rsi"),macd_end=last.get("macd"),macd_signal_end=last.get("macd_signal"),technical_version=TECHNICAL_VERSION,technical_start_available=bool(first),technical_end_available=bool(last),final_score=scoring.get("final_score"),grade=scoring.get("grade"),scoring_mode=scoring.get("scoring_mode"),scoring_profile_version=scoring.get("scoring_profile_version"),scoring_trade_date=scoring.get("trade_date"),analyzed_at=scoring.get("captured_at"),scoring_as_of_safe=not scoring.get("trade_date") or scoring["trade_date"]<=end)
++    result["score_current"]=result["final_score"] is not None and result.get("scoring_trade_date")==end
++    if result["final_score"] is None:result["missing"]["final_score"]="Chưa có kết quả phân tích được lưu; cập nhật giá không tự tạo điểm"
++    elif not result["score_current"]:result["missing"]["final_score"]="Điểm ghi nhận từ phiên %s; chưa có phân tích cho phiên giá %s"%(result.get("scoring_trade_date"),end)
+     return result
+-
+-
+-def _max_drawdown_pct(closes: List[float]) -> Optional[float]:
+-    if not closes:
+-        return None
+-    peak = closes[0]
+-    worst = 0.0
+-    for value in closes:
+-        peak = max(peak, value)
+-        if peak:
+-            worst = min(worst, (value / peak - 1.0) * 100.0)
+-    return worst
+-
+-
+-def _price_map(rows: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+-    result: Dict[str, Dict[str, Any]] = {}
+-    for row in rows:
+-        date = str(row.get("trade_date") or "")[:10]
+-        if date:
+-            result[date] = row
+-    return result
+-
+-
+-def _technical_map(rows: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+-    result: Dict[str, Dict[str, Any]] = {}
+-    for row in rows:
+-        date = str(row.get("trade_date") or "")[:10]
+-        if date:
+-            result[date] = row
+-    return result
+-
+-
+-def _failure(symbol: str, sessions: int, message: str, **extra: Any) -> Dict[str, Any]:
+-    return {
+-        "success": False,
+-        "symbol": symbol,
+-        "required_sessions": sessions,
+-        "analyzer_version": ANALYZER_VERSION,
+-        "timeframe": DEFAULT_TIMEFRAME,
+-        "error": message,
+-        **extra,
+-    }
+-
+-
+-def analyze_symbol(
+-    symbol: str,
+-    sessions: int = 5,
+-    *,
+-    analysis_date: Optional[str] = None,
+-    timeframe: str = DEFAULT_TIMEFRAME,
+-) -> Dict[str, Any]:
+-    """Analyze a stock over aligned persisted sessions.
+-
+-    `sessions=5` preserves the existing Recommendation v2 contract: five aligned
+-    close observations are used, so the return spans four close-to-close intervals.
+-    This is exposed in metadata instead of silently redefining the thresholds.
+-    """
+-    symbol = str(symbol or "").upper().strip()
+-    timeframe = str(timeframe or DEFAULT_TIMEFRAME).upper().strip()
+-    sessions = int(sessions)
+-
+-    if not symbol:
+-        return _failure(symbol, sessions, "Symbol is required.")
+-    if sessions < 2:
+-        return _failure(symbol, sessions, "sessions must be >= 2.")
+-    if timeframe not in SUPPORTED_TIMEFRAMES:
+-        return _failure(
+-            symbol,
+-            sessions,
+-            f"Timeframe {timeframe} is not supported yet.",
+-            requested_timeframe=timeframe,
+-            supported_timeframes=sorted(SUPPORTED_TIMEFRAMES),
+-        )
+-
+-    # Fetch a wider persisted window because benchmark calendars may contain
+-    # different/missing rows. No network calls occur here.
+-    fetch_limit = max(60, sessions * 4)
+-    stock_rows = get_daily_prices_as_of(symbol, end_date=analysis_date, limit=fetch_limit)
+-    vnindex_rows = get_daily_prices_as_of("VNINDEX", end_date=analysis_date, limit=fetch_limit)
+-    vn30_rows = get_daily_prices_as_of("VN30", end_date=analysis_date, limit=fetch_limit)
+-
+-    if not stock_rows:
+-        stock_rows = get_snapshots(symbol, limit=fetch_limit)
+-    if not vnindex_rows:
+-        vnindex_rows = get_snapshots("VNINDEX", limit=fetch_limit)
+-    if not vn30_rows:
+-        vn30_rows = get_snapshots("VN30", limit=fetch_limit)
+-
+-    stock_map = _price_map(stock_rows)
+-    vnindex_map = _price_map(vnindex_rows)
+-    vn30_map = _price_map(vn30_rows)
+-
+-    common_dates = sorted(set(stock_map) & set(vnindex_map) & set(vn30_map))
+-    if len(common_dates) < sessions:
+-        return _failure(
+-            symbol,
+-            sessions,
+-            f"Chưa đủ {sessions} phiên chung giữa {symbol}, VNINDEX và VN30.",
+-            available_common_sessions=len(common_dates),
+-            stock_sessions=len(stock_map),
+-            vnindex_sessions=len(vnindex_map),
+-            vn30_sessions=len(vn30_map),
+-        )
+-
+-    aligned_dates = common_dates[-sessions:]
+-    start_date = aligned_dates[0]
+-    end_date = aligned_dates[-1]
+-
+-    stock_closes = [_num(stock_map[d].get("close")) for d in aligned_dates]
+-    vnindex_closes = [_num(vnindex_map[d].get("close")) for d in aligned_dates]
+-    vn30_closes = [_num(vn30_map[d].get("close")) for d in aligned_dates]
+-
+-    if any(value is None for value in stock_closes):
+-        return _failure(symbol, sessions, "Thiếu giá đóng cửa của cổ phiếu trong cửa sổ đã align.")
+-    if any(value is None for value in vnindex_closes):
+-        return _failure(symbol, sessions, "Thiếu giá đóng cửa VNINDEX trong cửa sổ đã align.")
+-    if any(value is None for value in vn30_closes):
+-        return _failure(symbol, sessions, "Thiếu giá đóng cửa VN30 trong cửa sổ đã align.")
+-
+-    stock_values = [float(x) for x in stock_closes if x is not None]
+-    vnindex_values = [float(x) for x in vnindex_closes if x is not None]
+-    vn30_values = [float(x) for x in vn30_closes if x is not None]
+-
+-    stock_return = _return_pct(stock_values[0], stock_values[-1])
+-    vnindex_return = _return_pct(vnindex_values[0], vnindex_values[-1])
+-    vn30_return = _return_pct(vn30_values[0], vn30_values[-1])
+-
+-    daily = _daily_returns(stock_values)
+-    volatility = pstdev(daily) if len(daily) >= 2 else 0.0
+-
+-    technical_rows = get_technical_snapshots_as_of(
+-        symbol,
+-        end_date=end_date,
+-        limit=max(60, sessions * 4),
+-        technical_version=TECHNICAL_VERSION,
+-    )
+-    tech_map = _technical_map(technical_rows)
+-    tech_start = tech_map.get(start_date) or stock_map.get(start_date) or {}
+-    tech_end = tech_map.get(end_date) or stock_map.get(end_date) or {}
+-
+-    technical_start = _num(tech_start.get("technical_score"))
+-    technical_end = _num(tech_end.get("technical_score"))
+-    technical_change = (
+-        technical_end - technical_start
+-        if technical_start is not None and technical_end is not None
+-        else None
+-    )
+-
+-    scoring = get_scoring_snapshot_as_of(symbol, end_date=end_date) or stock_map.get(end_date) or {}
+-
+-    final_score = _num(scoring.get("final_score"))
+-    average_close = sum(stock_values) / len(stock_values)
+-
+-    return {
+-        "success": True,
+-        "symbol": symbol,
+-        "analyzer_version": ANALYZER_VERSION,
+-        "timeframe": timeframe,
+-        "window_sessions": sessions,
+-        "window_price_points": sessions,
+-        "return_interval_count": sessions - 1,
+-        "return_definition": "first_to_last_close_of_aligned_session_window",
+-        "start_date": start_date,
+-        "end_date": end_date,
+-        "analysis_date": end_date,
+-        "aligned_dates": aligned_dates,
+-        "alignment_mode": "exact_common_trading_dates",
+-        "start_close": round(stock_values[0], 4),
+-        "end_close": round(stock_values[-1], 4),
+-        "average_close_5d": round(average_close, 4),
+-        "avg_close_5d": round(average_close, 4),
+-        "return_5d": round(stock_return, 4) if stock_return is not None else None,
+-        "volatility_5d": round(volatility, 4),
+-        "max_drawdown_5d": round(_max_drawdown_pct(stock_values) or 0.0, 4),
+-        "vnindex_return_5d": round(vnindex_return, 4) if vnindex_return is not None else None,
+-        "vn30_return_5d": round(vn30_return, 4) if vn30_return is not None else None,
+-        "relative_strength_vnindex": (
+-            round(stock_return - vnindex_return, 4)
+-            if stock_return is not None and vnindex_return is not None
+-            else None
+-        ),
+-        "relative_strength_vn30": (
+-            round(stock_return - vn30_return, 4)
+-            if stock_return is not None and vn30_return is not None
+-            else None
+-        ),
+-        "technical_score_start": technical_start,
+-        "technical_score_end": technical_end,
+-        "technical_score_change": technical_change,
+-        "rsi_start": _num(tech_start.get("rsi")),
+-        "rsi_end": _num(tech_end.get("rsi")),
+-        "macd_end": _num(tech_end.get("macd")),
+-        "macd_signal_end": _num(tech_end.get("macd_signal")),
+-        "technical_version": TECHNICAL_VERSION,
+-        "technical_start_available": bool(tech_start),
+-        "technical_end_available": bool(tech_end),
+-        "final_score": final_score,
+-        "grade": scoring.get("grade"),
+-        "scoring_mode": scoring.get("scoring_mode"),
+-        "scoring_profile_version": scoring.get("scoring_profile_version"),
+-        "scoring_trade_date": scoring.get("trade_date"),
+-        "scoring_as_of_safe": (
+-            not scoring.get("trade_date")
+-            or str(scoring.get("trade_date"))[:10] <= end_date
+-        ),
+-    }
+--- before/routes/features.py
++++ after/routes/features.py
+@@ -11,6 +11,8 @@
+     get_holdings,
+     get_latest_recommendation,
+     get_latest_market_snapshot_v2,
++    get_scoring_snapshot_as_of,
++    get_analysis_revisions,
+     get_monitor_history_v2,
+     get_watchlist,
+     list_recommendations,
+@@ -49,16 +51,23 @@
+ @features_bp.get("/api/watchlist")
+ def api_watchlist_get():
+     items = get_watchlist()
++    from services.price_history_refresh import refresh_universe
++    sync = refresh_universe([item["symbol"] for item in items])
+     enriched = []
+     for item in items:
+         symbol = item["symbol"]
+-        five_day = analyze_symbol(symbol, sessions=5)
++        try:
++            five_day = analyze_symbol(symbol, sessions=5)
++        except Exception:
++            five_day = {"success":False,"missing":{"prices":"Không đọc được lịch sử giá mã này"}}
++        snap = get_latest_market_snapshot_v2(symbol)
+         enriched.append({
+             **item,
+-            "latest_snapshot": get_latest_market_snapshot_v2(symbol),
++            "latest_snapshot": snap,
++            "latest_analysis": get_scoring_snapshot_as_of(symbol,end_date=(snap or {}).get("trade_date")) if snap else None,
++            "price_status": sync.get(symbol),
+             "latest_recommendation": get_latest_recommendation(symbol),
+-            # Tính trực tiếp từ 5 snapshot gần nhất để cột 5D không phụ thuộc
+-            # vào việc Recommendation Engine đã chạy hay chưa.
++            # Price windows are derived from OHLCV, not analysis snapshots.
+             "five_day_analysis": five_day,
+         })
+     return jsonify({"success": True, "data": enriched})
+@@ -71,22 +80,10 @@
+         symbol = _symbol(body.get("symbol"))
+         item = add_watchlist(symbol, str(body.get("note") or ""))
+ 
+-        # When the request comes from the Analysis page, persist the already loaded
+-        # analysis snapshot so Watchlist can show Close / Final Score immediately.
+-        # Manual additions without a snapshot still work and will be populated by EOD.
+-        snapshot = body.get("snapshot")
+-        saved_snapshot = None
+-        if isinstance(snapshot, dict):
+-            snapshot = {**snapshot, "symbol": symbol, "is_benchmark": 0}
+-            if snapshot.get("trade_date"):
+-                saved_snapshot = upsert_analysis_snapshot_v2(snapshot)
+-
+-        # Analysis can be complete even when this ticker has never been
+-        # historically persisted in DB v2. Bootstrap only Analysis-based adds.
+-        bootstrap = None
+-        if saved_snapshot is not None:
+-            bootstrap = bootstrap_watchlist_symbol(symbol)
+-
++        # All entry points initialize the same price-only history. Analysis scores
++        # are now saved by the successful backend analysis, not trusted from JS.
++        bootstrap = bootstrap_watchlist_symbol(symbol)
++        saved_snapshot = get_latest_market_snapshot_v2(symbol)
+         return jsonify({
+             "success": True,
+             "data": item,
+@@ -109,13 +106,16 @@
+ @features_bp.get("/api/portfolio")
+ def api_portfolio_get():
+     data = []
+-    for row in get_holdings():
++    holdings = get_holdings()
++    from services.price_history_refresh import refresh_universe
++    sync = refresh_universe([row["symbol"] for row in holdings])
++    for row in holdings:
+         snap = get_latest_market_snapshot_v2(row["symbol"])
+         current = (snap or {}).get("close")
+         avg = row.get("avg_cost") or 0
+         qty = row.get("quantity") or 0
+         pnl_pct = ((current / avg - 1) * 100) if current is not None and avg else None
+-        data.append({**row, "current_price": current, "market_value": current * qty if current is not None else None, "pl_percent": pnl_pct})
++        data.append({**row, "price_date":(snap or {}).get("trade_date"), "price_status":sync.get(row["symbol"]), "current_price": current, "market_value": current * qty if current is not None else None, "pl_percent": pnl_pct})
+     return jsonify({"success": True, "data": data})
+ 
+ 
+@@ -153,9 +153,13 @@
+ @features_bp.get("/api/monitor/<symbol>/5d")
+ def api_monitor_5d(symbol: str):
+     try:
++        from services.price_history_refresh import refresh_universe
++        refresh_universe([_symbol(symbol)])
+         analysis = analyze_symbol(_symbol(symbol), sessions=5)
+-        if analysis.get("success"):
++        if analysis.get("success") and analysis.get("final_score") is not None and analysis.get("scoring_trade_date")==analysis.get("end_date"):
+             analysis = recommend(analysis)
++        else:
++            analysis["signal_status"]="analysis_required"
+         return jsonify(analysis), 200 if analysis.get("success") else 409
+     except ValueError as exc:
+         return jsonify({"success": False, "error": str(exc)}), 400
+@@ -214,6 +218,12 @@
+                 data = {"success":False,"symbol":code,"technical":None,"chart":[],"error":str(exc) if getattr(exc,"code",None) else "Không tải được dữ liệu kỹ thuật.","reason":getattr(exc,"code","technical_unavailable"),"upstream_status":getattr(exc,"upstream_status",None),"source_notice":getattr(exc,"source_notice",None)}
+         else:
+             data = get_analysis_bundle(code, chart_days=int(request.args.get("chart_days", 90)))
++            try:
++                from services.analysis_snapshot_service import persist_analysis_bundle
++                data["snapshot_persistence"] = persist_analysis_bundle(data)
++            except Exception:
++                # Persistence failure must not destroy a valid analysis response.
++                data["snapshot_persistence"] = {"saved":False,"reason":"snapshot_storage_failed","message":"Phân tích đã xong nhưng chưa lưu được kết quả; có thể thử lại"}
+         if isinstance(data, dict):
+             data["symbol_meta"] = {
+                 "symbol": code,
+@@ -330,6 +340,8 @@
+ 
+ @features_bp.get("/api/dashboard/summary")
+ def api_dashboard_summary():
++    from services.price_history_refresh import refresh_universe
++    refresh_universe(["VNINDEX","VN30"])
+     # Top Screening follows the most recent Web Screener result after the user
+     # runs Screener from the UI. Before the first web run, preserve the existing
+     # terminal/batch fallback.
+@@ -371,3 +383,18 @@
+             "VN30": get_latest_market_snapshot_v2("VN30"),
+         },
+     })
++
++
++@features_bp.post("/api/prices/refresh")
++def api_prices_refresh():
++    from services.price_history_refresh import refresh_universe
++    body=request.get_json(silent=True) or {}
++    codes=[_symbol(x) for x in body.get("symbols",[])] if isinstance(body.get("symbols"),list) else []
++    if not codes:codes=[x["symbol"] for x in get_watchlist()]+[x["symbol"] for x in get_holdings()]+["VNINDEX","VN30"]
++    result=refresh_universe(codes[:30],force=True)
++    return jsonify(success=all(x.get("success") for x in result.values()),data=result),200
++
++
++@features_bp.get("/api/monitor/<symbol>/analysis-history")
++def api_analysis_history(symbol):
++    return jsonify(success=True,data=get_analysis_revisions(_symbol(symbol),limit=request.args.get("limit",20)))
+--- before/services/analysis_service.py
++++ after/services/analysis_service.py
+@@ -215,7 +215,7 @@
+         from recommendation.engine import recommend
+ 
+         monitor = analyze_symbol(symbol, sessions=5)
+-        if monitor.get("success"):
++        if monitor.get("success") and monitor.get("final_score") is not None and monitor.get("scoring_trade_date")==monitor.get("end_date"):
+             monitor = recommend(monitor)
+     except Exception as exc:
+         errors["monitor"] = f"{type(exc).__name__}: {exc}"
+--- before/services/eod_persistence_service.py
++++ after/services/eod_persistence_service.py
+@@ -98,9 +98,12 @@
+             "close": close,
+             "volume": _safe_float(item.get("volume")),
+             "source": source,
++            "price_unit": df.attrs.get("price_unit"),
++            "adjustment_basis": df.attrs.get("adjustment_basis") or "provider_default:"+source,
+         }
+ 
+-    return [dedup[key] for key in sorted(dedup)]
++    from services.session_history import closed_rows
++    return closed_rows([dedup[key] for key in sorted(dedup)])
+ 
+ 
+ def _upsert_price_rows(symbol: str, df: pd.DataFrame) -> List[Dict[str, Any]]:
+--- before/services/watchlist_bootstrap_service.py
++++ after/services/watchlist_bootstrap_service.py
+@@ -1,91 +1,9 @@
+-from __future__ import annotations
++"""Initialize a watch symbol from prices without running financial analysis."""
++from services.price_history_refresh import refresh_universe
++from monitoring.five_day_analyzer import analyze_symbol
+ 
+-import json
+-import logging
+-import sys
+-from typing import Any, Dict
+-
+-from database import get_latest_scoring_snapshot, save_recommendation
+-from monitoring.five_day_analyzer import analyze_symbol
+-from monitoring.historical_technical_backfill import build_symbol_snapshots
+-from recommendation.engine import recommend
+-from services.eod_persistence_service import (
+-    CANONICAL_TECHNICAL_ROWS,
+-    TECHNICAL_VERSION,
+-    ensure_price_history,
+-)
+-
+-LOGGER = logging.getLogger(__name__)
+-RECENT_TECHNICAL_SNAPSHOTS = 10
+-
+-
+-def bootstrap_watchlist_symbol(symbol: str) -> Dict[str, Any]:
+-    symbol = str(symbol or "").upper().strip()
+-    if not symbol:
+-        return {"success": False, "symbol": symbol, "error": "symbol must not be empty"}
+-
+-    try:
+-        price_sync = ensure_price_history(
+-            symbol,
+-            required_rows=CANONICAL_TECHNICAL_ROWS,
+-        )
+-
+-        technical_sync = build_symbol_snapshots(
+-            symbol,
+-            price_history=CANONICAL_TECHNICAL_ROWS,
+-            snapshot_limit=RECENT_TECHNICAL_SNAPSHOTS,
+-            technical_version=TECHNICAL_VERSION,
+-        )
+-
+-        scoring = get_latest_scoring_snapshot(symbol)
+-        analysis = analyze_symbol(symbol, sessions=5)
+-
+-        recommendation = None
+-        saved = None
+-        if analysis.get("success") and analysis.get("final_score") is not None:
+-            recommendation = recommend(analysis)
+-            if (
+-                recommendation.get("success")
+-                and recommendation.get("system_action")
+-                not in (None, "", "WAIT_FOR_DATA")
+-            ):
+-                saved = save_recommendation(recommendation)
+-
+-        return {
+-            "success": bool(analysis.get("success")),
+-            "symbol": symbol,
+-            "price_sync": price_sync,
+-            "technical_sync": technical_sync,
+-            "scoring_available": scoring is not None,
+-            "scoring_trade_date": (scoring or {}).get("trade_date"),
+-            "five_day": analysis,
+-            "recommendation": recommendation,
+-            "recommendation_saved": saved is not None,
+-            "error": None if analysis.get("success") else analysis.get("error"),
+-        }
+-    except Exception as exc:
+-        LOGGER.exception("Watchlist bootstrap failed for %s", symbol)
+-        return {
+-            "success": False,
+-            "symbol": symbol,
+-            "price_sync": None,
+-            "technical_sync": None,
+-            "scoring_available": False,
+-            "five_day": None,
+-            "recommendation": None,
+-            "recommendation_saved": False,
+-            "error": f"{type(exc).__name__}: {exc}",
+-        }
+-
+-
+-def main() -> int:
+-    if len(sys.argv) < 2:
+-        print("Usage: python -m services.watchlist_bootstrap_service VIC")
+-        return 2
+-    result = bootstrap_watchlist_symbol(sys.argv[1])
+-    print(json.dumps(result, ensure_ascii=False, indent=2, default=str))
+-    return 0 if result.get("success") else 1
+-
+-
+-if __name__ == "__main__":
+-    raise SystemExit(main())
++def bootstrap_watchlist_symbol(symbol,*,force=False):
++    symbol=str(symbol or "").strip().upper()
++    sync=refresh_universe([symbol],force=force)
++    analysis=analyze_symbol(symbol,sessions=5)
++    return {"success":bool(sync.get(symbol,{}).get("success")),"symbol":symbol,"price_sync":sync.get(symbol),"benchmark_sync":{k:sync.get(k) for k in ("VNINDEX","VN30")},"five_day":analysis,"recommendation_saved":False,"error":sync.get(symbol,{}).get("message")}
+--- before/static/js/analysis_page.js
++++ after/static/js/analysis_page.js
+@@ -434,23 +434,25 @@
+       </div>
+       <div class="analysis-two-col overview-lower">
+         <section class="analysis-summary-box"><h3>Đánh giá cơ bản</h3><p>${esc(pending?'Biểu đồ đã sẵn sàng. Báo cáo tài chính đang được tải nền để tính P/E, ROE và điểm tổng hợp.':(score.summary_vi||'Chưa có đánh giá cơ bản.'))}</p>${pending?'<button type="button" class="button secondary" id="loadFinancialOverview">Xem tiến độ tài chính</button>':''}</section>
+-        <section class="analysis-summary-box"><h3>Theo dõi 5 phiên</h3>${monitorData?`<p>Return 5 phiên: <strong>${pct(monitorData.return_5d,2)}</strong></p><p>RS vs VNIndex: <strong>${pct(monitorData.relative_strength_vnindex,2)}</strong></p><p>Action: ${pill(monitorData.system_action||'WATCH','warn')}</p>`:'<p>Chưa đủ snapshot 5 phiên hoặc chưa chạy EOD monitor.</p>'}</section>
++        <section class="analysis-summary-box"><h3>Theo dõi 5 phiên</h3>${monitorData?`<p>Biến động 5 phiên: <strong>${pct(monitorData.return_5d,2)}</strong></p><p>RS / VNINDEX: <strong>${monitorData.relative_strength_vnindex==null?'N/A':num(monitorData.relative_strength_vnindex,2)+' điểm %'}</strong></p><p>Tín hiệu: ${monitorData.system_action?pill(monitorData.system_action,'warn'):'Chưa ghi nhận'}</p>`:'<p>Chỉ tiêu sẽ được tính từ lịch sử giá; không cần chờ snapshot hằng ngày.</p>'}</section>
+       </div>`;
+   }
+ 
+   function renderMonitor(m){
+-    if(!m || !m.success) return '<div class="empty-state">Chưa đủ 5 phiên snapshot. Chạy <code>python -m monitoring.run_eod</code> sau mỗi phiên để tích lũy dữ liệu.</div>';
++    if(!m)return '<p>Đang chuẩn bị chỉ tiêu từ lịch sử giá; không cần chờ tích lũy snapshot hằng ngày.</p>';
++    const missing=m.missing||{};
+     const fields=[
+-      ['Return 5 phiên',pct(m.return_5d,2)],
++      ['Giá đóng cửa TB 5 phiên',num(m.average_close_5d,2)],
++      ['Biến động 5 phiên (6 giá đóng cửa)',pct(m.return_5d,2)],
+       ['Volatility 5 phiên',pct(m.volatility_5d,2)],
+       ['Max Drawdown',pct(m.max_drawdown_5d,2)],
+-      ['RS vs VNIndex',pct(m.relative_strength_vnindex,2)],
++      ['RS / VNINDEX (điểm %)',m.relative_strength_vnindex==null?'N/A':num(m.relative_strength_vnindex,2)+' điểm %'],
+       ['RS vs VN30',pct(m.relative_strength_vn30,2)],
+       ['Technical Score thay đổi',num(m.technical_score_change,1)],
+-      ['Tổng điểm',num(m.final_score,1)],
+-      ['System Action',pill(m.system_action||'WATCH','warn')],
++      ['Điểm đã ghi nhận',num(m.final_score,1),m.scoring_trade_date?'Phiên '+StockApp.formatDate(m.scoring_trade_date):'Chưa có phân tích'],
++      ['Tín hiệu',m.system_action?pill(m.system_action,'warn'):'Chưa ghi nhận'],
+     ];
+-    return `<div class="analysis-section-head"><div><h2>Theo dõi 5 phiên giao dịch</h2></div></div><div class="data-grid">${fields.map(([a,b])=>dataCell(a,b)).join('')}</div>`;
++    return `<div class="analysis-section-head"><div><h2>Theo dõi 5 phiên giao dịch</h2><p class="subtle">Giá phiên ${esc(m.end_date||'chưa có')} · ${esc(m.start_date||'chưa đủ đầu cửa sổ')} → ${esc(m.end_date||'—')} · ${num(m.available_price_points,0)} giá đang có</p></div></div><div class="data-grid">${fields.map(([a,b,c])=>dataCell(a,b,c)).join('')}</div>${Object.values(missing).map(x=>`<p class="subtle">${esc(x)}</p>`).join('')}<button id="loadAnalysisHistory" class="button secondary">Xem lịch sử phân tích</button><div id="analysisHistory"></div>`;
+   }
+ 
+   function renderAI(){
+@@ -517,14 +519,14 @@
+       $('tab-technical').innerHTML=bundle.technical?renderTechnical(t,chartRows):`<div class="empty-state error">${esc(bundle.errors?.technical||'Technical chưa tải được')}</div>`;
+       $('tab-fundamental').innerHTML=bundle.fundamental?renderFundamental(f,scoring):`<div class="empty-state error">${esc(bundle.errors?.fundamental||(bundle.scope==='technical'?'Đang chuẩn bị tải báo cáo tài chính…':'Fundamental chưa tải được'))}</div>`;
+       $('tab-monitor').innerHTML=renderMonitor(m);
++      $('loadAnalysisHistory')?.addEventListener('click',async()=>{const r=await StockApp.api(`/api/monitor/${encodeURIComponent(symbol)}/analysis-history`);const rows=r.data||[];$('analysisHistory').innerHTML=rows.length?'<div class="table-wrap"><table><thead><tr><th>Loại</th><th>Ngày dữ liệu</th><th>Thời điểm phân tích</th></tr></thead><tbody>'+rows.map(x=>`<tr><td>${esc(x.kind)}</td><td>${esc(x.trade_date)}</td><td>${esc(new Date(x.analyzed_at).toLocaleString('vi-VN'))}</td></tr>`).join('')+'</tbody></table></div>':'<p>Chưa có phân tích được lưu.</p>';});
+       renderAI();
+ 
+       const failures=[];
+       if(bundle.errors?.technical) failures.push(`kỹ thuật: ${bundle.errors.technical}`);
+       if(bundle.errors?.fundamental) failures.push(`cơ bản: ${bundle.errors.fundamental}`);
+       if(bundle.errors?.scoring) failures.push(`chấm điểm: ${bundle.errors.scoring}`);
+-      // Monitor can legitimately be unavailable until 5 EOD snapshots exist, so it
+-      // should not make the whole Analysis page look broken.
++      // Price-only indicators are independent of stored analysis snapshots.
+       if(full){
+         const note=document.createElement('p');note.setAttribute('role','status');
+         note.className=failures.length?'finance-status error':'finance-status';
+@@ -533,6 +535,7 @@
+         if(financeNeedsRetry){
+           const retry=document.createElement('button');retry.type='button';retry.className='button secondary';retry.textContent='Thử tải lại tài chính';retry.onclick=()=>load(true);note.append(document.createTextNode(' '),retry);
+         }
++        if(bundle.snapshot_persistence){const saved=bundle.snapshot_persistence;const line=document.createElement('p');line.className='subtle';line.textContent=saved.saved?`Đã lưu kết quả phiên ${StockApp.formatDate(saved.trade_date)} · Phân tích lúc ${new Date(saved.analyzed_at).toLocaleString('vi-VN')}`:(saved.message||'Chưa lưu điểm: phân tích chưa đủ dữ liệu.');note.append(line);}
+         $('tab-fundamental').prepend(note);
+         status(financeNeedsRetry?'Phân tích chưa đầy đủ: phần cơ bản có lỗi. Bạn có thể thử lại riêng trong tab Phân tích cơ bản.':'Đã hoàn tất phân tích kỹ thuật và cơ bản. Kết quả Tổng quan đã cập nhật.',financeNeedsRetry,!financeNeedsRetry);
+         performance.mark('analysis-finance-ready');
+@@ -564,35 +567,10 @@
+     window.location.href=`/analysis/${encodeURIComponent(next)}`;
+   });
+   $('refreshAnalysis')?.addEventListener('click',()=>load());
+-  function snapshotFromBundle(bundle){
+-    if(!bundle?.technical) return null;
+-    const t=bundle.technical||{};
+-    const i=t.indicators||{};
+-    const scoring=bundle.scoring||{};
+-    const c=scoring.components||{};
+-    const chart=Array.isArray(bundle.chart)?bundle.chart:[];
+-    const bar=chart.length?chart[chart.length-1]:{};
+-    const score=(name)=>c?.[name]?.score ?? null;
+-    const tradeDate=String(t.last_date||bar.date||'').slice(0,10);
+-    if(!tradeDate) return null;
+-    return {
+-      trade_date: tradeDate,
+-      open: bar.open ?? null, high: bar.high ?? null, low: bar.low ?? null,
+-      close: t.last_price ?? bar.close ?? null, volume: bar.volume ?? null,
+-      rsi: i.rsi ?? null, macd: i.macd ?? null, macd_signal: i.macd_signal ?? null,
+-      ema20: i.ema20 ?? null, ema50: i.ema50 ?? null, ema200: i.ema200 ?? null,
+-      technical_score: score('technical'), fundamental_score: score('fundamental'),
+-      valuation_score: score('valuation'), risk_score: score('risk'),
+-      final_score: scoring.final_score ?? null,
+-      captured_at: new Date().toISOString()
+-    };
+-  }
+-
+   $('addCurrentWatch')?.addEventListener('click',async()=>{
+     try{
+-      const snapshot=snapshotFromBundle(latestBundle);
+-      await StockApp.api('/api/watchlist',{method:'POST',body:JSON.stringify({symbol,snapshot})});
+-      StockApp.toast(snapshot ? `${symbol} đã vào Watchlist và lưu dữ liệu phân tích mới nhất` : `${symbol} đã vào Watchlist; chạy EOD để có giá/score`);
++      const result=await StockApp.api('/api/watchlist',{method:'POST',body:JSON.stringify({symbol})});
++      StockApp.toast(result.bootstrap?.success?`${symbol} đã vào danh sách và có lịch sử giá`:`Đã lưu ${symbol}; có thể thử cập nhật giá lại`,result.bootstrap?.success===false);
+     }catch(e){StockApp.toast(e.message,true);}
+   });
+   if(symbol){
+--- before/static/js/dashboard_page.js
++++ after/static/js/dashboard_page.js
+@@ -1,8 +1,8 @@
+ (()=>{const A=StockApp,E=A.escape,$=id=>document.getElementById(id);
+ async function summary(){A.loading($('topStocks'));A.loading($('recentRecommendations'));try{const r=await A.api('/api/dashboard/summary');if(!r.success)throw Error('summary');const b=r.benchmarks||{};for(const [key,id] of [['VNINDEX','vnindex'],['VN30','vn30']]){$(id+'Value').textContent=A.num(b[key]?.close);$(id+'Date').textContent=b[key]?.trade_date?'Phiên '+A.formatDate(b[key].trade_date):'Chưa có dữ liệu phiên';}$('watchCount').textContent=A.num(r.watchlist_count,0);$('portfolioCount').textContent=A.num(r.portfolio_count,0);const rows=r.top_stocks||[];$('screeningUpdated').textContent=r.screening_generated_at?'Kết quả đã lưu · Phân tích lúc '+new Date(r.screening_generated_at).toLocaleString('vi-VN'):'Kết quả đã lưu · Chưa có thời điểm cập nhật';$('topStocks').removeAttribute('aria-busy');if(!rows.length)A.empty($('topStocks'),'Chưa có kết quả sàng lọc','Chạy bộ lọc để tìm cổ phiếu phù hợp.','/screener','Mở bộ lọc');else $('topStocks').innerHTML=`<div class="table-wrap"><table class="research-table"><thead><tr><th>Mã</th><th>Cơ bản</th><th>Kỹ thuật</th><th>Tổng điểm</th><th>Hạng</th></tr></thead><tbody>${rows.slice(0,4).map(x=>`<tr><td><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a></td><td>${A.num(x.fundamental_score,1)}</td><td>${A.num(x.technical_score,1)}</td><td>${A.score(x.final_score??x.screening_score)}</td><td>${E(x.grade||'—')}</td></tr>`).join('')}</tbody></table></div>`;const recs=r.recent_recommendations||[];$('recentRecommendations').removeAttribute('aria-busy');if(recs.length)$('recentRecommendations').innerHTML=`<div class="table-wrap"><table class="dashboard-signal-table"><thead><tr><th>Mã</th><th>Tín hiệu</th><th>Nội dung / phiên</th></tr></thead><tbody>${recs.slice(0,3).map(x=>{const v=x.payload||{};return `<tr><td><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a></td><td>${A.badge(v.system_action||x.action)}</td><td>${E((v.risks||[])[0]||(v.signals||[])[0]||'Chưa có diễn giải bổ sung.')}<small>${A.formatDate(x.analysis_date)} · Quy tắc hệ thống</small></td></tr>`;}).join('')}</tbody></table></div>`;else A.empty($('recentRecommendations'),'Chưa có tín hiệu','Cần dữ liệu các phiên chung của cổ phiếu và chỉ số để phân tích.');$('dashboardStatus').replaceChildren();}catch(e){console.error(e);A.failure($('topStocks'),summary);A.failure($('recentRecommendations'),summary);$('vnindexDate').textContent=$('vn30Date').textContent='Chưa thể kiểm tra phiên mới nhất';}}
+ async function portfolio(){A.loading($('dashboardAllocation'));try{const r=await A.api('/api/portfolio');if(!r.success)throw Error('portfolio');A.summary(r.data||[]);A.allocation($('dashboardAllocation'),r.data||[]);}catch(e){console.error(e);$('portfolioCoverage').textContent='Không tải được dữ liệu danh mục.';A.failure($('dashboardAllocation'),portfolio);}}
+-async function watch(){A.loading($('dashboardWatchlist'));try{const r=await A.api('/api/watchlist');if(!r.success)throw Error('watchlist');const rows=r.data||[];$('dashboardWatchlist').removeAttribute('aria-busy');if(!rows.length)return A.empty($('dashboardWatchlist'),'Chưa có mã theo dõi','Lưu cổ phiếu quan tâm để theo dõi giá và tín hiệu.','/watchlist','Thêm mã theo dõi');$('dashboardWatchlist').innerHTML=`<div class="table-wrap"><table><thead><tr><th>Mã</th><th>Giá gần nhất</th><th>Phiên</th><th>Tổng điểm</th><th>Tín hiệu đã lưu</th></tr></thead><tbody>${rows.slice(0,3).map(x=>`<tr><td><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a></td><td>${A.num(x.latest_snapshot?.close)}</td><td>${A.formatDate(x.latest_snapshot?.trade_date)}</td><td>${A.score(x.latest_snapshot?.final_score)}</td><td>${A.badge(x.latest_recommendation?.payload?.system_action)}</td></tr>`).join('')}</tbody></table></div>`;}catch(e){console.error(e);A.failure($('dashboardWatchlist'),watch);}}
+-async function chart(){const el=$('marketChart');el._dashboardResize?.disconnect();A.loading(el);try{const r=await A.api('/api/monitor/VNINDEX/history?limit=30');const rows=(r.data||[]).filter(x=>x.close!=null&&Number.isFinite(Number(x.close))).sort((a,b)=>String(a.trade_date).localeCompare(String(b.trade_date)));if(rows.length<2)return A.empty(el,'Chưa đủ lịch sử chỉ số','Cập nhật cuối phiên để lưu dữ liệu thị trường.');const values=rows.map(x=>Number(x.close)),lo=Math.min(...values),hi=Math.max(...values),span=hi-lo||1;
++async function watch(){A.loading($('dashboardWatchlist'));try{const r=await A.api('/api/watchlist');if(!r.success)throw Error('watchlist');const rows=r.data||[];$('dashboardWatchlist').removeAttribute('aria-busy');if(!rows.length)return A.empty($('dashboardWatchlist'),'Chưa có mã theo dõi','Lưu cổ phiếu quan tâm để theo dõi giá và tín hiệu.','/watchlist','Thêm mã theo dõi');$('dashboardWatchlist').innerHTML=`<div class="table-wrap"><table><thead><tr><th>Mã</th><th>Giá gần nhất</th><th>Phiên</th><th>Tổng điểm</th><th>Tín hiệu đã lưu</th></tr></thead><tbody>${rows.slice(0,3).map(x=>`<tr><td><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a></td><td>${A.num(x.latest_snapshot?.close)}</td><td>${A.formatDate(x.latest_snapshot?.trade_date)}</td><td>${A.score(x.latest_analysis?.final_score)}<small class="section-meta">${x.latest_analysis?.trade_date?'Điểm phiên '+A.formatDate(x.latest_analysis.trade_date):'Chưa phân tích'}</small></td><td>${x.latest_recommendation?A.badge(x.latest_recommendation.payload?.system_action):'Chưa ghi nhận'}</td></tr>`).join('')}</tbody></table></div>`;}catch(e){console.error(e);A.failure($('dashboardWatchlist'),watch);}}
++async function chart(){const el=$('marketChart');el._dashboardResize?.disconnect();A.loading(el);try{const r=await A.api('/api/monitor/VNINDEX/history?limit=30');const rows=(r.data||[]).filter(x=>x.close!=null&&Number.isFinite(Number(x.close))).sort((a,b)=>String(a.trade_date).localeCompare(String(b.trade_date)));if(rows.length<2)return A.empty(el,'Chưa đủ lịch sử chỉ số','Cập nhật dữ liệu giá để lưu dữ liệu thị trường.');const values=rows.map(x=>Number(x.close)),lo=Math.min(...values),hi=Math.max(...values),span=hi-lo||1;
+ function draw(){
+  const width=Math.max(280,el.clientWidth),height=width<500?240:272,right=width-12,top=20,bottom=height-20;
+  const points=rows.map((x,i)=>[56+i/(rows.length-1)*(right-56),bottom-(Number(x.close)-lo)/span*(bottom-top)]);
+@@ -13,4 +13,4 @@
+ el._dashboardResize?.disconnect();draw();
+ let lastWidth=el.clientWidth;
+ el._dashboardResize=new ResizeObserver(()=>{if(Math.abs(lastWidth-el.clientWidth)>1){lastWidth=el.clientWidth;draw();}});el._dashboardResize.observe(el);}catch(e){console.error(e);A.failure(el,chart);}}
+-$('runMonitor').onclick=async e=>{const btn=e.currentTarget;btn.disabled=true;btn.textContent='Đang cập nhật…';try{const r=await A.api('/api/monitor/run',{method:'POST',body:'{}'});A.toast(r.success?'Đã cập nhật dữ liệu cuối phiên.':'Một phần dữ liệu chưa cập nhật được.',!r.success);await Promise.allSettled([summary(),portfolio(),watch(),chart()]);}catch(e){console.error(e);A.toast('Không cập nhật được dữ liệu. Vui lòng thử lại.',true);}finally{btn.disabled=false;btn.textContent='Cập nhật cuối phiên';}};Promise.allSettled([summary(),portfolio(),watch(),chart()]);})();+$('runMonitor').onclick=async e=>{const btn=e.currentTarget;btn.disabled=true;btn.textContent='Đang cập nhật…';try{const r=await A.api('/api/prices/refresh',{method:'POST',body:'{}'});A.toast(r.success?'Đã cập nhật giá; điểm và tín hiệu giữ ngày phân tích.':'Một phần dữ liệu chưa cập nhật được.',!r.success);await Promise.allSettled([summary(),portfolio(),watch(),chart()]);}catch(e){console.error(e);A.toast('Không cập nhật được dữ liệu. Vui lòng thử lại.',true);}finally{btn.disabled=false;btn.textContent='Cập nhật dữ liệu giá';}};Promise.allSettled([summary().then(chart),portfolio(),watch()]);})();--- before/static/js/portfolio_page.js
++++ after/static/js/portfolio_page.js
+@@ -7,7 +7,7 @@
+ ['holdingSymbol','holdingQty','holdingAvg'].forEach((id,i)=>document.getElementById(id).setAttribute('aria-label',['Mã cổ phiếu','Số lượng','Giá vốn theo đơn vị giá nguồn'][i]));
+ const query=new URLSearchParams(location.search).get('symbol');if(query&&/^[A-Z]{3}$/.test(query)){openEditor();document.getElementById('holdingSymbol').value=query;}
+ async function load(){document.dispatchEvent(new Event('stock:portfolio-changed'));body.innerHTML='<tr><td colspan="8">Đang tải danh mục…</td></tr>';try{const r=await StockApp.api('/api/portfolio');if(r.success===false)throw Error('portfolio');rows=r.data||[];const t=StockApp.portfolioTotals(rows);StockApp.allocation(document.getElementById('portfolioAllocation'),rows);document.querySelectorAll('[data-total]').forEach(el=>{el.textContent=StockApp.num(t[el.dataset.total]);el.classList.toggle('negative',el.dataset.total==='pnl'&&t.pnl<0);el.classList.toggle('positive',el.dataset.total==='pnl'&&t.pnl>0);});note.textContent=t.complete?'Giá trị theo đơn vị giá nguồn. Nhập giá vốn cùng đơn vị với giá thị trường.':'Thiếu giá thị trường; tổng giá trị, P/L và tỷ trọng chưa khả dụng.';
+-body.innerHTML=rows.map((x,i)=>`<tr><td><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${StockApp.escape(x.symbol)}</a></td><td>${StockApp.num(x.quantity)}</td><td>${StockApp.num(x.avg_cost)}</td><td>${StockApp.num(x.current_price)}</td><td class="${x.pl_percent>0?'positive':x.pl_percent<0?'negative':''}">${StockApp.pct(x.pl_percent)}</td><td>${StockApp.num(x.market_value)}</td><td>${t.value>0?StockApp.pct(x.market_value/t.value*100):'—'}</td><td><button class="button secondary" data-edit="${i}">Sửa</button> <button class="button danger" data-remove="${i}">Xóa</button></td></tr>`).join('')||'<tr><td colspan="8">Chưa có vị thế. Thêm cổ phiếu bằng biểu mẫu bên trên.</td></tr>';
++body.innerHTML=rows.map((x,i)=>`<tr><td><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${StockApp.escape(x.symbol)}</a></td><td>${StockApp.num(x.quantity)}</td><td>${StockApp.num(x.avg_cost)}</td><td>${StockApp.num(x.current_price)}<small class="section-meta">${x.price_date?'Giá phiên '+StockApp.formatDate(x.price_date):'Chưa có giá đóng cửa'}</small>${x.price_status?.success===false?'<small class="section-meta negative">Chưa cập nhật được; giữ dữ liệu đã lưu</small>':''}</td><td class="${x.pl_percent>0?'positive':x.pl_percent<0?'negative':''}">${StockApp.pct(x.pl_percent)}</td><td>${StockApp.num(x.market_value)}</td><td>${t.value>0?StockApp.pct(x.market_value/t.value*100):'—'}</td><td><button class="button secondary" data-edit="${i}">Sửa</button> <button class="button danger" data-remove="${i}">Xóa</button></td></tr>`).join('')||'<tr><td colspan="8">Chưa có vị thế. Thêm cổ phiếu bằng biểu mẫu bên trên.</td></tr>';
+ }catch(e){console.error(e);body.innerHTML='<tr><td colspan="8">Không tải được danh mục. <button class="button secondary" data-retry>Thử lại</button></td></tr>';note.textContent='Dữ liệu danh mục chưa khả dụng.';}}
+ body.addEventListener('click',async e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.hasAttribute('data-retry'))return load();const x=rows[btn.dataset.edit??btn.dataset.remove];if(!x)return;if(btn.hasAttribute('data-edit')){openEditor(true);document.getElementById('holdingSymbol').value=x.symbol;document.getElementById('holdingQty').value=x.quantity;document.getElementById('holdingAvg').value=x.avg_cost;form.scrollIntoView({block:'center'});document.getElementById('holdingQty').focus();return;}btn.disabled=true;try{await StockApp.api('/api/portfolio/'+encodeURIComponent(x.symbol),{method:'DELETE'});await load();}catch(err){console.error(err);StockApp.toast('Không xóa được vị thế. Vui lòng thử lại.',true);btn.disabled=false;}});
+ form.addEventListener('submit',async e=>{e.preventDefault();const btn=form.querySelector('button');btn.disabled=true;const payload={symbol:document.getElementById('holdingSymbol').value.trim().toUpperCase(),quantity:Number(document.getElementById('holdingQty').value),avg_cost:Number(document.getElementById('holdingAvg').value)};try{const r=await StockApp.api('/api/portfolio',{method:'POST',body:JSON.stringify(payload)});if(r.success===false)throw Error('save');closeEditor();StockApp.toast('Đã lưu vị thế.');await load();}catch(err){console.error(err);StockApp.toast('Không lưu được vị thế. Kiểm tra mã và giá trị nhập.',true);}finally{btn.disabled=false;}});
+--- before/static/js/reports_page.js
++++ after/static/js/reports_page.js
+@@ -3,11 +3,11 @@
+  function render(){
+   el.className='report-list';el.removeAttribute('aria-busy');
+   el.innerHTML=rows.slice(0,shown).map(x=>{const p=x.payload||{},reason=(p.risks||[])[0]||(p.signals||[])[0]||'Chưa có diễn giải bổ sung.';return `<article class="report-row">
+-   <div class="report-summary"><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a><div class="report-action">${A.badge(p.system_action||x.action)}</div><p class="report-reason">${E(reason)}</p><time>${A.formatDate(x.analysis_date)}</time><a class="report-open" href="/analysis/${encodeURIComponent(x.symbol)}">Mở phân tích</a></div>
+-   <details class="report-detail"><summary>Chi tiết tín hiệu</summary><div class="report-detail-body"><div class="data-grid"><div class="data-cell"><span>Biến động 5 phiên</span><strong>${A.pct(p.return_5d)}</strong></div><div class="data-cell"><span>RS / VNINDEX</span><strong>${A.pct(p.relative_strength_vnindex)}</strong></div><div class="data-cell"><span>Độ tin cậy</span><strong>${E(({HIGH:'Cao',MEDIUM:'Trung bình',LOW:'Thấp'})[x.confidence]||'Chưa có')}</strong></div></div><div class="report-evidence"><div><h3>Cơ sở tín hiệu</h3><ul>${(p.signals?.length?p.signals:['Chưa có tín hiệu bổ sung.']).map(t=>`<li>${E(t)}</li>`).join('')}</ul></div><div><h3>Rủi ro</h3><ul>${(p.risks?.length?p.risks:['Chưa có rủi ro được ghi nhận.']).map(t=>`<li>${E(t)}</li>`).join('')}</ul></div></div><p class="context-note">Quy tắc hệ thống · Ngày ghi nhận ${A.formatDate(x.analysis_date)}</p></div></details>
++   <div class="report-summary"><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a><div class="report-action">${A.badge(p.system_action||x.action)}</div><p class="report-reason">${E(reason)}</p><time>Tín hiệu ghi nhận ngày ${A.formatDate(x.analysis_date)}</time><a class="report-open" href="/analysis/${encodeURIComponent(x.symbol)}">Mở phân tích</a></div>
++   <details class="report-detail"><summary>Chi tiết tín hiệu</summary><div class="report-detail-body"><div class="data-grid"><div class="data-cell"><span>${p.return_interval_count===4?'Biến động đã lưu (4 khoảng)':'Biến động 5 phiên'}</span><strong>${A.pct(p.return_5d)}</strong></div><div class="data-cell"><span>RS / VNINDEX (điểm %)</span><strong>${p.relative_strength_vnindex==null?'—':A.num(p.relative_strength_vnindex)+' điểm %'}</strong></div><div class="data-cell"><span>Độ tin cậy</span><strong>${E(({HIGH:'Cao',MEDIUM:'Trung bình',LOW:'Thấp'})[x.confidence]||'Chưa có')}</strong></div></div><div class="report-evidence"><div><h3>Cơ sở tín hiệu</h3><ul>${(p.signals?.length?p.signals:['Chưa có tín hiệu bổ sung.']).map(t=>`<li>${E(t)}</li>`).join('')}</ul></div><div><h3>Rủi ro</h3><ul>${(p.risks?.length?p.risks:['Chưa có rủi ro được ghi nhận.']).map(t=>`<li>${E(t)}</li>`).join('')}</ul></div></div><p class="context-note">Quy tắc hệ thống · Tín hiệu ghi nhận ngày ${A.formatDate(x.analysis_date)}${p.analyzed_at?' · Phân tích lúc '+E(new Date(p.analyzed_at).toLocaleString('vi-VN')):''}</p></div></details>
+   </article>`;}).join('');
+   document.getElementById('reportCount').textContent=`${Math.min(shown,rows.length)} / ${rows.length} tín hiệu đã lưu`;more.hidden=shown>=rows.length;
+  }
+- async function load(){A.loading(el);try{const r=await A.api('/api/recommendations/latest');if(!r.success)throw Error('reports');rows=r.data||[];if(!rows.length){document.getElementById('reportCount').textContent='0 tín hiệu';more.hidden=true;return A.empty(el,'Chưa có báo cáo được lưu','Thêm cổ phiếu theo dõi và cập nhật cuối phiên.','/watchlist','Mở danh sách theo dõi');}render();}catch(e){A.failure(el,load);}}
++ async function load(){A.loading(el);try{const r=await A.api('/api/recommendations/latest');if(!r.success)throw Error('reports');rows=r.data||[];if(!rows.length){document.getElementById('reportCount').textContent='0 tín hiệu';more.hidden=true;return A.empty(el,'Chưa có báo cáo được lưu','Chạy Phân tích để lưu điểm và tín hiệu. Cập nhật giá không tự tạo kết quả phân tích.','/watchlist','Mở danh sách theo dõi');}render();}catch(e){A.failure(el,load);}}
+  more.onclick=()=>{shown+=10;render();};load();
+ })();
+--- before/static/js/ui_components.js
++++ after/static/js/ui_components.js
+@@ -8,7 +8,7 @@
+ A.failure=(el,retry)=>{A.empty(el,'Không tải được dữ liệu','Nguồn dữ liệu có thể tạm thời không khả dụng.');if(retry){const btn=document.createElement('button');btn.className='button secondary';btn.textContent='Thử lại';btn.onclick=retry;el.firstElementChild.append(btn);}};
+ A.summary=rows=>{const t=A.portfolioTotals(rows);document.querySelectorAll('[data-total]').forEach(el=>{el.textContent=A.num(t[el.dataset.total]);if(el.dataset.total==='pnl'){el.classList.toggle('positive',t.pnl>0);el.classList.toggle('negative',t.pnl<0);}});const note=document.getElementById('portfolioCoverage');if(note)note.textContent=!t.count?'Chưa có vị thế. Thêm cổ phiếu để bắt đầu theo dõi.':!t.complete?'Thiếu giá thị trường: tổng giá trị và lãi/lỗ chưa khả dụng.':`Lãi/lỗ: ${t.cost>0?A.pct(t.pnl/t.cost*100):'—'} · Giá trị theo đơn vị giá nguồn, không phải báo giá trực tiếp.`;return t;};
+ A.allocation=(el,rows)=>{const active=rows.filter(x=>Number(x.quantity)>0);const t=A.portfolioTotals(active);el.removeAttribute('aria-busy');if(!active.length)return A.empty(el,'Chưa có vị thế','Thêm cổ phiếu để xem phân bổ danh mục.','/portfolio','Thêm vị thế');if(!t.complete||!(t.value>0))return A.empty(el,'Chưa đủ dữ liệu định giá','Cần giá thị trường cho tất cả vị thế để tính tỷ trọng.');el.innerHTML=active.slice().sort((a,b)=>b.market_value-a.market_value).map(x=>{const pct=Number(x.market_value)/t.value*100;return `<div class="allocation-row"><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a><div class="allocation-bar" title="${E(x.symbol)}: ${A.num(pct)}% · ${A.num(x.market_value)}"><span style="width:${Math.max(0,Math.min(100,pct))}%"></span></div><span>${A.num(pct,1)}%</span></div>`;}).join('');};
+-A.recommendationCard=x=>{const v=x.payload||{};const action=v.system_action||x.action;return `<article class="signal-card"><div class="signal-heading"><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a>${A.badge(action)}</div><p>${E((v.risks||[])[0]||(v.signals||[])[0]||'Chưa có diễn giải bổ sung.')}</p><small>${A.formatDate(x.analysis_date)} · Quy tắc hệ thống · Độ tin cậy ${E(({HIGH:'cao',MEDIUM:'trung bình',LOW:'thấp'})[x.confidence]||'chưa có')}</small></article>`;};
++A.recommendationCard=x=>{const v=x.payload||{};const action=v.system_action||x.action;return `<article class="signal-card"><div class="signal-heading"><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a>${A.badge(action)}</div><p>${E((v.risks||[])[0]||(v.signals||[])[0]||'Chưa có diễn giải bổ sung.')}</p><small>Tín hiệu ghi nhận ngày ${A.formatDate(x.analysis_date)}${v.analyzed_at?' · Phân tích lúc '+E(new Date(v.analyzed_at).toLocaleString('vi-VN')):''} · Quy tắc hệ thống · Độ tin cậy ${E(({HIGH:'cao',MEDIUM:'trung bình',LOW:'thấp'})[x.confidence]||'chưa có')}</small></article>`;};
+ // Small safe Markdown renderer: HTML is always text; no arbitrary links or HTML execution.
+ A.markdown=(el,text)=>{el.replaceChildren();el.classList.add('prose');let list=null,code=null;const inline=(parent,value)=>{for(const chunk of String(value).split(/(\*\*[^*]+\*\*|`[^`]+`)/g)){const tag=chunk.startsWith('**')?'strong':chunk.startsWith('`')?'code':null;const node=tag?document.createElement(tag):document.createTextNode(chunk);if(tag)node.textContent=chunk.slice(tag==='strong'?2:1,tag==='strong'?-2:-1);parent.append(node);}};for(const line of String(text||'').split('\n')){if(line.startsWith('```')){if(code)code=null;else{code=document.createElement('pre');el.append(code);}list=null;continue;}if(code){code.textContent+=line+'\n';continue;}const m=line.match(/^\s*(?:[-*]|\d+\.)\s+(.+)/);if(m){if(!list){list=document.createElement('ul');el.append(list);}const li=document.createElement('li');inline(li,m[1]);list.append(li);continue;}list=null;if(!line.trim())continue;const h=line.match(/^(#{1,6})\s+(.+)/);const node=document.createElement(h?'h3':'p');inline(node,h?h[2]:line);el.append(node);}};
+ })();--- before/static/js/watchlist_page.js
++++ after/static/js/watchlist_page.js
+@@ -1,3 +1,17 @@
+-(()=>{const A=StockApp,body=document.getElementById('watchBody'),form=document.getElementById('watchAddForm');let rows=[];async function load(){body.innerHTML='<tr><td colspan="9">Đang tải danh sách theo dõi…</td></tr>';try{const r=await A.api('/api/watchlist');if(!r.success)throw Error('watch');rows=r.data||[];body.innerHTML=rows.map((x,i)=>{const s=x.latest_snapshot||{},f=x.five_day_analysis||{},rec=x.latest_recommendation?.payload||{};return `<tr><td><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${A.escape(x.symbol)}</a><small class="section-meta">${A.formatDate(s.trade_date)}</small></td><td>${A.formatDate(x.added_at)}</td><td>${A.num(s.close)}</td><td>${A.num(f.average_close_5d)}</td><td>${A.pct(f.relative_strength_vnindex)}</td><td>${A.score(s.final_score)}</td><td>${A.escape(s.grade||'—')}</td><td>${A.badge(rec.system_action)}<small class="section-meta">${A.formatDate(x.latest_recommendation?.analysis_date)}</small></td><td><a class="button secondary" href="/portfolio?symbol=${encodeURIComponent(x.symbol)}">Thêm vị thế</a> <button class="button danger" data-remove="${i}" aria-label="Xóa ${A.escape(x.symbol)} khỏi theo dõi">Xóa</button></td></tr>`;}).join('')||'<tr><td colspan="9"><div class="empty-state"><strong>Chưa có cổ phiếu theo dõi</strong><p>Nhập mã phía trên hoặc lưu từ trang phân tích.</p><a href="/screener" class="button secondary">Khám phá bộ lọc</a></div></td></tr>';}catch(e){console.error(e);body.innerHTML='<tr><td colspan="9">Không tải được danh sách. <button class="button secondary" data-retry>Thử lại</button></td></tr>';}}
+-body.addEventListener('click',async e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.hasAttribute('data-retry'))return load();const x=rows[btn.dataset.remove];if(!x)return;btn.disabled=true;try{const r=await A.api('/api/watchlist/'+encodeURIComponent(x.symbol),{method:'DELETE'});if(!r.success)throw Error('remove');A.toast('Đã xóa khỏi danh sách theo dõi.');await load();}catch(err){console.error(err);A.toast('Không xóa được mã. Vui lòng thử lại.',true);btn.disabled=false;}});
+-form.addEventListener('submit',async e=>{e.preventDefault();const input=document.getElementById('watchSymbol'),symbol=input.value.trim().toUpperCase(),btn=form.querySelector('button');if(!symbol)return;btn.disabled=true;try{const r=await A.api('/api/watchlist',{method:'POST',body:JSON.stringify({symbol})});if(!r.success)throw Error('add');input.value='';A.toast('Đã thêm mã theo dõi.');await load();}catch(err){console.error(err);A.toast('Không thêm được mã. Kiểm tra mã và thử lại.',true);}finally{btn.disabled=false;}});load();})();+(()=>{
++const A=StockApp,body=document.getElementById('watchBody'),form=document.getElementById('watchAddForm');let rows=[],loading=false;
++const E=A.escape;
++function metric(value,reason,percent=false){return `${percent==='points'?(value==null?'—':(Number(value)>=0?'+':'')+A.num(value)+' điểm %'):percent?A.pct(value):A.num(value)}${reason?`<small class="section-meta">${E(reason)}</small>`:''}`;}
++async function load(){if(loading)return;loading=true;body.innerHTML='<tr><td colspan="10" role="status">Đang đọc và bổ sung lịch sử giá còn thiếu…</td></tr>';try{
++ const r=await A.api('/api/watchlist');if(!r.success)throw Error('watch');rows=r.data||[];
++ body.innerHTML=rows.map((x,i)=>{const s=x.latest_snapshot||{},f=x.five_day_analysis||{},a=x.latest_analysis||{},rec=x.latest_recommendation?.payload||{},missing=f.missing||{},price=x.price_status||{};
++ const signal=rec.system_action?`${A.badge(rec.system_action)}<small class="section-meta">Tín hiệu ghi nhận ngày ${A.formatDate(x.latest_recommendation.analysis_date)}</small><small class="section-meta">Phân tích lúc ${E(new Date(rec.analyzed_at||x.latest_recommendation.created_at).toLocaleString('vi-VN'))}</small>`:'Chưa ghi nhận tín hiệu<small class="section-meta">'+(a.final_score==null?'Cần chạy Phân tích để có điểm và tín hiệu':'Cần đủ dữ liệu cùng kỳ để tạo tín hiệu')+'</small>';
++ return `<tr><td><a class="ticker-link" href="/analysis/${encodeURIComponent(x.symbol)}">${E(x.symbol)}</a><small class="section-meta">${s.trade_date?'Giá phiên '+A.formatDate(s.trade_date):'Chưa có giá đóng cửa'}</small>${price.success===false?'<small class="section-meta negative">'+E(price.message)+'</small>':''}</td><td>${A.formatDate(x.added_at)}</td><td>${A.num(s.close)}</td><td>${metric(f.average_close_5d,missing.average_close_5d)}</td><td>${metric(f.return_5d,missing.return_5d,true)}${f.start_date?'<small class="section-meta">'+A.formatDate(f.start_date)+' → '+A.formatDate(f.end_date)+'</small>':''}</td><td>${metric(f.relative_strength_vnindex,missing.relative_strength_vnindex,'points')}</td><td>${A.score(a.final_score)}<small class="section-meta">${a.trade_date?'Điểm phiên '+A.formatDate(a.trade_date):'Chưa phân tích'}</small></td><td>${E(a.grade||'—')}</td><td>${signal}</td><td><a class="button secondary" href="/portfolio?symbol=${encodeURIComponent(x.symbol)}">Thêm vị thế</a> <button class="button secondary" data-refresh="${i}">Cập nhật giá</button> <button class="button danger" data-remove="${i}" aria-label="Xóa ${E(x.symbol)} khỏi theo dõi">Xóa</button></td></tr>`;
++ }).join('')||'<tr><td colspan="10"><div class="empty-state"><strong>Chưa có cổ phiếu theo dõi</strong><p>Nhập mã để tải lịch sử giá. Điểm và tín hiệu được lưu sau khi phân tích.</p></div></td></tr>';
++}catch(e){body.innerHTML='<tr><td colspan="10">Không tải được danh sách. <button class="button secondary" data-retry>Thử lại</button></td></tr>';}finally{loading=false;}}
++body.addEventListener('click',async e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.hasAttribute('data-retry'))return load();const x=rows[btn.dataset.remove??btn.dataset.refresh];if(!x)return;btn.disabled=true;try{
++ if(btn.hasAttribute('data-refresh')){const r=await A.api('/api/prices/refresh',{method:'POST',body:JSON.stringify({symbols:[x.symbol]})});A.toast(r.success?'Đã cập nhật giá.':'Nguồn chưa cập nhật được; giữ giá đã lưu.',!r.success);}
++ else {await A.api('/api/watchlist/'+encodeURIComponent(x.symbol),{method:'DELETE'});A.toast('Đã xóa khỏi danh sách theo dõi.');}await load();
++}catch(err){A.toast('Không thực hiện được. Vui lòng thử lại.',true);btn.disabled=false;}});
++form.addEventListener('submit',async e=>{e.preventDefault();const input=document.getElementById('watchSymbol'),symbol=input.value.trim().toUpperCase(),btn=form.querySelector('button');if(!symbol)return;btn.disabled=true;btn.textContent='Đang thêm và tải giá…';try{const r=await A.api('/api/watchlist',{method:'POST',body:JSON.stringify({symbol})});if(!r.success)throw Error('add');input.value='';A.toast(r.bootstrap?.success?'Đã thêm mã và tải lịch sử giá.':'Đã lưu mã; nguồn giá chưa sẵn sàng, có thể thử cập nhật lại.',r.bootstrap?.success===false);await load();}catch(err){A.toast('Không thêm được mã. Kiểm tra mã và thử lại.',true);}finally{btn.disabled=false;btn.textContent='Thêm mã';}});load();
++})();
+--- before/templates/dashboard.html
++++ after/templates/dashboard.html
+@@ -1,7 +1,7 @@
+ {% extends 'base.html' %}
+ {% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard_overview.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/research_workspace.css') }}">{% endblock %}
+ {% block content %}
+-<section class="page-heading"><div><h1>Tổng quan thị trường</h1><p>Giá cuối phiên · Danh mục và tín hiệu đã lưu</p></div><button id="runMonitor" class="button secondary">Cập nhật cuối phiên</button></section>
++<section class="page-heading"><div><h1>Tổng quan thị trường</h1><p>Giá cuối phiên · Danh mục và tín hiệu đã lưu</p></div><button id="runMonitor" class="button secondary">Cập nhật dữ liệu giá</button></section>
+ <div id="dashboardStatus" role="status"></div>
+ <div class="dashboard-lead">
+ <section class="panel dashboard-market"><div class="market-quote-head"><div class="market-main-quote"><h2>VNINDEX</h2><strong id="vnindexValue">—</strong><span class="quote-unit">điểm</span><small id="vnindexDate">Đang tải…</small></div><div class="market-secondary-quote"><span>VN30</span><strong id="vn30Value">—</strong><small id="vn30Date">Đang tải…</small></div></div><p class="section-meta">Giá đóng cửa trong 30 phiên đã lưu gần nhất</p><div id="marketChart" class="chart-container"></div></section>
+--- before/templates/watchlist.html
++++ after/templates/watchlist.html
+@@ -1,6 +1,6 @@
+ {% extends 'base.html' %}
+ {% block content %}
+ <section class="page-heading"><div><h1>Danh sách theo dõi</h1><p>So sánh giá, sức mạnh tương đối và tín hiệu của các mã đã lưu.</p></div></section>
+-<section class="panel table-panel watchlist-panel"><div class="panel-head table-toolbar"><h2>Cổ phiếu đang theo dõi</h2><form id="watchAddForm" class="inline-form"><label class="sr-only" for="watchSymbol">Mã cổ phiếu cần theo dõi</label><input id="watchSymbol" required placeholder="Mã cổ phiếu" maxlength="12"><button class="button">Thêm mã</button></form></div><div class="table-wrap" tabindex="0" aria-label="Bảng so sánh cổ phiếu theo dõi"><table><thead><tr><th>Mã / ngày giá</th><th>Ngày thêm</th><th>Giá gần nhất</th><th>Giá đóng cửa TB 5 phiên</th><th>RS / VNINDEX</th><th>Tổng điểm</th><th>Hạng</th><th>Tín hiệu đã lưu</th><th>Thao tác</th></tr></thead><tbody id="watchBody"></tbody></table></div><p class="table-note">Giá theo đơn vị nguồn. Giá đóng cửa TB 5 phiên là trung bình của 5 phiên giao dịch gần nhất.</p></section>
++<section class="panel table-panel watchlist-panel"><div class="panel-head table-toolbar"><h2>Cổ phiếu đang theo dõi</h2><form id="watchAddForm" class="inline-form"><label class="sr-only" for="watchSymbol">Mã cổ phiếu cần theo dõi</label><input id="watchSymbol" required placeholder="Mã cổ phiếu" maxlength="12"><button class="button">Thêm mã</button></form></div><div class="table-wrap" tabindex="0" aria-label="Bảng so sánh cổ phiếu theo dõi"><table><thead><tr><th>Mã / ngày giá</th><th>Ngày thêm</th><th>Giá gần nhất</th><th>Giá đóng cửa TB 5 phiên</th><th>Biến động 5 phiên</th><th>RS / VNINDEX (điểm %)</th><th>Tổng điểm</th><th>Hạng</th><th>Tín hiệu đã lưu</th><th>Thao tác</th></tr></thead><tbody id="watchBody"></tbody></table></div><p class="table-note">Giá theo đơn vị nguồn. Giá đóng cửa TB 5 phiên dùng 5 giá; biến động 5 phiên dùng 6 giá đóng cửa. Nến hôm nay chưa xác nhận chốt không được tính. Điểm và tín hiệu giữ ngày phân tích riêng. Cuộn ngang để xem đủ các cột.</p></section>
+ {% endblock %}
+ {% block scripts %}<script src="{{ url_for('static', filename='js/watchlist_page.js') }}"></script>{% endblock %}
+--- before/tests/test_five_day_analyzer.py
++++ after/tests/test_five_day_analyzer.py
+@@ -11,10 +11,10 @@
+         self.tmp = tempfile.TemporaryDirectory()
+         os.environ['STOCK_ANALYZE_DB'] = os.path.join(self.tmp.name, 'test.db')
+         init_db()
+-        dates = ['2026-08-24','2026-08-25','2026-08-26','2026-08-27','2026-08-28']
+-        stock = [25,25.5,25.3,26,26.5]
+-        idx = [1000,1002,1005,1008,1010]
+-        vn30 = [1200,1203,1204,1208,1212]
++        dates = ['2026-08-21','2026-08-24','2026-08-25','2026-08-26','2026-08-27','2026-08-28']
++        stock = [24.5,25,25.5,25.3,26,26.5]
++        idx = [995,1000,1002,1005,1008,1010]
++        vn30 = [1195,1200,1203,1204,1208,1212]
+         for i,d in enumerate(dates):
+             base = {'trade_date':d,'open':stock[i],'high':stock[i],'low':stock[i],'close':stock[i],'volume':1000,'rsi':50+i*2,'macd':0.1+i*.05,'macd_signal':0.08+i*.03,'ema20':24,'ema50':23,'ema200':20,'technical_score':70+i*2,'fundamental_score':80,'valuation_score':75,'risk_score':72,'final_score':80,'is_benchmark':0,'captured_at':d+'T15:30:00+07:00'}
+             upsert_snapshot({'symbol':'HPG',**base})
+@@ -32,7 +32,7 @@
+         self.assertTrue(r['success'])
+         self.assertGreater(r['return_5d'], r['vnindex_return_5d'])
+         self.assertGreater(r['relative_strength_vnindex'],0)
+-        self.assertEqual(r['technical_score_change'],8.0)
++        self.assertEqual(r['technical_score_change'],10.0)
+         self.assertAlmostEqual(r['average_close_5d'], 25.66, places=2)
+ 
+ if __name__=='__main__':
+--- before/tests/test_five_day_analyzer_v2.py
++++ after/tests/test_five_day_analyzer_v2.py
+@@ -50,9 +50,9 @@
+         database.init_db()
+ 
+         # Stock has 6 dates; benchmarks contain later mismatched rows.
+-        stock_dates = ["2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-05", "2026-09-08"]
+-        vnindex_dates = ["2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-08", "2026-09-09"]
+-        vn30_dates = ["2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-08", "2026-09-10"]
++        stock_dates = ["2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-07", "2026-09-08"]
++        vnindex_dates = ["2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-07", "2026-09-08", "2026-09-09"]
++        vn30_dates = ["2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-07", "2026-09-08", "2026-09-10"]
+ 
+         for i, d in enumerate(stock_dates):
+             _price("FPT", d, 100 + i * 2)
+@@ -102,16 +102,17 @@
+         analysis = analyze_symbol("FPT", sessions=5, analysis_date="2026-09-08")
+ 
+         assert analysis["success"] is True
+-        assert analysis["analyzer_version"] == "five-day-v2"
++        assert analysis["analyzer_version"] == "five-day-v3"
+         assert analysis["aligned_dates"] == [
+             "2026-09-01",
+             "2026-09-02",
+             "2026-09-03",
+             "2026-09-04",
++            "2026-09-07",
+             "2026-09-08",
+         ]
+         assert analysis["end_date"] == "2026-09-08"
+-        assert analysis["return_interval_count"] == 4
++        assert analysis["return_interval_count"] == 5
+         assert analysis["technical_score_start"] == 50.0
+         assert analysis["technical_score_end"] == 60.0
+         assert analysis["technical_score_change"] == 10.0
+@@ -128,7 +129,7 @@
+         assert unsupported["success"] is False
+         assert unsupported["requested_timeframe"] == "1H"
+ 
+-        print("PASS | five-day analyzer v2")
++        print("PASS | five-day analyzer v3 (legacy command entry)")
+         print("aligned_dates =", analysis["aligned_dates"])
+         print("return_5d =", analysis["return_5d"])
+         print("rs_vnindex =", analysis["relative_strength_vnindex"])
+--- before/tests/test_intelligence_v6.py
++++ after/tests/test_intelligence_v6.py
+@@ -93,7 +93,8 @@
+         self.assertEqual(c.post('/api/chat',json={'message':'test','news_id':'bad'}).status_code,400)
+         c.post('/api/portfolio',json={'symbol':'FPT','quantity':10,'avg_cost':40})
+         upsert_analysis_snapshot_v2({'symbol':'FPT','trade_date':'2026-11-20','close':45,'is_benchmark':0,'captured_at':'2026-11-20T10:00:00+07:00'})
+-        data=c.get('/api/portfolio').get_json()['data'][0]
++        with patch('services.price_history_refresh.refresh_universe',return_value={}):
++            data=c.get('/api/portfolio').get_json()['data'][0]
+         self.assertEqual(data['market_value'],450);self.assertEqual(data['pl_percent'],12.5)
+         c.delete('/api/portfolio/FPT');self.assertEqual(c.get('/api/portfolio').get_json()['data'],[])
+ if __name__=='__main__':unittest.main()
+--- before/tests/test_quarterly_valuation.py
++++ after/tests/test_quarterly_valuation.py
+@@ -31,7 +31,7 @@
+    calls.append((table,period))
+    if table+':'+period not in FIXTURE['frames']:return pd.DataFrame()
+    f=FIXTURE['frames'][table+':'+period];df=pd.DataFrame(f['rows']);df.attrs.update(f['attrs']);return df
+-  with tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,{'STOCK_ANALYZE_DB':tmp+'/ui.db'}),patch.object(fundamental,'_FINANCE_TABLE_CACHE',{}),patch.object(fundamental,'_service_load_finance_table',side_effect=load),patch('services.fundamental_data_service.load_finance_table',side_effect=load),patch('services.symbol_validation_service.validate_analysis_symbol',return_value={'valid':True,'symbol':'PVD','is_bank':False}),patch('services.analysis_service.build_technical_bundle',return_value=(FIXTURE['technical'],FIXTURE['chart'])):
++  with patch('services.price_history_refresh.refresh_universe',return_value={}),tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,{'STOCK_ANALYZE_DB':tmp+'/ui.db'}),patch.object(fundamental,'_FINANCE_TABLE_CACHE',{}),patch.object(fundamental,'_service_load_finance_table',side_effect=load),patch('services.fundamental_data_service.load_finance_table',side_effect=load),patch('services.symbol_validation_service.validate_analysis_symbol',return_value={'valid':True,'symbol':'PVD','is_bank':False}),patch('services.analysis_service.build_technical_bundle',return_value=(FIXTURE['technical'],FIXTURE['chart'])):
+    b=create_app().test_client().get('/api/analysis-data/PVD?chart_days=90').get_json()
+   self.payload=b
+   f=b['fundamental'];q=next(r for r in f['quarterly_valuation_ratios'] if r['period']=='2026-Q3')
+--- before/tests/test_valuation_registry_restart.py
++++ after/tests/test_valuation_registry_restart.py
+@@ -21,6 +21,6 @@
+   from services.valuation_statement_inputs import collect_valuation_inputs
+   import pandas as pd
+   fixture=json.loads((Path(__file__).parent/'fixtures/hpg_valuation_missing_replay.json').read_text(encoding='utf8'))['payload']
+-  with tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,{'STOCK_ANALYZE_DB':tmp+'/db'}),patch('services.analysis_service._fundamental_summary',return_value=copy.deepcopy(fixture['fundamental'])),patch('services.analysis_service.build_technical_bundle',return_value=(fixture['technical'],fixture['chart'])),patch('services.symbol_validation_service.validate_analysis_symbol',return_value={'valid':True,'symbol':'HPG','is_bank':False}),patch('fundamental.get_quarterly_valuation_ratios',return_value=[]),patch('services.fundamental_data_service.load_finance_table',return_value=pd.DataFrame()):
++  with patch('services.price_history_refresh.refresh_universe',return_value={}),tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,{'STOCK_ANALYZE_DB':tmp+'/db'}),patch('services.analysis_service._fundamental_summary',return_value=copy.deepcopy(fixture['fundamental'])),patch('services.analysis_service.build_technical_bundle',return_value=(fixture['technical'],fixture['chart'])),patch('services.symbol_validation_service.validate_analysis_symbol',return_value={'valid':True,'symbol':'HPG','is_bank':False}),patch('fundamental.get_quarterly_valuation_ratios',return_value=[]),patch('services.fundamental_data_service.load_finance_table',return_value=pd.DataFrame()):
+    response=create_app().test_client().get('/api/analysis-data/HPG?chart_days=90');self.assertEqual(response.status_code,200);self.payload=response.get_json()
+   r=self.payload['fundamental']['quarterly_valuation_ratios'][0]['display_valuation'];self.assertEqual(r['input_origin'],'reviewed_record');self.assertAlmostEqual(r['pe']['value'],6.290746265378293);self.assertEqual(self.payload['scoring']['components']['fundamental']['score'],77)
+--- before/tests/test_valuation_source_status.py
++++ after/tests/test_valuation_source_status.py
+@@ -27,7 +27,7 @@
+   folder=Path(__file__).parent/'fixtures'
+   fixture=json.loads((folder/'hpg_official_valuation.json').read_text(encoding='utf8'))
+   original=json.loads((folder/'hpg_valuation_missing_replay.json').read_text(encoding='utf8'))['payload']
+-  with tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,{'STOCK_ANALYZE_DB':tmp+'/db.sqlite'}),patch('services.analysis_service._fundamental_summary',return_value=copy.deepcopy(original['fundamental'])),patch('services.analysis_service.build_technical_bundle',return_value=(original['technical'],original['chart'])),patch('services.symbol_validation_service.validate_analysis_symbol',return_value={'valid':True,'symbol':'HPG','is_bank':False}),patch('fundamental.get_quarterly_valuation_ratios',return_value=[]),patch('services.valuation_statement_inputs.collect_valuation_inputs',return_value=ValuationInputRecords([fixture['record']],{'income':{'status':'replay','origin':'official_pdf'},'balance':{'status':'replay','origin':'official_pdf'}})):
++  with patch('services.price_history_refresh.refresh_universe',return_value={}),tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,{'STOCK_ANALYZE_DB':tmp+'/db.sqlite'}),patch('services.analysis_service._fundamental_summary',return_value=copy.deepcopy(original['fundamental'])),patch('services.analysis_service.build_technical_bundle',return_value=(original['technical'],original['chart'])),patch('services.symbol_validation_service.validate_analysis_symbol',return_value={'valid':True,'symbol':'HPG','is_bank':False}),patch('fundamental.get_quarterly_valuation_ratios',return_value=[]),patch('services.valuation_statement_inputs.collect_valuation_inputs',return_value=ValuationInputRecords([fixture['record']],{'income':{'status':'replay','origin':'official_pdf'},'balance':{'status':'replay','origin':'official_pdf'}})):
+    response=create_app().test_client().get('/api/analysis-data/HPG?chart_days=90');self.assertEqual(response.status_code,200);payload=response.get_json()
+   self.payload=payload
+   r=payload['fundamental']['quarterly_valuation_ratios'][0]['display_valuation']
+--- before/tests/test_valuation_statement_inputs.py
++++ after/tests/test_valuation_statement_inputs.py
+@@ -50,7 +50,7 @@
+   original=fixture['payload']
+   def load(symbol,table,period,lang='vi'):
+    f=pd.DataFrame(fixture['income_excerpt'] if table=='income' else []);f.attrs['provider']='vnstock6:fhsc';return f
+-  with tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,{'STOCK_ANALYZE_DB':tmp+'/test.db'}),patch('services.analysis_service._fundamental_summary',return_value=copy.deepcopy(original['fundamental'])),patch('services.analysis_service.build_technical_bundle',return_value=(original['technical'],original['chart'])),patch('services.symbol_validation_service.validate_analysis_symbol',return_value={'valid':True,'symbol':'HPG','is_bank':False}),patch('fundamental.get_quarterly_valuation_ratios',return_value=[]),patch('services.valuation_statement_inputs.evidence_records',return_value=[]),patch('services.fundamental_data_service.load_finance_table',side_effect=load):
++  with patch('services.price_history_refresh.refresh_universe',return_value={}),tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,{'STOCK_ANALYZE_DB':tmp+'/test.db'}),patch('services.analysis_service._fundamental_summary',return_value=copy.deepcopy(original['fundamental'])),patch('services.analysis_service.build_technical_bundle',return_value=(original['technical'],original['chart'])),patch('services.symbol_validation_service.validate_analysis_symbol',return_value={'valid':True,'symbol':'HPG','is_bank':False}),patch('fundamental.get_quarterly_valuation_ratios',return_value=[]),patch('services.valuation_statement_inputs.evidence_records',return_value=[]),patch('services.fundamental_data_service.load_finance_table',side_effect=load):
+    response=create_app().test_client().get('/api/analysis-data/HPG?chart_days=90')
+    self.assertEqual(response.status_code,200);payload=response.get_json()
+   self.payload=payload
+--- before/tests/test_watchlist_bootstrap_v1.py
++++ after/tests/test_watchlist_bootstrap_v1.py
+@@ -1,79 +1,16 @@
+-from __future__ import annotations
+-
++"""Legacy command entry now verifies price-only bootstrap."""
+ import sys
+ from pathlib import Path
+-
+-ROOT = Path(__file__).resolve().parents[1]
+-if str(ROOT) not in sys.path:
+-    sys.path.insert(0, str(ROOT))
+-
++sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
++from unittest.mock import patch
+ 
+ def main():
+     import services.watchlist_bootstrap_service as svc
++    with patch.object(svc,"refresh_universe",return_value={"VIC":{"success":True},"VNINDEX":{"success":True},"VN30":{"success":True}}) as refresh,patch.object(svc,"analyze_symbol",return_value={"success":True,"average_close_5d":240,"return_5d":2,"final_score":None}):
++        result=svc.bootstrap_watchlist_symbol("vic")
++    refresh.assert_called_once_with(["VIC"],force=False)
++    assert result["success"] and result["five_day"]["average_close_5d"]==240
++    assert result["recommendation_saved"] is False
++    print("PASS | price-only watchlist bootstrap; no financial scoring/history fabrication")
+ 
+-    originals = {
+-        name: getattr(svc, name)
+-        for name in (
+-            "ensure_price_history",
+-            "build_symbol_snapshots",
+-            "get_latest_scoring_snapshot",
+-            "analyze_symbol",
+-            "recommend",
+-            "save_recommendation",
+-        )
+-    }
+-    saved = []
+-
+-    try:
+-        svc.ensure_price_history = lambda symbol, required_rows: {
+-            "symbol": symbol, "required_rows": required_rows,
+-            "stored_rows": 520, "latest_date": "2026-09-08",
+-            "latest_close": 249.6, "full_fetch": True, "source": "fake",
+-        }
+-        svc.build_symbol_snapshots = lambda symbol, **kwargs: {
+-            "symbol": symbol, "price_rows": 520,
+-            "valid_indicator_rows": 321, "rows_saved": 10,
+-            "first_date": "2026-08-26", "last_date": "2026-09-08",
+-            "technical_version": "technical-v1",
+-        }
+-        svc.get_latest_scoring_snapshot = lambda symbol: {
+-            "symbol": symbol, "trade_date": "2026-09-08", "final_score": 47.15
+-        }
+-        svc.analyze_symbol = lambda symbol, sessions=5: {
+-            "success": True, "symbol": symbol,
+-            "analysis_date": "2026-09-08", "end_date": "2026-09-08",
+-            "window_sessions": 5, "average_close_5d": 240.0,
+-            "return_5d": 2.0, "relative_strength_vnindex": 1.5,
+-            "relative_strength_vn30": 1.2, "technical_score_change": 5.0,
+-            "rsi_end": 55.0, "macd_end": 1.0, "macd_signal_end": 0.8,
+-            "max_drawdown_5d": -1.0, "final_score": 47.15,
+-            "scoring_as_of_safe": True,
+-        }
+-        svc.recommend = lambda a: {
+-            **a, "recommendation_version": "recommendation-v2",
+-            "quality_band": "WEAK", "tactical_state": "CONSTRUCTIVE",
+-            "system_action": "WATCH", "confidence": "MEDIUM",
+-        }
+-        svc.save_recommendation = lambda payload: saved.append(payload) or payload
+-
+-        result = svc.bootstrap_watchlist_symbol("vic")
+-
+-        assert result["success"] is True
+-        assert result["symbol"] == "VIC"
+-        assert result["price_sync"]["stored_rows"] == 520
+-        assert result["technical_sync"]["rows_saved"] == 10
+-        assert result["five_day"]["average_close_5d"] == 240.0
+-        assert result["five_day"]["relative_strength_vnindex"] == 1.5
+-        assert result["recommendation"]["system_action"] == "WATCH"
+-        assert result["recommendation_saved"] is True
+-        assert len(saved) == 1
+-
+-        print("PASS | watchlist bootstrap v1")
+-        print("VIC -> price 520 | technical 10 | 5D/RS/Recommendation ready")
+-    finally:
+-        for name, value in originals.items():
+-            setattr(svc, name, value)
+-
+-
+-if __name__ == "__main__":
+-    main()
++if __name__=="__main__":main()
+--- before/tests/test_yoy_period_regression.py
++++ after/tests/test_yoy_period_regression.py
+@@ -35,7 +35,7 @@
+   fixture=json.loads((Path(__file__).parent/'fixtures/pvd_finance_replay.json').read_text(encoding='utf-8'));calls=[]
+   def load(symbol,table,period,lang='vi'):
+    calls.append((table,period));f=fixture['frames'][table+':'+period];df=pd.DataFrame(f['rows']);df.attrs.update(f['attrs']);return df
+-  with tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,{'STOCK_ANALYZE_DB':tmp+'/test.db'}),patch.object(fundamental,'_FINANCE_TABLE_CACHE',{}),patch.object(fundamental,'_service_load_finance_table',side_effect=load),patch('services.valuation_statement_inputs.collect_valuation_inputs',return_value=[]),patch('services.symbol_validation_service.validate_analysis_symbol',return_value={'valid':True,'symbol':'PVD','is_bank':False}),patch('services.analysis_service.build_technical_bundle',return_value=(fixture['technical'],fixture['chart'])):
++  with patch('services.price_history_refresh.refresh_universe',return_value={}),tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,{'STOCK_ANALYZE_DB':tmp+'/test.db'}),patch.object(fundamental,'_FINANCE_TABLE_CACHE',{}),patch.object(fundamental,'_service_load_finance_table',side_effect=load),patch('services.valuation_statement_inputs.collect_valuation_inputs',return_value=[]),patch('services.symbol_validation_service.validate_analysis_symbol',return_value={'valid':True,'symbol':'PVD','is_bank':False}),patch('services.analysis_service.build_technical_bundle',return_value=(fixture['technical'],fixture['chart'])):
+    response=create_app().test_client().get('/api/analysis-data/PVD?chart_days=90');self.assertEqual(response.status_code,200);b=response.get_json();f=b['fundamental']
+    self.assertEqual(f['revenue_yoy'],25.01);self.assertEqual(f['profit_yoy'],-70.5);self.assertEqual(f['growth_period'],'2026-Q3');self.assertEqual(len(f['income']),4)
+    self.assertEqual(f['ratios'][0]['pe'],15.17);self.assertEqual(f['ratios'][0]['pb'],.94);self.assertEqual(f['ratios'][0]['eps'],1868.45);self.assertEqual(f['ratios'][0]['year'],'2025');self.assertEqual(f['ratios'][0]['source'],'vnstock6:fhsc')

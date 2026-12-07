@@ -1,0 +1,17 @@
+<section class="panel ai-panel" id="newsMonitor">
+  <div class="panel-head"><h2>{{ 'Tin tức & cảm xúc' if page == 'news' else 'Tin tức & cảm xúc danh mục' }}</h2><button class="button secondary" id="refreshPortfolioNews" type="button">Cập nhật tin</button></div>
+  <p class="context-note">Tin liên quan các vị thế đang nắm giữ. PhoBERT phân loại tiêu đề; xác suất cảm xúc không phải xác suất giá tăng hoặc giảm.</p>
+  <div class="news-counts"><strong id="newsTotal">Đang đọc kho tin…</strong><span id="newsSchedule"></span></div>
+  <p id="newsStatus" role="status">Đang kiểm tra nguồn tin…</p>
+  <p id="newsRefreshResult" role="status" hidden></p>
+  <div id="newsDistribution" class="button-row"></div>
+  <div class="news-filters" aria-label="Lọc tin đã lưu">
+    <label>Mã cổ phiếu<select id="newsFilterSymbol"><option value="">Tất cả mã</option></select></label>
+    <label>Nguồn<select id="newsFilterSource"><option value="">Tất cả nguồn</option></select></label>
+    <label>Thời gian<select id="newsFilterTime"><option value="all">Toàn bộ tin đã lưu</option><option value="1">24 giờ qua</option><option value="7">7 ngày qua</option><option value="30">30 ngày qua</option></select></label>
+    <label>Cảm xúc<select id="newsFilterLabel"><option value="">Tất cả nhãn</option><option value="positive">Tích cực</option><option value="neutral">Trung tính</option><option value="negative">Tiêu cực</option><option value="unclassified">Chưa phân loại</option></select></label>
+  </div>
+  <details class="news-source-details"><summary>Nguồn RSS và trạng thái thu thập</summary><div id="newsSourceStatus"></div><div id="newsLastRun"></div></details>
+  <p id="newsFilterCount" class="context-note"></p>
+  <div id="newsAlerts"></div><div id="portfolioNews" class="report-grid"></div>
+</section>

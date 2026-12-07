@@ -1,0 +1,25 @@
+2026-11-21 17:01:20,397 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-11-21 17:01:20,417 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-11-21 17:01:21,427 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:21] "GET /analysis/ACB HTTP/1.1" 200 -
+2026-11-21 17:01:21,979 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:21] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-11-21 17:01:21,984 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:21] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-11-21 17:01:21,990 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:21] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-11-21 17:01:21,994 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:21] "GET /static/js/news_components.js HTTP/1.1" 200 -
+2026-11-21 17:01:21,999 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:21] "GET /static/js/analysis_page.js HTTP/1.1" 200 -
+2026-11-21 17:01:22,002 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:22] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-11-21 17:01:22,010 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:22] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-11-21 17:01:22,018 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:22] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-11-21 17:01:22,024 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:22] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-11-21 17:01:22,044 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:22] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-11-21 17:01:22,547 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:22] "GET /analysis/HPG HTTP/1.1" 200 -
+2026-11-21 17:01:22,577 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:22] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-11-21 17:01:22,579 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:22] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-11-21 17:01:22,581 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:22] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-11-21 17:01:22,582 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:22] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-11-21 17:01:22,585 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:22] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-11-21 17:01:22,590 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:22] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-11-21 17:01:22,595 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:22] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-11-21 17:01:22,597 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:22] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-11-21 17:01:22,599 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:22] "GET /static/js/news_components.js HTTP/1.1" 200 -
+2026-11-21 17:01:22,600 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 17:01:22] "GET /static/js/analysis_page.js HTTP/1.1" 200 -
+PASS: price-only load, finance-only error, repeated-tab deduplication, ACB->HPG stale response isolation, chart survives finance failure

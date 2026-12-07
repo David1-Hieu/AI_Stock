@@ -1,0 +1,9 @@
+{
+  "mode": "Real Flask, saved snapshot, Ollama stopped for all ten lookup requests",
+  "lookup_POST_chat_count": 10,
+  "FHSC_HTTP_count_in_process_log": 0,
+  "Ollama_generation_attempt_log_count": 0,
+  "Ollama_completion_log_count": 0,
+  "separate_page_healthcheck_count": 4,
+  "interpretation": "Per lookup: zero FHSC and zero Ollama generation calls. Existing page status checks call /api/tags separately, not from the lookup handler. Unit tests additionally forbid get_client/get_market_data_service/get_analysis_bundle."
+}

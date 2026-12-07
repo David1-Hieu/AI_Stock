@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/screener_page.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/research_workspace.css') }}">{% endblock %}
+{% block content %}
+<section class="page-heading screener-heading"><div><h1>Bộ lọc cổ phiếu</h1><p>So sánh cơ bản, định giá, kỹ thuật và an toàn</p></div></section>
+<section class="panel screener-control-panel">
+ <div class="screener-command-row">
+  <div id="screenerChipField" class="screener-chip-field" role="group" aria-label="Thêm mã để phân tích hoặc so sánh">
+    <div id="screenerChips" class="screener-chips"></div>
+    <input
+      id="screenerSymbolInput"
+      class="screener-symbol-input"
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="Thêm mã..."
+      aria-label="Thêm mã cổ phiếu"
+    >
+  </div>
+  <div id="screenerTickerCount" class="screener-count">0 / 15 mã</div>
+  <button id="runScreening" type="button" class="button screener-run-btn">Chạy bộ lọc</button>
+ </div>
+ <div id="screenerInputError" class="screener-input-error" aria-live="polite"></div>
+ <div class="screener-control-footer"><p class="screener-helper">Thêm mã để ghép vào kết quả. Danh sách nhập sẽ trống sau khi chạy.</p><div class="screener-actions"><details class="screener-options">
+        <summary>Tùy chọn dữ liệu</summary>
+        <div class="screener-options-popover">
+          <label class="screener-refresh-option">
+            <input type="checkbox" id="screenerForceRefresh">
+            <span class="screener-toggle" aria-hidden="true"></span>
+            <span>
+              <strong>Làm mới dữ liệu</strong>
+              <small>Tải lại dữ liệu kỹ thuật và cơ bản thay vì dùng cache còn hạn.</small>
+            </span>
+          </label>
+        </div>
+      </details><button id="newScreeningSet" type="button" class="button secondary screener-new-set-btn">Danh sách mới</button><button id="reloadScreening" type="button" class="button secondary screener-secondary-btn">Kết quả gần nhất</button></div></div>
+</section>
+<section class="panel table-panel screener-results-panel">
+ <div class="screener-results-head"><div><h2>Kết quả so sánh</h2><p class="results-scope-note">Lọc và sắp xếp trên kết quả đã tải.</p><div id="screeningMeta" class="subtle">Đang tải kết quả gần nhất…</div></div></div>
+ <div class="screener-filter-builder" id="screenerFilterBuilder"><div class="screener-results-toolbar">
+ <div class="screener-quick-select" aria-label="Quick Select presets">
+      <span class="screener-quick-label">Lọc nhanh</span>
+      <button type="button" class="screener-preset-btn" data-preset="quality">Chất lượng</button>
+      <button type="button" class="screener-preset-btn" data-preset="momentum">Động lượng</button>
+      <button type="button" class="screener-preset-btn" data-preset="value">Định giá</button>
+      <button type="button" class="screener-preset-btn" data-preset="strong">Ứng viên nổi bật</button>
+    </div>
+ <details class="advanced-filters"><summary>Bộ lọc nâng cao</summary>
+    <div class="screener-filter-grid">
+      <label class="screener-filter-field">
+        <span>Tổng điểm ≥</span>
+        <input id="filterFinalMin" type="number" min="0" max="100" step="1" placeholder="0">
+      </label>
+      <label class="screener-filter-field">
+        <span>Cơ bản ≥</span>
+        <input id="filterFundamentalMin" type="number" min="0" max="100" step="1" placeholder="0">
+      </label>
+      <label class="screener-filter-field">
+        <span>Định giá ≥</span>
+        <input id="filterValuationMin" type="number" min="0" max="100" step="1" placeholder="0">
+      </label>
+      <label class="screener-filter-field">
+        <span>Kỹ thuật ≥</span>
+        <input id="filterTechnicalMin" type="number" min="0" max="100" step="1" placeholder="0">
+      </label>
+      <label class="screener-filter-field">
+        <span>An toàn ≥</span>
+        <input id="filterSafetyMin" type="number" min="0" max="100" step="1" placeholder="0">
+      </label>
+      <label class="screener-filter-field">
+        <span>RS 1D ≥</span>
+        <input id="filterRs1dMin" type="number" step="0.1" placeholder="%" inputmode="decimal">
+      </label>
+      <label class="screener-filter-field">
+        <span>RS 1W ≥</span>
+        <input id="filterRs1wMin" type="number" step="0.1" placeholder="%" inputmode="decimal">
+      </label>
+      <label class="screener-filter-field">
+        <span>RS 1M ≥</span>
+        <input id="filterRs1mMin" type="number" step="0.1" placeholder="%" inputmode="decimal">
+      </label>
+      <label class="screener-filter-check">
+        <input id="filterEligibleOnly" type="checkbox">
+        <span>Chỉ mã đạt điều kiện</span>
+      </label>
+    </div>
+    </details>
+ <div class="screener-sort-controls">
+      <label for="screenerSortSelect">Sắp xếp</label>
+      <select id="screenerSortSelect" aria-label="Tiêu chí sắp xếp">
+        <option value="server">Thứ hạng gốc</option>
+        <option value="final">Tổng điểm</option>
+        <option value="fundamental">Cơ bản</option>
+        <option value="valuation">Định giá</option>
+        <option value="technical">Kỹ thuật</option>
+        <option value="safety">An toàn</option>
+        <option value="rs_1d">RS 1D</option>
+        <option value="rs_1w">RS 1W</option>
+        <option value="rs_1m">RS 1M</option>
+        <option value="symbol">Mã</option>
+      </select>
+      <button
+        id="screenerSortDirection"
+        type="button"
+        class="button secondary screener-sort-direction"
+        title="Đổi chiều sắp xếp"
+        disabled
+      >↕</button>
+    </div>
+ <div class="screener-filter-actions"><span id="screenerFilterCount" class="screener-filter-count">0 / 0 mã</span><button id="resetScreenerFilters" type="button" class="button secondary screener-filter-reset">Đặt lại</button></div>
+ </div></div>
+ <div class="table-wrap" tabindex="0" aria-label="Bảng kết quả bộ lọc, cuộn ngang để xem thêm chỉ tiêu">
+    <table>
+      <thead>
+        <tr>
+          <th title="Server rank gốc; không thay đổi khi sắp xếp hiển thị">#</th>
+          <th>Mã</th>
+          <th>Tổng điểm</th>
+          <th>Cơ bản</th>
+          <th>Định giá</th>
+          <th>Kỹ thuật</th>
+          <th>An toàn</th>
+          <th tabindex="0" title="Sức mạnh tương đối 1 phiên so với VNIndex">RS 1D</th>
+          <th tabindex="0" title="Sức mạnh tương đối 5 phiên so với VNIndex">RS 1W</th>
+          <th tabindex="0" title="Sức mạnh tương đối 20 phiên so với VNIndex">RS 1M</th>
+          <th>Hạng</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody id="screeningBody"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/screener_page.js') }}"></script>{% endblock %}

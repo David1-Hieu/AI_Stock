@@ -1,0 +1,170 @@
+AI STOCK — MỐC TIẾP TỤC HIỆN TẠI
+Cập nhật 30/11/2026 sau giai đoạn RSS đa nguồn và tự động hóa.
+
+TRẠNG THÁI CHÍNH
+- FHSC thật đã chạy: người dùng xác nhận ngày 29/11; phiên RSS này còn kiểm tra trực tiếp HPG qua UI trên cổng 5000, Screener complete và technical/full analysis HTTP 200. Giá 19,90 nghìn đồng/cp phiên 27/11/2026; quality score 77. Không coi 503 bảo trì cũ là điểm chặn hiện tại.
+- RSS đa nguồn đã triển khai: CafeF, Vietstock, VnEconomy, VnExpress, tổng 7 feed đã xác minh HTTP 200/RSS XML thật. ĐTCK và VietnamFinance disabled vì chưa có URL RSS công bố đã xác minh.
+- Trang /news đã có bộ lọc mã/nguồn/thời gian/cảm xúc, phân bố nhãn, tổng kho/tin danh mục, nguồn/ngày/URL, cập nhật tay và trạng thái scheduler. /portfolio#newsMonitor vẫn hoạt động.
+- Scheduler tự chạy qua run.ps1, mặc định 15 phút, immediate startup job; một leader theo OS file lock cho mỗi DB. DB lease/heartbeat chặn chạy chồng thủ công/tự động, hỗ trợ follower tiếp quản. Không nạp model cho stock hoặc đọc kết quả đã cache.
+
+CÁCH CHẠY / REPO
+Repo thực tế: D:\Graduate project\Graduate project
+Python chuẩn: C:\Users\ASUS-PRO\.venv\Scripts\python.exe
+Flask 3.0.3; APScheduler 3.11.3; Vnstock 6.0.1; vnstock-oapi 0.1.2.
+Chạy: & "D:\Graduate project\Graduate project\run.ps1"
+Địa chỉ: http://127.0.0.1:5000/news
+run.ps1 chọn đúng Python, --no-reload, chặn cổng đang dùng; khôi phục biến managed/debug của terminal khi thoát. Có -Port cho QA riêng.
+Không dùng PID cũ để dừng backend; đối chiếu lại runtime endpoint và command line.
+Môi trường venv trong repo trước đây có Vnstock 4.0.7, không dùng cho stock v6.
+Working tree còn nhiều sửa đổi chưa commit từ các giai đoạn; không reset hoặc ghi đè.
+
+ĐÃ KIỂM CHỨNG TRONG GIAI ĐOẠN RSS
+1) Một lượt RSS: CafeF 100 mục, Vietstock 40, VnEconomy 100, VnExpress 60 = 300. DB QA lạnh lưu 295 URL độc lập, 5 URL trùng; không tự gộp cross-source trong tập thật lượt đầu.
+2) Với 5 vị thế QA HPG/PVD/ACB/MBB/FPT: 10 bài liên quan hợp lệ, 13 liên kết mã. Ban đầu có một bài chỉ về FPT Retail bị gắn FPT; đã sửa, dùng danh sách pháp nhân khác cần loại khỏi ticker FPT và revalidate kết quả cũ khi đọc. Đã rà toàn bộ 10 bài còn lại theo title/summary.
+3) Khôi phục model từ case đường dẫn thiếu trên cùng QA DB: 10 tiêu đề phân loại thật, 2 positive/7 neutral/1 negative, 13.485 giây. Đây là dự đoán, không phải nhãn chuẩn/accuracy.
+4) Model thiếu: 300 mục vẫn thu, 10 bài liên quan vẫn hiển thị Chưa phân loại. RSS lỗi một phần, duplicate và empty portfolio cũng đã kiểm tra bằng tình huống QA tách riêng.
+5) Ba mẫu thật đủ 3 nhãn dự đoán: batch và nhập thủ công cùng nhãn, sai khác xác suất tối đa 1.75e-10.
+6) Hai worker Flask chung SQLite chỉ một scheduler; dừng leader thì follower tiếp quản. SQLite đọc từ tiến trình mới giữ đủ nhãn mà không nạp weights.
+7) Website chính đã có hai lượt tự động bắt đầu 23:55:03 ngày 29/11 và 00:10:03 ngày 30/11, đúng 15 phút; đều 300 mục, analyzed=0 vì cache hợp lệ. Mốc sớm hơn trên website chính đã phân loại 2 bài MBB. QA chu kỳ 1 phút cũng chạy lặp thật.
+8) Bộ test phát hành: 168 unittest đạt, xem docs/verification/multi-source-news/tests.txt. UI Edge 1440/390 không tràn ngang, không JS exception. Stock UI replay với model thật/lỗi mô phỏng cũng PASS. HPG stock live đã chạy tuần tự trước nửa đêm.
+9) ETag/Last-Modified và HTTP 304 có code/test kiểm soát; các feed thật lượt audit chưa trả validator. Không báo đã nhận 304 live.
+
+THIẾT KẾ DỮ LIỆU ĐANG DÙNG
+- Config nguồn: config/news_sources.json; chỉ fetch enabled + verified. NEWS_ENABLED_SOURCES chọn nhóm; CafeF legacy vẫn có provider riêng.
+- Company aliases: config/news_company_aliases.json; có source URL. Dùng cached listing đã có để bổ sung tên, không gọi FHSC từ worker tin.
+- Nguồn chỉ RSS title/summary (tối đa 600 ký tự), original_url, published_at/fetched_at giờ Việt Nam. Không tải toàn văn, không EDA/CSV.
+- Chống trùng URL; cross-source chỉ gộp khi title + summary đủ dài giống nhau, gần ngày, giữ provenance. Không xóa dấu +/- khi chuẩn hóa. Chỉ đánh dấu nghi trùng nếu chưa đủ căn cứ.
+- SQLite: migration bổ sung feed state, collection runs, lock/heartbeat, scheduler state và URL aliases. WAL + busy_timeout, transaction ngắn. Giữ DB/holdings cũ.
+- Tin được thu toàn bộ vào catalog; phân loại các tiêu đề liên quan vị thế. Khi thêm mã, tìm trong catalog đã lưu; khi xóa, feed không hiện mã đó. Một bài hỗ trợ nhiều mã.
+- PhoBERT dùng .pth mới, local tokenizer/config, strict load, eval/inference_mode, max_length 256. 0 negative/1 neutral/2 positive. Underthesea là tùy chọn theo config training, mặc định false vẫn giữ nguyên.
+- Batch mặc định 2 (1–8), CPU mặc định 2 thread. Chỉ dự đoán khi thiếu kết quả model/pipeline hiện tại. Lượt cache đầy đủ không nạp model. Signature nhẹ cho phép worker mới đọc đúng nhãn đã lưu; đổi file/config thì không dùng nhầm phiên bản.
+- Không thay nguồn giá, phân trang/limiter FHSC, công thức điểm, YoY hoặc định giá Quý/Năm. Các bộ PVD/HPG đã đối chiếu vẫn có registry, fixture tách riêng.
+
+CẤU HÌNH
+NEWS_PROVIDER=multi_source_rss
+NEWS_SOURCES_CONFIG=config/news_sources.json
+NEWS_ENABLED_SOURCES= (trống = các nguồn enabled trong JSON)
+NEWS_REFRESH_MINUTES=15
+NEWS_SCHEDULER_ENABLED=true
+NEWS_COLLECT_ON_STARTUP=true
+NEWS_RSS_RETRIES=1
+SENTIMENT_BATCH_SIZE=2
+SENTIMENT_CPU_THREADS=2
+Các khóa thật vẫn ở .env ignored; không in hay đưa lên frontend.
+Checkpoint: ai/sentiment/models/phobert_finetuned/phobert_finetuned.pth
+SHA-256: 1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9
+
+PHẦN CÒN LẠI KHÁC
+- Chốt công thức/phạm vi cho NIM/CIR/LDR và các tăng trưởng ngân hàng còn thiếu; giữ null nếu chưa có căn cứ.
+- Mở rộng tự động hóa đầu vào định giá cho nhiều mã/kỳ, nhất là cổ phiếu cuối kỳ và metadata cùng cơ sở. PVD/HPG vẫn có bản ghi bổ sung từ BCTC đã đối chiếu.
+- Cache TTL BCTC liên request mới vẫn cần xác nhận phạm vi FHSC cho phép; không nhầm với cache RSS đã triển khai.
+- Đánh giá accuracy PhoBERT trên dataset có version rõ, không suy từ 10 bài live hoặc 3 mẫu đối chiếu.
+- FireAnt EPS 971 của PVD vẫn thiếu metadata phương pháp để giải thích chênh.
+- ĐTCK và VietnamFinance: chỉ bật khi tìm và kiểm tra được RSS chính thức; không dựng URL giả.
+- Chỉ tạo commit/mốc Git khi được yêu cầu; không gộp các sửa đổi khác chưa review.
+
+TÀI LIỆU VÀ SCRIPT
+Báo cáo chính: docs/multi_source_news.html
+Số liệu: docs/verification/multi-source-news/summary.json
+Browser: docs/verification/multi-source-news/browser-result.json
+Chu kỳ 15 phút: docs/verification/multi-source-news/default-15-minute-cycles.json
+Stock live: docs/verification/user-url/multi-news-regression-network.json
+Audit nguồn: scripts/verify_rss_sources.py
+UI QA live và scenario tách biệt: scripts/verify_multi_source_news_ui.py (cần QA run.ps1/DB riêng và Playwright)
+Hồi quy stock: scripts/verify_stock_flow_repair.py (stock replay, model thật/lỗi mô phỏng)
+Các báo cáo cũ giữ nguyên số đo và ngày; mốc trước RSS: docs/SESSION_HANDOFF_2026-11-29.txt.
+
+BÀN GIAO RUNTIME CUỐI
+- Đã restart qua run.ps1, PID 6988 cổng 5000 tại 00:25 ngày 30/11; Python shared .venv và Vnstock 6.0.1. Dừng toàn bộ QA 5001–5003. Xác minh PID mới khi làm tiếp, không mặc định PID này còn đúng.
+- Startup collection 7 request / 300 mục / 1 URL mới / 299 URL đã có / analyzed=0 / 5.363 giây. Scheduler 900 giây; danh mục thật MBB có 2 bài, kho 303 URL.
+- /news desktop 1440 và mobile 390 HTTP 200, không JS exception/tràn ngang. Bằng chứng release-runtime.json, release-feed-5000.json, news-production-desktop/mobile.png trong thư mục verification/multi-source-news.
+
+UI/UX REFINEMENT — 30/11/2026
+- Đã chỉnh 8 trang, typography/lề/table/controls dùng chung qua usability.css; Chat AI lên header để không che nội dung. Reports gọn + mở chi tiết/Xem thêm; tin mobile thu gọn lọc/ops, Tổng quan chỉ 2 tin đại diện; portfolio form chỉ mở khi thêm/sửa.
+- 168 unittest + 6 ca định dạng JS đạt; 27 trạng thái QA và 24 trạng thái live ở 1440/1024/390 không tràn ngang/JS exception; tương tác QA đầy đủ, holdings/watchlist thật giữ nguyên.
+- Live Screener HPG 200 dùng cache, điểm 65.12/cơ bản77; phân tích mới503 do FHSC bảo trì. Phân tích đủ dữ liệu, Quý/Năm, tải chậm/partial/retry/stale dùng QA replay, không gọi đó là FHSC mới.
+- Báo cáo docs/usability_refinement.html; ảnh và proof docs/verification/usability-refinement; ZIP docs/screenshots/AI-Stock-UI-UX-before-after-2026-11-30.zip. Backend hiện trên5000 qua run.ps1; xác minh lại runtime/PID khi tiếp tục. Không sửa API, scorer, YoY, scheduler/PhoBERT hay nguồn giá.
+
+
+BIẾN ĐỘNG PHIÊN CẠNH GIÁ — 2026-11-30T17:32:10.985124+07:00
+- Live FHSC ACB/FPT/PVD technical/full HTTP200 trên5000 qua nút Phân tích. SSI khớp27→30/11. ACB19550→19600 (+50;+0,26%); FPT44600→46300 (+1700;+3,81%); PVD16550→17200 (+650;+3,93%) VND.
+- Root cause: header dùng technical.trend từ EMA50/EMA200; cả3GIẢM. Nay header dùng technical.session_change (hai phiên hợp lệ), tab Kỹ thuật ghi rõ xu hướng EMA. Giữ candleclose/open, scoring, YoY, định giá, PhoBERT.
+- Helper không tăng request hay dùng batch cache. FHSC không có final/closed, bar_final=null; UI ghi Dữ liệu nến ngày. Adjustment metadata chưa xác minh; SSI raw/adjusted khớp đúng hai ngày.
+- 178test/17,744s OK; 10ca mới. UI real cả3 khôngJSexception; QA replay redcandle/dayup, flat, down, missing, staleACB→FPT,390px đạt. Scoringobject trước/sau bằng nhau cả3.
+- Report docs/session_price_change_audit.html; chứng cứ docs/verification/session-change (source, network, ảnh/JSON, tests, scoped diff).
+- Restart qua run.ps1 PID28708 shared .venv Vnstock6.0.1. Xác minh lại PID/runtime trước khi dừng; 503 bảo trì ở mốc trước không còn chặn lượt này.
+
+
+OHLCV / SNAPSHOT — 01/12/2026
+- Đã tách cập nhật giá khỏi phân tích BCTC/PhoBERT. Thêm mã ở Watchlist hoặc mở lần đầu tự nạp12 nến + VNINDEX/VN30, SQLite upsert symbol/date; TTL giá300s PRICE_REFRESH_SECONDS, state/profile giữ qua restart, RLock chặn gọi trùng trong một process.
+- TB5 dùng5 đóng cửa; biến động5 dùng6 giá (t/t-5); RS là chênh điểm% với benchmark đúng2 ngày đầu/cuối. Missing theo từng metric, không phụ thuộc đã lưu5 snapshot phân tích. New analyzer five-day-v3; lịch sử v2 giữ nguyên4interval metadata.
+- Nến hôm nay không final bị loại khỏi số cuối phiên, dùng historical_daily trước ngày VN hoặc provider_closed. FHSC chưa có final/adjustment flag: không tuyên bố đã xác nhận metadata; không tự chỉnh giá.
+- Full analysis thành công tự lưu đúng1 ngày điểm + tín hiệu và append-only analysis_revisions, các ngày OHLCV tải về không có điểm giả. Phân tích nguồn lỗi không ghi đè điểm/tín hiệu cũ; price-only/stale score không tự sinh WATCH.
+- Live QA mới SSI:3req/4,95s; close19,10 avg19,19 return-4,50% RS-2,359414điểm%. HPG:3req/4,96s; close20,05 avg20,00 return-1,955990% RS+0,184596điểm%; full53req/91,58s, HTTP200, errors{}, final65,12/fundamental77; tự lưu phiên30/11. SSI tài chính có balance(year)NetworkError ở lượt trung gian, không dùng làm nghiệm thu điểm.
+- HPG hai lượt refresh3req/lượt không trùng khóa, refresh với cache profile cuối3req rồi processFlaskmới0req; giá/điểm/tín hiệu còn nguyên. UI QA replay missing4price/BADsource/retry/stale/5screens/390px đạt.
+- 197 unittest/36,663s OK, 2legacy scripts PASS, JS syntax/diffcheck PASS. Báo cáo docs/snapshot_history_improvement.html; chứng cứ docs/verification/snapshot-history.
+- Website5000 đã dùng bản cuối qua run.ps1; PID37224, shared .venv, Vnstock6.0.1/oapi0.1.2. GETmonitorSSI có đủprice nhưng không bịa tín hiệu. Sáu watch symbols đều giá30/11, checksum watchlist6/holdings1/scoring18/recommendations12 giữ nguyên. RSS900s tiếp tục riêng.
+- Nút Tổng quan Cập nhật dữ liệu giá chỉ gọi /api/prices/refresh; EOD cũ API/CLI vẫn còn. Muốn có điểm/tín hiệu mới: bấm Phân tích. Không tạo commit; bảo toàn working tree khác.
+
+- Release cuối: PID51300 qua run.ps1; 197tests/23.482s OK; guard aggregate + monitor không tự WATCH khi thiếu điểm hiện hành, helper chuẩn hóa mã thường. Website5000 GETmonitorSSI đã kiểm tra lại, checksum bốn bảng người dùng giữ nguyên.
+
+
+DURABLE ANALYSIS / RỜI TRANG — 01/12/2026
+- Root: frontend full GET nằm trong double RAF sau technical, pagehide abort, full bundle chỉ ở RAM trang; SQLite cũ chỉ có snapshot. Baseline live HPG55req/91,716s; rời trướccallback0full; quay lại mất mã/tải lại.
+- Mới: POST /api/analysis-jobs ACK rồi 1worker/SQLite qua OSlock chạy kỹ thuật→tài chính. Queue/parts/result/status/last_success persistSQLite, uniqueactivekey(symbol,chartdays,sources,config hash). GETstate/progress/recent không gọiFHSC, replay0extra. Worker dùng requestcontext/gfinancialcache; freshjob bỏ qua globalfinanceRAM cũ. Kỹ thuật dùng lại trongfull, không tải OHLCV lần2.
+- UI nhớ symbol/tab/QuýNăm, explicitlink thắng mã nhớ, sidebar restore/recent/F5/twotabs/pageshow; oldresponse không ghi sai mã. Refresh chủ động, lỗi giữ chart+lastgood. Processkill thành interrupted, có retry, không vôhạn.
+- Live run.ps1 QA HPG54req/89,878s; ACB62req/102,868s thực thi +40,592s queue, fundamental65 partial; HPGfund77/final65,12. FinalfreshQA54req/90,269s; một lượt balancequarterNetworkError40req/68,444s giữlastgood, retry thànhcông. Lượt25req warmtrung gian không đại diện freshcuối.
+- Chính URL5000 sau restart: PID34252, Pythonshared.venv Vnstock6.0.1/oapi0.1.2; HPG jobaedf7967193642768d54685f373f8ee2, ACK0.127s, 54FHSC/90.429s, complete khi ởReports; quaylại/F50FHSC, chart30/11 giá20,05. Watchlist7/holdings1 checksumgiữ, điểm/tín hiệuHPG cập nhật bởi phân tíchthật. QA5004 đã dừng.
+- 216unittest/29.171s OK, 19ca mới; JSsyntax/scopeddiffPASS. Browserreplay503/retry/F5/queue/390pxPASS. Screener+legacyfull regression bằngreplay, legacytechnical HTTP200 bằngFHSCthật; không gọiScreenerlive trong lượt này. Công thức/YoY/valuation/PhoBERT/RSS900s giữnguyên.
+- Report docs/analysis_resume.html; proof docs/verification/analysis-resume/summary.json,release-live.json,release-chart.png,scoped-diff.patch,tests.txt; scripts/verify_analysis_resume_live.py,verify_analysis_refresh_live.py,verify_analysis_resume_ui.py,verify_analysis_job_regression.py,verify_analysis_resume_release.py.
+- Repo thực tế D:\Graduate project\Graduate project, workspace “Stock_project-main - Copy” không tồn tại. Khôngreset/commit cácsửa khác. Xácminh runtimePID hiệnhành trước khi restart sau này.
+
+
+02/12/2026 — Exchange EOD implemented/enabled, current Flask5000 PID24116. 240 unittest pass, 17 scheduler tests. Report docs/exchange_eod_scheduler.html. Live FHSC HPG 01/12 complete; 02/12 unconfirmed (no final flag). SQLite queue/OS leader and worker locks; union watchlist+holdings; HOSE14:45 other15:00 VN; verified2026 calendar only; bounded overnight confirmation. User secrets never logged. QA5007/5008 stopped; main5000 left running.
+
+02/12/2026 RS ACB fixed: legacy holiday bar24/11 shifted five-day start. Shared verified calendar filters on read+ingest, no deletion. Start23/11 end01/12; RS VNINDEX1.4946649635 / VN30 .5714011910 points%. Actual gateway ACB+indices matched; Flask restart/run.ps1 UI passed;244 unittest pass. Report docs/rs_acb_calendar_fix.html.
+
+03/12/2026 ChatAI v1: immutable analysis_chat_contexts in SQLite; scoped turns percontext/mode/period. No FHSC/BCTC calls in chat. Three deterministic suggestions, free-text Ollama; real glm-4.7-flash times out (two attempts), not verified success.255 tests pass. Browser real saved PVD Q/Y and monitor, controlled stale responses/offline/partial pass. Main5000 through run.ps1 PID34728. Report docs/analysis_chat_v1.html includes3actual template demo conversations.
+
+03/12/2026 Qwen/RSS release: main5000 PID46632 via run.ps1. Installed qwen3:4b-instruct-2507-q4_K_M ID0edcdef34593 atD:/AIStock-Ollama/models; UserOLLAMA_MODELS/NUM_PARALLEL set, GLM all files retainedC oldstore/no fallback. Centralconfig/llm.json4096/512/2m/1slot. Real article1 cold53.921s,warm3.344s,SQLite .109s; realOllamaofflinecache .016s. Fullbody+number/date verified; description QA uses realQwen.270 tests pass. AnnualPVD datehallucination fixed by contextisolation +guard/historyv2. Final startup/status/cache does not loadmodel. Reportdocs/qwen_rss_chat.html. QA5009 stopped; Ollama11434 kept running.
+
+03/12/2026 Market chat lookup: frozen chart + price/benchmark history in analysis_chat context; agent/market_lookup.py natural RSI/MACD/EMA/price/relative strength, followup period state, mismatch saved-job links. VN30 UI units corrected to percentage points. Actual PVD12/01 RSI50.74(previous53.42),close16.95,5D+3.99%,RSVNINDEX+5.23pp/VN30+4.31pp.10browser queries with actualOllamaoff:0FHSC,0generation,healthchecks separate.295tests pass; finalPID39232. Qwen11434 restored; main5000 throughrun.ps1. Reportdocs/market_chat_lookup.html.
+
+03/12/2026 Global Chat release: repo actual D:\Graduate project\Graduate project. Flask5000 PID37112 via run.ps1; shared .venv / package Vnstock6.0.1. SQLite global conversations+turns+explicit job watches; immutable source records. Latest per metric, pinned historical context, ticker/window/mode followups, local rankings/comparison/news search, article reader/Qwen reused. No implicit FHSC/BCTC/RSS/PhoBERT from chat. 13real saved-data UI turns0FHSC/0Ollama, lookup15-266ms; 6realOllama-off queries0 and cachedsummary0generation. Real Vietstock article11 Qwen summary21.375s (2HTTP/1generation), periodquestion5.328s(1generation); switch article1 during pending retained exact turn. QA distinct rank winners/zero/dates/empty/partial passed.319fulltests63.515s+74targeted13.360s OK. After restart restored14turns, historicalPVD cutoff27Nov explicit/0HTTP. Existing screener saved-table/sort and analysisHPG reusedjob UI pass; job count16unchanged. No fresh screener/FHSC financial run in this task. Model qwen3:4b-instruct-2507-q4_K_M D:\AIStock-Ollama\models; Ollama11434 restored; QA5011 stopped. Report docs/global_chat.html; proof docs/verification/global-chat. Keep all unrelated working changes; no commit/reset.
+
+
+Global chat final running PID 21956; final price-only cutoff response has no irrelevant indicator warning/action.24focused tests passed10.576s;319full+74related prior OK. Runtime proof docs/verification/global-chat/runtime-final.json.
+
+03/12/2026 Scrollbar refinement: only static/css/usability.css appended from line360. Navy tracks, #52677B/#71899D native8px scrollbar, HC native reset, sidebarauto/no gutter and nonshrinkingcontent; screener/watchlist natural-height tables, horizontal-only overflow range; watchlabel/meta/actionwrapping min1080.35browserbeforeaftercases Edge1440/1024/390/short540 passed; wheel table420->page420; native drag296, touch185, keyboard/endcolumns/settingsreachable/HC passed; pixelcolors exact. Shared live watchlist payload captured once then browser replay; 1/40rowDOMfixtures noDB writes. Reportdocs/scrollbar_theme.html; proofsdocs/verification/scrollbars. No backend/API/JS/Netlify changes or dependency installs.
+
+
+=== 2026-12-03 — Chat wording + current-system audit ===
+Repo D:/Graduate project/Graduate project. Report docs/verification/system-audit/report.md. Source fingerprint1290b1b40cc1a8ab; HEADcd0f683 dirty preserved. Fresh final333unittest PASS111.968s. User cases39:36pass,2fail(M04Reportsno_triggerfallbackWATCH;F04legacyPVDsummary28vsscoringv2fundamental51),1unverified(independentPhoBERTtestset/F1). HPG live FHSC51HTTP,price12.172s/full96.03s,job964db11145ff4396a0570912e97ce6ce; leave/F5/twotabs samejob. PVD historical replayEPS975.4242317/PE16.608158/PB0.8744448,YoY25.01/-70.5,annualunchanged. Qwen real article13.625s; physically-offOllama localchat stillworks,0FHSC/0Ollama. Fixed loading-context chat guard and frozen followup dates; new localcontextprompts and naturallanguage presenter.31photos viewed,linkschecked,keyscanned. MainFlask5000PID46248 via run.ps1 stayson; QA5012stopped. CLIollama servePID16660 uses D:/AIStock-Ollama/models; tray stopped because it silently used other C store. Do not restart oldtray without fixing its modeldirectory. Personalwatchlist7/holdings1 exactrows unchanged; allmutations usedQA DBs. No modelweights/pipeline/formula changes.
+
+
+=== 2026-12-04 — close M04/F04 display audit ===
+Display fingerprint babb8e6ae47682a1 on dirty cd0f683. Changed static/js/common.js (signalInfo/fundamentalAssessment), reports_page.js, analysis_page.js, dashboard_page.js; tests/test_display_result_consistency.py 11 targeted regressions. No formula/data/schema/model changes. M04 PVD2026-12-01 empty-signals no longer defaults toWATCH inReports/Dashboard; PVD2026-11-30 explicitWATCH remains. F04 PVD2026-11-20Q3/2026 overview usesfundamental component51 matchingstrip,legacy28 preserved. Four matched1440x900 photos,scrollM04=0/F04=381,sourceJSON/rows unchanged. Current report docs/verification/system-audit/report.md; detailed/evidence fixes-20261203/. Original report report-before-20261203.md. Reran39user cases:38pass/0fail/1unverified,0inherited.344unittests pass87.056s. LatestHPGlive job69f8e10aaec145a3a76ba1bf16d297c3 price9.381s/full94.848s/53FHSC HTTP,complete;leave/F5/twotabs samejob. PhoBERTreal inference works,independent eval still unverified: externalCSV D:/Sentiment VietNam/final_dataset.csv9903labels(0:2022,1:4397,2:3484),no split/hashlineage todeployed1b8674...;repooldreport2008tests/labelnames reversed,externaloldpth2d6a...different;D:/phobert_finetuned.pthmatchesdeployed. Do not claimmacroF1. Main5000 stayson,QA5012stopped,OllamaCLIrestoredDstore. Personalwatchlist/holdings exactrowsunchanged.
+
+
+=== 2026-12-06 — sealed release + actual Flask PhoBERT lineage ===
+HEADcd0f683 unchanged, dirty. Seal docs/verification/system-audit/sealed-20261206/report.md andversion-seal.json. FiveM04/F04sourcehashes +fourimagesmatch lastaudit. requirements.txt changedafterpreviousrun (Dec4 13:15); documented separate, no packagechangesmade. Fresh344unittestsPASS105.162s;39usercasesNOT rerun,38/0/1historical evidencepreserved. ActualFlaskQA5012 launchedrun.ps1 withobservation-onlyPYTHONPATHhook,stoppedafterprobe. torch.loadactualpath ai/sentiment/models/phobert_finetuned/phobert_finetuned.pth SHA1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9,weights_onlyTrue;pipelinec262071...unchanged,localPhobertTokenizer,labels0negative1neutral2positive,clean_text_v1,segmentationfalse,tokenizermax256,paddingTrue,truncationTrue;observedshort18tokens,long722->256. Underthesea8.3installedbutnotused. Goldindependenttestunverified;external9903CSVnotcertifiedsplit,old2008testreport/PNGfound withreversedclassnamesandnocheckpointhashlink. Missingtestgold+splitIDs/hashmanifest+train-valtexts/hashes+finaltrain/preprocessingconfig;oldpredictions/metricsoptionalforcomparison. No independentF1reported/no re-split/no selfgold.
+
+
+=== 2026-12-06 — PhoBERT reproducibility + clean environment ===
+Report docs/verification/system-audit/repro-20261206/report.md. Samecd0f683dirty. ActualnewWin64Python3.12.10venv Temp/ai-stock-clean-20261206-f8de87d5,no systempackages. Originalrequirements install failedvnstock6.0.1notonPyPI. Addedofficial--extra-index-url https://vnstocks.com/api/packages withpinsunchanged,Python>=3.12comment;READMEupdated. Pipinstallfixedexit0,pipcheckpass,pipfreeze/resolvedsnapshot saved. Flaskvia run.ps1 -Python clean -Port5012 verifiedruntime;real .pthSHA1b867443...f9da9,localtokenizer,0negative1neutral2positive,cleanv1/Undertheseafalseunchanged,actual722->256tokens. Manual3titles vsrealRSSparser/modelusinglocalHTTPXMLfixture:preparedtext+nonpadIDs/maskidentical3/3;HPGmanual24vsRSS29due5pad,othersfullvectorssame. EDAcurrentraw10036->final9903replayedorderedtext+labelsame;currentEDAclean vsbackendclean0differencesall10036. Stillnoexecution/dataset/checkpointhashmanifestlinktolasttrain;doNOTclaimtrainpreprocessingverified,Undertheseastaysoff,noF1. Cleanenv22targetedtestsPASS4.668s;liveFHSCscreenerHPG200complete1row24.432s;analysisjob a652331dd8c8427586d4ec9191da57e9complete101.801s,noerrors,price20.0. RSSfixtureclassified3,notliveCafeFtitles. QASQLiteonly;normalScreenerrouteupdatedsharedbatch_results/web_screener_latest.jsonwithnewHPGresult,disclosedreport(notclaimedpreserved). M04/F04files+imageshashesunchanged. QAserverstopped,venvkeptforreproduction. No39/344fullrerunthisturn.
+
+
+=== 2026-12-06 — newly supplied train notebook provenance ===
+Report docs/verification/system-audit/provided-train-20261206/report.md. New D:/2_0_model_prototyping_ipynb (1).ipynb SHA7794cc... differs old metadata notebook; cell8 actual Underthesea assignment then cell9 segmented head output then cell13 tokenize same text max256, labels0negative1neutral2positive. EDAcell24 exports clean text renamed text. CSV row1210(line1212) traces raw row1211 ->clean->CSV->segment->tokenize. Current Underthesea8.3 replay21tokens vsactualFlaskmanual/RSS23tokens(segfalse); manual/RSS exact text/IDs/maskequal. Real1b867443...f9da9 loadedQA5012 run.ps1 cleanvenv, syntheticRSS1fetched/matched/analyzed; allHTTP200; QAstopped. Trainversions/checkpoint-exportlineage stillnotverified so NO config/model/source changes. Most important: 1981test_dataset actuallyeval_dataset everyepoch +load_best_model_at_end, henceNOTindependentholdout; savedmacro.98notindependenttestquality. Needrun-checkpointhash+Undertheseaversion/localtokenizerassets; independenthumanlabelholdout+trainvalIDs/textmanifest. 9M04F04hashesmatch. HEADcd0f683dirty;no39/344rerun.
+
+
+=== 2026-12-06 — validation deployment configuration selection ===
+Report docs/verification/system-audit/config-selection-20261206/report.md. Original D:/phobert_finetuned.pth and actualFlaskpth SHA1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9 byteequal; exportD:/Graduate project/phobert_model.zip safetensors+6assets equal local, historicalrunlinkstillunverified (noPhoBERTtrainer_state/originalUndertheseaversion). Controlled1981reconstructedvalidation sameweights/model/localtokenizer/batch8/max256/CPU2: offmacroF1.8712300530 (negative.8556566970/neutral.8674443266/positive.8905891354,252wrong); on8.3macro.9795857259 (.9766297663/.9771167048/.9850107066,40wrong),accuracy.979808177688 matchesnotebook. NOTindependenttest. Chose deploymentUndertheseatrue basedvalidation, NOTclaimtrainlineage. Updatedmetadataevidence+true,.env/.env.exampleflagtrue,requirementsunderthesea==8.3.0,README. ActualQArun.ps1bothmodes3manual/RSSfixturetext/nonpadIDs/maskparity;1batchpaddingdifferenceexpected. SameQASQLiteoff->on3reanalyzed then0cache; oldlabelsnotshown. Postmetadatadefaultwithoutoverrideconfirmedtrue,21tokensmatchingnotebookreplayIDs/mask;newversion91471c36af3af9d0d2f1ccb77df57a086d53a9ec43ee47f2002ecf5e4a97afef. 56targetedtestsPASS7.645s,not344/39rerun;9M04F04hashesmatch. QAallstopped; mainFlaskNOTrestarted sooldprocessneedsrun.ps1restarttoapply.env. final-rss-holdout/README.txtreserved,NOindependentgoldyet; noRSSqualitysetusedforselection. No weights/formula/stockdatachanges;HEADcd0f683dirtypreserved.
+
+
+=== 2026-12-06 — real Flask configuration and blind RSS annotation workbook ===
+Reportdocs/verification/system-audit/rss-holdout-20261206/report.md. Initiallyno5000listener;startedmainrun.ps1 sharedvenv, webPID32956,parent38876,launcher27888. ActualloaderobservedpthSHA1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9,Underthesea8.3.0true,localPhobertTokenizer,max256,pipeline91471c36af3af9d0d2f1ccb77df57a086d53a9ec43ee47f2002ecf5e4a97afef. SelectedrealcatalogVnEconomytitlemanual/RSS17contenttoken/labelsidentical;newcacheversionconfirmed; oldsampleexcludedifpresentpool. MainEOD/RSSscheduleractiveasconfigured,backgroundFHSCrequestsobservednotcausedbyMLprobe; personalholdingsunchanged. Mainleft running; observation-onlyPYTHONPATHhooksfilteredtoselectedtitle. Reservedpoolhad0samples;harvest7publicconfiguredRSSfeedsonepass300rows/4sourcesall200. FixedrawCSVdelimiterURLscreening viarescreen savedXML(noHTTPagain),compared9903finaltitles+10036rawURLs;8dupURLexcluded2nearRSSquarantined290eligible30Nov-6Dec2026. Limitsmissingoriginalsplitmanifest/semanticdupcoverage. Frozenfinal-rss-holdout/evaluation-manifest.json;nohumanlabels/modelpredictionsusedforpoolselection. Exceloutputs/rss-holdout-20261206/AI_Stock_RSS_gan_nhan.xlsx3sheetsGánnhãn/Hướngdẫn/Ràtrùng,290blanklabels,7fields,3dropdownlabels,300nativeURLlinks,nohiddenmodeloutputs;rendered/viewedall3/style/formula/XMLcheckspass. NativeExcelUI not tested. scripts/evaluate_phobert_rss.py +test_phobert_rss_evaluation.py (18targetedcontract/preprocesspass);blankfilevalidationexit2beforepredictor. Evalcommandinoutputs/.../LENH_DANH_GIA.txt,NOTRUNqualityuntillabeled. F1.97959validationselectiononly;N05pending. HEADcd0f683dirty,no344/39rerun;9M04F04hashesretained.
+
+
+=== 2026-12-06 — watchlist analysis navigation UX ===
+Reportdocs/verification/watch-analysis-ux-20261206/report.md;HEADcd0f683dirtypreserved. Mainrun.ps15000PID30152kepton, sharedvenv/Vnstock6.0.1. Changedwatchtemplate/JS,analysisJS/template,chatbotJS,usabilityCSS,sharedEODstatuspresentation,chat_prompts.py+3regressions. Sevenrealwatchrowsheight1161->545desktop,1210->545mobile. Ticker/dateclose/change/signalprioritized;FRT/MWG/DGWprices4Decvssignals20Novexplicitold;time/actionsdetails. Sessionfilter/sort/X/Yrestoretested1440Y1567and390Y1740X350;stickyfirstcol/nativepan+wheel/lastactions/pageYgood. SavedPVDDec1job610265...linkedid/tab/hashpreserved,Back/sidebar/F5restore0newjobs;mainactualendpointsjobcount18->18. Monitorrelatedgroups,backendstatesmissing/zero/no-trigger/failednotinvented. Chat<=3onlyanswerableprompts RSIprevspec14/1D andavailablebench0valid;visualviewportmobile/focusTab/Esc;newcyancontrast. QAworkerHPGcopiedDB1tech1fullcontinuesafterleave/duplicatejoined;QApartialfinancekeepschart. Core16+extra3+native1+main2browserchecks. 359fullunittestPASS104.339s;thenfinalURL/CSSpolishbrowserchecked. Beforeafter1440/390samefrozenrealpayload/scroll0or360;chatQApairedsameconversation. CUAhelpersfailedinvalidcwd,EdgePlaywrightfallbackafterComputerUseskill. Physicalphone/realkeyboardunverified,nofreshFHSCanalysisrun. PhoBERTfrozen9hashesunchanged. QAserverPID17336stoppedatcompletion;mainkepton.

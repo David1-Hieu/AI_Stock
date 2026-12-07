@@ -1,0 +1,508 @@
+[
+  {
+    "request_id": "90b4fa696cfc",
+    "pid": 46972,
+    "method": "GET",
+    "path": "/api/screener/latest",
+    "status": 200,
+    "seconds": 0.003,
+    "fhsc_http_count": 0,
+    "fhsc": []
+  },
+  {
+    "request_id": "37bba7465765",
+    "pid": 46972,
+    "method": "POST",
+    "path": "/api/screener/run",
+    "status": 200,
+    "seconds": 29.71,
+    "fhsc_http_count": 18,
+    "fhsc": [
+      {
+        "at": "2026-11-26T01:28:29.446000",
+        "method": "GET",
+        "path": "/market/quotes/stocks/ACB/history",
+        "params": {
+          "from": [
+            "1660842000"
+          ],
+          "to": [
+            "1795712399"
+          ],
+          "resolution": [
+            "1D"
+          ]
+        },
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:28:30.739000",
+        "method": "GET",
+        "path": "/market/company-financial/analysis",
+        "params": {
+          "symbol": [
+            "ACB"
+          ],
+          "period": [
+            "annual"
+          ]
+        },
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:28:32.411000",
+        "method": "GET",
+        "path": "/market/v2/financial-statement/statement",
+        "params": {
+          "symbol": [
+            "ACB"
+          ],
+          "type": [
+            "income-statement"
+          ],
+          "period": [
+            "quarterly"
+          ],
+          "page": [
+            "1"
+          ]
+        },
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:28:34.080000",
+        "method": "GET",
+        "path": "/market/v2/financial-statement/statement",
+        "params": {
+          "symbol": [
+            "ACB"
+          ],
+          "type": [
+            "balance-sheet"
+          ],
+          "period": [
+            "annual"
+          ],
+          "page": [
+            "1"
+          ]
+        },
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:28:36.087000",
+        "method": "GET",
+        "path": "/market/v2/financial-statement/statement",
+        "params": {
+          "symbol": [
+            "ACB"
+          ],
+          "type": [
+            "cash-flow"
+          ],
+          "period": [
+            "quarterly"
+          ],
+          "page": [
+            "1"
+          ]
+        },
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:28:37.416000",
+        "method": "GET",
+        "path": "/market/stocks/ACB/profile",
+        "params": {},
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:28:39.088000",
+        "method": "GET",
+        "path": "/market/quotes/stocks/HPG/history",
+        "params": {
+          "from": [
+            "1660842000"
+          ],
+          "to": [
+            "1795712399"
+          ],
+          "resolution": [
+            "1D"
+          ]
+        },
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:28:40.737000",
+        "method": "GET",
+        "path": "/market/company-financial/analysis",
+        "params": {
+          "symbol": [
+            "HPG"
+          ],
+          "period": [
+            "annual"
+          ]
+        },
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:28:42.419000",
+        "method": "GET",
+        "path": "/market/v2/financial-statement/statement",
+        "params": {
+          "symbol": [
+            "HPG"
+          ],
+          "type": [
+            "income-statement"
+          ],
+          "period": [
+            "quarterly"
+          ],
+          "page": [
+            "1"
+          ]
+        },
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:28:44.074000",
+        "method": "GET",
+        "path": "/market/v2/financial-statement/statement",
+        "params": {
+          "symbol": [
+            "HPG"
+          ],
+          "type": [
+            "balance-sheet"
+          ],
+          "period": [
+            "annual"
+          ],
+          "page": [
+            "1"
+          ]
+        },
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:28:45.738000",
+        "method": "GET",
+        "path": "/market/v2/financial-statement/statement",
+        "params": {
+          "symbol": [
+            "HPG"
+          ],
+          "type": [
+            "cash-flow"
+          ],
+          "period": [
+            "quarterly"
+          ],
+          "page": [
+            "1"
+          ]
+        },
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:28:47.417000",
+        "method": "GET",
+        "path": "/market/stocks/HPG/profile",
+        "params": {},
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:28:49.080000",
+        "method": "GET",
+        "path": "/market/quotes/stocks/PVD/history",
+        "params": {
+          "from": [
+            "1660842000"
+          ],
+          "to": [
+            "1795712399"
+          ],
+          "resolution": [
+            "1D"
+          ]
+        },
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:28:50.751000",
+        "method": "GET",
+        "path": "/market/company-financial/analysis",
+        "params": {
+          "symbol": [
+            "PVD"
+          ],
+          "period": [
+            "annual"
+          ]
+        },
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:28:52.426000",
+        "method": "GET",
+        "path": "/market/v2/financial-statement/statement",
+        "params": {
+          "symbol": [
+            "PVD"
+          ],
+          "type": [
+            "income-statement"
+          ],
+          "period": [
+            "quarterly"
+          ],
+          "page": [
+            "1"
+          ]
+        },
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:28:54.089000",
+        "method": "GET",
+        "path": "/market/v2/financial-statement/statement",
+        "params": {
+          "symbol": [
+            "PVD"
+          ],
+          "type": [
+            "balance-sheet"
+          ],
+          "period": [
+            "annual"
+          ],
+          "page": [
+            "1"
+          ]
+        },
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:28:55.739000",
+        "method": "GET",
+        "path": "/market/v2/financial-statement/statement",
+        "params": {
+          "symbol": [
+            "PVD"
+          ],
+          "type": [
+            "cash-flow"
+          ],
+          "period": [
+            "quarterly"
+          ],
+          "page": [
+            "1"
+          ]
+        },
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:28:57.513000",
+        "method": "GET",
+        "path": "/market/stocks/PVD/profile",
+        "params": {},
+        "status": 503
+      }
+    ]
+  },
+  {
+    "request_id": "367d8e26b9fc",
+    "pid": 46972,
+    "method": "GET",
+    "path": "/api/analysis-data/HPG",
+    "status": 503,
+    "seconds": 0.125,
+    "fhsc_http_count": 1,
+    "fhsc": [
+      {
+        "at": "2026-11-26T01:29:00.922000",
+        "method": "GET",
+        "path": "/market/stocks/HPG/profile",
+        "params": {},
+        "status": 503
+      }
+    ]
+  },
+  {
+    "request_id": "f13cdcecc7b2",
+    "pid": 46972,
+    "method": "GET",
+    "path": "/api/analysis-data/HPG",
+    "status": 503,
+    "seconds": 0.887,
+    "fhsc_http_count": 1,
+    "fhsc": [
+      {
+        "at": "2026-11-26T01:29:02.594000",
+        "method": "GET",
+        "path": "/market/stocks/HPG/profile",
+        "params": {},
+        "status": 503
+      }
+    ]
+  },
+  {
+    "request_id": "dad217e86c72",
+    "pid": 46972,
+    "method": "GET",
+    "path": "/api/screener/latest",
+    "status": 200,
+    "seconds": 0.004,
+    "fhsc_http_count": 0,
+    "fhsc": []
+  },
+  {
+    "request_id": "c3c6d38471ef",
+    "pid": 46972,
+    "method": "POST",
+    "path": "/api/screener/run",
+    "status": 200,
+    "seconds": 8.461,
+    "fhsc_http_count": 6,
+    "fhsc": [
+      {
+        "at": "2026-11-26T01:30:00.038000",
+        "method": "GET",
+        "path": "/market/quotes/stocks/HPG/history",
+        "params": {
+          "from": [
+            "1660842000"
+          ],
+          "to": [
+            "1795712399"
+          ],
+          "resolution": [
+            "1D"
+          ]
+        },
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:30:01.304000",
+        "method": "GET",
+        "path": "/market/company-financial/analysis",
+        "params": {
+          "symbol": [
+            "HPG"
+          ],
+          "period": [
+            "annual"
+          ]
+        },
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:30:02.973000",
+        "method": "GET",
+        "path": "/market/v2/financial-statement/statement",
+        "params": {
+          "symbol": [
+            "HPG"
+          ],
+          "type": [
+            "income-statement"
+          ],
+          "period": [
+            "quarterly"
+          ],
+          "page": [
+            "1"
+          ]
+        },
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:30:04.630000",
+        "method": "GET",
+        "path": "/market/v2/financial-statement/statement",
+        "params": {
+          "symbol": [
+            "HPG"
+          ],
+          "type": [
+            "balance-sheet"
+          ],
+          "period": [
+            "annual"
+          ],
+          "page": [
+            "1"
+          ]
+        },
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:30:06.681000",
+        "method": "GET",
+        "path": "/market/v2/financial-statement/statement",
+        "params": {
+          "symbol": [
+            "HPG"
+          ],
+          "type": [
+            "cash-flow"
+          ],
+          "period": [
+            "quarterly"
+          ],
+          "page": [
+            "1"
+          ]
+        },
+        "status": 503
+      },
+      {
+        "at": "2026-11-26T01:30:07.964000",
+        "method": "GET",
+        "path": "/market/stocks/HPG/profile",
+        "params": {},
+        "status": 503
+      }
+    ]
+  },
+  {
+    "request_id": "fee87122e97d",
+    "pid": 46972,
+    "method": "GET",
+    "path": "/api/analysis-data/HPG",
+    "status": 503,
+    "seconds": 0.121,
+    "fhsc_http_count": 1,
+    "fhsc": [
+      {
+        "at": "2026-11-26T01:30:11.269000",
+        "method": "GET",
+        "path": "/market/stocks/HPG/profile",
+        "params": {},
+        "status": 503
+      }
+    ]
+  },
+  {
+    "request_id": "56dfe7b27c5a",
+    "pid": 46972,
+    "method": "GET",
+    "path": "/api/analysis-data/HPG",
+    "status": 503,
+    "seconds": 0.878,
+    "fhsc_http_count": 1,
+    "fhsc": [
+      {
+        "at": "2026-11-26T01:30:12.931000",
+        "method": "GET",
+        "path": "/market/stocks/HPG/profile",
+        "params": {},
+        "status": 503
+      }
+    ]
+  }
+]

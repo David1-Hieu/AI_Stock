@@ -1,0 +1,2 @@
+import {browser} from './cdp.mjs';
+const b=await browser(); const p=await b.tab(1440,900); await p.nav('http://127.0.0.1:5014/analysis/PVD?job=6102659202a041488b018a4a984c1783','#analysisQuote .instrument-price'); console.log(b.version.Browser,await p.eval('document.querySelector("#analysisQuote").innerText')); await p.screenshot('outputs/ui-ux-v5/_qa/cdp-proof.png'); await p.close(); await b.close();

@@ -1,0 +1,92 @@
+{
+  "version": "recommendation-v2",
+  "quality_bands": {
+    "STRONG": 80,
+    "GOOD": 65,
+    "NEUTRAL": 50,
+    "WEAK": 0
+  },
+  "tactical_rules": {
+    "return_5d": {
+      "positive_threshold": 3.0,
+      "negative_threshold": -3.0,
+      "positive_points": 2,
+      "negative_points": -2
+    },
+    "relative_strength_vnindex": {
+      "positive_threshold": 2.0,
+      "negative_threshold": -2.0,
+      "positive_points": 2,
+      "negative_points": -2
+    },
+    "relative_strength_vn30": {
+      "positive_threshold": 2.0,
+      "negative_threshold": -2.0,
+      "positive_points": 1,
+      "negative_points": -1
+    },
+    "technical_score_change": {
+      "positive_threshold": 5.0,
+      "negative_threshold": -5.0,
+      "positive_points": 2,
+      "negative_points": -2
+    },
+    "macd": {
+      "bullish_points": 1,
+      "bearish_points": -1
+    },
+    "rsi": {
+      "balanced_min": 45.0,
+      "balanced_max": 65.0,
+      "overbought": 70.0,
+      "weak": 35.0,
+      "balanced_points": 1,
+      "extreme_points": -1
+    },
+    "drawdown_5d": {
+      "warning_threshold": -5.0,
+      "warning_points": -1
+    }
+  },
+  "tactical_states": {
+    "POSITIVE": 4,
+    "CONSTRUCTIVE": 2,
+    "CAUTION": -2,
+    "NEGATIVE": -5
+  },
+  "action_matrix": {
+    "STRONG": {
+      "POSITIVE": "ACCUMULATE_ON_PULLBACK",
+      "CONSTRUCTIVE": "HOLD_OR_WATCH",
+      "NEUTRAL": "HOLD_OR_WATCH",
+      "CAUTION": "WATCH",
+      "NEGATIVE": "CAUTION"
+    },
+    "GOOD": {
+      "POSITIVE": "HOLD_OR_WATCH",
+      "CONSTRUCTIVE": "HOLD_OR_WATCH",
+      "NEUTRAL": "WATCH",
+      "CAUTION": "CAUTION",
+      "NEGATIVE": "REDUCE_OR_EXIT_REVIEW"
+    },
+    "NEUTRAL": {
+      "POSITIVE": "WATCH",
+      "CONSTRUCTIVE": "WATCH",
+      "NEUTRAL": "WATCH",
+      "CAUTION": "CAUTION",
+      "NEGATIVE": "REDUCE_OR_EXIT_REVIEW"
+    },
+    "WEAK": {
+      "POSITIVE": "WATCH",
+      "CONSTRUCTIVE": "WATCH",
+      "NEUTRAL": "CAUTION",
+      "CAUTION": "REDUCE_OR_EXIT_REVIEW",
+      "NEGATIVE": "REDUCE_OR_EXIT_REVIEW"
+    }
+  },
+  "confidence": {
+    "high_min_evidence": 6,
+    "high_min_abs_tactical_score": 3,
+    "medium_min_evidence": 4
+  }
+}

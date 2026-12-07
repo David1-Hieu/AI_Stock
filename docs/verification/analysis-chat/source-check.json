@@ -1,0 +1,5 @@
+{
+  "FHSC_HTTP_requests_in_first_browser_run_process_log": 0,
+  "chat_requests": 3,
+  "scope": "Full log from run.ps1 restart for browser-live run, which contains real Ollama timeout; no FHSC request observed"
+}

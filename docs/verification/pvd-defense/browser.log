@@ -1,0 +1,82 @@
+2026-11-22 21:31:59,141 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-11-22 21:31:59,196 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-11-22 21:31:59,279 | INFO | fundamental | Chu\u1ea9n ho� b\u1ea3ng income t\u1eeb d\u1ea1ng ch\u1ec9 ti�u x k\u1ef3 sang k\u1ef3 x ch\u1ec9 ti�u: 55 d�ng, 23 c\u1ed9t
+2026-11-22 21:31:59,404 | INFO | fundamental | Chu\u1ea9n ho� b\u1ea3ng balance t\u1eeb d\u1ea1ng ch\u1ec9 ti�u x k\u1ef3 sang k\u1ef3 x ch\u1ec9 ti�u: 22 d�ng, 106 c\u1ed9t
+2026-11-22 21:31:59,573 | INFO | fundamental | Chu\u1ea9n ho� b\u1ea3ng cash_flow t\u1eeb d\u1ea1ng ch\u1ec9 ti�u x k\u1ef3 sang k\u1ef3 x ch\u1ec9 ti�u: 55 d�ng, 46 c\u1ed9t
+2026-11-22 21:31:59,698 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-11-22 21:32:00,502 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:00] "GET /analysis/PVD HTTP/1.1" 200 -
+2026-11-22 21:32:01,082 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:01] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-11-22 21:32:01,088 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:01] "GET /static/css/cyan_workspace.css?v=20261122-2 HTTP/1.1" 200 -
+2026-11-22 21:32:01,089 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:01] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-11-22 21:32:01,092 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:01] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-11-22 21:32:01,092 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:01] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-11-22 21:32:01,099 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:01] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-11-22 21:32:01,099 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:01] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-11-22 21:32:01,109 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:01] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-11-22 21:32:01,110 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:01] "GET /static/js/news_components.js HTTP/1.1" 200 -
+2026-11-22 21:32:01,111 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:01] "GET /static/js/analysis_page.js HTTP/1.1" 200 -
+2026-11-22 21:32:01,118 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:01] "GET /static/js/manual_sentiment.js HTTP/1.1" 200 -
+2026-11-22 21:32:01,120 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:01] "GET /static/css/workspace.css HTTP/1.1" 200 -
+2026-11-22 21:32:01,129 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:01] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-11-22 21:32:01,135 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:01] "GET /static/css/research_workspace.css HTTP/1.1" 200 -
+2026-11-22 21:32:02,214 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /analysis/HPG HTTP/1.1" 200 -
+2026-11-22 21:32:02,242 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-11-22 21:32:02,244 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-11-22 21:32:02,246 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-11-22 21:32:02,250 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-11-22 21:32:02,253 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/css/workspace.css HTTP/1.1" 200 -
+2026-11-22 21:32:02,255 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/css/research_workspace.css HTTP/1.1" 200 -
+2026-11-22 21:32:02,255 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/css/cyan_workspace.css?v=20261122-2 HTTP/1.1" 200 -
+2026-11-22 21:32:02,264 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-11-22 21:32:02,269 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-11-22 21:32:02,273 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-11-22 21:32:02,275 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/js/news_components.js HTTP/1.1" 200 -
+2026-11-22 21:32:02,276 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-11-22 21:32:02,279 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/js/analysis_page.js HTTP/1.1" 200 -
+2026-11-22 21:32:02,284 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/js/manual_sentiment.js HTTP/1.1" 200 -
+2026-11-22 21:32:02,407 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /analysis/PVD HTTP/1.1" 200 -
+2026-11-22 21:32:02,453 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-11-22 21:32:02,453 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-11-22 21:32:02,453 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-11-22 21:32:02,459 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-11-22 21:32:02,460 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/css/workspace.css HTTP/1.1" 200 -
+2026-11-22 21:32:02,468 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/css/research_workspace.css HTTP/1.1" 200 -
+2026-11-22 21:32:02,468 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/css/cyan_workspace.css?v=20261122-2 HTTP/1.1" 200 -
+2026-11-22 21:32:02,468 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-11-22 21:32:02,468 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-11-22 21:32:02,476 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-11-22 21:32:02,478 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-11-22 21:32:02,482 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/js/news_components.js HTTP/1.1" 200 -
+2026-11-22 21:32:02,485 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/js/analysis_page.js HTTP/1.1" 200 -
+2026-11-22 21:32:02,487 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/js/manual_sentiment.js HTTP/1.1" 200 -
+2026-11-22 21:32:02,564 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /analysis/PVD HTTP/1.1" 200 -
+2026-11-22 21:32:02,592 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-11-22 21:32:02,594 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-11-22 21:32:02,596 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-11-22 21:32:02,596 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-11-22 21:32:02,600 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/css/workspace.css HTTP/1.1" 200 -
+2026-11-22 21:32:02,603 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/css/research_workspace.css HTTP/1.1" 200 -
+2026-11-22 21:32:02,606 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/css/cyan_workspace.css?v=20261122-2 HTTP/1.1" 200 -
+2026-11-22 21:32:02,609 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-11-22 21:32:02,615 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-11-22 21:32:02,618 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-11-22 21:32:02,621 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/js/news_components.js HTTP/1.1" 200 -
+2026-11-22 21:32:02,622 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-11-22 21:32:02,624 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/js/analysis_page.js HTTP/1.1" 200 -
+2026-11-22 21:32:02,625 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:02] "GET /static/js/manual_sentiment.js HTTP/1.1" 200 -
+2026-11-22 21:32:03,263 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:03] "GET /analysis/PVD HTTP/1.1" 200 -
+2026-11-22 21:32:03,279 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:03] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-11-22 21:32:03,279 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:03] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-11-22 21:32:03,287 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:03] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-11-22 21:32:03,289 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:03] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-11-22 21:32:03,293 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:03] "GET /static/css/workspace.css HTTP/1.1" 200 -
+2026-11-22 21:32:03,295 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:03] "GET /static/css/research_workspace.css HTTP/1.1" 200 -
+2026-11-22 21:32:03,295 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:03] "GET /static/css/cyan_workspace.css?v=20261122-2 HTTP/1.1" 200 -
+2026-11-22 21:32:03,297 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:03] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-11-22 21:32:03,304 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:03] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-11-22 21:32:03,308 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:03] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-11-22 21:32:03,310 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:03] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-11-22 21:32:03,312 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:03] "GET /static/js/news_components.js HTTP/1.1" 200 -
+2026-11-22 21:32:03,314 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:03] "GET /static/js/analysis_page.js HTTP/1.1" 200 -
+2026-11-22 21:32:03,315 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 21:32:03] "GET /static/js/manual_sentiment.js HTTP/1.1" 200 -
+PASS endpoint + computed PVD quarter/year, historical window, independent missing inputs, HPG/PVD navigation, mobile group, selector no requests

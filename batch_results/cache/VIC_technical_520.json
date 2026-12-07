@@ -1,0 +1,74 @@
+{
+  "symbol": "VIC",
+  "days": 520,
+  "last_price": 247.7,
+  "last_date": "2026-09-10",
+  "indicators": {
+    "rsi": 66.42,
+    "macd": 9.89,
+    "macd_signal": 6.47,
+    "macd_hist": 3.43,
+    "bb_upper": 263.99,
+    "bb_mid": 223.25,
+    "bb_lower": 182.5,
+    "ema20": 230.83,
+    "ema50": 220.66,
+    "ema200": 179.88,
+    "volume_ma20": 6307210.0
+  },
+  "signals": {
+    "rsi_oversold": {
+      "active": false,
+      "value": 66.42,
+      "description": "RSI dưới 30, cổ phiếu có thể đang rơi vào vùng quá bán."
+    },
+    "rsi_overbought": {
+      "active": false,
+      "value": 66.42,
+      "description": "RSI trên 70, cổ phiếu có thể đang ở vùng quá mua."
+    },
+    "macd_bullish_cross": {
+      "active": false,
+      "value": 3.43,
+      "description": "MACD line cắt lên Signal line trong 2 nến gần nhất, tín hiệu động lượng tích cực."
+    },
+    "macd_bearish_cross": {
+      "active": false,
+      "value": 3.43,
+      "description": "MACD line cắt xuống Signal line trong 2 nến gần nhất, tín hiệu động lượng tiêu cực."
+    },
+    "price_above_ema20": {
+      "active": true,
+      "value": 247.7,
+      "description": "Giá đóng cửa nằm trên EMA20, xu hướng ngắn hạn đang nghiêng về tích cực."
+    },
+    "price_below_ema20": {
+      "active": false,
+      "value": 247.7,
+      "description": "Giá đóng cửa nằm dưới EMA20, xu hướng ngắn hạn đang yếu hơn."
+    },
+    "golden_cross": {
+      "active": false,
+      "value": 40.78,
+      "description": "EMA50 cắt lên EMA200 trong 5 nến gần nhất, tín hiệu xu hướng tăng trung hạn."
+    },
+    "death_cross": {
+      "active": false,
+      "value": 40.78,
+      "description": "EMA50 cắt xuống EMA200 trong 5 nến gần nhất, tín hiệu xu hướng giảm trung hạn."
+    },
+    "bb_squeeze": {
+      "active": false,
+      "value": 0.3651,
+      "description": "Bollinger Bands đang co hẹp, có thể báo hiệu giai đoạn tích luỹ trước biến động mạnh."
+    },
+    "volume_spike": {
+      "active": false,
+      "value": 0.71,
+      "description": "Khối lượng hiện tại lớn hơn 2 lần trung bình 20 phiên, cho thấy dòng tiền đột biến."
+    }
+  },
+  "trend": "TĂNG",
+  "generated_at": "2026-09-10T18:11:30+07:00",
+  "_cache_used": false
+}

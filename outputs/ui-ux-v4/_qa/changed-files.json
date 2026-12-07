@@ -1,0 +1,15 @@
+[
+  "templates\\base.html",
+  "templates\\screener.html",
+  "templates\\settings.html",
+  "templates\\stock_analysis.html",
+  "templates\\components\\chatbot.html",
+  "templates\\components\\sidebar.html",
+  "static\\js\\analysis_page.js",
+  "static\\js\\chatbot.js",
+  "static\\js\\news_components.js",
+  "static\\js\\screener_page.js",
+  "static\\js\\shell.js",
+  "static\\css\\refinement_v4.css",
+  "tests\\test_analysis_entry_ux_v1.py"
+]

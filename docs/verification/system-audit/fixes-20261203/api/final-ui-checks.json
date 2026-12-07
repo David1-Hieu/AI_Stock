@@ -1,0 +1,221 @@
+{
+  "overview_missing_index": {
+    "VNINDEX": "1.669,74",
+    "VN30": "—"
+  },
+  "pending_context": {
+    "pending": false,
+    "response": {
+      "actions": [],
+      "answer": "Mình đang đợi dữ liệu của bản PVD bạn vừa mở. Bạn có thể chờ bản này tải xong hoặc hỏi dữ liệu mới nhất đã lưu.",
+      "context_label": "5 phiên",
+      "data_pending": true,
+      "lookup_seconds": 0.0,
+      "method": "lookup",
+      "success": true,
+      "usage": {
+        "fhsc_http": 0,
+        "ollama_generation": 0,
+        "ollama_http": 0,
+        "other_http": 0
+      }
+    },
+    "success": true,
+    "turn_id": "628dce2f09544cb48773838b08017bd1"
+  },
+  "valuation_quarter": {
+    "pending": false,
+    "response": {
+      "actions": [
+        {
+          "kind": "link",
+          "label": "Xem PVD phiên 2026-11-20",
+          "url": "/analysis/PVD?job=audit-pvd-20261120#fundamental"
+        }
+      ],
+      "answer": "EPS TTM ước tính 975 đồng/cp, cửa sổ 2025-Q4 – 2026-Q3, kỳ BCTC 2026-Q3. P/E TTM ước tính 16,61 lần; P/B 0,87 lần, ngày giá 2026-11-20, nguồn vnstock6:fhsc. Ước tính bằng LNST công ty mẹ 4 quý / cổ phiếu lưu hành cuối kỳ; P/E dùng EPS TTM chưa làm tròn và P/B dùng BVPS cuối quý chưa làm tròn.",
+      "context_label": "PVD · Quý · 2026-Q3",
+      "evidence": {
+        "financial_origin_job": "audit-pvd-20261120",
+        "financial_state": "complete",
+        "job_id": "audit-pvd-20261120",
+        "mode": "quarter",
+        "period": "2026-Q3",
+        "price": {
+          "last_date": "2026-11-20",
+          "last_price": 16.2,
+          "market_source": "vnstock6:fhsc",
+          "price_unit": "thousand_vnd",
+          "session_change": null
+        },
+        "record_missing": false,
+        "revision": 1,
+        "state": "complete",
+        "symbol": "PVD",
+        "valuation": {
+          "bvps": {
+            "reason": null,
+            "source": "Bổ sung từ BCTC đã đối chiếu — PV Drilling",
+            "value": 18526.04063882657,
+            "value_decimal": "18526.04063882656814515833526"
+          },
+          "eps_ttm": {
+            "kind": "estimated",
+            "label": "EPS TTM ước tính",
+            "reason": null,
+            "source": "Bổ sung từ BCTC đã đối chiếu — PV Drilling",
+            "value": 975.4242317055515,
+            "value_decimal": "975.4242317055514833215125386",
+            "window": "2025-Q4 – 2026-Q3"
+          },
+          "input_origin": "reviewed_record",
+          "pb": {
+            "label": "P/B",
+            "reason": null,
+            "value": 0.8744448053324632,
+            "value_decimal": "0.8744448053324631695225478412"
+          },
+          "pe": {
+            "label": "P/E TTM ước tính",
+            "reason": null,
+            "value": 16.60815824892307,
+            "value_decimal": "16.60815824892306710825796138"
+          },
+          "period_end": "2026-09-30",
+          "price": {
+            "adjustment_note": "Nguồn giá chưa xác nhận trạng thái điều chỉnh.",
+            "date": "2026-11-20",
+            "reason": null,
+            "retrospective": false,
+            "selection": "Giá đóng cửa gần nhất có sẵn trong app",
+            "source": "vnstock6:fhsc",
+            "value_decimal": "16200.0",
+            "value_vnd": 16200.0
+          },
+          "published_at": "2026-10-29",
+          "scope": "consolidated"
+        }
+      },
+      "lookup_seconds": 0.016,
+      "method": "lookup",
+      "success": true,
+      "usage": {
+        "fhsc_http": 0,
+        "ollama_generation": 0,
+        "ollama_http": 0,
+        "other_http": 0
+      }
+    },
+    "success": true,
+    "turn_id": "9d17f390a66447b4ae7f4dcba6bbad4a"
+  },
+  "valuation_year": {
+    "pending": false,
+    "response": {
+      "actions": [
+        {
+          "kind": "link",
+          "label": "Xem PVD phiên 2026-11-20",
+          "url": "/analysis/PVD?job=audit-pvd-20261120#fundamental"
+        }
+      ],
+      "answer": "Kỳ BCTC: năm 2025, nguồn vnstock6:fhsc: P/E 15,17 lần, P/B 0,94 lần, EPS 1.868 đồng/cp. Ngày giá FHSC chưa xác minh. EPS thuộc kỳ tài chính năm theo nguồn; loại EPS chưa xác minh.",
+      "context_label": "PVD · Năm · 2025",
+      "evidence": {
+        "annual_price_policy": "Ngày giá FHSC chưa xác minh nếu price_date=null. Không gắn P/E/P/B năm với giá trên màn hình hoặc giá cuối năm suy đoán.",
+        "financial_origin_job": "audit-pvd-20261120",
+        "financial_state": "complete",
+        "job_id": "audit-pvd-20261120",
+        "mode": "year",
+        "period": "2025",
+        "price": {
+          "last_date": null,
+          "last_price": null,
+          "market_source": "vnstock6:fhsc",
+          "price_unit": null
+        },
+        "record_missing": false,
+        "revision": 1,
+        "state": "complete",
+        "symbol": "PVD",
+        "valuation": {
+          "eps": 1868.45,
+          "eps_definition": null,
+          "pb": 0.94,
+          "pe": 15.17,
+          "price_date": null,
+          "source": "vnstock6:fhsc",
+          "year": "2025"
+        }
+      },
+      "lookup_seconds": 0.047,
+      "method": "lookup",
+      "success": true,
+      "usage": {
+        "fhsc_http": 0,
+        "ollama_generation": 0,
+        "ollama_http": 0,
+        "other_http": 0
+      }
+    },
+    "success": true,
+    "turn_id": "c257ce6e6500489d9310cff88e877d1c"
+  },
+  "double_click": {
+    "new_turns": 1,
+    "post_requests": 1,
+    "turn": {
+      "conversation_id": "23aab0ea771340e3b862120ee50f8aa7",
+      "created_at": "2026-12-04T00:10:33.242+07:00",
+      "finished_at": "2026-12-04T00:10:33.242+07:00",
+      "id": "52633f5db7f7492dad0376f506e63316",
+      "response": {
+        "actions": [
+          {
+            "kind": "link",
+            "label": "Xem PVD phiên 2026-11-20",
+            "url": "/analysis/PVD?job=audit-pvd-20261120#monitor"
+          }
+        ],
+        "answer": "Trong 5 phiên (13/11/2026 → 20/11/2026), PVD có lợi suất -0,92%; VNINDEX -2,66%, PVD vượt VNINDEX 1,74 điểm phần trăm.",
+        "context": {
+          "as_of": null,
+          "job_id": "audit-pvd-20261120",
+          "selection": "snapshot",
+          "symbol": "PVD"
+        },
+        "context_label": "PVD · 5 phiên",
+        "evidence": {
+          "analysis_date": "2026-11-20",
+          "job_id": "audit-pvd-20261120",
+          "relative": {
+            "definition": "stock_return_minus_benchmark_return; percentage_points",
+            "end_date": "2026-11-20",
+            "field": "monitor",
+            "relative_strength_vn30": 2.2301478220339233,
+            "relative_strength_vnindex": 1.7420421002100395,
+            "required_sessions": 5,
+            "return_5d": -0.9174311926605672,
+            "start_date": "2026-11-13",
+            "vn30_return_5d": -3.1475790146944904,
+            "vnindex_return_5d": -2.6594732928706066
+          },
+          "symbol": "PVD",
+          "timeframe": "1D"
+        },
+        "lookup_seconds": 0.11,
+        "method": "lookup",
+        "success": true,
+        "usage": {
+          "fhsc_http": 0,
+          "ollama_generation": 0,
+          "ollama_http": 0,
+          "other_http": 0
+        }
+      },
+      "status": "complete",
+      "user_text": "Trong 5 phiên gần nhất, PVD tăng hay giảm so với VNINDEX?"
+    }
+  },
+  "js_errors": []
+}

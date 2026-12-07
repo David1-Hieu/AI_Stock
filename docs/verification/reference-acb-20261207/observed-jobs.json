@@ -1,0 +1,28 @@
+[
+  {
+    "id": "04e760c01dca4fa1bf640417645f245a",
+    "symbol": "ACB",
+    "state": "failed",
+    "technical_state": "failed",
+    "financial_state": "blocked",
+    "request_id": "e9b09d1f42a9",
+    "created_at": "2026-12-07T21:06:07.199+07:00",
+    "started_at": "2026-12-07T21:06:07.208+07:00",
+    "finished_at": "2026-12-07T21:06:11.461+07:00",
+    "errors_json": "{\"validation\": \"Chưa kết nối được nguồn để kiểm tra ACB. Bạn có thể thử lại.\", \"reason\": \"REFERENCE_UNAVAILABLE\", \"upstream_status\": null, \"error_type\": \"NetworkError\", \"trace_id\": \"e9b09d1f42a9\"}",
+    "price_date": null
+  },
+  {
+    "id": "d5bf02a9bb504feb8c28398a7b0746d5",
+    "symbol": "ACB",
+    "state": "running",
+    "technical_state": "complete",
+    "financial_state": "running",
+    "request_id": "f167d2b3e48c",
+    "created_at": "2026-12-07T21:15:53.189+07:00",
+    "started_at": "2026-12-07T21:15:53.223+07:00",
+    "finished_at": null,
+    "errors_json": "{}",
+    "price_date": "2026-12-07"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "mode": "real gateway FHSC prices, DNSE metadata, official calendar; isolated DB copied from production, only HPG subscribed",
+  "seconds": 35.85899999999674,
+  "jobs": [
+    {
+      "symbol": "HPG",
+      "exchange": "HOSE",
+      "session_date": "2026-12-01",
+      "state": "complete",
+      "attempts": 1,
+      "next_at": "2026-12-02T15:36:47.690186+07:00",
+      "attempted_at": "2026-12-02T15:31:47.690186+07:00",
+      "data_date": "2026-12-01",
+      "message": "Đã cập nhật phiên 2026-12-01",
+      "phase": "initial",
+      "metrics_json": "{\"price_date\": \"2026-12-01\", \"technical_status\": \"calculated_from_ohlcv\", \"signal_status\": \"not_run\", \"no_trades\": false, \"monitor\": {\"success\": true, \"required_sessions\": 5, \"required_price_points\": 6, \"available_price_points\": 60, \"window_sessions\": 5, \"window_price_points\": 6, \"return_interval_count\": 5, \"return_definition\": \"close_t_div_close_t_minus_5_minus_1\", \"start_date\": \"2026-11-23\", \"end_date\": \"2026-12-01\", \"analysis_date\": \"2026-12-01\", \"aligned_dates\": [\"2026-11-23\", \"2026-11-25\", \"2026-11-26\", \"2026-11-27\", \"2026-11-30\", \"2026-12-01\"], \"average_dates\": [\"2026-11-25\", \"2026-11-26\", \"2026-11-27\", \"2026-11-30\", \"2026-12-01\"], \"start_close\": 20.4, \"end_close\": 20.3, \"average_close_5d\": 19.98, \"avg_close_5d\": 19.98, \"return_5d\": -0.4901960784313597, \"price_unit\": \"thousand_vnd\", \"price_source\": \"vnstock6:fhsc\", \"adjustment_basis\": \"provider_default:vnstock6:fhsc\", \"adjustment_status\": \"unverified\", \"session_status\": \"historical_daily\", \"missing\": {}, \"stock_sessions\": 60, \"volatility_5d\": 1.5754201767476401, \"max_drawdown_5d\": -3.9215686274509665, \"vnindex_sessions\": 60, \"vnindex_return_5d\": -1.2415004065663537, \"relative_strength_vnindex\": 0.751304328134994, \"vn30_sessions\": 60, \"vn30_return_5d\": -0.31823663406136404, \"relative_strength_vn30\": -0.17195944436999566, \"available_common_sessions\": 60, \"error\": null, \"symbol\": \"HPG\", \"analyzer_version\": \"five-day-v3\", \"timeframe\": \"1D\", \"alignment_mode\": \"exact_same_endpoint_dates\", \"technical_score_origins\": {\"start\": \"recomputed_ohlcv\", \"end\": \"snapshot\"}, \"technical_score_start\": 24, \"technical_score_end\": 29.0, \"technical_score_change\": 5.0, \"rsi_start\": 41.26, \"rsi_end\": 45.03, \"macd_end\": -0.25, \"macd_signal_end\": -0.16, \"technical_version\": \"technical-v1\", \"technical_start_available\": true, \"technical_end_available\": true, \"final_score\": 66.37, \"grade\": \"B\", \"scoring_mode\": \"GENERIC\", \"scoring_profile_version\": \"generic-v2\", \"scoring_trade_date\": \"2026-12-01\", \"analyzed_at\": \"2026-12-02T15:32:17.198969+07:00\", \"scoring_as_of_safe\": true, \"score_current\": true, \"signal_status\": \"not_run\", \"recommendation_version\": \"recommendation-v2\", \"quality_band\": \"GOOD\", \"tactical_state\": \"CONSTRUCTIVE\", \"system_action\": \"HOLD_OR_WATCH\", \"confidence\": \"MEDIUM\", \"rule_score\": 2, \"tactical_score\": 2, \"evidence_count\": 8, \"evidence\": {\"return_5d\": true, \"relative_strength_vnindex\": true, \"relative_strength_vn30\": true, \"technical_score_change\": true, \"macd\": true, \"rsi\": true, \"max_drawdown_5d\": true, \"final_score\": true}, \"signals\": [\"Technical Score cải thiện +5.0\", \"RSI 45.0 ở vùng động lượng cân bằng\"], \"risks\": [\"MACD đang nằm dưới Signal\"], \"disclaimer\": \"Tín hiệu phục vụ nghiên cứu và hỗ trợ ra quyết định, không phải khuyến nghị đầu tư cá nhân hóa.\", \"scoring_analyzed_at\": \"2026-12-02T15:32:16+07:00\"}, \"persistence\": {\"saved\": true, \"trade_date\": \"2026-12-01\", \"analyzed_at\": \"2026-12-02T15:32:16+07:00\", \"signal_saved\": true}}"
+    },
+    {
+      "symbol": "HPG",
+      "exchange": "HOSE",
+      "session_date": "2026-12-02",
+      "state": "unconfirmed",
+      "attempts": 1,
+      "next_at": "2026-12-02T15:36:47.690186+07:00",
+      "attempted_at": "2026-12-02T15:31:47.690186+07:00",
+      "data_date": "2026-12-01",
+      "message": "Có nến đúng ngày nhưng nguồn chưa xác nhận hoàn tất",
+      "phase": "initial",
+      "metrics_json": "{\"price_date\": \"2026-12-01\", \"technical_status\": \"not_calculated\", \"signal_status\": \"not_run\"}"
+    }
+  ],
+  "universe": [
+    "HPG"
+  ]
+}

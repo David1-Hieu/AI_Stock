@@ -1,0 +1,1 @@
+PASS: 18 page/viewport checks at 1440 and 390 px. ACB/HPG charts, screener, local portfolio save and demo chat passed. No browser JavaScript errors, HTTP errors, horizontal overflow or backend API requests. Static HTTP server used; Flask was not started.

@@ -1,0 +1,122 @@
+[
+  {
+    "file": "desktop/20a-technical-same-scroll.png",
+    "page": "PVD · technical",
+    "note": "Cặp bổ sung dùng chính xác cùng scrollY với ảnh trước: 546 px. Vị trí nội dung đổi do bố cục gọn hơn.",
+    "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#technical",
+    "viewport": [
+      1440,
+      900
+    ],
+    "scroll": {
+      "x": 0,
+      "y": 546
+    },
+    "qa_chat": false
+  },
+  {
+    "file": "desktop/20b-quarter-same-scroll.png",
+    "page": "PVD · fundamental",
+    "note": "Cặp bổ sung dùng chính xác cùng scrollY với ảnh trước: 671 px. Vị trí nội dung đổi do bố cục gọn hơn.",
+    "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+    "viewport": [
+      1440,
+      900
+    ],
+    "scroll": {
+      "x": 0,
+      "y": 671
+    },
+    "qa_chat": false
+  },
+  {
+    "file": "desktop/20c-year-same-scroll.png",
+    "page": "PVD · fundamental",
+    "note": "Cặp bổ sung dùng chính xác cùng scrollY với ảnh trước: 671 px. Vị trí nội dung đổi do bố cục gọn hơn.",
+    "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+    "viewport": [
+      1440,
+      900
+    ],
+    "scroll": {
+      "x": 0,
+      "y": 671
+    },
+    "qa_chat": false
+  },
+  {
+    "file": "desktop/20d-monitor-same-scroll.png",
+    "page": "PVD · monitor",
+    "note": "Cặp bổ sung dùng chính xác cùng scrollY với ảnh trước: 458 px. Vị trí nội dung đổi do bố cục gọn hơn.",
+    "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#monitor",
+    "viewport": [
+      1440,
+      900
+    ],
+    "scroll": {
+      "x": 0,
+      "y": 369
+    },
+    "qa_chat": false
+  },
+  {
+    "file": "mobile/20a-technical-same-scroll.png",
+    "page": "PVD · technical",
+    "note": "Cặp bổ sung dùng chính xác cùng scrollY với ảnh trước: 906 px. Vị trí nội dung đổi do bố cục gọn hơn.",
+    "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#technical",
+    "viewport": [
+      390,
+      844
+    ],
+    "scroll": {
+      "x": 0,
+      "y": 906
+    },
+    "qa_chat": false
+  },
+  {
+    "file": "mobile/20b-quarter-same-scroll.png",
+    "page": "PVD · fundamental",
+    "note": "Cặp bổ sung dùng chính xác cùng scrollY với ảnh trước: 1032 px. Vị trí nội dung đổi do bố cục gọn hơn.",
+    "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+    "viewport": [
+      390,
+      844
+    ],
+    "scroll": {
+      "x": 0,
+      "y": 1032
+    },
+    "qa_chat": false
+  },
+  {
+    "file": "mobile/20c-year-same-scroll.png",
+    "page": "PVD · fundamental",
+    "note": "Cặp bổ sung dùng chính xác cùng scrollY với ảnh trước: 1032 px. Vị trí nội dung đổi do bố cục gọn hơn.",
+    "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#fundamental",
+    "viewport": [
+      390,
+      844
+    ],
+    "scroll": {
+      "x": 0,
+      "y": 1032
+    },
+    "qa_chat": false
+  },
+  {
+    "file": "mobile/20d-monitor-same-scroll.png",
+    "page": "PVD · monitor",
+    "note": "Cặp bổ sung dùng chính xác cùng scrollY với ảnh trước: 906 px. Vị trí nội dung đổi do bố cục gọn hơn.",
+    "url": "http://127.0.0.1:5000/analysis/PVD?chart_days=90&job=6102659202a041488b018a4a984c1783#monitor",
+    "viewport": [
+      390,
+      844
+    ],
+    "scroll": {
+      "x": 0,
+      "y": 906
+    },
+    "qa_chat": false
+  }
+]

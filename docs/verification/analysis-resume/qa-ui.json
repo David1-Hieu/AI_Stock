@@ -1,0 +1,276 @@
+{
+  "mode": "QA replay of captured real HPG/ACB JSON; controlled delays/503; no FHSC calls",
+  "cases": {
+    "leave_before_price_no_callback": {
+      "job": "58451f86d07f42c78641152b7fca9237",
+      "service_calls": [
+        [
+          "technical",
+          "HPG",
+          90
+        ],
+        [
+          "full",
+          "HPG",
+          90
+        ]
+      ]
+    },
+    "f5_cached_tab_and_year": {
+      "job": "58451f86d07f42c78641152b7fca9237",
+      "service_calls": 2
+    },
+    "bfcache_pageshow_reconnect_without_source": true,
+    "two_tabs_and_hpg_acb": {
+      "HPG": "c118c232a29740d68d07cccafc901c0e",
+      "ACB": "5a28792f926c4c428aeeab2ac960f987",
+      "max_parallel_full_services": 1
+    },
+    "financial_503_preserves_chart_and_good_finance": {
+      "annual_values": "P/E\n7,89\nlần\nP/B\n1,34\nlần\nEPS\n3.042\nđồng/cp",
+      "state": "partial"
+    },
+    "retry_completed": true,
+    "recent_and_sidebar_no_service_calls": true
+  },
+  "service_calls": [
+    [
+      "technical",
+      "HPG",
+      90
+    ],
+    [
+      "full",
+      "HPG",
+      90
+    ],
+    [
+      "technical",
+      "HPG",
+      90
+    ],
+    [
+      "full",
+      "HPG",
+      90
+    ],
+    [
+      "technical",
+      "ACB",
+      90
+    ],
+    [
+      "full",
+      "ACB",
+      90
+    ],
+    [
+      "technical",
+      "ACB",
+      90
+    ],
+    [
+      "full",
+      "ACB",
+      90
+    ],
+    [
+      "technical",
+      "ACB",
+      90
+    ],
+    [
+      "full",
+      "ACB",
+      90
+    ]
+  ],
+  "max_parallel_full_services": 1,
+  "network": [
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/recent?limit=6",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs",
+      "status": 202
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/recent?limit=6",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-state/HPG?chart_days=90",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/recent?limit=6",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/recent?limit=6",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-state/HPG?chart_days=90",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/recent?limit=6",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/recent?limit=6",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-state/HPG?chart_days=90",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/recent?limit=6",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs",
+      "status": 202
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/recent?limit=6",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/recent?limit=6",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-state/ACB?chart_days=90",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs",
+      "status": 202
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/recent?limit=6",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/5a28792f926c4c428aeeab2ac960f987?revision=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/5a28792f926c4c428aeeab2ac960f987?revision=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/5a28792f926c4c428aeeab2ac960f987?revision=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/5a28792f926c4c428aeeab2ac960f987?revision=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/5a28792f926c4c428aeeab2ac960f987?revision=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/5a28792f926c4c428aeeab2ac960f987?revision=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/5a28792f926c4c428aeeab2ac960f987?revision=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/5a28792f926c4c428aeeab2ac960f987?revision=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/5a28792f926c4c428aeeab2ac960f987?revision=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/5a28792f926c4c428aeeab2ac960f987?revision=4",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/5a28792f926c4c428aeeab2ac960f987?revision=4",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/recent?limit=6",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs",
+      "status": 202
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/recent?limit=6",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/27f1aa773db64b948af3f7439ea5eba5?revision=2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/27f1aa773db64b948af3f7439ea5eba5?revision=4",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/recent?limit=6",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs",
+      "status": 202
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/recent?limit=6",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/ac64466108144620ac68f36c0c7791dd?revision=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/ac64466108144620ac68f36c0c7791dd?revision=4",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/ac64466108144620ac68f36c0c7791dd?revision=4",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/recent?limit=6",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/recent?limit=6",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-state/ACB?chart_days=90",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/recent?limit=6",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/recent?limit=6",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-state/HPG?chart_days=90",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:58436/api/analysis-jobs/recent?limit=6",
+      "status": 200
+    }
+  ],
+  "js_errors": []
+}

@@ -1,0 +1,21 @@
+{
+  "venv": "C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-clean-20261206-f8de87d5",
+  "python": "C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-clean-20261206-f8de87d5\\Scripts\\python.exe",
+  "base_python": "C:\\Users\\ASUS-PRO\\.venv\\Scripts\\python.exe",
+  "base_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "requirements_sha256": "253cbe625012d0d752c5c6dad60ddfba2e5f185de940f9c788610e60eee02eaa",
+  "command": [
+    "C:\\Users\\ASUS-PRO\\AppData\\Local\\Temp\\ai-stock-clean-20261206-f8de87d5\\Scripts\\python.exe",
+    "-m",
+    "pip",
+    "install",
+    "--no-input",
+    "-r",
+    "D:\\Graduate project\\Graduate project\\requirements.txt"
+  ],
+  "head": "cd0f683ce7074e1d4b2401729d39cb8a8996c772",
+  "pip_exit_code": 1,
+  "requirements_after_sha256": "2541097d192a5e0f37d4971c9587e2dec39a96ae2090e6c49f8ccd4d29a0c74d",
+  "original_pip_exit_code": 1,
+  "fixed_pip_exit_code": 0
+}

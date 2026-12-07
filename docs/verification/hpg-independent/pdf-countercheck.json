@@ -1,0 +1,148 @@
+{
+  "source_status": {},
+  "period": "2026-Q3",
+  "period_end": "2026-09-30",
+  "scope": "consolidated",
+  "published_at": "2026-10-29",
+  "input_origin": "official_pdf_replay",
+  "missing_inputs": [],
+  "input_diagnostics": {},
+  "statement_metadata": {
+    "flow_basis": null,
+    "accounting_basis_id": null,
+    "unit": "VND",
+    "eps_type": "estimated_parent_pat_per_end_share"
+  },
+  "backtest_eligible": true,
+  "price": {
+    "value_vnd": 20450.0,
+    "date": "2026-11-20",
+    "source": "vnstock6:fhsc",
+    "unit": "VND/share",
+    "reason": null,
+    "retrospective": false,
+    "adjusted": null,
+    "as_of_time": null,
+    "time_precision": "date",
+    "time_note": "Nguồn app chỉ có ngày phiên; chưa xác minh giờ chốt giá.",
+    "value_decimal": "20450.00",
+    "selection": "Giá đóng cửa gần nhất có sẵn trong app",
+    "publication_date": "2026-10-29",
+    "adjustment_note": "Nguồn giá chưa xác nhận trạng thái điều chỉnh."
+  },
+  "eps_ttm": {
+    "value": 3250.806682912722,
+    "kind": "estimated",
+    "label": "EPS TTM ước tính",
+    "period": "2026-Q3",
+    "window": "2025-Q4 – 2026-Q3",
+    "unit": "VND/share",
+    "source": "BCTC hợp nhất Hòa Phát — đối chiếu PDF, phát lại kiểm thử",
+    "reason": null,
+    "value_decimal": "3250.806682912721750961473897",
+    "formula": "LNST công ty mẹ 4 quý / cổ phiếu lưu hành cuối kỳ",
+    "profit_ttm_vnd": "27446445485211",
+    "shares_end": "8442964520",
+    "evidence": {
+      "symbol": "HPG",
+      "period": "2026-Q3",
+      "scope": "consolidated",
+      "reviewed": true,
+      "input_origin": "official_pdf_replay",
+      "source_label": "BCTC hợp nhất Hòa Phát — đối chiếu PDF, phát lại kiểm thử",
+      "published_at": "2026-10-29",
+      "profit_inputs": [
+        {
+          "period": "2025-FY",
+          "value_vnd": 15453174006223,
+          "coefficient": 1,
+          "definition": "parent_profit_after_tax",
+          "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/03/20260327-hpg-bctc-hop-nhat-nam-2025-sau-kiem-toan.pdf",
+          "pdf_page": 10
+        },
+        {
+          "period": "2025-9M",
+          "value_vnd": 11589090380691,
+          "coefficient": -1,
+          "definition": "parent_profit_after_tax",
+          "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+          "pdf_page": 6
+        },
+        {
+          "period": "2026-9M",
+          "value_vnd": 23582361859679,
+          "coefficient": 1,
+          "definition": "parent_profit_after_tax",
+          "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+          "pdf_page": 6
+        }
+      ],
+      "shares": {
+        "period": "2026-Q3",
+        "value": 8442964520,
+        "definition": "ordinary_shares_outstanding_end",
+        "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+        "pdf_page": 29,
+        "issued": 8442964520,
+        "treasury": 0
+      },
+      "equity": {
+        "period": "2026-Q3",
+        "unit": "VND",
+        "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+        "pdf_page": 5,
+        "total_equity_vnd": 149568352619326,
+        "noncontrolling_vnd": 772935036121,
+        "non_common_equity_vnd": 0,
+        "deductions_complete": true
+      },
+      "review_note": "FY2025 LNST mẹ kiểm toán tr.10 khớp số lợi nhuận FY2025 trong bảng biến động vốn chủ tr.27 Q3/2026. 9T so sánh và hiện hành lấy cùng BCTC Q3. Không coi là EPS cơ bản; dùng cổ phiếu cuối kỳ, phát hành thêm 767.498.665 cp."
+    },
+    "caveat": "Ước tính theo cổ phiếu cuối kỳ; chưa xác nhận tử số EPS cơ bản và bình quân gia quyền đã điều chỉnh."
+  },
+  "bvps": {
+    "value": 17623.598586815453,
+    "period": "2026-Q3",
+    "unit": "VND/share",
+    "reason": null,
+    "value_decimal": "17623.59858681545187874365247",
+    "source": "BCTC hợp nhất Hòa Phát — đối chiếu PDF, phát lại kiểm thử",
+    "equity_common_vnd": "148795417583205",
+    "shares_end": "8442964520",
+    "formula": "Vốn chủ công ty mẹ sau loại lợi ích không kiểm soát và khoản không thuộc cổ đông phổ thông / cổ phiếu phổ thông lưu hành cuối kỳ",
+    "evidence": {
+      "equity": {
+        "period": "2026-Q3",
+        "unit": "VND",
+        "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+        "pdf_page": 5,
+        "total_equity_vnd": 149568352619326,
+        "noncontrolling_vnd": 772935036121,
+        "non_common_equity_vnd": 0,
+        "deductions_complete": true
+      },
+      "shares": {
+        "period": "2026-Q3",
+        "value": 8442964520,
+        "definition": "ordinary_shares_outstanding_end",
+        "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/10/20261029-hpg-bctc-hop-nhat-quy-3-2026-va-giai-trinh.pdf",
+        "pdf_page": 29,
+        "issued": 8442964520,
+        "treasury": 0
+      }
+    }
+  },
+  "pe": {
+    "value": 6.290746265378293,
+    "label": "P/E TTM ước tính",
+    "reason": null,
+    "value_decimal": "6.290746265378292665207943602"
+  },
+  "pb": {
+    "value": 1.1603759526898798,
+    "label": "P/B",
+    "reason": null,
+    "value_decimal": "1.160375952689879840260796660"
+  },
+  "method": "Tự tính cho nhóm hiển thị; không dùng tỷ số quý FHSC làm giá trị thay thế."
+}

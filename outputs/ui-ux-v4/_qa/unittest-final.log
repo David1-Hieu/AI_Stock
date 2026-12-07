@@ -1,0 +1,352 @@
+2026-12-07 00:56:33,927 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:56:33,965 | INFO | ai_routes | Đã đăng ký AI routes
+..2026-12-07 00:56:34,362 | INFO | ai_routes | Đã đăng ký AI routes
+...........2026-12-07 00:56:35,212 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:56:35,256 | INFO | services.analysis_jobs | analysis_job registered id=5147753416e74c4cb8bc10c30d1599f7 symbol=HPG request_id=a08bf32c44fc
+2026-12-07 00:56:35,260 | INFO | services.analysis_jobs | analysis_job start id=5147753416e74c4cb8bc10c30d1599f7 symbol=HPG request_id=a08bf32c44fc
+2026-12-07 00:56:35,262 | INFO | services.analysis_jobs | analysis_job phase id=5147753416e74c4cb8bc10c30d1599f7 symbol=HPG phase=technical status=complete
+2026-12-07 00:56:35,290 | INFO | app | stock_request id=a08bf32c44fc pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.052
+2026-12-07 00:56:35,309 | INFO | services.analysis_jobs | analysis_job finish id=5147753416e74c4cb8bc10c30d1599f7 symbol=HPG state=complete
+.2026-12-07 00:56:35,408 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:56:35,440 | INFO | services.analysis_jobs | analysis_job registered id=c3153db9929940a1b2f03224f04d7813 symbol=PVD request_id=None
+2026-12-07 00:56:35,466 | INFO | services.analysis_jobs | analysis_job registered id=2732261034ec4a2a8060360e5009a539 symbol=PVD request_id=81f5ab00e172
+2026-12-07 00:56:35,470 | INFO | services.analysis_jobs | analysis_job start id=2732261034ec4a2a8060360e5009a539 symbol=PVD request_id=81f5ab00e172
+2026-12-07 00:56:35,482 | INFO | app | stock_request id=81f5ab00e172 pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.029
+2026-12-07 00:56:35,485 | INFO | services.analysis_jobs | analysis_job phase id=2732261034ec4a2a8060360e5009a539 symbol=PVD phase=technical status=complete
+2026-12-07 00:56:35,550 | INFO | services.analysis_jobs | analysis_job finish id=2732261034ec4a2a8060360e5009a539 symbol=PVD state=complete
+.2026-12-07 00:56:35,692 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:56:35,720 | INFO | services.analysis_jobs | analysis_job registered id=d815be533a314832aea6a11206760cfb symbol=HPG request_id=831745d69eb0
+2026-12-07 00:56:35,736 | INFO | services.analysis_jobs | analysis_job start id=d815be533a314832aea6a11206760cfb symbol=HPG request_id=831745d69eb0
+2026-12-07 00:56:35,736 | INFO | services.analysis_jobs | analysis_job phase id=d815be533a314832aea6a11206760cfb symbol=HPG phase=technical status=complete
+2026-12-07 00:56:35,752 | INFO | services.analysis_jobs | analysis_job finish id=d815be533a314832aea6a11206760cfb symbol=HPG state=complete
+2026-12-07 00:56:35,800 | INFO | app | stock_request id=831745d69eb0 pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.088
+2026-12-07 00:56:35,846 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:56:35,950 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:56:35,982 | INFO | services.analysis_jobs | analysis_job registered id=07ad303e33d74bd89496121942a6fe02 symbol=HPG request_id=d2a76ca03869
+2026-12-07 00:56:35,990 | INFO | services.analysis_jobs | analysis_job start id=07ad303e33d74bd89496121942a6fe02 symbol=HPG request_id=d2a76ca03869
+2026-12-07 00:56:35,992 | INFO | services.analysis_jobs | analysis_job phase id=07ad303e33d74bd89496121942a6fe02 symbol=HPG phase=technical status=complete
+2026-12-07 00:56:36,023 | INFO | app | stock_request id=d2a76ca03869 pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.070
+2026-12-07 00:56:36,175 | INFO | services.analysis_jobs | analysis_job finish id=07ad303e33d74bd89496121942a6fe02 symbol=HPG state=complete
+.2026-12-07 00:56:36,327 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:56:36,368 | INFO | services.analysis_jobs | analysis_job registered id=061766abd72b41b9b717b727b31256e4 symbol=HPG request_id=69798a7d3ccd
+2026-12-07 00:56:36,377 | INFO | app | stock_request id=69798a7d3ccd pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.034
+2026-12-07 00:56:36,398 | INFO | services.analysis_jobs | analysis_job start id=061766abd72b41b9b717b727b31256e4 symbol=HPG request_id=69798a7d3ccd
+2026-12-07 00:56:36,407 | INFO | services.analysis_jobs | analysis_job phase id=061766abd72b41b9b717b727b31256e4 symbol=HPG phase=technical status=complete
+2026-12-07 00:56:36,419 | INFO | services.analysis_jobs | analysis_job finish id=061766abd72b41b9b717b727b31256e4 symbol=HPG state=complete
+2026-12-07 00:56:36,509 | INFO | services.analysis_jobs | analysis_job registered id=a0ab85d3ac8a4dcaa76b8feb3117212d symbol=HPG request_id=6eb378ee3ecc
+2026-12-07 00:56:36,527 | INFO | services.analysis_jobs | analysis_job start id=a0ab85d3ac8a4dcaa76b8feb3117212d symbol=HPG request_id=6eb378ee3ecc
+2026-12-07 00:56:36,527 | INFO | services.analysis_jobs | analysis_job phase id=a0ab85d3ac8a4dcaa76b8feb3117212d symbol=HPG phase=technical status=complete
+2026-12-07 00:56:36,558 | INFO | services.analysis_jobs | analysis_job finish id=a0ab85d3ac8a4dcaa76b8feb3117212d symbol=HPG state=partial
+2026-12-07 00:56:36,589 | INFO | app | stock_request id=6eb378ee3ecc pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.089
+.2026-12-07 00:56:36,733 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:56:37,036 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:56:37,090 | INFO | services.analysis_jobs | analysis_job registered id=4bb9e208f139479d82a4f54083645b27 symbol=HPG request_id=8e5dd3f1b519
+2026-12-07 00:56:37,101 | INFO | services.analysis_jobs | analysis_job start id=4bb9e208f139479d82a4f54083645b27 symbol=HPG request_id=8e5dd3f1b519
+2026-12-07 00:56:37,104 | INFO | app | stock_request id=8e5dd3f1b519 pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.049
+2026-12-07 00:56:37,120 | INFO | services.analysis_jobs | analysis_job phase id=4bb9e208f139479d82a4f54083645b27 symbol=HPG phase=technical status=complete
+2026-12-07 00:56:37,138 | INFO | services.analysis_jobs | analysis_job registered id=247a9ecf875d45b492508ecbed32a7a6 symbol=ACB request_id=de0dd4323f8e
+2026-12-07 00:56:37,152 | INFO | app | stock_request id=de0dd4323f8e pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.045
+2026-12-07 00:56:37,168 | INFO | services.analysis_jobs | analysis_job registered id=ed17ab45f879455fbc0156de49852ee8 symbol=HPG request_id=9ae3f2a53c98
+2026-12-07 00:56:37,168 | INFO | app | stock_request id=9ae3f2a53c98 pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.025
+2026-12-07 00:56:37,285 | INFO | services.analysis_jobs | analysis_job finish id=4bb9e208f139479d82a4f54083645b27 symbol=HPG state=complete
+2026-12-07 00:56:37,311 | INFO | services.analysis_jobs | analysis_job start id=247a9ecf875d45b492508ecbed32a7a6 symbol=ACB request_id=de0dd4323f8e
+2026-12-07 00:56:37,320 | INFO | services.analysis_jobs | analysis_job phase id=247a9ecf875d45b492508ecbed32a7a6 symbol=ACB phase=technical status=complete
+2026-12-07 00:56:37,345 | INFO | services.analysis_jobs | analysis_job finish id=247a9ecf875d45b492508ecbed32a7a6 symbol=ACB state=complete
+2026-12-07 00:56:37,347 | INFO | services.analysis_jobs | analysis_job start id=ed17ab45f879455fbc0156de49852ee8 symbol=HPG request_id=9ae3f2a53c98
+2026-12-07 00:56:37,364 | INFO | services.analysis_jobs | analysis_job phase id=ed17ab45f879455fbc0156de49852ee8 symbol=HPG phase=technical status=complete
+2026-12-07 00:56:37,391 | INFO | services.analysis_jobs | analysis_job finish id=ed17ab45f879455fbc0156de49852ee8 symbol=HPG state=complete
+.2026-12-07 00:56:37,692 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:56:37,705 | INFO | fundamental | Dùng cache ratio HPG period=year
+.2026-12-07 00:56:37,769 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:56:37,839 | INFO | services.analysis_jobs | analysis_job registered id=c9643e9739d34f0ab19cbc9f6b5443d8 symbol=HPG request_id=8156402531c4
+2026-12-07 00:56:37,844 | INFO | services.analysis_jobs | analysis_job start id=c9643e9739d34f0ab19cbc9f6b5443d8 symbol=HPG request_id=8156402531c4
+2026-12-07 00:56:37,845 | INFO | services.analysis_jobs | analysis_job phase id=c9643e9739d34f0ab19cbc9f6b5443d8 symbol=HPG phase=technical status=complete
+2026-12-07 00:56:37,876 | INFO | services.analysis_jobs | analysis_job finish id=c9643e9739d34f0ab19cbc9f6b5443d8 symbol=HPG state=complete
+2026-12-07 00:56:37,892 | INFO | app | stock_request id=8156402531c4 pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.092
+2026-12-07 00:56:37,986 | INFO | services.analysis_jobs | analysis_job registered id=d638467b1b3f42c8babc1d8ac760035f symbol=HPG request_id=aac49a7520e1
+2026-12-07 00:56:37,994 | INFO | services.analysis_jobs | analysis_job start id=d638467b1b3f42c8babc1d8ac760035f symbol=HPG request_id=aac49a7520e1
+2026-12-07 00:56:38,001 | INFO | services.analysis_jobs | analysis_job phase id=d638467b1b3f42c8babc1d8ac760035f symbol=HPG phase=technical status=complete
+2026-12-07 00:56:38,033 | INFO | services.analysis_jobs | analysis_job finish id=d638467b1b3f42c8babc1d8ac760035f symbol=HPG state=partial
+2026-12-07 00:56:38,061 | INFO | app | stock_request id=aac49a7520e1 pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.087
+.2026-12-07 00:56:38,234 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:56:38,294 | INFO | services.analysis_jobs | analysis_job registered id=3861b779f68242749d97192c17971146 symbol=PVD request_id=6438f35b022f
+2026-12-07 00:56:38,300 | INFO | services.analysis_jobs | analysis_job start id=3861b779f68242749d97192c17971146 symbol=PVD request_id=6438f35b022f
+2026-12-07 00:56:38,300 | WARNING | services.symbol_validation_service | symbol_validation id=6438f35b022f symbol=PVD stage=reference/profile error=NetworkError upstream_status=None
+2026-12-07 00:56:38,306 | INFO | app | stock_request id=6438f35b022f pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.048
+2026-12-07 00:56:38,391 | INFO | services.analysis_jobs | analysis_job registered id=03b15f39ea7946f7b03f68b764866fde symbol=PVD request_id=9c35d1c305dc
+2026-12-07 00:56:38,397 | INFO | services.analysis_jobs | analysis_job start id=03b15f39ea7946f7b03f68b764866fde symbol=PVD request_id=9c35d1c305dc
+2026-12-07 00:56:38,411 | INFO | app | stock_request id=9c35d1c305dc pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.037
+2026-12-07 00:56:38,414 | INFO | services.analysis_jobs | analysis_job phase id=03b15f39ea7946f7b03f68b764866fde symbol=PVD phase=technical status=complete
+2026-12-07 00:56:38,430 | INFO | services.analysis_jobs | analysis_job finish id=03b15f39ea7946f7b03f68b764866fde symbol=PVD state=complete
+.2026-12-07 00:56:38,589 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:56:38,623 | INFO | app | stock_request id=96c545dbc53d pid=15180 method=POST path=/api/analysis-jobs status=400 seconds=0.024
+2026-12-07 00:56:38,639 | INFO | app | stock_request id=47da3df7e427 pid=15180 method=POST path=/api/analysis-jobs status=400 seconds=0.006
+2026-12-07 00:56:38,653 | INFO | app | stock_request id=1537ea0da9a5 pid=15180 method=GET path=/api/analysis-jobs/no-such-job status=404 seconds=0.014
+.2026-12-07 00:56:38,714 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:56:38,752 | INFO | services.analysis_jobs | analysis_job registered id=eaf0c3914a2d49c5887cbe92db984570 symbol=HPG request_id=None
+2026-12-07 00:56:38,768 | INFO | services.analysis_jobs | analysis_job start id=eaf0c3914a2d49c5887cbe92db984570 symbol=HPG request_id=None
+2026-12-07 00:56:38,802 | INFO | services.analysis_jobs | analysis_job phase id=eaf0c3914a2d49c5887cbe92db984570 symbol=HPG phase=technical status=complete
+2026-12-07 00:56:38,817 | INFO | services.analysis_jobs | analysis_job finish id=eaf0c3914a2d49c5887cbe92db984570 symbol=HPG state=complete
+.2026-12-07 00:56:38,986 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:56:39,042 | INFO | services.analysis_jobs | analysis_job registered id=505326c36f9d41b2a5c287c9ea08a5e2 symbol=HPG request_id=37fe6258a309
+2026-12-07 00:56:39,048 | INFO | services.analysis_jobs | analysis_job start id=505326c36f9d41b2a5c287c9ea08a5e2 symbol=HPG request_id=37fe6258a309
+2026-12-07 00:56:39,048 | INFO | services.analysis_jobs | analysis_job phase id=505326c36f9d41b2a5c287c9ea08a5e2 symbol=HPG phase=technical status=complete
+2026-12-07 00:56:39,070 | INFO | services.analysis_jobs | analysis_job finish id=505326c36f9d41b2a5c287c9ea08a5e2 symbol=HPG state=complete
+2026-12-07 00:56:39,146 | INFO | app | stock_request id=37fe6258a309 pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.138
+2026-12-07 00:56:39,260 | INFO | app | stock_request id=7667ed432893 pid=15180 method=GET path=/api/analysis-jobs/505326c36f9d41b2a5c287c9ea08a5e2 status=200 seconds=0.011
+2026-12-07 00:56:39,350 | INFO | app | stock_request id=f255b92e35c7 pid=15180 method=GET path=/api/analysis-jobs/505326c36f9d41b2a5c287c9ea08a5e2 status=200 seconds=0.014
+2026-12-07 00:56:39,427 | INFO | app | stock_request id=b602b1e0f370 pid=15180 method=GET path=/api/analysis-jobs/505326c36f9d41b2a5c287c9ea08a5e2 status=200 seconds=0.007
+2026-12-07 00:56:39,485 | INFO | app | stock_request id=528f45b466dc pid=15180 method=GET path=/api/analysis-jobs/505326c36f9d41b2a5c287c9ea08a5e2 status=200 seconds=0.011
+2026-12-07 00:56:39,568 | INFO | app | stock_request id=2e911b88cf98 pid=15180 method=GET path=/api/analysis-jobs/505326c36f9d41b2a5c287c9ea08a5e2 status=200 seconds=0.015
+2026-12-07 00:56:39,642 | INFO | app | stock_request id=92c1c576aaa5 pid=15180 method=GET path=/api/analysis-jobs/505326c36f9d41b2a5c287c9ea08a5e2 status=200 seconds=0.013
+2026-12-07 00:56:39,740 | INFO | app | stock_request id=6792c588f40f pid=15180 method=GET path=/api/analysis-jobs/505326c36f9d41b2a5c287c9ea08a5e2 status=200 seconds=0.010
+2026-12-07 00:56:39,829 | INFO | app | stock_request id=fe75f6a39a56 pid=15180 method=GET path=/api/analysis-jobs/505326c36f9d41b2a5c287c9ea08a5e2 status=200 seconds=0.007
+2026-12-07 00:56:39,868 | INFO | app | stock_request id=525a33153d36 pid=15180 method=POST path=/api/analysis-jobs status=200 seconds=0.043
+.2026-12-07 00:56:39,923 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:56:39,955 | INFO | services.analysis_jobs | analysis_job registered id=72d048dccda8404dac9a15f0b257eb92 symbol=HPG request_id=None
+2026-12-07 00:56:39,970 | WARNING | services.analysis_jobs | analysis_job interrupted id=72d048dccda8404dac9a15f0b257eb92 previous_owner=dead-process
+.2026-12-07 00:56:40,068 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:56:40,111 | INFO | services.analysis_jobs | analysis_job registered id=8a8add7c345b45f09e6dcf34f2d4320e symbol=HPG request_id=9deb98266a71
+2026-12-07 00:56:40,120 | INFO | services.analysis_jobs | analysis_job start id=8a8add7c345b45f09e6dcf34f2d4320e symbol=HPG request_id=9deb98266a71
+2026-12-07 00:56:40,135 | INFO | app | stock_request id=9deb98266a71 pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.052
+2026-12-07 00:56:40,144 | INFO | services.analysis_jobs | analysis_job phase id=8a8add7c345b45f09e6dcf34f2d4320e symbol=HPG phase=technical status=complete
+2026-12-07 00:56:40,158 | INFO | services.analysis_jobs | analysis_job finish id=8a8add7c345b45f09e6dcf34f2d4320e symbol=HPG state=complete
+2026-12-07 00:56:40,259 | INFO | app | stock_request id=2bd327053a84 pid=15180 method=GET path=/api/analysis-jobs/recent status=200 seconds=0.009
+.2026-12-07 00:56:40,328 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:56:40,377 | INFO | services.analysis_jobs | analysis_job registered id=7bb72d307c6c4a959bee56a9189dca11 symbol=HPG request_id=27b8b05e7b9d
+2026-12-07 00:56:40,388 | INFO | services.analysis_jobs | analysis_job start id=7bb72d307c6c4a959bee56a9189dca11 symbol=HPG request_id=27b8b05e7b9d
+2026-12-07 00:56:40,392 | INFO | services.analysis_jobs | analysis_job phase id=7bb72d307c6c4a959bee56a9189dca11 symbol=HPG phase=technical status=complete
+2026-12-07 00:56:40,424 | INFO | services.analysis_jobs | analysis_job finish id=7bb72d307c6c4a959bee56a9189dca11 symbol=HPG state=complete
+2026-12-07 00:56:40,460 | INFO | app | stock_request id=27b8b05e7b9d pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.111
+2026-12-07 00:56:40,557 | INFO | services.analysis_jobs | analysis_job registered id=b52d144bfceb49a3aa5e1fcb08a37f53 symbol=HPG request_id=1a549837d34c
+2026-12-07 00:56:40,573 | INFO | services.analysis_jobs | analysis_job start id=b52d144bfceb49a3aa5e1fcb08a37f53 symbol=HPG request_id=1a549837d34c
+2026-12-07 00:56:40,591 | INFO | services.analysis_jobs | analysis_job phase id=b52d144bfceb49a3aa5e1fcb08a37f53 symbol=HPG phase=technical status=complete
+2026-12-07 00:56:40,613 | INFO | app | stock_request id=1a549837d34c pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.075
+2026-12-07 00:56:40,653 | INFO | services.analysis_jobs | analysis_job finish id=b52d144bfceb49a3aa5e1fcb08a37f53 symbol=HPG state=complete
+.2026-12-07 00:56:40,801 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:56:40,830 | INFO | services.analysis_jobs | analysis_job registered id=e99edeb54d1c4bb08ec206fb0e6953a9 symbol=HPG request_id=None
+2026-12-07 00:56:40,870 | INFO | app | stock_request id=c4b35d547dcd pid=15180 method=GET path=/api/analysis-jobs/e99edeb54d1c4bb08ec206fb0e6953a9 status=200 seconds=0.023
+.2026-12-07 00:56:40,941 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:56:41,001 | INFO | services.analysis_jobs | analysis_job registered id=95b7dfb6fd9844059f2580f1a0380a24 symbol=HPG request_id=cb43c4a7cae5
+2026-12-07 00:56:41,018 | INFO | services.analysis_jobs | analysis_job start id=95b7dfb6fd9844059f2580f1a0380a24 symbol=HPG request_id=cb43c4a7cae5
+2026-12-07 00:56:41,034 | INFO | services.analysis_jobs | analysis_job phase id=95b7dfb6fd9844059f2580f1a0380a24 symbol=HPG phase=technical status=complete
+2026-12-07 00:56:41,082 | INFO | app | stock_request id=cb43c4a7cae5 pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.114
+2026-12-07 00:56:41,104 | INFO | app | stock_request id=758e7b0f5b0a pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.132
+2026-12-07 00:56:41,108 | INFO | app | stock_request id=b8f47b2d49dd pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.136
+2026-12-07 00:56:41,123 | INFO | app | stock_request id=12f594ce6c46 pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.151
+2026-12-07 00:56:41,137 | INFO | app | stock_request id=a2d0a369dfa8 pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.052
+2026-12-07 00:56:41,143 | INFO | app | stock_request id=be31d1b7d9ab pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.039
+2026-12-07 00:56:41,145 | INFO | services.analysis_jobs | analysis_job finish id=95b7dfb6fd9844059f2580f1a0380a24 symbol=HPG state=complete
+.2026-12-07 00:56:41,290 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:56:41,345 | INFO | services.analysis_jobs | analysis_job registered id=6ff131da7e204c2097b4abc4cf255a86 symbol=HPG request_id=953c5f0e0759
+2026-12-07 00:56:41,345 | INFO | services.analysis_jobs | analysis_job start id=6ff131da7e204c2097b4abc4cf255a86 symbol=HPG request_id=953c5f0e0759
+2026-12-07 00:56:41,361 | INFO | app | stock_request id=953c5f0e0759 pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.049
+.2026-12-07 00:56:41,445 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:56:41,484 | INFO | services.analysis_jobs | analysis_job registered id=2394e9f81a984f7b89f1b99ced5a0506 symbol=HPG request_id=e1449e73a73e
+2026-12-07 00:56:41,484 | INFO | services.analysis_jobs | analysis_job start id=2394e9f81a984f7b89f1b99ced5a0506 symbol=HPG request_id=e1449e73a73e
+2026-12-07 00:56:41,500 | INFO | services.analysis_jobs | analysis_job phase id=2394e9f81a984f7b89f1b99ced5a0506 symbol=HPG phase=technical status=complete
+2026-12-07 00:56:41,516 | ERROR | services.analysis_jobs | analysis_job failed id=2394e9f81a984f7b89f1b99ced5a0506 symbol=HPG type=TimeoutError
+2026-12-07 00:56:41,564 | INFO | app | stock_request id=e1449e73a73e pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.108
+.2026-12-07 00:56:41,658 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:56:41,706 | INFO | services.analysis_jobs | analysis_job registered id=6dcae5b37fb2447ca369a7aa8e5eb846 symbol=HPG request_id=95eac09f8962
+2026-12-07 00:56:41,714 | INFO | services.analysis_jobs | analysis_job start id=6dcae5b37fb2447ca369a7aa8e5eb846 symbol=HPG request_id=95eac09f8962
+2026-12-07 00:56:41,728 | INFO | services.analysis_jobs | analysis_job phase id=6dcae5b37fb2447ca369a7aa8e5eb846 symbol=HPG phase=technical status=complete
+2026-12-07 00:56:41,738 | INFO | services.analysis_jobs | analysis_job finish id=6dcae5b37fb2447ca369a7aa8e5eb846 symbol=HPG state=complete
+2026-12-07 00:56:41,783 | INFO | app | stock_request id=95eac09f8962 pid=15180 method=POST path=/api/analysis-jobs status=202 seconds=0.112
+..2026-12-07 00:56:41,995 | INFO | agent.ollama_client | Gửi request Ollama chat, attempt=1, model=qwen3:4b-instruct-2507-q4_K_M
+.......................2026-12-07 00:56:43,736 | INFO | ai_routes | Đã đăng ký AI routes
+..........2026-12-07 00:56:45,377 | WARNING | services.portfolio_news_service | News inference failed type=RuntimeError
+....2026-12-07 00:56:45,959 | INFO | ai_routes | Đã đăng ký AI routes
+....................2026-12-07 00:56:53,335 | INFO | ai_routes | Đã đăng ký AI routes
+.................2026-12-07 00:56:56,085 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=HPG session=2026-12-02 attempt=1
+2026-12-07 00:56:56,161 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=HPG session=2026-12-02 attempt=2
+2026-12-07 00:56:56,236 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=HPG session=2026-12-02 attempt=3
+2026-12-07 00:56:56,268 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=SHS session=2026-12-02 attempt=1
+2026-12-07 00:56:56,285 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=VGI session=2026-12-02 attempt=1
+..2026-12-07 00:56:56,746 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=HPG session=2026-12-02 attempt=1
+.2026-12-07 00:56:57,032 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=HPG session=2026-12-02 attempt=1
+2026-12-07 00:56:57,304 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=HPG session=2026-12-02 attempt=1
+2026-12-07 00:56:57,439 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=SHS session=2026-12-02 attempt=1
+2026-12-07 00:56:57,581 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=VGI session=2026-12-02 attempt=1
+..2026-12-07 00:56:58,207 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=HPG session=2026-12-02 attempt=1
+2026-12-07 00:56:58,377 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=SHS session=2026-12-02 attempt=1
+2026-12-07 00:56:58,533 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=VGI session=2026-12-02 attempt=1
+2026-12-07 00:56:58,802 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=HPG session=2026-12-02 attempt=1
+2026-12-07 00:56:58,938 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=SHS session=2026-12-02 attempt=1
+2026-12-07 00:56:59,086 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=VGI session=2026-12-02 attempt=1
+.2026-12-07 00:56:59,408 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:56:59,807 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=HPG session=2026-12-02 attempt=1
+2026-12-07 00:56:59,829 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=SHS session=2026-12-02 attempt=1
+2026-12-07 00:56:59,846 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=VGI session=2026-12-02 attempt=1
+.2026-12-07 00:57:00,120 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=HPG session=2026-12-02 attempt=1
+2026-12-07 00:57:00,169 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=SHS session=2026-12-02 attempt=1
+2026-12-07 00:57:00,217 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=VGI session=2026-12-02 attempt=1
+2026-12-07 00:57:00,322 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=HPG session=2026-12-02 attempt=1
+2026-12-07 00:57:00,454 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=SHS session=2026-12-02 attempt=1
+2026-12-07 00:57:00,603 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=VGI session=2026-12-02 attempt=1
+.2026-12-07 00:57:00,941 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=HPG session=2026-12-02 attempt=1
+2026-12-07 00:57:01,036 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=HPG session=2026-12-02 attempt=2
+.2026-12-07 00:57:01,338 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=HPG session=2026-12-02 attempt=1
+2026-12-07 00:57:01,344 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=SHS session=2026-12-02 attempt=1
+2026-12-07 00:57:01,525 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=VGI session=2026-12-02 attempt=1
+..2026-12-07 00:57:02,205 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=HPG session=2026-12-02 attempt=1
+.2026-12-07 00:57:02,493 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=HPG session=2026-12-02 attempt=1
+.2026-12-07 00:57:02,924 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=HPG session=2026-12-02 attempt=1
+2026-12-07 00:57:02,940 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=SHS session=2026-12-02 attempt=1
+2026-12-07 00:57:02,971 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=VGI session=2026-12-02 attempt=1
+.2026-12-07 00:57:03,243 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=HPG session=2026-12-02 attempt=1
+2026-12-07 00:57:03,398 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=SHS session=2026-12-02 attempt=1
+2026-12-07 00:57:03,525 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=15180 symbol=VGI session=2026-12-02 attempt=1
+......2026-12-07 00:57:03,776 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=CredentialError upstream_status=None
+2026-12-07 00:57:03,778 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=AuthError upstream_status=None
+2026-12-07 00:57:03,780 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=RateLimitError upstream_status=None
+2026-12-07 00:57:03,780 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=RuntimeError upstream_status=None
+..2026-12-07 00:57:03,824 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:57:03,849 | INFO | app | stock_request id=971ea1a7ab71 pid=15180 method=GET path=/api/analysis-data/HPG status=200 seconds=0.004
+....2026-12-07 00:57:04,410 | INFO | services.fundamental_data_service | Fundamental provider not configured
+........2026-12-07 00:57:10,190 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:57:10,228 | INFO | services.analysis_jobs | analysis_job registered id=8fca07e1ab1a4db9afa1c21773c774c8 symbol=PVD request_id=8c9805bd4175
+.................2026-12-07 00:57:21,268 | WARNING | ai.sentiment.predictor | Sentiment load failed type=JSONDecodeError
+...2026-12-07 00:57:21,894 | INFO | ai_routes | Đã đăng ký AI routes
+..........2026-12-07 00:57:22,814 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:57:22,909 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:57:22,988 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:57:23,068 | INFO | ai_routes | Đã đăng ký AI routes
+.................................C:\Users\ASUS-PRO\.venv\Lib\site-packages\pandas_ta\utils\_time.py:91: Pandas4Warning: Timestamp.dayofyear is deprecated and will be removed in a future version. Use Timestamp.day_of_year instead.
+  doy = f"Day {today.dayofyear}/365 ({100 * round(today.dayofyear/365, 2):.2f}%)"
+C:\Users\ASUS-PRO\.venv\Lib\site-packages\pandas_ta\core.py:19: Pandas4Warning: The 'mode.copy_on_write' option is deprecated. Copy-on-Write can no longer be disabled (it is always enabled with pandas >= 3.0), and setting the option has no impact. This option will be removed in pandas 4.0.
+  pd_options.mode.copy_on_write = True
+C:\Users\ASUS-PRO\.venv\Lib\site-packages\pandas_ta\utils\_time.py:91: Pandas4Warning: Timestamp.dayofyear is deprecated and will be removed in a future version. Use Timestamp.day_of_year instead.
+  doy = f"Day {today.dayofyear}/365 ({100 * round(today.dayofyear/365, 2):.2f}%)"
+.............2026-12-07 00:57:36,380 | WARNING | services.portfolio_news_service | News inference failed type=RuntimeError
+.......2026-12-07 00:57:45,893 | INFO | apscheduler.scheduler | Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-07 00:57:45,893 | INFO | apscheduler.scheduler | Added job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda>" to job store "default"
+2026-12-07 00:57:45,893 | INFO | apscheduler.scheduler | Scheduler started
+2026-12-07 00:57:45,895 | INFO | apscheduler.executors.default | Running job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-07 00:57:45 +07)" (scheduled at 2026-12-07 00:57:45.891028+07:00)
+2026-12-07 00:57:45,895 | INFO | apscheduler.executors.default | Job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-07 00:57:45 +07)" executed successfully
+2026-12-07 00:57:45,895 | INFO | services.news_scheduler | RSS scheduler leader pid=15180 interval=0.2s
+2026-12-07 00:57:46,096 | INFO | apscheduler.executors.default | Running job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-07 00:57:46 +07)" (scheduled at 2026-12-07 00:57:46.091028+07:00)
+2026-12-07 00:57:46,096 | INFO | apscheduler.executors.default | Job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-07 00:57:46 +07)" executed successfully
+2026-12-07 00:57:46,307 | INFO | apscheduler.executors.default | Running job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-07 00:57:46 +07)" (scheduled at 2026-12-07 00:57:46.291028+07:00)
+2026-12-07 00:57:46,307 | INFO | apscheduler.executors.default | Job "MultiSourceNewsTests.test_scheduler_repeats_without_overlapping_job.<locals>.<lambda> (trigger: interval[0:00:00.200000], next run at: 2026-12-07 00:57:46 +07)" executed successfully
+2026-12-07 00:57:46,344 | INFO | apscheduler.scheduler | Paused scheduler job processing
+2026-12-07 00:57:46,344 | INFO | apscheduler.scheduler | Scheduler has been shut down
+....2026-12-07 00:57:46,529 | INFO | agent.ollama_client | Gửi request Ollama chat, attempt=1, model=qwen3:4b-instruct-2507-q4_K_M
+...2026-12-07 00:57:46,529 | INFO | agent.ollama_client | Gửi request Ollama chat, attempt=1, model=installed
+2026-12-07 00:57:46,529 | WARNING | agent.ollama_client | Ollama timeout ở lần 1/1
+...................2026-12-07 00:57:56,016 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:57:56,997 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:57:57,892 | INFO | app | stock_request id=993dec590e32 pid=15180 method=GET path=/api/analysis-data/SSI status=200 seconds=0.870
+.2026-12-07 00:57:57,962 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:57:58,045 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:57:58,783 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:57:59,056 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:57:59,157 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:57:59,242 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:57:59,385 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:58:00,521 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:58:00,611 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:58:01,010 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:58:01,908 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:58:03,387 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:58:05,048 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:58:05,420 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:58:05,780 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:58:06,775 | WARNING | services.price_history_refresh | Price refresh failed symbol=SSI type=TimeoutError
+.2026-12-07 00:58:07,242 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:58:07,605 | INFO | ai_routes | Đã đăng ký AI routes
+.2026-12-07 00:58:07,674 | INFO | ai_routes | Đã đăng ký AI routes
+............2026-12-07 00:58:07,767 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:58:07,956 | INFO | fundamental | Chuẩn hoá bảng income từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 55 dòng, 23 cột
+2026-12-07 00:58:08,218 | INFO | fundamental | Chuẩn hoá bảng balance từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 22 dòng, 106 cột
+2026-12-07 00:58:08,515 | INFO | fundamental | Chuẩn hoá bảng cash_flow từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 55 dòng, 46 cột
+2026-12-07 00:58:10,663 | INFO | app | stock_request id=a4660907bcad pid=15180 method=GET path=/api/analysis-data/PVD status=200 seconds=2.872
+........................2026-12-07 00:58:17,791 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:58:17,815 | WARNING | services.symbol_validation_service | symbol_validation id=a305162bf81d symbol=HPG stage=reference/profile error=RuntimeError upstream_status=503
+2026-12-07 00:58:17,815 | INFO | app | stock_request id=a305162bf81d pid=15180 method=GET path=/api/analysis-data/HPG status=503 seconds=0.006
+..2026-12-07 00:58:17,815 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=RuntimeError upstream_status=503
+....2026-12-07 00:58:17,845 | INFO | batch_collect | Dùng cache fundamental cho HPG
+..2026-12-07 00:58:17,924 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:58:17,951 | INFO | app | stock_request id=8fe1200ed40d pid=15180 method=GET path=/api/analysis-data/HPG status=502 seconds=0.004
+2026-12-07 00:58:17,957 | INFO | app | stock_request id=356f154470b3 pid=15180 method=GET path=/api/analysis-data/HPG status=502 seconds=0.005
+2026-12-07 00:58:17,961 | INFO | app | stock_request id=77e2e08faf21 pid=15180 method=GET path=/api/analysis-data/HPG status=502 seconds=0.005
+..2026-12-07 00:58:19,004 | WARNING | app | Stock runtime incompatible: {'vnstock': '4.0.7', 'vnstock-oapi': '0.1.2'}
+2026-12-07 00:58:19,069 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:58:19,084 | INFO | app | stock_request id=5306428655c8 pid=15180 method=GET path=/api/analysis-data/HPG status=503 seconds=0.000
+2026-12-07 00:58:19,084 | INFO | app | stock_request id=12c75a083f49 pid=15180 method=POST path=/api/screener/run status=503 seconds=0.000
+.2026-12-07 00:58:19,095 | WARNING | services.fundamental_data_service | Fundamental unavailable id=None symbol=HPG table=ratio period=year error=RuntimeError upstream_status=503
+.2026-12-07 00:58:19,157 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:58:19,173 | WARNING | services.market_data_service | Market data failed source=fhsc symbol=HPG type=RuntimeError upstream_status=503
+2026-12-07 00:58:19,173 | INFO | app | stock_request id=d91b90b463a9 pid=15180 method=GET path=/api/analysis-data/HPG status=502 seconds=0.005
+.2026-12-07 00:58:19,251 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:58:19,283 | INFO | app | stock_request id=84a49402e39c pid=15180 method=GET path=/api/raw-analysis/HPG status=502 seconds=0.001
+.2026-12-07 00:58:19,361 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:58:19,378 | INFO | app | stock_request id=234ecc181d9c pid=15180 method=GET path=/api/raw-analysis/HPG status=200 seconds=0.001
+.2026-12-07 00:58:19,393 | WARNING | services.symbol_validation_service | symbol_validation id=None symbol=HPG stage=reference/profile error=RuntimeError upstream_status=503
+2026-12-07 00:58:19,455 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:58:19,474 | WARNING | services.symbol_validation_service | symbol_validation id=36a5b7c2fffd symbol=HPG stage=reference/profile error=RuntimeError upstream_status=503
+2026-12-07 00:58:19,474 | INFO | app | stock_request id=36a5b7c2fffd pid=15180 method=GET path=/api/analysis-data/HPG status=503 seconds=0.005
+.2026-12-07 00:58:19,537 | INFO | ai_routes | Đã đăng ký AI routes
+...2026-12-07 00:58:19,571 | WARNING | services.symbol_validation_service | symbol_validation id=None symbol=ACB stage=reference/profile error=RuntimeError upstream_status=None
+..2026-12-07 00:58:20,687 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:58:22,882 | INFO | app | stock_request id=bec3a95fce85 pid=15180 method=GET path=/api/analysis-data/HPG status=200 seconds=2.182
+..2026-12-07 00:58:22,892 | WARNING | services.fundamental_data_service | Fundamental unavailable id=None symbol=HPG table=income period=quarter error=SourceError upstream_status=503
+.2026-12-07 00:58:22,954 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:58:25,227 | INFO | app | stock_request id=0dd13dc2eb92 pid=15180 method=GET path=/api/analysis-data/HPG status=200 seconds=2.244
+...2026-12-07 00:58:25,298 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:58:27,424 | INFO | app | stock_request id=a97f11bb1407 pid=15180 method=GET path=/api/analysis-data/HPG status=200 seconds=2.099
+...................2026-12-07 00:58:27,533 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-07 00:58:27,746 | INFO | fundamental | Chuẩn hoá bảng income từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 55 dòng, 23 cột
+2026-12-07 00:58:27,996 | INFO | fundamental | Chuẩn hoá bảng balance từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 22 dòng, 106 cột
+2026-12-07 00:58:28,227 | INFO | fundamental | Chuẩn hoá bảng cash_flow từ dạng chỉ tiêu x kỳ sang kỳ x chỉ tiêu: 55 dòng, 46 cột
+2026-12-07 00:58:30,505 | INFO | app | stock_request id=9b5d1ec990d6 pid=15180 method=GET path=/api/analysis-data/PVD status=200 seconds=2.950
+...
+----------------------------------------------------------------------
+Ran 359 tests in 116.403s
+
+OK
+PASS | Analysis bank balance UI contract v1
+BANK -> bank-specific balance table
+REGULAR -> existing generic balance panel preserved
+PASS | Analysis bank cash flow UI contract v1
+BANK -> CFO/CFI/reconciled CFF/net cash change/loan-deposit flows
+BANK -> no conventional FCF field or CFO-Net Income metric
+BANK -> disclaimer about not calculating FCF is allowed
+REGULAR -> existing generic cash-flow presentation preserved
+PASS | Analysis bank income UI contract v1
+BANK -> TOI/NII/PPOP/Provision/PBT/PAT table
+REGULAR -> existing Revenue/Gross Profit/Net Income table
+PASS | Analysis bank score/ratio consistency v1
+BANK Fundamental tab -> bank scoring component
+BANK Overview P/E/ROE -> bank_metrics current period
+BANK Overview Fundamental Score -> scoring component
+REGULAR fallback -> legacy fundamental score/ratios preserved
+PASS | analysis entry UX v1
+/analysis -> restore last symbol or neutral landing
+default FPT -> REMOVED
+loading copy -> single generic line
+loading hidden state -> FIXED
+success status -> separate price/financial completion
+durable registration -> both stages owned by backend; legacy API retained
+PASS | analysis template syntax regression v1
+/analysis -> HTTP 200
+/analysis/HPG -> HTTP 200
+Jinja symbol input -> valid
+PASS | screener filter builder v1
+client-side only = YES
+score filters = Final/Fundamental/Valuation/Technical/Safety
+RS filters = 1D/1W/1M
+eligible-only = YES
+server scoring / ranking / DB = UNCHANGED
+PASS | screener incremental comparison UX v1
+successful run -> pending ticker chips cleared
+new ticker run -> existing result universe preserved
+combined universe -> server reranks consistently
+failed incremental run -> previous table preserved
+new comparison button -> client-side reset only
+backend API / scoring / ranking rules / DB = UNCHANGED
+PASS | screener phase 5.5.4 + 5.5.5
+Quick Select presets = Quality / Momentum / Value / Strong Candidates
+Sorting = Server Rank + score + RS + symbol
+client-side only = YES
+server rank / scoring / DB / Recommendation = UNCHANGED

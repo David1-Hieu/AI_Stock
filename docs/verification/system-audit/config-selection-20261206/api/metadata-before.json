@@ -1,0 +1,26 @@
+{
+  "architecture": "AutoModelForSequenceClassification",
+  "num_labels": 3,
+  "base_checkpoint": "vinai/phobert-base",
+  "tokenizer": "vinai/phobert-base",
+  "local_assets": "ai/sentiment/models/phobert_finetuned",
+  "label_mapping": {
+    "0": "negative",
+    "1": "neutral",
+    "2": "positive"
+  },
+  "max_length": 256,
+  "preprocessing": "clean_text_v1",
+  "input_field": "title",
+  "state_dict_key": null,
+  "evidence": {
+    "training_notebook": "D:\\Sentiment VietNam\\2_0_model_prototyping_ipynb.ipynb",
+    "preprocessing_notebook": "D:\\Sentiment VietNam\\outputs_text_eda\\text_preprocessing_eda.ipynb",
+    "clean_cell": 8,
+    "train_tokenizer_cell": 12,
+    "train_labels_cell": 13,
+    "segmentation_status": "Not established for checkpoint training; supplied train notebook tokenizes text directly and supplied EDA has no underthesea. Disabled by default; optional comparison only.",
+    "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9"
+  },
+  "word_segmentation": false
+}

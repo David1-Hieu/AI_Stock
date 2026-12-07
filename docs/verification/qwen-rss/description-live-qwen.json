@@ -1,0 +1,67 @@
+{
+  "mode": "QA SQLite copy; forced page-fetch failure; real Qwen inference",
+  "summary": {
+    "status": 200,
+    "payload": {
+      "answer": "1. Khối ngoại mua ròng 607,5 tỷ đồng trên HOSE.  \n2. FPT được mua ròng mạnh nhất với 181,9 tỷ đồng.  \n3. Các cổ phiếu được mua ròng tiếp theo là MBB (79,6 tỷ đồng), BSR (55,5 tỷ đồng) và HPG (52,3 tỷ đồng).",
+      "article": {
+        "content_hash": "c8023f4dbd484c0475be93e6fb8891d5589e1c1554fb567749382f16240666b5",
+        "id": 1,
+        "level": "description",
+        "published_at": "2026-11-28T08:17:29+07:00",
+        "read_error": "Mô phỏng QA: trang báo không truy cập được",
+        "source": "VnEconomy",
+        "title": "Khối ngoại bất ngờ mua ròng hơn 600 tỷ trên HoSE, FPT được gom bao nhiêu?",
+        "url": "https://vneconomy.vn/khoi-ngoai-bat-ngo-mua-rong-hon-600-ty-tren-hose-fpt-duoc-gom-bao-nhieu.htm"
+      },
+      "cache_hit": false,
+      "content_label": "Dựa trên mô tả RSS",
+      "excerpt_used": false,
+      "fetch_seconds": 0.0,
+      "generation_seconds": 13.016,
+      "metrics": {
+        "eval_count": 90,
+        "eval_duration": 3367795000,
+        "load_duration": 7099169900,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "prompt_eval_count": 381,
+        "prompt_eval_duration": 470326000,
+        "total_duration": 10958552100
+      },
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "success": true
+    }
+  },
+  "question": {
+    "status": 200,
+    "payload": {
+      "answer": "Bài chưa nêu thông tin về khối tự doanh bán ròng và ngày giao dịch.",
+      "article": {
+        "content_hash": "c8023f4dbd484c0475be93e6fb8891d5589e1c1554fb567749382f16240666b5",
+        "id": 1,
+        "level": "description",
+        "published_at": "2026-11-28T08:17:29+07:00",
+        "read_error": "Mô phỏng QA: trang báo không truy cập được",
+        "source": "VnEconomy",
+        "title": "Khối ngoại bất ngờ mua ròng hơn 600 tỷ trên HoSE, FPT được gom bao nhiêu?",
+        "url": "https://vneconomy.vn/khoi-ngoai-bat-ngo-mua-rong-hon-600-ty-tren-hose-fpt-duoc-gom-bao-nhieu.htm"
+      },
+      "cache_hit": false,
+      "content_label": "Dựa trên mô tả RSS",
+      "excerpt_used": false,
+      "fetch_seconds": 0,
+      "generation_seconds": 1.094,
+      "metrics": {
+        "eval_count": 22,
+        "eval_duration": 782456000,
+        "load_duration": 5864900,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "prompt_eval_count": 511,
+        "prompt_eval_duration": 265346999,
+        "total_duration": 1086508300
+      },
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "success": true
+    }
+  }
+}

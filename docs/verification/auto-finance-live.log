@@ -1,0 +1,188 @@
+2026-11-21 21:45:54,349 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-11-21 21:45:54,366 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+C:\Users\ASUS-PRO\.venv\Lib\site-packages\vnstock\_unified.py:614: CompatibilityWarning: L�i ch\u01b0a \u0111\u1ecdc route reference.equity.list t\u1eeb fhsc. Ngu\u1ed3n \u0111\u1ecdc \u0111\u01b0\u1ee3c route n�y: dnse, ssi.
+  frame = _fetch.run(
+2026-11-21 21:45:57,053 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/stocks/ACB/profile "HTTP/1.1 200 OK"
+D:\Graduate project\Graduate project\services\symbol_validation_service.py:142: SchemaChangeWarning: SCH-A01 (c�c route, h\u1ed3 s\u01a1 v5): C\u1ed9t th\u1ebf h\u1ec7 5 kh�ng ngu\u1ed3n ch�nh th\u1ee9c n�o g\u1eedi th� kh�ng c�. Xem docs/thay-doi-schema; df.attrs['schema_changes'] li\u1ec7t k� m\u1ecdi thay \u0111\u1ed5i c\u1ee7a k\u1ebft qu\u1ea3.
+  frame = Reference("fhsc").company(symbol).info()
+C:\Users\ASUS-PRO\.venv\Lib\site-packages\vnstock\_unified.py:614: CompatibilityWarning: L�i ch\u01b0a \u0111\u1ecdc route reference.equity.list t\u1eeb fhsc. Ngu\u1ed3n \u0111\u1ecdc \u0111\u01b0\u1ee3c route n�y: dnse, ssi.
+  frame = _fetch.run(
+2026-11-21 21:45:57,119 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:57] "GET /analysis HTTP/1.1" 200 -
+2026-11-21 21:45:57,408 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:57] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-11-21 21:45:57,413 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:57] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-11-21 21:45:57,417 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:57] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-11-21 21:45:57,422 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:57] "GET /static/js/news_components.js HTTP/1.1" 200 -
+2026-11-21 21:45:57,425 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:57] "GET /static/js/analysis_page.js HTTP/1.1" 200 -
+2026-11-21 21:45:57,430 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:57] "GET /static/js/manual_sentiment.js HTTP/1.1" 200 -
+2026-11-21 21:45:57,653 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:57] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-11-21 21:45:57,658 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:57] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-11-21 21:45:57,702 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:57] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-11-21 21:45:57,728 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:57] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-11-21 21:45:57,734 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:57] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-11-21 21:45:57,815 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:57] "GET /favicon.ico HTTP/1.1" 404 -
+2026-11-21 21:45:58,003 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:58] "GET /analysis/ACB HTTP/1.1" 200 -
+2026-11-21 21:45:58,016 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:58] "GET /static/css/app.css HTTP/1.1" 304 -
+2026-11-21 21:45:58,018 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:58] "GET /static/css/chatbot.css HTTP/1.1" 304 -
+2026-11-21 21:45:58,020 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:58] "GET /static/css/components.css HTTP/1.1" 304 -
+2026-11-21 21:45:58,022 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:58] "GET /static/css/intelligence.css HTTP/1.1" 304 -
+2026-11-21 21:45:58,027 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:58] "GET /static/js/common.js HTTP/1.1" 304 -
+2026-11-21 21:45:58,038 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:58] "GET /static/js/chatbot.js HTTP/1.1" 304 -
+2026-11-21 21:45:58,038 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:58] "GET /static/js/ui_components.js HTTP/1.1" 304 -
+2026-11-21 21:45:58,042 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:58] "GET /static/js/shell.js HTTP/1.1" 304 -
+2026-11-21 21:45:58,043 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:58] "GET /static/js/news_components.js HTTP/1.1" 304 -
+2026-11-21 21:45:58,048 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:58] "GET /static/js/analysis_page.js HTTP/1.1" 304 -
+2026-11-21 21:45:58,061 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:58] "GET /static/js/manual_sentiment.js HTTP/1.1" 304 -
+2026-11-21 21:45:58,418 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/quotes/stocks/ACB/history?from=1660410000&to=1795280399&resolution=1D "HTTP/1.1 200 OK"
+2026-11-21 21:45:59,847 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:59] "GET /api/agent/status HTTP/1.1" 200 -
+2026-11-21 21:45:59,874 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:45:59] "GET /api/analysis-data/ACB?chart_days=90&scope=technical HTTP/1.1" 200 -
+C:\Users\ASUS-PRO\.venv\Lib\site-packages\vnstock\_unified.py:614: CompatibilityWarning: L�i ch\u01b0a \u0111\u1ecdc route reference.equity.list t\u1eeb fhsc. Ngu\u1ed3n \u0111\u1ecdc \u0111\u01b0\u1ee3c route n�y: dnse, ssi.
+  frame = _fetch.run(
+2026-11-21 21:46:00,110 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:46:00] "GET /api/agent/status HTTP/1.1" 200 -
+2026-11-21 21:46:00,205 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/quotes/stocks/ACB/history?from=1660410000&to=1795280399&resolution=1D "HTTP/1.1 200 OK"
+2026-11-21 21:46:01,858 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=ACB&period=annual "HTTP/1.1 200 OK"
+2026-11-21 21:46:03,534 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=ACB&period=annual&page=2 "HTTP/1.1 200 OK"
+2026-11-21 21:46:05,118 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=ACB&period=annual&page=3 "HTTP/1.1 200 OK"
+D:\Graduate project\Graduate project\services\fundamental_data_service.py:28: SchemaChangeWarning: SCH-A19 (fundamental.equity.ratio, h\u1ed3 s\u01a1 v5): fundamental.equity.ratio: b\u1ea3ng do ngu\u1ed3n t�nh, m\u1ed7i k\u1ef3 m\u1ed9t d�ng, t�n c\u1ed9t m\u1edbi. Xem docs/thay-doi-schema; df.attrs['schema_changes'] li\u1ec7t k� m\u1ecdi thay \u0111\u1ed5i c\u1ee7a k\u1ebft qu\u1ea3.
+  frame = method(period=period) if table_type == "ratio" else method(period=period, lang=lang, format="wide")
+2026-11-21 21:46:06,768 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=income-statement&period=quarterly&page=1 "HTTP/1.1 200 OK"
+2026-11-21 21:46:08,486 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=income-statement&period=quarterly&page=2 "HTTP/1.1 200 OK"
+2026-11-21 21:46:10,089 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=income-statement&period=quarterly&page=3 "HTTP/1.1 200 OK"
+2026-11-21 21:46:11,779 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=income-statement&period=quarterly&page=4 "HTTP/1.1 200 OK"
+2026-11-21 21:46:13,451 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=income-statement&period=quarterly&page=5 "HTTP/1.1 200 OK"
+2026-11-21 21:46:15,106 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=income-statement&period=quarterly&page=6 "HTTP/1.1 200 OK"
+2026-11-21 21:46:16,774 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=income-statement&period=quarterly&page=7 "HTTP/1.1 200 OK"
+2026-11-21 21:46:18,436 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=income-statement&period=quarterly&page=8 "HTTP/1.1 200 OK"
+2026-11-21 21:46:20,106 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=income-statement&period=quarterly&page=9 "HTTP/1.1 200 OK"
+2026-11-21 21:46:21,766 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=income-statement&period=quarterly&page=10 "HTTP/1.1 200 OK"
+2026-11-21 21:46:23,488 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=income-statement&period=quarterly&page=11 "HTTP/1.1 200 OK"
+2026-11-21 21:46:25,093 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=income-statement&period=quarterly&page=12 "HTTP/1.1 200 OK"
+2026-11-21 21:46:26,752 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=income-statement&period=quarterly&page=13 "HTTP/1.1 200 OK"
+2026-11-21 21:46:28,424 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=income-statement&period=quarterly&page=14 "HTTP/1.1 200 OK"
+2026-11-21 21:46:30,095 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=income-statement&period=quarterly&page=15 "HTTP/1.1 200 OK"
+2026-11-21 21:46:31,306 | INFO | fundamental | Chu\u1ea9n ho� b\u1ea3ng income t\u1eeb d\u1ea1ng ch\u1ec9 ti�u x k\u1ef3 sang k\u1ef3 x ch\u1ec9 ti�u: 67 d�ng, 25 c\u1ed9t
+2026-11-21 21:46:31,790 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=balance-sheet&period=annual&page=1 "HTTP/1.1 200 OK"
+2026-11-21 21:46:33,454 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=balance-sheet&period=annual&page=2 "HTTP/1.1 200 OK"
+2026-11-21 21:46:35,115 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=balance-sheet&period=annual&page=3 "HTTP/1.1 200 OK"
+2026-11-21 21:46:36,781 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=balance-sheet&period=annual&page=4 "HTTP/1.1 200 OK"
+2026-11-21 21:46:38,444 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=balance-sheet&period=annual&page=5 "HTTP/1.1 200 OK"
+D:\Graduate project\Graduate project\services\fundamental_data_service.py:28: DataWarning: VNSTOCK_VAS_IDENTITY (fundamental.equity.balance_sheet, fhsc): 3 \u0111\u1eb3ng th\u1ee9c c\u1ee7a m\u1eabu bi\u1ec3u kh�ng \u0111�ng (BS_TANGIBLE_FIXED_ASSETS k\u1ef3 2007, BS_INTANGIBLE_FIXED_ASSETS k\u1ef3 2007, BS_OTHER_ASSETS k\u1ef3 2007). S\u1ed1 do ngu\u1ed3n tr\u1ea3; attrs['identities'] ghi \u0111\u1ee7.
+  frame = method(period=period) if table_type == "ratio" else method(period=period, lang=lang, format="wide")
+2026-11-21 21:46:38,658 | INFO | fundamental | Chu\u1ea9n ho� b\u1ea3ng balance t\u1eeb d\u1ea1ng ch\u1ec9 ti�u x k\u1ef3 sang k\u1ef3 x ch\u1ec9 ti�u: 20 d�ng, 63 c\u1ed9t
+2026-11-21 21:46:40,101 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=cash-flow&period=quarterly&page=1 "HTTP/1.1 200 OK"
+2026-11-21 21:46:41,767 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=cash-flow&period=quarterly&page=2 "HTTP/1.1 200 OK"
+2026-11-21 21:46:43,459 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=cash-flow&period=quarterly&page=3 "HTTP/1.1 200 OK"
+2026-11-21 21:46:45,112 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=cash-flow&period=quarterly&page=4 "HTTP/1.1 200 OK"
+2026-11-21 21:46:46,794 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=cash-flow&period=quarterly&page=5 "HTTP/1.1 200 OK"
+2026-11-21 21:46:48,452 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=cash-flow&period=quarterly&page=6 "HTTP/1.1 200 OK"
+2026-11-21 21:46:50,170 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=cash-flow&period=quarterly&page=7 "HTTP/1.1 200 OK"
+2026-11-21 21:46:51,809 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=cash-flow&period=quarterly&page=8 "HTTP/1.1 200 OK"
+2026-11-21 21:46:53,449 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=cash-flow&period=quarterly&page=9 "HTTP/1.1 200 OK"
+2026-11-21 21:46:55,130 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=cash-flow&period=quarterly&page=10 "HTTP/1.1 200 OK"
+2026-11-21 21:46:56,775 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=cash-flow&period=quarterly&page=11 "HTTP/1.1 200 OK"
+2026-11-21 21:46:58,451 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=cash-flow&period=quarterly&page=12 "HTTP/1.1 200 OK"
+2026-11-21 21:47:00,129 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=cash-flow&period=quarterly&page=13 "HTTP/1.1 200 OK"
+2026-11-21 21:47:01,774 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=cash-flow&period=quarterly&page=14 "HTTP/1.1 200 OK"
+2026-11-21 21:47:03,443 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=cash-flow&period=quarterly&page=15 "HTTP/1.1 200 OK"
+2026-11-21 21:47:03,889 | INFO | fundamental | Chu\u1ea9n ho� b\u1ea3ng cash_flow t\u1eeb d\u1ea1ng ch\u1ec9 ti�u x k\u1ef3 sang k\u1ef3 x ch\u1ec9 ti�u: 67 d�ng, 47 c\u1ed9t
+C:\Users\ASUS-PRO\.venv\Lib\site-packages\vnstock\_unified.py:614: CompatibilityWarning: L�i ch\u01b0a \u0111\u1ecdc route reference.equity.list t\u1eeb fhsc. Ngu\u1ed3n \u0111\u1ecdc \u0111\u01b0\u1ee3c route n�y: dnse, ssi.
+  frame = _fetch.run(
+2026-11-21 21:47:05,367 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=ACB&period=quarterly "HTTP/1.1 200 OK"
+2026-11-21 21:47:07,051 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=ACB&period=quarterly&page=2 "HTTP/1.1 200 OK"
+2026-11-21 21:47:08,597 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=ACB&period=quarterly&page=3 "HTTP/1.1 200 OK"
+2026-11-21 21:47:10,256 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=ACB&period=quarterly&page=4 "HTTP/1.1 200 OK"
+2026-11-21 21:47:11,938 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=ACB&period=quarterly&page=5 "HTTP/1.1 200 OK"
+2026-11-21 21:47:13,535 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=ACB&period=quarterly&page=6 "HTTP/1.1 200 OK"
+2026-11-21 21:47:15,109 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=ACB&period=quarterly&page=7 "HTTP/1.1 200 OK"
+2026-11-21 21:47:16,806 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=balance-sheet&period=quarterly&page=1 "HTTP/1.1 200 OK"
+2026-11-21 21:47:18,431 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=balance-sheet&period=quarterly&page=2 "HTTP/1.1 200 OK"
+2026-11-21 21:47:20,096 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=balance-sheet&period=quarterly&page=3 "HTTP/1.1 200 OK"
+2026-11-21 21:47:21,775 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=balance-sheet&period=quarterly&page=4 "HTTP/1.1 200 OK"
+2026-11-21 21:47:23,443 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=balance-sheet&period=quarterly&page=5 "HTTP/1.1 200 OK"
+2026-11-21 21:47:25,100 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=balance-sheet&period=quarterly&page=6 "HTTP/1.1 200 OK"
+2026-11-21 21:47:26,768 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=balance-sheet&period=quarterly&page=7 "HTTP/1.1 200 OK"
+2026-11-21 21:47:28,428 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=balance-sheet&period=quarterly&page=8 "HTTP/1.1 200 OK"
+2026-11-21 21:47:30,098 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=balance-sheet&period=quarterly&page=9 "HTTP/1.1 200 OK"
+2026-11-21 21:47:31,809 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=balance-sheet&period=quarterly&page=10 "HTTP/1.1 200 OK"
+2026-11-21 21:47:33,433 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=balance-sheet&period=quarterly&page=11 "HTTP/1.1 200 OK"
+2026-11-21 21:47:35,112 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=balance-sheet&period=quarterly&page=12 "HTTP/1.1 200 OK"
+2026-11-21 21:47:36,763 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=balance-sheet&period=quarterly&page=13 "HTTP/1.1 200 OK"
+2026-11-21 21:47:38,436 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=balance-sheet&period=quarterly&page=14 "HTTP/1.1 200 OK"
+2026-11-21 21:47:40,089 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=ACB&type=balance-sheet&period=quarterly&page=15 "HTTP/1.1 200 OK"
+2026-11-21 21:47:40,252 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:40] "GET /api/analysis-data/ACB?chart_days=90 HTTP/1.1" 200 -
+C:\Users\ASUS-PRO\.venv\Lib\site-packages\vnstock\_unified.py:614: CompatibilityWarning: L�i ch\u01b0a \u0111\u1ecdc route reference.equity.list t\u1eeb fhsc. Ngu\u1ed3n \u0111\u1ecdc \u0111\u01b0\u1ee3c route n�y: dnse, ssi.
+  frame = _fetch.run(
+2026-11-21 21:47:41,774 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/stocks/HPG/profile "HTTP/1.1 200 OK"
+C:\Users\ASUS-PRO\.venv\Lib\site-packages\vnstock\_unified.py:614: CompatibilityWarning: L�i ch\u01b0a \u0111\u1ecdc route reference.equity.list t\u1eeb fhsc. Ngu\u1ed3n \u0111\u1ecdc \u0111\u01b0\u1ee3c route n�y: dnse, ssi.
+  frame = _fetch.run(
+2026-11-21 21:47:41,791 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /analysis HTTP/1.1" 200 -
+2026-11-21 21:47:41,806 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/css/app.css HTTP/1.1" 304 -
+2026-11-21 21:47:41,809 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/css/chatbot.css HTTP/1.1" 304 -
+2026-11-21 21:47:41,813 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/css/components.css HTTP/1.1" 304 -
+2026-11-21 21:47:41,816 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/css/intelligence.css HTTP/1.1" 304 -
+2026-11-21 21:47:41,822 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/js/common.js HTTP/1.1" 304 -
+2026-11-21 21:47:41,828 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/js/ui_components.js HTTP/1.1" 304 -
+2026-11-21 21:47:41,831 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/js/chatbot.js HTTP/1.1" 304 -
+2026-11-21 21:47:41,835 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/js/shell.js HTTP/1.1" 304 -
+2026-11-21 21:47:41,841 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/js/news_components.js HTTP/1.1" 304 -
+2026-11-21 21:47:41,843 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/js/analysis_page.js HTTP/1.1" 200 -
+2026-11-21 21:47:41,846 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/js/manual_sentiment.js HTTP/1.1" 304 -
+2026-11-21 21:47:41,917 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /analysis/HPG HTTP/1.1" 200 -
+2026-11-21 21:47:41,927 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/css/app.css HTTP/1.1" 304 -
+2026-11-21 21:47:41,931 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/css/chatbot.css HTTP/1.1" 304 -
+2026-11-21 21:47:41,933 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/css/components.css HTTP/1.1" 304 -
+2026-11-21 21:47:41,934 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/css/intelligence.css HTTP/1.1" 304 -
+2026-11-21 21:47:41,936 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/js/common.js HTTP/1.1" 304 -
+2026-11-21 21:47:41,938 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/js/ui_components.js HTTP/1.1" 304 -
+2026-11-21 21:47:41,944 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/js/chatbot.js HTTP/1.1" 304 -
+2026-11-21 21:47:41,953 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/js/news_components.js HTTP/1.1" 304 -
+2026-11-21 21:47:41,954 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/js/shell.js HTTP/1.1" 304 -
+2026-11-21 21:47:41,956 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/js/analysis_page.js HTTP/1.1" 304 -
+2026-11-21 21:47:41,961 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:41] "GET /static/js/manual_sentiment.js HTTP/1.1" 304 -
+2026-11-21 21:47:43,549 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/quotes/stocks/HPG/history?from=1660410000&to=1795280399&resolution=1D "HTTP/1.1 200 OK"
+2026-11-21 21:47:43,668 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:43] "GET /api/analysis-data/HPG?chart_days=90&scope=technical HTTP/1.1" 200 -
+C:\Users\ASUS-PRO\.venv\Lib\site-packages\vnstock\_unified.py:614: CompatibilityWarning: L�i ch\u01b0a \u0111\u1ecdc route reference.equity.list t\u1eeb fhsc. Ngu\u1ed3n \u0111\u1ecdc \u0111\u01b0\u1ee3c route n�y: dnse, ssi.
+  frame = _fetch.run(
+2026-11-21 21:47:43,901 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:43] "GET /api/agent/status HTTP/1.1" 200 -
+2026-11-21 21:47:44,018 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:47:44] "GET /api/agent/status HTTP/1.1" 200 -
+2026-11-21 21:47:45,196 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/quotes/stocks/HPG/history?from=1660410000&to=1795280399&resolution=1D "HTTP/1.1 200 OK"
+2026-11-21 21:47:47,327 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=HPG&period=annual "HTTP/1.1 200 OK"
+2026-11-21 21:47:48,539 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=HPG&period=annual&page=2 "HTTP/1.1 200 OK"
+2026-11-21 21:47:50,138 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/company-financial/analysis?symbol=HPG&period=annual&page=3 "HTTP/1.1 200 OK"
+2026-11-21 21:47:51,769 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=1 "HTTP/1.1 200 OK"
+2026-11-21 21:47:53,432 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=2 "HTTP/1.1 200 OK"
+2026-11-21 21:47:55,108 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=3 "HTTP/1.1 200 OK"
+2026-11-21 21:47:56,815 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=4 "HTTP/1.1 200 OK"
+2026-11-21 21:47:58,431 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=5 "HTTP/1.1 200 OK"
+2026-11-21 21:48:00,101 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=6 "HTTP/1.1 200 OK"
+2026-11-21 21:48:01,777 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=7 "HTTP/1.1 200 OK"
+2026-11-21 21:48:03,439 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=8 "HTTP/1.1 200 OK"
+2026-11-21 21:48:05,091 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=9 "HTTP/1.1 200 OK"
+2026-11-21 21:48:06,772 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=10 "HTTP/1.1 200 OK"
+2026-11-21 21:48:08,430 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=11 "HTTP/1.1 200 OK"
+2026-11-21 21:48:10,104 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=income-statement&period=quarterly&page=12 "HTTP/1.1 200 OK"
+2026-11-21 21:48:10,277 | INFO | fundamental | Chu\u1ea9n ho� b\u1ea3ng income t\u1eeb d\u1ea1ng ch\u1ec9 ti�u x k\u1ef3 sang k\u1ef3 x ch\u1ec9 ti�u: 55 d�ng, 23 c\u1ed9t
+2026-11-21 21:48:11,779 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=balance-sheet&period=annual&page=1 "HTTP/1.1 200 OK"
+2026-11-21 21:48:13,480 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=balance-sheet&period=annual&page=2 "HTTP/1.1 200 OK"
+2026-11-21 21:48:15,138 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=balance-sheet&period=annual&page=3 "HTTP/1.1 200 OK"
+2026-11-21 21:48:16,817 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=balance-sheet&period=annual&page=4 "HTTP/1.1 200 OK"
+2026-11-21 21:48:18,459 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=balance-sheet&period=annual&page=5 "HTTP/1.1 200 OK"
+D:\Graduate project\Graduate project\services\fundamental_data_service.py:28: DataWarning: VNSTOCK_VAS_IDENTITY (fundamental.equity.balance_sheet, fhsc): 3 \u0111\u1eb3ng th\u1ee9c c\u1ee7a m\u1eabu bi\u1ec3u kh�ng \u0111�ng (BS_TANGIBLE_FIXED_ASSETS k\u1ef3 2008, BS_INTANGIBLE_FIXED_ASSETS k\u1ef3 2008, BS_LONG_TERM_ASSETS k\u1ef3 2008). S\u1ed1 do ngu\u1ed3n tr\u1ea3; attrs['identities'] ghi \u0111\u1ee7.
+  frame = method(period=period) if table_type == "ratio" else method(period=period, lang=lang, format="wide")
+2026-11-21 21:48:18,681 | INFO | fundamental | Chu\u1ea9n ho� b\u1ea3ng balance t\u1eeb d\u1ea1ng ch\u1ec9 ti�u x k\u1ef3 sang k\u1ef3 x ch\u1ec9 ti�u: 18 d�ng, 106 c\u1ed9t
+2026-11-21 21:48:20,108 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=1 "HTTP/1.1 200 OK"
+2026-11-21 21:48:21,773 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=2 "HTTP/1.1 200 OK"
+2026-11-21 21:48:23,439 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=3 "HTTP/1.1 200 OK"
+2026-11-21 21:48:25,091 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=4 "HTTP/1.1 200 OK"
+2026-11-21 21:48:26,771 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=5 "HTTP/1.1 200 OK"
+2026-11-21 21:48:28,438 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=6 "HTTP/1.1 200 OK"
+2026-11-21 21:48:30,103 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=7 "HTTP/1.1 200 OK"
+2026-11-21 21:48:31,769 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=8 "HTTP/1.1 200 OK"
+2026-11-21 21:48:33,429 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=9 "HTTP/1.1 200 OK"
+2026-11-21 21:48:35,109 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=10 "HTTP/1.1 200 OK"
+2026-11-21 21:48:36,763 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=11 "HTTP/1.1 200 OK"
+2026-11-21 21:48:38,433 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/v2/financial-statement/statement?symbol=HPG&type=cash-flow&period=quarterly&page=12 "HTTP/1.1 200 OK"
+2026-11-21 21:48:38,978 | INFO | fundamental | Chu\u1ea9n ho� b\u1ea3ng cash_flow t\u1eeb d\u1ea1ng ch\u1ec9 ti�u x k\u1ef3 sang k\u1ef3 x ch\u1ec9 ti�u: 55 d�ng, 46 c\u1ed9t
+C:\Users\ASUS-PRO\.venv\Lib\site-packages\vnstock\_unified.py:614: CompatibilityWarning: L�i ch\u01b0a \u0111\u1ecdc route reference.equity.list t\u1eeb fhsc. Ngu\u1ed3n \u0111\u1ecdc \u0111\u01b0\u1ee3c route n�y: dnse, ssi.
+  frame = _fetch.run(
+2026-11-21 21:48:39,061 | INFO | werkzeug | 127.0.0.1 - - [21/Nov/2026 21:48:39] "GET /api/analysis-data/HPG?chart_days=90 HTTP/1.1" 200 -
+PASS [{"symbol": "ACB", "pe": 7.890057, "roe": 17.5577, "period": "2025", "score": 65.0, "status": 200, "chart_visible_seconds": 2.099, "chart_stage_fhsc_requests": "1", "chart_stage_financial_requests": "0", "analysis_to_finance_ready_seconds": 102.409, "performance_marks_ms": {"analysis-chart-painted": 1968.7999999970198, "analysis-finance-start": 1968.9000000059605, "analysis-finance-ready": 102274.10000000894}, "fhsc_requests": "61", "seconds": "100.287"}, {"symbol": "HPG", "pe": 13.11, "roe": 12.62, "period": "2025", "score": 77, "status": 200, "chart_visible_seconds": 1.81, "chart_stage_fhsc_requests": "1", "chart_stage_financial_requests": "0", "analysis_to_finance_ready_seconds": 57.189, "performance_marks_ms": {"analysis-chart-painted": 1787.300000011921, "analysis-finance-start": 1787.300000011921, "analysis-finance-ready": 57164.70000000298}, "fhsc_requests": "33", "seconds": "55.365"}]

@@ -1,0 +1,12 @@
+Clean Flask PID 5436 C:\Users\ASUS-PRO\AppData\Local\Temp\ai-stock-clean-20261206-f8de87d5\Scripts\python.exe
+status 200 45.741
+manual-0 200 0.19
+manual-1 200 0.149
+manual-2 200 0.13
+rss-refresh 200 0.978
+rss-feed 200 0.062
+max-length 200 0.554
+Manual/RSS parity PASS for3titles; training side unverified
+screener-live 200 24.432
+analysis-submit-live 202 0.048
+analysis-final-live 200 101.801

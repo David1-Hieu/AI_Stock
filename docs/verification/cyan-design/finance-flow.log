@@ -1,0 +1,33 @@
+2026-11-22 09:36:08,206 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-11-22 09:36:08,224 | INFO | ai_routes | \u0110� \u0111\u0103ng k� AI routes
+2026-11-22 09:36:09,015 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:09] "GET /analysis/ACB HTTP/1.1" 200 -
+2026-11-22 09:36:09,583 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:09] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-11-22 09:36:09,598 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:09] "GET /static/css/cyan_workspace.css HTTP/1.1" 200 -
+2026-11-22 09:36:09,602 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:09] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-11-22 09:36:09,607 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:09] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-11-22 09:36:09,611 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:09] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-11-22 09:36:09,613 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:09] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-11-22 09:36:09,616 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:09] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-11-22 09:36:09,622 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:09] "GET /static/js/news_components.js HTTP/1.1" 200 -
+2026-11-22 09:36:09,623 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:09] "GET /static/js/analysis_page.js HTTP/1.1" 200 -
+2026-11-22 09:36:09,625 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:09] "GET /static/js/manual_sentiment.js HTTP/1.1" 200 -
+2026-11-22 09:36:09,649 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:09] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-11-22 09:36:09,674 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:09] "GET /static/css/workspace.css HTTP/1.1" 200 -
+2026-11-22 09:36:09,688 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:09] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-11-22 09:36:09,694 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:09] "GET /static/css/research_workspace.css HTTP/1.1" 200 -
+2026-11-22 09:36:10,602 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:10] "GET /analysis/HPG HTTP/1.1" 200 -
+2026-11-22 09:36:10,651 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:10] "GET /static/css/app.css HTTP/1.1" 200 -
+2026-11-22 09:36:10,654 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:10] "GET /static/css/chatbot.css HTTP/1.1" 200 -
+2026-11-22 09:36:10,659 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:10] "GET /static/css/components.css HTTP/1.1" 200 -
+2026-11-22 09:36:10,660 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:10] "GET /static/css/intelligence.css HTTP/1.1" 200 -
+2026-11-22 09:36:10,662 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:10] "GET /static/css/workspace.css HTTP/1.1" 200 -
+2026-11-22 09:36:10,665 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:10] "GET /static/css/research_workspace.css HTTP/1.1" 200 -
+2026-11-22 09:36:10,670 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:10] "GET /static/css/cyan_workspace.css HTTP/1.1" 200 -
+2026-11-22 09:36:10,671 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:10] "GET /static/js/common.js HTTP/1.1" 200 -
+2026-11-22 09:36:10,679 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:10] "GET /static/js/ui_components.js HTTP/1.1" 200 -
+2026-11-22 09:36:10,681 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:10] "GET /static/js/chatbot.js HTTP/1.1" 200 -
+2026-11-22 09:36:10,682 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:10] "GET /static/js/shell.js HTTP/1.1" 200 -
+2026-11-22 09:36:10,689 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:10] "GET /static/js/news_components.js HTTP/1.1" 200 -
+2026-11-22 09:36:10,691 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:10] "GET /static/js/analysis_page.js HTTP/1.1" 200 -
+2026-11-22 09:36:10,692 | INFO | werkzeug | 127.0.0.1 - - [22/Nov/2026 09:36:10] "GET /static/js/manual_sentiment.js HTTP/1.1" 200 -
+PASS: automatic finance after chart, finance-only error, repeated-tab deduplication, ACB->HPG stale response isolation, chart survives finance failure

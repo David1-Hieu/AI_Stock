@@ -1,0 +1,47 @@
+2026-12-03 21:18:50,002 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-03 21:18:50,160 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-03 21:18:50,288 | INFO | ai_routes | Đã đăng ký AI routes
+P01 Đạt
+P02 Đạt
+2026-12-03 21:18:50,443 | INFO | ai_routes | Đã đăng ký AI routes
+W01 Đạt
+2026-12-03 21:18:52,101 | INFO | app | stock_request id=7e8660710f1b pid=19920 method=POST path=/api/screener/run status=200 seconds=1.529
+S01 Đạt
+2026-12-03 21:18:52,877 | INFO | app | stock_request id=31fb2990c2e2 pid=19920 method=POST path=/api/screener/run status=200 seconds=0.757
+2026-12-03 21:18:52,881 | INFO | app | stock_request id=d6b9d835c13b pid=19920 method=POST path=/api/screener/run status=400 seconds=0.005
+S02 Đạt
+2026-12-03 21:18:52,937 | INFO | services.analysis_jobs | analysis_job registered id=c44089c132d248c198ba6ae7a56f4ecb symbol=HPG request_id=79a31f07c7e2
+2026-12-03 21:18:52,944 | INFO | services.analysis_jobs | analysis_job start id=c44089c132d248c198ba6ae7a56f4ecb symbol=HPG request_id=79a31f07c7e2
+2026-12-03 21:18:52,944 | INFO | app | stock_request id=79a31f07c7e2 pid=19920 method=POST path=/api/analysis-jobs status=202 seconds=0.036
+2026-12-03 21:18:52,964 | INFO | app | stock_request id=1628dd719eaf pid=19920 method=GET path=/api/analysis-jobs/c44089c132d248c198ba6ae7a56f4ecb status=200 seconds=0.014
+2026-12-03 21:18:52,968 | INFO | services.analysis_jobs | analysis_job registered id=655ddf4f802d4f02919ebdbf32ced252 symbol=HPG request_id=4af24458e0a3
+2026-12-03 21:18:52,978 | INFO | services.analysis_jobs | analysis_job start id=655ddf4f802d4f02919ebdbf32ced252 symbol=HPG request_id=4af24458e0a3
+2026-12-03 21:18:52,993 | INFO | services.analysis_jobs | analysis_job phase id=655ddf4f802d4f02919ebdbf32ced252 symbol=HPG phase=technical status=complete
+2026-12-03 21:18:53,031 | INFO | app | stock_request id=4af24458e0a3 pid=19920 method=POST path=/api/analysis-jobs status=202 seconds=0.066
+2026-12-03 21:18:53,067 | INFO | app | stock_request id=46e71ae632cd pid=19920 method=POST path=/api/analysis-jobs status=202 seconds=0.034
+2026-12-03 21:18:53,076 | INFO | app | stock_request id=8e2b091a8af1 pid=19920 method=GET path=/api/analysis-jobs/655ddf4f802d4f02919ebdbf32ced252 status=200 seconds=0.023
+2026-12-03 21:18:53,105 | INFO | services.analysis_jobs | analysis_job finish id=655ddf4f802d4f02919ebdbf32ced252 symbol=HPG state=complete
+2026-12-03 21:18:53,191 | INFO | app | stock_request id=5944ef7f1f66 pid=19920 method=GET path=/api/analysis-jobs/655ddf4f802d4f02919ebdbf32ced252 status=200 seconds=0.100
+A02 Đạt
+M01 Đạt
+M02 Đạt
+M03 Đạt
+2026-12-03 21:18:54,236 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=19920 symbol=HPG session=2026-12-01 attempt=1
+2026-12-03 21:18:54,281 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=19920 symbol=SHS session=2026-12-01 attempt=1
+2026-12-03 21:18:54,315 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=19920 symbol=VGI session=2026-12-01 attempt=1
+2026-12-03 21:18:54,429 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=19920 symbol=HPG session=2026-12-02 attempt=1
+2026-12-03 21:18:54,617 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=19920 symbol=HPG session=2026-12-01 attempt=2
+2026-12-03 21:18:54,645 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=19920 symbol=SHS session=2026-12-01 attempt=2
+2026-12-03 21:18:54,666 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=19920 symbol=VGI session=2026-12-01 attempt=2
+2026-12-03 21:18:54,759 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=19920 symbol=HPG session=2026-12-02 attempt=1
+2026-12-03 21:18:54,840 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=19920 symbol=SHS session=2026-12-02 attempt=1
+2026-12-03 21:18:54,937 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=19920 symbol=VGI session=2026-12-02 attempt=1
+E01 Lỗi
+E02 Lỗi
+2026-12-03 21:18:55,258 | WARNING | services.portfolio_news_service | News inference failed type=RuntimeError
+2026-12-03 21:18:55,335 | WARNING | services.portfolio_news_service | News inference failed type=RuntimeError
+N02 Lỗi
+2026-12-03 21:18:55,412 | WARNING | services.portfolio_news_service | News provider failed type=TimeoutError
+N03 Lỗi
+C03 Lỗi
+API UAT 14 pass 9 fail 5

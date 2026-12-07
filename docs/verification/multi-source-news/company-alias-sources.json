@@ -1,0 +1,40 @@
+[
+  {
+    "url": "https://www.hoaphat.com.vn/gioi-thieu",
+    "status": 200,
+    "title": "Giới thiệu - Tập đoàn Hòa Phát"
+  },
+  {
+    "url": "https://www.pvdrilling.com.vn/",
+    "status": 200,
+    "title": "Trang chủ - PV Drilling"
+  },
+  {
+    "url": "https://acb.com.vn/",
+    "status": 200,
+    "title": "Ngân hàng Thương Mại Cổ Phần Á Châu - ACB"
+  },
+  {
+    "url": "https://www.mbbank.com.vn/",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://fpt.com/vi/ve-fpt",
+    "status": 200,
+    "title": "Về FPT | FPT Corporation | FPT Corporation"
+  },
+  {
+    "url": "https://frt.com.vn/",
+    "error": "ConnectTimeout"
+  },
+  {
+    "url": "https://www.fpts.com.vn/",
+    "status": 200,
+    "title": "FPTS - Home"
+  },
+  {
+    "url": "https://fpttelecom.vn/",
+    "status": 200,
+    "title": "Tiến Ngọ Freelancer"
+  }
+]

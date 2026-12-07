@@ -1,0 +1,12 @@
+{
+  "notebooks": [
+    "model_prepare\\2_0_model_prototyping_ipynb.ipynb",
+    "model_prepare\\text_preprocessing_eda.ipynb"
+  ],
+  "training_csv_reference": "final_dataset.csv",
+  "available_labeled_csv_in_model_prepare": [],
+  "n": null,
+  "macro_f1": null,
+  "reason": "Không có tập test độc lập có nhãn, được xác minh cùng checkpoint, trong model_prepare hiện tại.",
+  "repository_dataset_candidates": []
+}

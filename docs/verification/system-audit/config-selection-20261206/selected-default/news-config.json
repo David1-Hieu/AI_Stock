@@ -1,0 +1,1 @@
+{"sources": [{"id": "qa_rss", "label": "QA RSS replay", "enabled": true, "feeds": [{"id": "qa_feed", "url": "http://127.0.0.1:64956/feed", "enabled": true, "verified": true}]}]}

@@ -1,0 +1,7 @@
+{
+  "job": "6102659202a041488b018a4a984c1783",
+  "posts": [],
+  "errors": [],
+  "text": "Theo dõi 5 phiên giao dịch\n\nGiá phiên 2026-11-30 · 2026-11-20 → 2026-11-30 · 60 giá đang có\n\nGiá đóng cửa TB 5 phiên\n16,29\nBiến động 5 phiên (6 giá đóng cửa)\n6,17%\nVolatility 5 phiên\n3,63%\nMax Drawdown\n-4,91%\nRS / VNINDEX (điểm %)\n8,31 điểm %\nRS vs VN30\n7,59%\nThay đổi điểm kỹ thuật sau 5 phiên\n26,0 điểm\n2026-11-20: 24,0 → 2026-11-30: 50,0 · Mốc đầu tính lại từ OHLCV · Mốc cuối từ snapshot\nTổng điểm của phiên\n63,4\nPhiên 30/11/2026\nTín hiệu của phiên\nTheo dõi\nPhiên 30/11/2026\nXem lịch sử phân tích",
+  "mode": "QA SQLite copy, stored live FHSC history; watchlist API isolated; no new full analysis"
+}

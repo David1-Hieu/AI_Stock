@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-heading"><div><h1>Danh sách theo dõi</h1><p>So sánh giá, sức mạnh tương đối và tín hiệu của các mã đã lưu.</p></div></section>
+<section class="panel table-panel watchlist-panel"><div class="panel-head table-toolbar"><h2>Cổ phiếu đang theo dõi</h2><form id="watchAddForm" class="inline-form"><label class="sr-only" for="watchSymbol">Mã cổ phiếu cần theo dõi</label><input id="watchSymbol" required placeholder="Mã cổ phiếu" maxlength="12"><button class="button">Thêm mã</button></form></div><div class="table-wrap" tabindex="0" aria-label="Bảng so sánh cổ phiếu theo dõi"><table><thead><tr><th>Mã / ngày giá</th><th>Ngày thêm</th><th>Giá gần nhất</th><th>Giá đóng cửa TB 5 phiên</th><th>RS / VNINDEX</th><th>Tổng điểm</th><th>Hạng</th><th>Tín hiệu đã lưu</th><th>Thao tác</th></tr></thead><tbody id="watchBody"></tbody></table></div><p class="table-note">Giá theo đơn vị nguồn. Giá đóng cửa TB 5 phiên là trung bình của 5 phiên giao dịch gần nhất.</p></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/watchlist_page.js') }}"></script>{% endblock %}

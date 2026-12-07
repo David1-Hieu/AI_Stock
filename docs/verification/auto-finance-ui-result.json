@@ -1,0 +1,40 @@
+[
+  {
+    "symbol": "ACB",
+    "pe": 7.890057,
+    "roe": 17.5577,
+    "period": "2025",
+    "score": 65.0,
+    "status": 200,
+    "chart_visible_seconds": 2.099,
+    "chart_stage_fhsc_requests": "1",
+    "chart_stage_financial_requests": "0",
+    "analysis_to_finance_ready_seconds": 102.409,
+    "performance_marks_ms": {
+      "analysis-chart-painted": 1968.7999999970198,
+      "analysis-finance-start": 1968.9000000059605,
+      "analysis-finance-ready": 102274.10000000894
+    },
+    "fhsc_requests": "61",
+    "seconds": "100.287"
+  },
+  {
+    "symbol": "HPG",
+    "pe": 13.11,
+    "roe": 12.62,
+    "period": "2025",
+    "score": 77,
+    "status": 200,
+    "chart_visible_seconds": 1.81,
+    "chart_stage_fhsc_requests": "1",
+    "chart_stage_financial_requests": "0",
+    "analysis_to_finance_ready_seconds": 57.189,
+    "performance_marks_ms": {
+      "analysis-chart-painted": 1787.300000011921,
+      "analysis-finance-start": 1787.300000011921,
+      "analysis-finance-ready": 57164.70000000298
+    },
+    "fhsc_requests": "33",
+    "seconds": "55.365"
+  }
+]

@@ -1,0 +1,1073 @@
+--- before/.gitignore
++++ after/.gitignore
+@@ -101,3 +101,6 @@
+ 
+ # Runtime scheduler leader locks
+ *.news-scheduler.lock
++
++# Runtime analysis worker leader lock
++*.analysis-worker.lock
+--- before/app.py
++++ after/app.py
+@@ -38,7 +38,7 @@
+     @app.after_request
+     def end_request_trace(response):
+         response.headers['X-Request-ID']=g.request_id
+-        if request.path.startswith(('/api/analysis-data/','/api/screener/','/api/raw-analysis/')):
++        if request.path.startswith(('/api/analysis-data/','/api/screener/','/api/raw-analysis/','/api/analysis-jobs')):
+             app.logger.info('stock_request id=%s pid=%s method=%s path=%s status=%s seconds=%.3f',g.request_id,os.getpid(),request.method,request.path,response.status_code,time.perf_counter()-g.request_started)
+         return response
+ 
+@@ -58,9 +58,13 @@
+     register_ai_routes(app)
+     app.register_blueprint(features_bp)
+     app.register_blueprint(pages_bp)
++    from routes.analysis_jobs import analysis_jobs_bp
++    app.register_blueprint(analysis_jobs_bp)
+     from routes.intelligence import intelligence_bp
+     app.register_blueprint(intelligence_bp)
+     if start_background:
++        from services.analysis_jobs import start_worker
++        app.extensions["analysis_worker"] = start_worker(app)
+         from services.news_scheduler import start_news_scheduler
+         app.extensions["news_scheduler"] = start_news_scheduler()
+     return app
+--- before/database/__init__.py
++++ after/database/__init__.py
+@@ -11,8 +11,21 @@
+ 
+ PROJECT_ROOT = Path(__file__).resolve().parents[1]
+ 
++# Bind a worker to its registered DB without mutating process environment.
++from contextvars import ContextVar
++_DATABASE_OVERRIDE = ContextVar("stock_database_override", default=None)
++
++@contextmanager
++def use_database(path):
++    token=_DATABASE_OVERRIDE.set(Path(path).resolve())
++    try:yield
++    finally:_DATABASE_OVERRIDE.reset(token)
++
++
+ 
+ def get_db_path() -> Path:
++    override=_DATABASE_OVERRIDE.get()
++    if override is not None:return override
+     configured = os.getenv("STOCK_ANALYZE_DB")
+     if configured:
+         return Path(configured).expanduser().resolve()
+--- before/fundamental.py
++++ after/fundamental.py
+@@ -523,7 +523,9 @@
+     """
+     symbol = symbol.upper().strip()
+     cache_key = (symbol, table_type, period, lang, os.getenv("FUNDAMENTAL_DATA_SOURCE", "").strip().lower())
+-    if cache_key in _FINANCE_TABLE_CACHE:
++    from flask import has_request_context, g
++    fresh_job = has_request_context() and bool(getattr(g,"force_finance_refresh",False))
++    if cache_key in _FINANCE_TABLE_CACHE and not fresh_job:
+         logger.info("Dùng cache %s %s period=%s", table_type, symbol, period)
+         return _FINANCE_TABLE_CACHE[cache_key].copy()
+ 
+--- before/services/analysis_service.py
++++ after/services/analysis_service.py
+@@ -124,7 +124,7 @@
+     return summary, chart
+ 
+ 
+-def get_analysis_bundle(symbol: str, chart_days: int = 90) -> Dict[str, Any]:
++def get_analysis_bundle(symbol: str, chart_days: int = 90, *, technical_bundle=None) -> Dict[str, Any]:
+     """Return on-demand analysis for any valid ticker.
+ 
+     Scores are computed from the current symbol's fresh technical/fundamental data,
+@@ -139,7 +139,7 @@
+     technical_data: Dict[str, Any] | None = None
+     chart: List[Dict[str, Any]] = []
+     try:
+-        technical_data, chart = build_technical_bundle(symbol, chart_days=chart_days)
++        technical_data, chart = technical_bundle if technical_bundle is not None else build_technical_bundle(symbol, chart_days=chart_days)
+     except Exception as exc:
+         errors["technical"] = str(exc) if getattr(exc,"code",None) else "Không tải hoặc xử lý được dữ liệu kỹ thuật."
+         error_codes["technical"] = getattr(exc,"code","technical_unavailable")
+--- before/templates/stock_analysis.html
++++ after/templates/stock_analysis.html
+@@ -6,6 +6,8 @@
+  <form id="analysisSymbolForm" class="analysis-symbol-form"><label for="analysisSymbolInput">Mã cổ phiếu</label><div class="analysis-symbol-controls"><input id="analysisSymbolInput" value="{{ symbol or '' }}" placeholder="Ví dụ: ACB" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Mã cổ phiếu"><button class="button" type="submit">Phân tích</button></div></form></div>
+  {% if symbol %}<div class="analysis-utility-row"><span class="subtle">Dữ liệu nến ngày; giá theo đơn vị nguồn</span><div class="button-row"><button id="addCurrentWatch" type="button" class="button secondary">Theo dõi</button><a class="button secondary" href="/portfolio?symbol={{ symbol|urlencode }}">Thêm vị thế</a><button id="refreshAnalysis" type="button" class="button secondary">Làm mới dữ liệu</button></div></div>{% endif %}
+ </section>
++<p id="analysisJobMeta" class="context-note" aria-live="polite"></p>
++<section class="analysis-recent" aria-label="Các mã đã phân tích"><h2>Đã phân tích gần đây</h2><div id="analysisRecentList" class="analysis-recent-list"></div></section>
+ <div id="analysisStatus" class="analysis-status" hidden></div>
+   <div id="analysisLoading" class="analysis-loading" hidden>
+     <div class="loading-spinner"></div>
+--- before/static/js/analysis_page.js
++++ after/static/js/analysis_page.js
+@@ -7,7 +7,15 @@
+   let disposed = false;
+   let requestSequence = 0;
+   let activeController = null;
+-  window.addEventListener('pagehide',()=>{disposed=true;requestSequence++;activeController?.abort();});
++  let currentJobId=null,pollTimer=null,jobRevision=null;
++  const chartDays=Math.max(30,Math.min(Number(new URLSearchParams(location.search).get("chart_days"))||90,240));
++  const STORE="ai-stock.analysis.v1";
++  const readMemory=()=>{try{return JSON.parse(localStorage.getItem(STORE)||"{}");}catch(_){return {};}};
++  const remembered=readMemory().views?.[symbol]||{};
++  const validTabs=["overview","technical","fundamental","monitor","ai"];
++  function remember(next=symbol,days=chartDays){try{const memory=readMemory();memory.last={symbol:next,chart_days:days};if(next===symbol){memory.views||={};memory.views[symbol]={tab:document.querySelector(".tab.active")?.dataset.tab||"overview",valuationMode,valuationPeriods};}localStorage.setItem(STORE,JSON.stringify(memory));}catch(_){}}
++  window.addEventListener("focus",()=>{if(symbol)remember();});
++  window.addEventListener('pagehide',()=>{disposed=true;requestSequence++;clearTimeout(pollTimer);activeController?.abort();});
+   const $ = (id) => document.getElementById(id);
+   const esc = (v) => StockApp.escape(v ?? '—');
+   const num = (v, digits=2) => {
+@@ -48,8 +56,9 @@
+ 
+   const tabs=document.querySelectorAll('.tab');
+   if(symbol){
+-    tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab==='overview'));
+-    document.querySelectorAll('.tab-content').forEach(t=>t.classList.toggle('active',t.id==='tab-overview'));
++    const requested=location.hash.slice(1),selected=validTabs.includes(requested)?requested:validTabs.includes(remembered.tab)?remembered.tab:'overview';
++    tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===selected));
++    document.querySelectorAll('.tab-content').forEach(t=>t.classList.toggle('active',t.id==='tab-'+selected));
+   }
+   function syncTabAccessibility(){tabs.forEach(t=>{const active=t.classList.contains('active');t.setAttribute('role','tab');t.id=`analysis-tab-${t.dataset.tab}`;t.setAttribute('aria-selected',String(active));t.setAttribute('aria-controls',`tab-${t.dataset.tab}`);t.tabIndex=active?0:-1;const pane=$(`tab-${t.dataset.tab}`);pane?.setAttribute('role','tabpanel');pane?.setAttribute('aria-labelledby',t.id);});}
+   syncTabAccessibility();
+@@ -60,6 +69,7 @@
+     t.classList.add('active');
+     $(`tab-${t.dataset.tab}`)?.classList.add('active');
+     syncTabAccessibility();
++    remember();
+   }));
+ 
+   function setLoading(on){
+@@ -262,8 +272,8 @@
+     </div>`;
+   }
+ 
+-  let valuationMode='quarter';
+-  const valuationPeriods={quarter:null,year:null};
++  let valuationMode=remembered.valuationMode==='year'?'year':'quarter';
++  const valuationPeriods={quarter:remembered.valuationPeriods?.quarter||null,year:remembered.valuationPeriods?.year||null};
+   function renderValuation(f){
+     const quarterly=valuationMode==='quarter';
+     const rows=quarterly?(f.quarterly_valuation_ratios||[]):(f.ratios||[]).map(r=>({...r,period:r.year}));
+@@ -320,7 +330,7 @@
+     if(event.target.name==='valuationMode')valuationMode=event.target.value;
+     else if(event.target.id==='valuationPeriod')valuationPeriods[valuationMode]=event.target.value;
+     else return;
+-    const root=$('valuationGroup');if(root&&latestBundle?.fundamental)root.innerHTML=renderValuation(latestBundle.fundamental);
++    const root=$('valuationGroup');if(root&&latestBundle?.fundamental)root.innerHTML=renderValuation(latestBundle.fundamental);remember();
+   });
+ 
+   function renderFundamental(f, scoring={}){
+@@ -467,22 +477,8 @@
+     });
+   }
+ 
+-  async function load(full=false){
+-    full = full === true;
+-    if(disposed || fullLoading || priceLoading)return;
+-    if(full && latestBundle?.scope!=='technical' && !financeNeedsRetry)return;
+-    fullLoading = full;priceLoading = !full;
+-    let financeAfterPriceFailure=false;
+-    const sequence=++requestSequence;
+-    activeController=new AbortController();
+-    if(full){
+-      performance.mark('analysis-finance-start');
+-      $('tab-fundamental').innerHTML='<p role="status" class="finance-loading">Đang tải báo cáo tài chính. Bạn có thể tiếp tục xem biểu đồ trong lúc chờ.</p>';
+-    }else{setLoading(true);status('');}
+-    try{
+-      // Reuse the existing aggregate endpoint: price-only first, then automatically start full analysis.
+-      const bundle=await StockApp.api(`/api/analysis-data/${encodeURIComponent(symbol)}?chart_days=90${full?'':'&scope=technical'}`,{signal:activeController.signal});
+-      if(disposed || sequence!==requestSequence || String(bundle.symbol||symbol).toUpperCase()!==symbol)return;
++  function renderBundle(bundle, cachedFinance=false){
++    if(!bundle || String(bundle.symbol||symbol).toUpperCase()!==symbol)return;
+       latestBundle = bundle;
+       const t=bundle.technical||{};
+       const f=bundle.fundamental||{};
+@@ -522,62 +518,104 @@
+       $('loadAnalysisHistory')?.addEventListener('click',async()=>{const r=await StockApp.api(`/api/monitor/${encodeURIComponent(symbol)}/analysis-history`);const rows=r.data||[];$('analysisHistory').innerHTML=rows.length?'<div class="table-wrap"><table><thead><tr><th>Loại</th><th>Ngày dữ liệu</th><th>Thời điểm phân tích</th></tr></thead><tbody>'+rows.map(x=>`<tr><td>${esc(x.kind)}</td><td>${esc(x.trade_date)}</td><td>${esc(new Date(x.analyzed_at).toLocaleString('vi-VN'))}</td></tr>`).join('')+'</tbody></table></div>':'<p>Chưa có phân tích được lưu.</p>';});
+       renderAI();
+ 
+-      const failures=[];
+-      if(bundle.errors?.technical) failures.push(`kỹ thuật: ${bundle.errors.technical}`);
+-      if(bundle.errors?.fundamental) failures.push(`cơ bản: ${bundle.errors.fundamental}`);
+-      if(bundle.errors?.scoring) failures.push(`chấm điểm: ${bundle.errors.scoring}`);
+-      // Price-only indicators are independent of stored analysis snapshots.
+-      if(full){
+-        const note=document.createElement('p');note.setAttribute('role','status');
+-        note.className=failures.length?'finance-status error':'finance-status';
+-        note.textContent=failures.length?`Tài chính tải chưa đầy đủ: ${failures.join(' | ')}`:'Đã tải báo cáo tài chính.';
+-        financeNeedsRetry=Boolean(bundle.errors?.fundamental || bundle.errors?.bank_income || bundle.errors?.bank_balance || bundle.errors?.bank_cash_flow);
+-        if(financeNeedsRetry){
+-          const retry=document.createElement('button');retry.type='button';retry.className='button secondary';retry.textContent='Thử tải lại tài chính';retry.onclick=()=>load(true);note.append(document.createTextNode(' '),retry);
+-        }
+-        if(bundle.snapshot_persistence){const saved=bundle.snapshot_persistence;const line=document.createElement('p');line.className='subtle';line.textContent=saved.saved?`Đã lưu kết quả phiên ${StockApp.formatDate(saved.trade_date)} · Phân tích lúc ${new Date(saved.analyzed_at).toLocaleString('vi-VN')}`:(saved.message||'Chưa lưu điểm: phân tích chưa đủ dữ liệu.');note.append(line);}
+-        $('tab-fundamental').prepend(note);
+-        status(financeNeedsRetry?'Phân tích chưa đầy đủ: phần cơ bản có lỗi. Bạn có thể thử lại riêng trong tab Phân tích cơ bản.':'Đã hoàn tất phân tích kỹ thuật và cơ bản. Kết quả Tổng quan đã cập nhật.',financeNeedsRetry,!financeNeedsRetry);
+-        performance.mark('analysis-finance-ready');
+-      }else if(failures.length)status(`Không tải được dữ liệu giá: ${failures.join(' | ')}`,true);
+-      else status('Đã tải biểu đồ giá. Báo cáo tài chính đang tải nền; bạn có thể tiếp tục xem biểu đồ.',false,true);
+-    }catch(err){
+-      if(disposed || sequence!==requestSequence || err.name==='AbortError')return;
+-      if(full){
+-        financeNeedsRetry=true;
+-        status(latestBundle?.technical?'Phân tích kỹ thuật đã sẵn sàng; phần cơ bản gặp lỗi. Mở tab Phân tích cơ bản để thử lại.':'Chưa tải được dữ liệu giá; phần cơ bản cũng gặp lỗi. Bạn có thể thử lại.',true);
+-        const box=$('tab-fundamental');box.replaceChildren();
+-        const message=document.createElement('p');message.setAttribute('role','alert');message.textContent=`Không tải được tài chính ${symbol}: ${err.message}`;
+-        const retry=document.createElement('button');retry.type='button';retry.className='button secondary';retry.textContent='Thử tải lại tài chính';retry.onclick=()=>load(true);box.append(message,retry);
+-      }else{
+-        if(!latestBundle?.technical && $('analysisQuote')) $('analysisQuote').textContent='N/A · Chưa tải được giá';
+-        // A failed price source must not prevent independent financial data.
+-        financeAfterPriceFailure=[502,504].includes(err.status);
+-        if(financeAfterPriceFailure)financeNeedsRetry=true;
+-        status(`Không thể tải phân tích ${symbol}: ${err.message}`,true);
++    if(cachedFinance){document.querySelectorAll('#scoreStrip .metric-card small').forEach(el=>el.textContent='Kết quả đã lưu từ lần phân tích trước');}
++  }
++
++  const labels={queued:'Đang chờ phân tích',running:'Đang phân tích',complete:'Đã hoàn tất',partial:'Phân tích chưa đầy đủ',failed:'Phân tích gặp lỗi',interrupted:'Bị gián đoạn'};
++  function chooseBundle(view){
++    const job=view.job,current=view.result||view.technical_result,saved=view.last_success?.result;
++    if(job?.state==='complete')return {bundle:view.result,cachedFinance:false};
++    if(saved && current)return {bundle:{...saved,...current,technical:current.technical||saved.technical,chart:current.chart?.length?current.chart:saved.chart,fundamental:saved.fundamental,scoring:saved.scoring,monitor:current.monitor||saved.monitor,scope:'saved_finance'},cachedFinance:true};
++    return {bundle:current||saved,cachedFinance:Boolean(saved)};
++  }
++  function applyState(view){
++    const job=view.job;if(!job || job.symbol!==symbol)return;
++    currentJobId=job.id;jobRevision=job.revision;$('analysisStatus').dataset.jobId=job.id;
++    history.replaceState(null,'',`/analysis/${encodeURIComponent(symbol)}?chart_days=${chartDays}&job=${encodeURIComponent(job.id)}`);
++    const active=['queued','running'].includes(job.state),choice=view.unchanged?null:chooseBundle(view);
++    if(choice?.bundle)renderBundle(choice.bundle,choice.cachedFinance);
++    priceLoading=active&&!latestBundle?.technical;fullLoading=active;setLoading(priceLoading);
++    const box=$('analysisJobMeta');
++    const stamp=view.last_success?.analyzed_at||job.finished_at;
++    if(box && !view.unchanged){box.textContent=[labels[job.state]||job.state,stamp?'Kết quả lưu lúc '+new Date(stamp).toLocaleString('vi-VN'):'',job.price_date?'Giá phiên '+StockApp.formatDate(job.price_date):'',choice?.cachedFinance&&view.last_success?.price_date?'Điểm/tài chính đã lưu từ phiên '+StockApp.formatDate(view.last_success.price_date):'',job.financial_periods?.length?'Kỳ đã tải: '+job.financial_periods.slice(0,3).join(', '):''].filter(Boolean).join(' · ');}
++    const errors=Object.values(job.errors||{}).filter(v=>typeof v==='string');
++    status(active?(latestBundle?.technical?'Biểu đồ đã sẵn sàng; báo cáo tài chính đang tải. Bạn có thể rời trang, kết quả sẽ được lưu.':'Đã nhận yêu cầu. Bạn có thể rời trang trong lúc phân tích.'):(job.state==='complete'?'Đã khôi phục kết quả phân tích đã lưu.':(labels[job.state]||'Chưa hoàn tất')+(errors.length?': '+errors.join(' | '):'')),!active&&job.state!=='complete',job.state==='complete');
++    if(!view.unchanged){
++      $('tab-fundamental')?.querySelector('.job-finance-status')?.remove();
++      const note=document.createElement('div');note.className='finance-status job-finance-status'+(!active&&job.state!=='complete'?' error':'');note.setAttribute('role','status');
++      if(active)note.textContent=choice?.cachedFinance?'Đang cập nhật. Bên dưới là tài chính và điểm đã lưu của lần trước.':'Đang tải báo cáo tài chính. Kết quả vẫn tiếp tục được lưu khi bạn rời trang.';
++      else if(job.state==='complete')note.textContent='Đã tải báo cáo tài chính và lưu kết quả.';
++      else note.textContent=(labels[job.state]||'Chưa hoàn tất')+'. '+(choice?.cachedFinance?'Giữ kết quả tài chính thành công trước đó.':'Giữ biểu đồ và các phần đã hoàn thành.');
++      if(!active&&job.state!=='complete'){
++        const retry=document.createElement('button');retry.type='button';retry.className='button secondary';retry.textContent='Thử lại phân tích';retry.onclick=()=>startJob(true);note.append(document.createTextNode(' '),retry);
++        setLoading(false);
++        if(!latestBundle?.fundamental)$('tab-fundamental').replaceChildren();
+       }
+-    }finally{if(sequence===requestSequence){fullLoading=false;priceLoading=false;if(!full){setLoading(false);if(latestBundle?.scope==='technical'||financeAfterPriceFailure){requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!disposed && sequence===requestSequence){performance.mark('analysis-price-rendered');load(true);}}));}}}}
+-  }
+-
+-  $('analysisSymbolForm')?.addEventListener('submit',(e)=>{
+-    e.preventDefault();
+-    const next=String($('analysisSymbolInput')?.value||'').trim().toUpperCase();
++      $('tab-fundamental')?.prepend(note);
++      if(!active)loadRecent();
++      if(latestBundle?.technical)performance.mark('analysis-price-rendered');
++      if(job.state==='complete')performance.mark('analysis-finance-ready');
++    }
++    clearTimeout(pollTimer);if(active)pollTimer=setTimeout(()=>pollJob(job.id),800);
++  }
++  let pollFailures=0;
++  async function pollJob(id){
++    if(disposed || currentJobId!==id)return;
++    activeController=new AbortController();
++    try{
++      const view=await StockApp.api(`/api/analysis-jobs/${encodeURIComponent(id)}?revision=${jobRevision??''}`,{signal:activeController.signal});
++      if(disposed||currentJobId!==id)return;pollFailures=0;applyState(view);
++    }catch(error){
++      if(disposed||error.name==='AbortError')return;
++      if(++pollFailures<5)pollTimer=setTimeout(()=>pollJob(id),1500);
++      else{setLoading(false);status('Chưa kết nối được để đọc tiến độ. Kết quả đã lưu vẫn được giữ. Bấm Kiểm tra lại để đọc tác vụ.',true);const btn=document.createElement('button');btn.type='button';btn.className='button secondary';btn.textContent='Kiểm tra lại';btn.onclick=()=>{pollFailures=0;restore();};$('analysisStatus').append(document.createTextNode(' '),btn);}
++    }
++  }
++  async function registerFor(code,refresh=false){
++    return StockApp.api('/api/analysis-jobs',{method:'POST',keepalive:true,body:JSON.stringify({symbol:code,chart_days:chartDays,refresh})});
++  }
++  async function startJob(refresh=false){
++    const sequence=++requestSequence;clearTimeout(pollTimer);remember();status('Đang đăng ký yêu cầu phân tích…');
++    try{const view=await registerFor(symbol,refresh);if(disposed||sequence!==requestSequence)return;pollFailures=0;applyState(view);loadRecent();}
++    catch(error){if(!disposed&&sequence===requestSequence){setLoading(false);status(error.message,true);}}
++  }
++  async function restore(){
++    if(!symbol)return;const sequence=++requestSequence;activeController=new AbortController();
++    try{
++      const id=new URLSearchParams(location.search).get('job');
++      let view=await StockApp.api(`/api/analysis-state/${encodeURIComponent(symbol)}?chart_days=${chartDays}`,{signal:activeController.signal});
++      if(!view.job&&id)view=await StockApp.api(`/api/analysis-jobs/${encodeURIComponent(id)}`,{signal:activeController.signal});
++      if(disposed||sequence!==requestSequence)return;
++      if(view.job && (view.job.symbol!==symbol || Number(view.job.params.chart_days)!==chartDays))view=await StockApp.api(`/api/analysis-state/${encodeURIComponent(symbol)}?chart_days=${chartDays}`);
++      if(view.job)applyState(view);else await startJob(false);
++    }catch(error){if(!disposed&&error.name!=='AbortError'){setLoading(false);status('Không đọc được kết quả đã lưu: '+error.message,true);}}
++  }
++  async function loadRecent(){
++    try{const r=await StockApp.api('/api/analysis-jobs/recent?limit=6');if(disposed)return;const items=r.data||[];$('analysisRecentList').innerHTML=items.map(x=>`<a class="analysis-recent-link" href="/analysis/${encodeURIComponent(x.symbol)}?chart_days=${Number(x.params.chart_days)}&job=${encodeURIComponent(x.id)}"><strong>${esc(x.symbol)}</strong><small>${esc(labels[x.state]||x.state)}${x.price_date?' · '+esc(StockApp.formatDate(x.price_date)):''}</small></a>`).join('')||'<span class="subtle">Chưa có mã được phân tích.</span>';}catch(_){if($('analysisRecentList'))$('analysisRecentList').textContent='Chưa đọc được danh sách gần đây.';}
++  }
++  $('analysisSymbolForm')?.addEventListener('submit',async e=>{
++    e.preventDefault();const next=String($('analysisSymbolInput')?.value||'').trim().toUpperCase();
+     if(!/^[A-Z]{3}$/.test(next)){StockApp.toast('Mã cổ phiếu phải gồm đúng 3 chữ cái A-Z.',true);return;}
+-    if(next===symbol && (priceLoading || fullLoading)){StockApp.toast('Mã này đang được phân tích. Vui lòng chờ.',false);return;}
+-    window.location.href=`/analysis/${encodeURIComponent(next)}`;
++    const sequence=++requestSequence;remember(next);status('Đang đăng ký yêu cầu phân tích…');
++    try{
++      const view=await registerFor(next,false);if(disposed||sequence!==requestSequence)return;
++      if(next===symbol){applyState(view);loadRecent();}
++      else window.location.href=`/analysis/${encodeURIComponent(next)}?chart_days=${chartDays}`;
++    }catch(error){if(!disposed&&sequence===requestSequence)status(error.message,true);}
+   });
+-  $('refreshAnalysis')?.addEventListener('click',()=>load());
++  $('refreshAnalysis')?.addEventListener('click',()=>startJob(true));
+   $('addCurrentWatch')?.addEventListener('click',async()=>{
+     try{
+       const result=await StockApp.api('/api/watchlist',{method:'POST',body:JSON.stringify({symbol})});
+       StockApp.toast(result.bootstrap?.success?`${symbol} đã vào danh sách và có lịch sử giá`:`Đã lưu ${symbol}; có thể thử cập nhật giá lại`,result.bootstrap?.success===false);
+     }catch(e){StockApp.toast(e.message,true);}
+   });
+-  if(symbol){
+-    load();
+-  }else{
+-    setLoading(false);
+-    status('Nhập mã cổ phiếu để bắt đầu phân tích.');
+-    $('analysisSymbolInput')?.focus();
+-  }
++  window.addEventListener('pageshow',event=>{
++    if(!event.persisted)return;
++    disposed=false;activeController=null;pollFailures=0;loadRecent();
++    if(symbol)restore();
++  });
++  loadRecent();
++  if(symbol){remember();restore();}
++  else {const last=readMemory().last;if(last?.symbol&&/^[A-Z]{3}$/.test(last.symbol)){window.location.replace(`/analysis/${encodeURIComponent(last.symbol)}?chart_days=${Number(last.chart_days)||90}`);return;}setLoading(false);status('Nhập mã cổ phiếu để bắt đầu phân tích.');$('analysisSymbolInput')?.focus();}
+ })();
+--- before/static/css/usability.css
++++ after/static/css/usability.css
+@@ -346,3 +346,13 @@
+ body[data-page="analysis"] .session-change.flat,body[data-page="analysis"] .session-change.unavailable{color:var(--text-secondary)}
+ body[data-page="analysis"] .analysis-identity{align-items:flex-start}
+ @media(max-width:800px){body[data-page="analysis"] .analysis-quote{width:100%;gap:4px 12px}body[data-page="analysis"] .session-change strong{font-size:13px}}
++
++/* Durable analysis navigation; data rendering remains in the existing panels. */
++body[data-page="analysis"] .analysis-recent{display:flex;align-items:center;gap:14px;margin:12px 0 18px;min-width:0}
++body[data-page="analysis"] .analysis-recent h2{font-size:13px;font-weight:600;white-space:nowrap;margin:0}
++body[data-page="analysis"] .analysis-recent-list{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
++body[data-page="analysis"] .analysis-recent-link{display:flex;gap:8px;align-items:center;padding:6px 10px;border:1px solid var(--border-color,#2b3b4d);border-radius:6px;color:var(--text-primary);text-decoration:none}
++body[data-page="analysis"] .analysis-recent-link:hover{border-color:var(--accent,#52d7ea)}
++body[data-page="analysis"] .analysis-recent-link small{color:var(--text-secondary);font-size:11px}
++body[data-page="analysis"] #analysisJobMeta{overflow-wrap:anywhere}
++@media(max-width:640px){body[data-page="analysis"] .analysis-recent{align-items:flex-start;flex-direction:column;gap:8px}body[data-page="analysis"] .analysis-recent-link{flex-wrap:wrap}}
+--- before/tests/test_analysis_entry_ux_v1.py
++++ after/tests/test_analysis_entry_ux_v1.py
+@@ -19,19 +19,25 @@
+ assert 'id="analysisLoadingText"' in html
+ assert ".analysis-loading[hidden]{display:none!important}" in css
+ 
+-assert "Đã tải biểu đồ giá." in js
+-assert "Đã tải báo cáo tài chính." in js
++assert "Biểu đồ đã sẵn sàng" in js
++assert "Đã tải báo cáo tài chính và lưu kết quả." in js
+ assert ".analysis-status.success" in css
+ assert "if(symbol){" in js
+ assert "Nhập mã cổ phiếu để bắt đầu phân tích." in js
+ 
+ assert '@pages_bp.get("/analysis/<symbol>")' in pages
+-assert "/api/analysis-data/" in js
++assert "/api/analysis-jobs" in js
++assert "/api/analysis-state/" in js
++assert "requestAnimationFrame" not in js
++assert "/api/analysis-data/" not in js
++assert "/api/analysis-data/" in (ROOT/"routes/features.py").read_text(encoding="utf-8")
+ 
+ print("PASS | analysis entry UX v1")
+-print("/analysis -> neutral landing page")
++print("/analysis -> restore last symbol or neutral landing")
+ print("default FPT -> REMOVED")
+ print("loading copy -> single generic line")
+ print("loading hidden state -> FIXED")
+ print("success status -> separate price/financial completion")
+-print("symbol-specific analysis/API -> UNCHANGED")
++print("durable registration -> both stages owned by backend; legacy API retained")
++
++assert "pageshow" in js and "event.persisted" in js
+--- before/services/analysis_jobs.py
++++ after/services/analysis_jobs.py
+@@ -0,0 +1,247 @@
++"""Durable analysis registration and one background FHSC worker per SQLite DB."""
++import atexit,hashlib,json,logging,math,numbers,os,re,sqlite3,threading,time,uuid
++from contextlib import contextmanager
++from datetime import datetime
++from pathlib import Path
++from zoneinfo import ZoneInfo
++from database import get_db_path
++from services.news_scheduler import ProcessFileLock
++
++LOGGER=logging.getLogger(__name__)
++VN=ZoneInfo("Asia/Ho_Chi_Minh")
++ROOT=Path(__file__).resolve().parents[1]
++ACTIVE={"queued","running"}
++CRITICAL={"technical","fundamental","scoring","bank_metrics","bank_income","bank_balance","bank_cash_flow"}
++_MANAGERS={};_GUARD=threading.Lock()
++
++def now():return datetime.now(VN).isoformat(timespec="milliseconds")
++def clean(value):
++    if isinstance(value,dict):return {str(k):clean(v) for k,v in value.items()}
++    if isinstance(value,(list,tuple)):return [clean(v) for v in value]
++    if isinstance(value,float):return value if math.isfinite(value) else None
++    if hasattr(value,"item"):return clean(value.item())
++    if hasattr(value,"isoformat"):return value.isoformat()
++    return value
++
++def encode(value):return json.dumps(clean(value),ensure_ascii=False,allow_nan=False,default=str)
++def decode(value):return json.loads(value) if value else None
++
++@contextmanager
++def connection(path=None):
++    conn=sqlite3.connect(str(path or get_db_path()),timeout=30);conn.row_factory=sqlite3.Row;conn.execute("PRAGMA busy_timeout=30000")
++    try:yield conn;conn.commit()
++    except Exception:conn.rollback();raise
++    finally:conn.close()
++
++def initialize(path=None):
++    with connection(path) as c:
++        c.executescript("""
++            CREATE TABLE IF NOT EXISTS analysis_jobs (
++                id TEXT PRIMARY KEY, cache_key TEXT NOT NULL, symbol TEXT NOT NULL,
++                params_json TEXT NOT NULL, state TEXT NOT NULL,
++                technical_state TEXT NOT NULL DEFAULT 'pending',
++                financial_state TEXT NOT NULL DEFAULT 'pending',
++                technical_json TEXT, result_json TEXT, errors_json TEXT NOT NULL DEFAULT '{}',
++                price_date TEXT, financial_periods_json TEXT NOT NULL DEFAULT '[]',
++                created_at TEXT NOT NULL, started_at TEXT, finished_at TEXT,
++                owner TEXT, heartbeat REAL, request_id TEXT, revision INTEGER NOT NULL DEFAULT 1
++            );
++            CREATE UNIQUE INDEX IF NOT EXISTS idx_analysis_jobs_active
++                ON analysis_jobs(cache_key) WHERE state IN ('queued','running');
++            CREATE INDEX IF NOT EXISTS idx_analysis_jobs_key ON analysis_jobs(cache_key,created_at DESC);
++            CREATE TABLE IF NOT EXISTS analysis_successes (
++                cache_key TEXT PRIMARY KEY, job_id TEXT NOT NULL
++            );
++        """)
++
++def parameters(chart_days=90):
++    days=max(30,min(int(chart_days),240))
++    fingerprint=hashlib.sha256()
++    for name in ("scoring_config.json","recommendation_config.json","valuation_statement_evidence.json"):
++        path=ROOT/"config"/name
++        if path.exists():fingerprint.update(path.read_bytes())
++    return {"chart_days":days,"market_source":os.getenv("MARKET_DATA_SOURCE","dnse").strip().lower(),"financial_source":os.getenv("FUNDAMENTAL_DATA_SOURCE","").strip().lower(),"analysis_version":"durable-v1","configuration_sha256":fingerprint.hexdigest()}
++
++def cache_key(symbol,params):return hashlib.sha256(encode([symbol,params]).encode()).hexdigest()
++
++def symbol_code(value):
++    code=str(value or "").strip().upper()
++    if not re.fullmatch(r"[A-Z0-9._-]{1,12}",code):raise ValueError("Mã cổ phiếu không hợp lệ")
++    return code
++
++def register(symbol,chart_days=90,*,refresh=False,request_id=None,path=None):
++    symbol=symbol_code(symbol);params=parameters(chart_days);key=cache_key(symbol,params);initialize(path)
++    with connection(path) as c:
++        c.execute("BEGIN IMMEDIATE")
++        row=c.execute("SELECT * FROM analysis_jobs WHERE cache_key=? AND state IN ('queued','running') LIMIT 1",(key,)).fetchone()
++        if row:return row["id"],False
++        row=c.execute("SELECT * FROM analysis_jobs WHERE cache_key=? ORDER BY created_at DESC,rowid DESC LIMIT 1",(key,)).fetchone()
++        if row and not refresh:return row["id"],False
++        job_id=uuid.uuid4().hex
++        c.execute("INSERT INTO analysis_jobs(id,cache_key,symbol,params_json,state,created_at,request_id) VALUES(?,?,?,?,?,?,?)",(job_id,key,symbol,encode(params),"queued",now(),request_id))
++    LOGGER.info("analysis_job registered id=%s symbol=%s request_id=%s",job_id,symbol,request_id)
++    return job_id,True
++
++def recover_if_stopped(path=None):
++    """A status read may recover a stopped owner, but never starts source work."""
++    path=Path(path or get_db_path()).resolve();initialize(path)
++    with connection(path) as c:
++        if not c.execute("SELECT 1 FROM analysis_jobs WHERE state='running' LIMIT 1").fetchone():return
++    lock=ProcessFileLock(str(path)+".analysis-worker.lock")
++    if not lock.acquire():return
++    try:
++        with connection(path) as c:
++            rows=c.execute("SELECT * FROM analysis_jobs WHERE state='running'").fetchall()
++            for row in rows:
++                errors=decode(row["errors_json"]) or {};errors["worker"]="Bị gián đoạn: tiến trình phân tích trước đã dừng. Có thể thử lại."
++                c.execute("UPDATE analysis_jobs SET state='interrupted',technical_state=CASE WHEN technical_state='running' THEN 'interrupted' ELSE technical_state END,financial_state=CASE WHEN financial_state='running' THEN 'interrupted' ELSE financial_state END,errors_json=?,finished_at=?,revision=revision+1 WHERE id=? AND state='running'",(encode(errors),now(),row["id"]))
++    finally:lock.release()
++
++def _view(c,row,revision=None):
++    row=dict(row)
++    job={k:v for k,v in row.items() if not k.endswith('_json') and k!='cache_key'}
++    job["params"]=decode(row["params_json"]);job["errors"]=decode(row["errors_json"]);job["financial_periods"]=decode(row["financial_periods_json"])
++    if revision is not None and int(revision)==row["revision"]:return {"success":True,"unchanged":True,"job":job}
++    good=c.execute("SELECT j.* FROM analysis_successes s JOIN analysis_jobs j ON j.id=s.job_id WHERE s.cache_key=?",(row["cache_key"],)).fetchone()
++    last=None
++    if good:last={"job_id":good["id"],"analyzed_at":good["finished_at"],"price_date":good["price_date"],"financial_periods":decode(good["financial_periods_json"]),"result":decode(good["result_json"])}
++    return {"success":True,"job":job,"technical_result":decode(row["technical_json"]),"result":decode(row["result_json"]),"last_success":last}
++
++def read_job(job_id,*,revision=None,path=None):
++    initialize(path)
++    with connection(path) as c:
++        row=c.execute("SELECT * FROM analysis_jobs WHERE id=?",(job_id,)).fetchone()
++        return _view(c,row,revision) if row else None
++
++def read_symbol(symbol,chart_days=90,*,path=None):
++    symbol=symbol_code(symbol);params=parameters(chart_days);initialize(path)
++    with connection(path) as c:
++        row=c.execute("SELECT * FROM analysis_jobs WHERE cache_key=? ORDER BY created_at DESC,rowid DESC LIMIT 1",(cache_key(symbol,params),)).fetchone()
++        return _view(c,row) if row else {"success":True,"job":None,"symbol":symbol,"params":params}
++
++def recent(limit=6,path=None):
++    initialize(path)
++    with connection(path) as c:
++        rows=c.execute("SELECT j.* FROM analysis_jobs j WHERE j.rowid=(SELECT j2.rowid FROM analysis_jobs j2 WHERE j2.cache_key=j.cache_key ORDER BY j2.created_at DESC,j2.rowid DESC LIMIT 1) ORDER BY j.created_at DESC,j.rowid DESC LIMIT ?",(min(max(int(limit),1),20),)).fetchall()
++    return [{"id":r["id"],"symbol":r["symbol"],"params":decode(r["params_json"]),"state":r["state"],"price_date":r["price_date"],"analyzed_at":r["finished_at"],"financial_periods":decode(r["financial_periods_json"])} for r in rows]
++
++def financial_periods(bundle):
++    f=bundle.get("fundamental") or {};periods=set()
++    for name in ("income","bank_income","ratios","quarterly_valuation_ratios"):
++        for row in f.get(name) or []:
++            if isinstance(row,dict):
++                period=row.get("period") or row.get("year")
++                if period is not None:periods.add(str(period))
++    return sorted(periods,reverse=True)
++
++class AnalysisWorker:
++    def __init__(self,app,path):
++        self.app=app;self.path=Path(path);self.owner=str(os.getpid())+":"+uuid.uuid4().hex
++        self.lock=ProcessFileLock(str(self.path)+".analysis-worker.lock")
++        self.stop_event=threading.Event();self.wake=threading.Event();self.ready=threading.Event()
++        self.thread=threading.Thread(target=self.run,name="analysis-worker",daemon=True)
++        initialize(self.path)
++    def start(self):self.thread.start();self.ready.wait(1);return self
++    def recover(self):
++        # Acquiring the OS lock proves no other live worker owns these runs.
++        with connection(self.path) as c:
++            rows=c.execute("SELECT * FROM analysis_jobs WHERE state='running'").fetchall()
++            for row in rows:
++                errors=decode(row["errors_json"]) or {};errors["worker"]="Bị gián đoạn: tiến trình phân tích trước đã dừng. Có thể thử lại."
++                c.execute("UPDATE analysis_jobs SET state='interrupted',technical_state=CASE WHEN technical_state='running' THEN 'interrupted' ELSE technical_state END,financial_state=CASE WHEN financial_state='running' THEN 'interrupted' ELSE financial_state END,errors_json=?,finished_at=?,revision=revision+1 WHERE id=? AND state='running'",(encode(errors),now(),row["id"]))
++                LOGGER.warning("analysis_job interrupted id=%s previous_owner=%s",row["id"],row["owner"])
++    def claim(self):
++        with connection(self.path) as c:
++            c.execute("BEGIN IMMEDIATE")
++            row=c.execute("SELECT * FROM analysis_jobs WHERE state='queued' ORDER BY created_at,rowid LIMIT 1").fetchone()
++            if not row:return None
++            c.execute("UPDATE analysis_jobs SET state='running',technical_state='running',owner=?,started_at=?,heartbeat=?,revision=revision+1 WHERE id=? AND state='queued'",(self.owner,now(),time.time(),row["id"]))
++            return dict(row)
++    def update(self,job_id,**values):
++        allowed={"state","technical_state","financial_state","technical_json","result_json","errors_json","price_date","financial_periods_json","finished_at"}
++        assert values.keys()<=allowed
++        with connection(self.path) as c:
++            c.execute("UPDATE analysis_jobs SET "+','.join(k+'=?' for k in values)+",revision=revision+1 WHERE id=? AND owner=? AND state='running'",list(values.values())+[job_id,self.owner])
++    def heartbeat(self,job_id,done):
++        while not done.wait(3):
++            with connection(self.path) as c:c.execute("UPDATE analysis_jobs SET heartbeat=? WHERE id=? AND owner=? AND state='running'",(time.time(),job_id,self.owner))
++    def execute(self,job):
++        from database import use_database
++        from flask import g
++        from services.symbol_validation_service import validate_analysis_symbol
++        from services.analysis_service import build_technical_bundle,get_analysis_bundle
++        from services.analysis_snapshot_service import persist_analysis_bundle
++        from screening.scoring_engine import score_stock
++        job_id=job["id"];symbol=job["symbol"];params=decode(job["params_json"]);errors={};technical=None;chart=[]
++        done=threading.Event();heartbeat=threading.Thread(target=self.heartbeat,args=(job_id,done),daemon=True);heartbeat.start()
++        LOGGER.info("analysis_job start id=%s symbol=%s request_id=%s",job_id,symbol,job["request_id"])
++        try:
++            with use_database(self.path),self.app.test_request_context('/internal/analysis-jobs/'+job_id):
++                g.request_id=job["request_id"];g.analysis_job_id=job_id
++                # A registered run is fresh; only status reads reuse the durable result.
++                # Keep the gateway cache on g to share each report within this run.
++                g.force_finance_refresh=True
++                meta=validate_analysis_symbol(symbol)
++                if not meta.get("valid"):
++                    self.update(job_id,state="failed",technical_state="failed",financial_state="blocked",errors_json=encode({"validation":meta.get("message") or "Chưa xác thực được mã","reason":meta.get("reason"),"upstream_status":meta.get("upstream_status")}),finished_at=now());return
++                try:
++                    technical,chart=build_technical_bundle(symbol,chart_days=params["chart_days"])
++                    phase={"success":True,"symbol":symbol,"technical":technical,"chart":chart,"fundamental":None,"scoring":score_stock(symbol,technical,None),"monitor":None,"errors":{},"scope":"technical"}
++                    self.update(job_id,technical_state="complete",technical_json=encode(phase),price_date=technical.get("last_date"))
++                except Exception as exc:
++                    errors["technical"]="Không tải được giá ("+type(exc).__name__+")"
++                    self.update(job_id,technical_state="failed",errors_json=encode(errors))
++                LOGGER.info("analysis_job phase id=%s symbol=%s phase=technical status=%s",job_id,symbol,"complete" if technical else "failed")
++                self.update(job_id,financial_state="running")
++                bundle=get_analysis_bundle(symbol,chart_days=params["chart_days"],technical_bundle=(technical,chart))
++                bundle["symbol_meta"]={"symbol":symbol,"exists":True,"is_bank":bool(meta.get("is_bank")),"sector_group":meta.get("sector_group"),"fundamental_mode":meta.get("fundamental_mode")}
++                if errors:bundle.setdefault("errors",{}).update(errors)
++                late_failures=getattr(g,"financial_errors",[])
++                if late_failures and not (bundle.get("errors") or {}).get("fundamental"):
++                    bundle.setdefault("errors",{})["fundamental"]="; ".join(str(x.get("table"))+" ("+str(x.get("period"))+"): "+str(x.get("reason")) for x in late_failures)
++                score=bundle.get("scoring") or {}
++                if score.get("final_score") is None or score.get("available") is False:
++                    bundle.setdefault("errors",{}).setdefault("scoring","Chưa đủ dữ liệu hợp lệ để chấm điểm tổng hợp")
++                try:bundle["snapshot_persistence"]=persist_analysis_bundle(bundle)
++                except Exception:bundle["snapshot_persistence"]={"saved":False,"reason":"snapshot_storage_failed"}
++                failures={k:v for k,v in (bundle.get("errors") or {}).items() if k in CRITICAL}
++                financial_ok=bool(bundle.get("fundamental") and not any(k!="technical" for k in failures))
++                complete=bool(bundle.get("technical") and financial_ok and bundle.get("success") and not failures)
++                state="complete" if complete else "partial" if bundle.get("technical") or bundle.get("fundamental") else "failed"
++                with connection(self.path) as c:
++                    changed=c.execute("UPDATE analysis_jobs SET state=?,financial_state=?,result_json=?,errors_json=?,financial_periods_json=?,finished_at=?,revision=revision+1 WHERE id=? AND owner=? AND state='running'",(state,"complete" if financial_ok else "failed",encode(bundle),encode(bundle.get("errors") or {}),encode(financial_periods(bundle)),now(),job_id,self.owner)).rowcount
++                    if changed and complete:c.execute("INSERT INTO analysis_successes(cache_key,job_id) VALUES(?,?) ON CONFLICT(cache_key) DO UPDATE SET job_id=excluded.job_id",(job["cache_key"],job_id))
++                LOGGER.info("analysis_job finish id=%s symbol=%s state=%s",job_id,symbol,state)
++        except Exception as exc:
++            LOGGER.error("analysis_job failed id=%s symbol=%s type=%s",job_id,symbol,type(exc).__name__)
++            self.update(job_id,state="partial" if technical else "failed",financial_state="failed",errors_json=encode({**errors,"worker":"Phân tích chưa hoàn tất ("+type(exc).__name__+")"}),finished_at=now())
++        finally:done.set();heartbeat.join(timeout=2)
++    def run(self):
++        try:
++            while not self.stop_event.is_set():
++                if self.lock.acquire():break
++                self.ready.set();self.stop_event.wait(.5)
++            if self.stop_event.is_set():return
++            self.recover();self.ready.set()
++            while not self.stop_event.is_set():
++                job=self.claim()
++                if job:self.execute(job)
++                else:self.wake.wait(.5);self.wake.clear()
++        finally:self.ready.set();self.lock.release()
++    def stop(self):
++        self.stop_event.set();self.wake.set();self.thread.join(timeout=2)
++        # Never release a live worker's lock while source I/O is still running.
++
++def start_worker(app,path=None):
++    path=Path(path or get_db_path()).resolve();key=(os.getpid(),str(path))
++    with _GUARD:
++        manager=_MANAGERS.get(key)
++        if manager is None or not manager.thread.is_alive():manager=_MANAGERS[key]=AnalysisWorker(app,path).start()
++    return manager
++
++def stop_workers():
++    for manager in list(_MANAGERS.values()):manager.stop()
++    for key,manager in list(_MANAGERS.items()):
++        if not manager.thread.is_alive():_MANAGERS.pop(key,None)
++
++atexit.register(stop_workers)
+--- before/routes/analysis_jobs.py
++++ after/routes/analysis_jobs.py
+@@ -0,0 +1,41 @@
++"""Durable analysis APIs; progress reads never call the market/finance gateway."""
++from flask import Blueprint,current_app,g,jsonify,request
++from services import analysis_jobs as jobs
++
++analysis_jobs_bp=Blueprint("analysis_jobs",__name__)
++
++def manager():return jobs.start_worker(current_app._get_current_object())
++
++@analysis_jobs_bp.post("/api/analysis-jobs")
++def register_analysis():
++    from services.runtime_checks import stock_runtime_error
++    error=stock_runtime_error()
++    if error:return jsonify(error),503
++    body=request.get_json(silent=True)
++    if not isinstance(body,dict):return jsonify(success=False,error="Nội dung yêu cầu phải là JSON"),400
++    try:
++        if not isinstance(body.get("refresh",False),bool):raise ValueError()
++        worker=manager()
++        job_id,created=jobs.register(body.get("symbol"),body.get("chart_days",90),refresh=body.get("refresh",False),request_id=g.request_id)
++        worker.wake.set();view=jobs.read_job(job_id)
++        return jsonify(**view,created=created),202 if created or view["job"]["state"] in jobs.ACTIVE else 200
++    except (ValueError,TypeError):return jsonify(success=False,error="Mã hoặc tham số phân tích không hợp lệ"),400
++
++@analysis_jobs_bp.get("/api/analysis-state/<symbol>")
++def analysis_state(symbol):
++    try:
++        jobs.recover_if_stopped()
++        return jsonify(jobs.read_symbol(symbol,request.args.get("chart_days",90)))
++    except (ValueError,TypeError):return jsonify(success=False,error="Tham số không hợp lệ"),400
++
++@analysis_jobs_bp.get("/api/analysis-jobs/recent")
++def recent_analysis():
++    try:return jsonify(success=True,data=jobs.recent(request.args.get("limit",6)))
++    except (ValueError,TypeError):return jsonify(success=False,error="Giới hạn không hợp lệ"),400
++
++@analysis_jobs_bp.get("/api/analysis-jobs/<job_id>")
++def job_status(job_id):
++    try:
++        jobs.recover_if_stopped();view=jobs.read_job(job_id,revision=request.args.get("revision"))
++        return (jsonify(view),200) if view else (jsonify(success=False,error="Không tìm thấy tác vụ"),404)
++    except (ValueError,TypeError):return jsonify(success=False,error="Phiên bản không hợp lệ"),400
+--- before/tests/test_analysis_jobs.py
++++ after/tests/test_analysis_jobs.py
+@@ -0,0 +1,133 @@
++import copy,json,os,sqlite3,tempfile,threading,time,unittest
++from concurrent.futures import ThreadPoolExecutor
++from pathlib import Path
++from unittest.mock import patch
++from services import analysis_jobs as jobs
++
++class AnalysisJobTests(unittest.TestCase):
++    def setUp(self):
++        self.tmp=tempfile.TemporaryDirectory();self.path=Path(self.tmp.name)/"jobs.sqlite"
++        self.env=patch.dict(os.environ,{"STOCK_ANALYZE_DB":str(self.path),"NEWS_SCHEDULER_ENABLED":"false","AI_STOCK_MANAGED_RUN":"0"});self.env.start()
++        from app import create_app
++        self.app=create_app();self.client=self.app.test_client();self.release=threading.Event();self.release.set();self.calls=[]
++        self.technical={"symbol":"HPG","last_date":"2026-11-30","last_price":20.05,"market_source":"vnstock6:fhsc","price_unit":"thousand_vnd","indicators":{"rsi":50},"trend":"GIẢM"}
++        self.chart=[{"date":"2026-11-30","open":20,"high":21,"low":19,"close":20.05,"volume":100}]
++        self.full_override=None
++        def tech(symbol,chart_days=90):
++            self.calls.append(("technical",symbol,chart_days));return {**self.technical,"symbol":symbol},copy.deepcopy(self.chart)
++        def full(symbol,chart_days=90,technical_bundle=None):
++            self.calls.append(("full",symbol,chart_days));self.assertIsNotNone(technical_bundle);self.release.wait(4)
++            result={"success":True,"symbol":symbol,"technical":technical_bundle[0],"chart":technical_bundle[1],"fundamental":{"ratios":[{"year":"2025","pe":15}],"income":[{"period":"2026-Q3"}]},"scoring":{"final_score":65.12},"errors":{}}
++            if self.full_override:result.update(copy.deepcopy(self.full_override))
++            return result
++        self.patches=[patch("services.symbol_validation_service.validate_analysis_symbol",side_effect=lambda s:{"valid":True,"symbol":s}),patch("services.analysis_service.build_technical_bundle",side_effect=tech),patch("services.analysis_service.get_analysis_bundle",side_effect=full),patch("services.analysis_snapshot_service.persist_analysis_bundle",return_value={"saved":True})]
++        for p in self.patches:p.start()
++    def tearDown(self):
++        self.release.set();jobs.stop_workers()
++        for p in reversed(self.patches):p.stop()
++        self.env.stop();self.tmp.cleanup()
++    def submit(self,symbol="HPG",**kw):return self.client.post('/api/analysis-jobs',json={"symbol":symbol,**kw})
++    def wait(self,job_id,states=("complete","partial","failed","interrupted")):
++        deadline=time.monotonic()+5
++        while time.monotonic()<deadline:
++            view=jobs.read_job(job_id,path=self.path)
++            if view["job"]["state"] in states:return view
++            time.sleep(.015)
++        self.fail(str(view))
++    def test_accepts_entire_work_early_without_any_frontend_callback(self):
++        self.release.clear();start=time.perf_counter();response=self.submit();self.assertEqual(response.status_code,202);self.assertLess(time.perf_counter()-start,1.5)
++        job_id=response.json['job']['id'];self.assertEqual(response.json['job']['request_id'],response.headers['X-Request-ID'])
++        deadline=time.monotonic()+2
++        while time.monotonic()<deadline and not any(x[0]=='full' for x in self.calls):time.sleep(.01)
++        self.assertEqual(self.calls,[("technical","HPG",90),("full","HPG",90)])
++        view=jobs.read_job(job_id,path=self.path);self.assertIsNotNone(view['technical_result']);self.assertEqual(view['job']['financial_state'],'running')
++        self.release.set();self.assertEqual(self.wait(job_id)['result']['scoring']['final_score'],65.12)
++    def test_two_tabs_and_repeated_presses_share_the_active_job(self):
++        self.release.clear()
++        def post(_):
++            with self.app.test_client() as c:return c.post('/api/analysis-jobs',json={'symbol':'HPG','refresh':True}).json['job']['id']
++        with ThreadPoolExecutor(max_workers=4) as pool:ids=list(pool.map(post,range(6)))
++        self.assertEqual(len(set(ids)),1);self.release.set();self.wait(ids[0]);self.assertEqual(len(self.calls),2)
++    def test_reading_progress_and_restoring_complete_never_reanalyzes(self):
++        job=self.submit().json['job']['id'];self.wait(job);before=list(self.calls)
++        for _ in range(8):
++            r=self.client.get('/api/analysis-state/HPG?chart_days=90').json;self.assertEqual(r['job']['id'],job)
++            self.assertTrue(self.client.get('/api/analysis-jobs/'+job+'?revision='+str(r['job']['revision'])).json['unchanged'])
++        self.assertEqual(self.submit().json['job']['id'],job);self.assertEqual(self.calls,before)
++    def test_refresh_is_explicit_and_keeps_previous_good_result(self):
++        first=self.submit().json['job']['id'];self.wait(first);self.release.clear();second=self.submit(refresh=True).json['job']['id'];self.assertNotEqual(first,second)
++        view=jobs.read_job(second,path=self.path);self.assertEqual(view['last_success']['job_id'],first);self.release.set();self.wait(second)
++    def test_failed_refresh_does_not_replace_good_finance_with_null(self):
++        first=self.submit().json['job']['id'];self.wait(first);self.full_override={'fundamental':None,'scoring':{'final_score':None},'errors':{'fundamental':'FHSC HTTP503'}}
++        second=self.submit(refresh=True).json['job']['id'];view=self.wait(second);self.assertEqual(view['job']['state'],'partial');self.assertEqual(view['last_success']['job_id'],first);self.assertEqual(view['last_success']['result']['fundamental']['ratios'][0]['pe'],15)
++        self.assertIsNotNone(view['technical_result']);self.assertEqual(view['job']['technical_state'],'complete');self.assertEqual(view['job']['financial_state'],'failed')
++    def test_hpg_acb_and_chart_parameters_are_isolated_and_serialized(self):
++        self.release.clear();h=self.submit().json['job']['id'];a=self.submit('ACB').json['job']['id'];p=self.submit(chart_days=60).json['job']['id'];self.assertEqual(len({h,a,p}),3)
++        time.sleep(.1);self.assertEqual(sum(x[0]=='full' for x in self.calls),1);self.release.set()
++        for job,symbol,days in [(h,'HPG',90),(a,'ACB',90),(p,'HPG',60)]:
++            view=self.wait(job);self.assertEqual(view['result']['symbol'],symbol);self.assertEqual(view['job']['params']['chart_days'],days)
++        self.assertEqual(len(self.calls),6)
++    def test_missing_score_cannot_replace_last_good_result(self):
++        first=self.submit().json['job']['id'];self.wait(first)
++        self.full_override={'scoring':{'available':False,'final_score':None}}
++        second=self.submit(refresh=True).json['job']['id'];view=self.wait(second)
++        self.assertEqual(view['job']['state'],'partial');self.assertEqual(view['last_success']['job_id'],first);self.assertIn('scoring',view['job']['errors'])
++
++    def test_worker_exception_preserves_price_and_ends_the_job(self):
++        self.patches[2].stop();self.patches[2]=patch('services.analysis_service.get_analysis_bundle',side_effect=TimeoutError('do not expose credentials'));self.patches[2].start()
++        view=self.wait(self.submit().json['job']['id']);self.assertEqual(view['job']['state'],'partial');self.assertIsNotNone(view['technical_result']);self.assertNotIn('credentials',json.dumps(view))
++    def test_validation_source_failure_is_saved_with_upstream_status(self):
++        self.patches[0].stop();self.patches[0]=patch('services.symbol_validation_service.validate_analysis_symbol',return_value={'valid':False,'message':'Nguồn503','reason':'REFERENCE_UNAVAILABLE','upstream_status':503});self.patches[0].start()
++        view=self.wait(self.submit().json['job']['id']);self.assertEqual(view['job']['state'],'failed');self.assertEqual(view['job']['errors']['upstream_status'],503);self.assertEqual(self.calls,[])
++    def test_real_restart_recovery_requires_exclusive_worker_lock(self):
++        job,_=jobs.register('HPG',path=self.path)
++        with jobs.connection(self.path) as c:c.execute("UPDATE analysis_jobs SET state='running',technical_state='complete',financial_state='running',owner='dead-process',technical_json=? WHERE id=?",(jobs.encode({'symbol':'HPG','technical':self.technical,'chart':self.chart}),job))
++        jobs.start_worker(self.app,self.path);view=self.wait(job);self.assertEqual(view['job']['state'],'interrupted');self.assertIsNotNone(view['technical_result']);self.assertEqual(self.calls,[])
++    def test_status_read_recovers_dead_owner_without_starting_source_work(self):
++        job,_=jobs.register('HPG',path=self.path)
++        with jobs.connection(self.path) as c:c.execute("UPDATE analysis_jobs SET state='running',technical_state='complete',financial_state='running',owner='dead-process' WHERE id=?",(job,))
++        view=self.client.get('/api/analysis-jobs/'+job).json
++        self.assertEqual(view['job']['state'],'interrupted');self.assertEqual(self.calls,[])
++
++    def test_queue_after_restart_is_not_misreported_as_interrupted(self):
++        job,_=jobs.register('HPG',path=self.path);jobs.start_worker(self.app,self.path);self.assertEqual(self.wait(job)['job']['state'],'complete')
++    def test_existing_live_owner_is_not_interrupted(self):
++        self.release.clear();job=self.submit().json['job']['id'];deadline=time.monotonic()+2
++        while time.monotonic()<deadline and jobs.read_job(job,path=self.path)['job']['state']!='running':time.sleep(.01)
++        follower=jobs.AnalysisWorker(self.app,self.path).start()
++        try:time.sleep(.1);self.assertEqual(jobs.read_job(job,path=self.path)['job']['state'],'running')
++        finally:follower.stop();self.release.set();self.wait(job)
++    def test_completed_job_survives_a_new_app_instance(self):
++        job=self.submit().json['job']['id'];self.wait(job);from app import create_app
++        view=create_app().test_client().get('/api/analysis-state/HPG').json;self.assertEqual(view['last_success']['job_id'],job);self.assertEqual(len(self.calls),2)
++    def test_recent_and_period_metadata(self):
++        job=self.submit().json['job']['id'];self.wait(job);row=self.client.get('/api/analysis-jobs/recent').json['data'][0];self.assertEqual(row['symbol'],'HPG');self.assertIn('2026-Q3',row['financial_periods']);self.assertIn('2025',row['financial_periods'])
++    def test_fresh_job_bypasses_old_ram_but_shares_gateway_request_cache(self):
++        import fundamental,pandas as pd
++        from flask import g
++        from unittest.mock import Mock
++        cache={("HPG","ratio","year","vi","fhsc"):pd.DataFrame([{"year":2025,"pe":999}])}
++        provider=Mock();provider.return_value.equity.return_value.ratio.return_value=pd.DataFrame([{"year":2025,"pe":15}])
++        with patch.dict(os.environ,{"FUNDAMENTAL_DATA_SOURCE":"fhsc"}),patch.object(fundamental,"_FINANCE_TABLE_CACHE",cache),patch('vnstock.Fundamental',provider),self.app.test_request_context('/'):
++            g.force_finance_refresh=True
++            first=fundamental._load_finance_table('HPG','ratio','year');second=fundamental._load_finance_table('HPG','ratio','year')
++            self.assertEqual(first.iloc[0]['pe'],15);self.assertEqual(second.iloc[0]['pe'],15);self.assertEqual(provider.return_value.equity.return_value.ratio.call_count,1)
++    def test_legacy_ram_cache_contract_remains_unchanged(self):
++        import fundamental,pandas as pd
++        cache={("HPG","ratio","year","vi","fhsc"):pd.DataFrame([{"year":2025,"pe":999}])}
++        with patch.dict(os.environ,{"FUNDAMENTAL_DATA_SOURCE":"fhsc"}),patch.object(fundamental,"_FINANCE_TABLE_CACHE",cache),patch.object(fundamental,'_service_load_finance_table') as source,self.app.test_request_context('/'):
++            self.assertEqual(fundamental._load_finance_table('HPG','ratio','year').iloc[0]['pe'],999);source.assert_not_called()
++
++    def test_parameter_validation_and_unknown_job(self):
++        self.assertEqual(self.submit('bad code').status_code,400);self.assertEqual(self.submit(chart_days='bad').status_code,400);self.assertEqual(self.client.get('/api/analysis-jobs/no-such-job').status_code,404)
++    def test_worker_uses_request_flask_cache_context(self):
++        self.patches[2].stop()
++        def full(symbol,chart_days=90,technical_bundle=None):
++            from flask import has_request_context,g
++            self.assertTrue(has_request_context());self.assertTrue(g.analysis_job_id);self.assertTrue(g.force_finance_refresh)
++            from database import get_db_path
++            self.assertEqual(get_db_path(),self.path)
++            return {'success':True,'symbol':symbol,'technical':technical_bundle[0],'chart':technical_bundle[1],'fundamental':{'ratios':[{'year':'2025'}]},'scoring':{'final_score':65},'errors':{}}
++        self.patches[2]=patch('services.analysis_service.get_analysis_bundle',side_effect=full);self.patches[2].start();self.assertEqual(self.wait(self.submit().json['job']['id'])['job']['state'],'complete')
++
++if __name__=='__main__':unittest.main()
+--- before/scripts/verify_analysis_resume_live.py
++++ after/scripts/verify_analysis_resume_live.py
+@@ -0,0 +1,88 @@
++"""Real FHSC on run.ps1 QA5004: leave/return, dedupe, F5, two tabs and HPG->ACB."""
++import json,time,re
++from pathlib import Path
++from urllib.parse import urlsplit,parse_qs
++import requests
++from playwright.sync_api import sync_playwright
++ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/"docs/verification/analysis-resume";BASE="http://127.0.0.1:5004";LOG=Path.home()/"AppData/Local/Temp/analysis-resume-after.err.log"
++network=[];errors=[];progress=[];result={"mode":"live FHSC; run.ps1 QA5004, initially empty analysis cache","network":network,"js_errors":errors,"progress":progress,"runtime":requests.get(BASE+'/api/diagnostics/runtime').json()}
++def save():(OUT/'after-live.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8')
++def count_http():return sum('HTTP Request:' in x and 'open-api.fhsc.com.vn/' in x for x in LOG.read_text(encoding='utf8').splitlines())
++def state(job):
++ r=requests.get(BASE+'/api/analysis-jobs/'+job,timeout=15);r.raise_for_status();v=r.json();progress.append({'id':job,'state':v['job']['state'],'technical':v['job']['technical_state'],'financial':v['job']['financial_state'],'at':time.time()});save();return v
++
++def wait_job(job,states=('complete','partial','failed','interrupted'),timeout=250):
++ end=time.monotonic()+timeout
++ while time.monotonic()<end:
++  v=state(job)
++  if v['job']['state'] in states:return v
++  time.sleep(.8)
++ raise AssertionError('job timeout '+job)
++
++def attach(p):
++ p.on('pageerror',lambda e:errors.append(str(e)))
++ def response(r):
++  if '/api/analysis-' not in r.url:return
++  record={'url':r.url,'method':r.request.method,'status':r.status,'request_id':r.headers.get('x-request-id'),'at':time.time()}
++  try:
++   v=r.json();record['job_id']=(v.get('job') or {}).get('id');record['state']=(v.get('job') or {}).get('state')
++  except Exception:pass
++  network.append(record)
++ p.on('response',response)
++
++def job_dom(p):return p.locator('#analysisStatus').get_attribute('data-job-id')
++
++def cached(p,symbol,job):
++ p.wait_for_url('**/analysis/'+symbol+'*');p.wait_for_selector('#analysisQuote .instrument-price',timeout=15000);p.wait_for_function('id=>document.querySelector("#analysisStatus").dataset.jobId===id',arg=job)
++
++with sync_playwright() as pw:
++ browser=pw.chromium.launch(channel='msedge',headless=True);context=browser.new_context(viewport={'width':1440,'height':900});page=context.new_page();attach(page)
++ page.goto(BASE+'/analysis',wait_until='networkidle');page.locator('#analysisSymbolInput').fill('HPG');start=time.perf_counter()
++ with page.expect_response(lambda r:'/api/analysis-jobs'==urlsplit(r.url).path and r.request.method=='POST') as ack:
++  page.locator('#analysisSymbolForm button').click()
++ reply=ack.value
++ try:registered=reply.json();body_via_state=False
++ except Exception:registered=requests.get(BASE+'/api/analysis-state/HPG?chart_days=90',timeout=10).json();body_via_state=True
++ first=registered['job']['id'];result['registration']={'id':first,'seconds':time.perf_counter()-start,'status':reply.status,'request_id':reply.headers.get('x-request-id'),'initial_state':registered['job'],'body_read_via_state_after_navigation':body_via_state}
++ try:page.goto(BASE+'/watchlist',wait_until='networkidle')
++ except Exception:page.goto(BASE+'/watchlist',wait_until='networkidle')
++ page.wait_for_url('**/watchlist');result['left_immediately_after_ack']=True;save()
++ first_done=wait_job(first);result['first_finished_while_away']={'seconds':time.perf_counter()-start,'job':first_done['job'],'fhsc_total':count_http()};save()
++ assert first_done['job']['state']=='complete',first_done['job']
++ (OUT/'HPG-first-result.json').write_text(json.dumps(first_done,ensure_ascii=False,indent=2),encoding='utf8')
++ # Return through sidebar; no input/click Analyze required.
++ before=count_http();page.locator('a[href="/analysis"]').first.click();cached(page,'HPG',first);page.locator('[data-tab="fundamental"]').click();page.wait_for_selector('#valuationGroup')
++ page.screenshot(path=str(OUT/'after-return-HPG.png'),full_page=True)
++ page.reload(wait_until='networkidle');cached(page,'HPG',first);assert page.locator('[data-tab="fundamental"]').get_attribute('aria-selected')=='true'
++ other=context.new_page();attach(other);other.goto(BASE+'/analysis/HPG',wait_until='networkidle');cached(other,'HPG',first)
++ for _ in range(3):page.locator('#analysisSymbolForm button').click();page.wait_for_timeout(120)
++ page.locator('.analysis-recent-link').filter(has_text='HPG').first.click();cached(page,'HPG',first)
++ for _ in range(8):requests.get(BASE+'/api/analysis-jobs/'+first,timeout=15).raise_for_status()
++ assert count_http()==before;result['cache_resume_checks']={'job_id':first,'f5_selected_tab':'fundamental','two_tabs_same_id':job_dom(other)==first,'repeat_clicks_same_id':job_dom(page)==first,'extra_fhsc_requests':count_http()-before};other.close();save()
++ # Add ACB through the existing Watchlist UI; its price-only request is outside analysis jobs.
++ page.goto(BASE+'/watchlist',wait_until='networkidle');page.locator('#watchSymbol').fill('ACB');page.locator('#watchAddForm button').click();page.wait_for_selector('#watchBody a[href="/analysis/ACB"]',timeout=60000)
++ page.locator('a[href="/analysis"]').first.click();cached(page,'HPG',first)
++ with page.expect_response(lambda r:urlsplit(r.url).path=='/api/analysis-jobs' and r.request.method=='POST') as refreshed:
++  page.locator('#refreshAnalysis').click()
++ second=refreshed.value.json()['job']['id'];assert second!=first
++ deadline=time.monotonic()+30
++ while time.monotonic()<deadline:
++  v=state(second)
++  if v['job']['technical_state']=='complete' and v['job']['financial_state']=='running':break
++  time.sleep(.2)
++ assert v['job']['technical_state']=='complete' and v['job']['financial_state']=='running',v['job'];result['left_after_price_before_finance']={'id':second,'state':v['job']};page.locator('.analysis-workbench-head').screenshot(path=str(OUT/'after-price-refresh.png'))
++ page.locator('a[href="/watchlist"]').first.click();page.wait_for_url('**/watchlist');page.wait_for_selector('#watchBody a[href="/analysis/ACB"]');page.locator('#watchBody a[href="/analysis/ACB"]').click();page.wait_for_url('**/analysis/ACB*')
++ page.wait_for_function('()=>Boolean(document.querySelector("#analysisStatus").dataset.jobId)');acb=job_dom(page);assert acb not in [first,second];assert 'ACB' in page.locator('h1').inner_text();result['explicit_ACB_link_overrides_HPG_memory']={'id':acb,'state':state(acb)['job']['state']}
++ page.locator('a[href="/watchlist"]').first.click();page.wait_for_url('**/watchlist');second_done=wait_job(second);acb_done=wait_job(acb);assert second_done['job']['state']=='complete',second_done['job'];assert acb_done['job']['state']=='complete',acb_done['job'];result['second_HPG']=second_done['job'];result['ACB']=acb_done['job'];save()
++ (OUT/'HPG-refreshed-result.json').write_text(json.dumps(second_done,ensure_ascii=False,indent=2),encoding='utf8');(OUT/'ACB-result.json').write_text(json.dumps(acb_done,ensure_ascii=False,indent=2),encoding='utf8')
++ before=count_http();page.locator('a[href="/analysis"]').first.click();cached(page,'ACB',acb);assert 'HPG' not in page.locator('h1').inner_text();page.locator('[data-tab="fundamental"]').click();page.wait_for_selector('#valuationGroup');page.screenshot(path=str(OUT/'after-return-ACB.png'),full_page=True)
++ page.locator('.analysis-recent-link').filter(has_text='HPG').first.click();cached(page,'HPG',second);assert page.locator('[data-tab="fundamental"]').get_attribute('aria-selected')=='true';page.reload(wait_until='networkidle');cached(page,'HPG',second);assert count_http()==before;result['post_completion_navigation_extra_fhsc']=count_http()-before
++ page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(200);assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');page.screenshot(path=str(OUT/'after-mobile.png'),full_page=True)
++ assert not errors,errors;browser.close()
++log=LOG.read_text(encoding='utf8');per_job={}
++for job in [first,second,acb]:
++ start=log.index('analysis_job start id='+job);end=log.index('analysis_job finish id='+job,start);segment=log[start:end]
++ per_job[job]={'worker_starts':log.count('analysis_job start id='+job),'technical_phases':log.count('analysis_job phase id='+job),'fhsc_requests':sum('HTTP Request:' in x and 'open-api.fhsc.com.vn/' in x for x in segment.splitlines()),'stock_history_requests':sum('/quotes/stocks/' in x and '/history' in x and 'HTTP Request:' in x for x in segment.splitlines())}
++ assert per_job[job]['worker_starts']==1 and per_job[job]['technical_phases']==1 and per_job[job]['stock_history_requests']==1,per_job[job]
++result['per_job']=per_job;save();(OUT/'after-fhsc-log.txt').write_text('\n'.join(x for x in log.splitlines() if 'HTTP Request:' in x or 'analysis_job ' in x),encoding='utf8')
++print(json.dumps({'registration_seconds':result['registration']['seconds'],'first_seconds':result['first_finished_while_away']['seconds'],'cache_checks':result['cache_resume_checks'],'per_job':per_job,'navigation_extra_fhsc':result['post_completion_navigation_extra_fhsc']},ensure_ascii=False))
+--- before/scripts/verify_analysis_refresh_live.py
++++ after/scripts/verify_analysis_refresh_live.py
+@@ -0,0 +1,28 @@
++import json,time
++from pathlib import Path
++import requests
++from playwright.sync_api import sync_playwright
++ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/verification/analysis-resume';BASE='http://127.0.0.1:5004';LOG=Path.home()/'AppData/Local/Temp/analysis-resume-final-live.err.log'
++def count():return sum('HTTP Request:' in x and 'open-api.fhsc.com.vn/' in x for x in LOG.read_text(encoding='utf8').splitlines())
++errors=[]
++with sync_playwright() as pw:
++ b=pw.chromium.launch(channel='msedge',headless=True);p=b.new_page(viewport={'width':1440,'height':900});p.on('pageerror',lambda e:errors.append(str(e)));before=count();p.goto(BASE+'/analysis/HPG',wait_until='networkidle');p.wait_for_selector('#analysisQuote .instrument-price');assert count()==before
++ old=p.locator('#analysisStatus').get_attribute('data-job-id');start=time.perf_counter()
++ with p.expect_response(lambda r:r.request.method=='POST' and r.url.endswith('/api/analysis-jobs')) as reply:p.locator('#refreshAnalysis').click()
++ view=reply.value.json();job=view['job']['id'];assert job!=old;registration=time.perf_counter()-start
++ p.locator('a[href="/ai-reports"]').first.click();p.wait_for_url('**/ai-reports');deadline=time.monotonic()+240
++ while time.monotonic()<deadline:
++  view=requests.get(BASE+'/api/analysis-jobs/'+job,timeout=15).json()
++  if view['job']['state'] not in ['queued','running']:break
++  p.wait_for_timeout(700)
++ elapsed=time.perf_counter()-start
++ raw=count()-before;p.locator('a[href="/analysis"]').first.click();p.wait_for_url('**/analysis/HPG*');p.wait_for_selector('#analysisQuote .instrument-price');assert p.locator('#analysisStatus').get_attribute('data-job-id')==job;assert count()-before==raw;p.screenshot(path=str(OUT/'final-refresh-return.png'),full_page=True)
++ legacy=requests.get(BASE+'/api/analysis-data/HPG?chart_days=90&scope=technical',timeout=30);assert legacy.status_code==200
++ assert legacy.json()['technical']['last_price']==view['result']['technical']['last_price'];assert legacy.json()['technical']['last_date']==view['result']['technical']['last_date'];b.close()
++assert not errors,errors
++log=LOG.read_text(encoding='utf8');segment=log[log.index('analysis_job start id='+job):log.index('analysis_job finish id='+job)]
++result={'mode':'final code, live FHSC, run.ps1 restarted with existing SQLite results','job':view['job'],'result':view['result'],'registration_seconds':registration,'terminal_state':view['job']['state'],'full_seconds':elapsed,'fhsc_job_requests':raw,'worker_starts':log.count('analysis_job start id='+job),'stock_history_requests':sum('HTTP Request:' in x and '/quotes/stocks/' in x and '/history' in x for x in segment.splitlines()),'restore_after_restart_requests':0,'return_requests':0,'legacy_technical_status':legacy.status_code,'legacy_technical':legacy.json()['technical'],'legacy_extra_fhsc':count()-before-raw,'js_errors':errors}
++(OUT/'final-live-refresh.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8');(OUT/'final-live-source.txt').write_text('\n'.join(x for x in log.splitlines() if 'HTTP Request:' in x or 'analysis_job ' in x),encoding='utf8')
++print(json.dumps({k:v for k,v in result.items() if k not in ['result','legacy_technical','job']},ensure_ascii=False))
++
++assert view['job']['state']=='complete',view['job']['errors']
+--- before/scripts/verify_analysis_resume_ui.py
++++ after/scripts/verify_analysis_resume_ui.py
+@@ -0,0 +1,63 @@
++"""Controlled browser cases using captured HPG/ACB data; no live FHSC calls."""
++import copy,json,os,sys,tempfile,threading,time
++from pathlib import Path
++from unittest.mock import patch
++import requests
++ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT));OUT=ROOT/'docs/verification/analysis-resume'
++fixtures={'HPG':json.loads((ROOT/'docs/verification/snapshot-history/HPG-full-analysis.json').read_text(encoding='utf8')),'ACB':json.loads((ROOT/'docs/verification/session-change/ACB-after-full.json').read_text(encoding='utf8'))}
++tech_gate=threading.Event();full_gates={x:threading.Event() for x in fixtures};fail_next=set();calls=[];active=0;peak=0
++
++def technical(symbol,chart_days=90):
++ calls.append(('technical',symbol,chart_days));tech_gate.wait(15);data=fixtures[symbol];return copy.deepcopy(data['technical']),copy.deepcopy(data['chart'][-chart_days:])
++def full(symbol,chart_days=90,technical_bundle=None):
++ global active,peak
++ active+=1;peak=max(peak,active);calls.append(('full',symbol,chart_days))
++ try:
++  full_gates[symbol].wait(15);data=copy.deepcopy(fixtures[symbol]);data['technical'],data['chart']=technical_bundle
++  if symbol in fail_next:fail_next.remove(symbol);data.update(fundamental=None,scoring={'final_score':None},errors={'fundamental':'FHSC HTTP 503 (controlled replay)'})
++  return data
++ finally:active-=1
++
++results={'mode':'QA replay of captured real HPG/ACB JSON; controlled delays/503; no FHSC calls','cases':{}};errors=[];network=[]
++with tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,{'STOCK_ANALYZE_DB':str(Path(tmp)/'qa.sqlite'),'NEWS_SCHEDULER_ENABLED':'false','AI_STOCK_MANAGED_RUN':'0'}),patch('services.analysis_service.build_technical_bundle',side_effect=technical),patch('services.analysis_service.get_analysis_bundle',side_effect=full),patch('services.symbol_validation_service.validate_analysis_symbol',side_effect=lambda s:{'valid':True,'symbol':s,'is_bank':s=='ACB'}),patch('services.price_history_refresh.refresh_universe',return_value={}):
++ from app import create_app
++ from database import add_watchlist
++ from services.analysis_jobs import stop_workers
++ from werkzeug.serving import make_server
++ from playwright.sync_api import sync_playwright
++ server=make_server('127.0.0.1',0,create_app(),threaded=True);threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}'
++ def state(symbol):return requests.get(base+'/api/analysis-state/'+symbol,timeout=10).json()
++ def wait(symbol,status='complete'):
++  end=time.monotonic()+10
++  while time.monotonic()<end:
++   v=state(symbol)
++   if v['job']['state']==status:return v
++   time.sleep(.03)
++  raise AssertionError(v['job'])
++ try:
++  with sync_playwright() as pw:
++   b=pw.chromium.launch(channel='msedge',headless=True);ctx=b.new_context(viewport={'width':1440,'height':900});p=ctx.new_page();p.on('pageerror',lambda e:errors.append(str(e)));p.on('response',lambda r:network.append({'url':r.url,'status':r.status}) if '/api/analysis-' in r.url else None)
++   p.goto(base+'/analysis',wait_until='networkidle');p.locator('#analysisSymbolInput').fill('HPG')
++   with p.expect_response(lambda r:r.request.method=='POST' and r.url.endswith('/api/analysis-jobs')):p.locator('#analysisSymbolForm button').click()
++   p.goto(base+'/watchlist',wait_until='networkidle');first=state('HPG')['job']['id'];assert state('HPG')['job']['technical_state']=='running';tech_gate.set()
++   deadline=time.monotonic()+3
++   while time.monotonic()<deadline and not any(x[:2]==('full','HPG') for x in calls):time.sleep(.01)
++   assert any(x[:2]==('full','HPG') for x in calls);full_gates['HPG'].set();wait('HPG');results['cases']['leave_before_price_no_callback']={'job':first,'service_calls':list(calls)}
++   p.locator('a[href="/analysis"]').first.click();p.wait_for_url('**/analysis/HPG*');p.wait_for_selector('#analysisQuote .instrument-price');assert p.locator('#analysisStatus').get_attribute('data-job-id')==first
++   p.locator('[data-tab="fundamental"]').click();p.locator('input[name="valuationMode"][value="year"]').check();p.reload(wait_until='networkidle');p.wait_for_selector('#valuationGroup');assert p.locator('[data-tab="fundamental"]').get_attribute('aria-selected')=='true';assert p.locator('input[name="valuationMode"][value="year"]').is_checked();assert len(calls)==2;results['cases']['f5_cached_tab_and_year']={'job':first,'service_calls':len(calls)}
++   p.evaluate("window.dispatchEvent(new PageTransitionEvent('pagehide'));window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));");p.wait_for_timeout(250);assert p.locator('#analysisStatus').get_attribute('data-job-id')==first;assert len(calls)==2;results['cases']['bfcache_pageshow_reconnect_without_source']=True
++   p2=ctx.new_page();p2.goto(base+'/analysis/HPG',wait_until='networkidle');p2.wait_for_selector('#analysisQuote .instrument-price');assert p2.locator('#analysisStatus').get_attribute('data-job-id')==first;assert len(calls)==2
++   p.bring_to_front();full_gates['HPG'].clear();p.locator('#refreshAnalysis').click();p.wait_for_function('old=>document.querySelector("#analysisStatus").dataset.jobId!==old',arg=first);second=state('HPG')['job']['id'];assert second!=first
++   add_watchlist('ACB');p.goto(base+'/watchlist',wait_until='networkidle');p.locator('#watchBody a[href="/analysis/ACB"]').click();p.wait_for_url('**/analysis/ACB*');p.wait_for_function('()=>Boolean(document.querySelector("#analysisStatus").dataset.jobId)');acb=state('ACB')['job']['id'];assert state('ACB')['job']['state']=='queued';assert 'ACB' in p.locator('h1').inner_text()
++   p2.reload(wait_until='networkidle');p2.wait_for_function('id=>document.querySelector("#analysisStatus").dataset.jobId===id',arg=second)
++   full_gates['HPG'].set();wait('HPG');assert 'ACB' in p.locator('h1').inner_text();full_gates['ACB'].set();wait('ACB');p.wait_for_selector('#analysisQuote .instrument-price');results['cases']['two_tabs_and_hpg_acb']={'HPG':second,'ACB':acb,'max_parallel_full_services':peak};assert peak==1
++   p.bring_to_front();p.locator('[data-tab="fundamental"]').click();p.wait_for_selector('#valuationGroup');p.locator('input[name="valuationMode"][value="year"]').check();before=p.locator('.valuation-values').inner_text();fail_next.add('ACB');p.locator('#refreshAnalysis').click();wait('ACB','partial');p.wait_for_function('()=>document.querySelector("#analysisStatus").textContent.includes("chưa đầy đủ")');assert p.locator('.valuation-values').inner_text()==before;assert 'Giữ kết quả tài chính thành công trước đó' in p.locator('.job-finance-status').inner_text();assert p.locator('#analysisQuote .instrument-price').is_visible();p.screenshot(path=str(OUT/'qa-failed-refresh-preserves-good.png'),full_page=True);results['cases']['financial_503_preserves_chart_and_good_finance']={'annual_values':before,'state':state('ACB')['job']['state']}
++   p.get_by_role('button',name='Thử lại phân tích',exact=True).click();wait('ACB');p.wait_for_function('()=>document.querySelector("#analysisStatus").textContent.includes("Đã khôi phục")');results['cases']['retry_completed']=True
++   before_calls=len(calls);p.goto(base+'/watchlist',wait_until='networkidle');p.locator('a[href="/analysis"]').first.click();p.wait_for_url('**/analysis/ACB*');p.wait_for_selector('#analysisQuote .instrument-price');p.locator('.analysis-recent-link').filter(has_text='HPG').first.click();p.wait_for_url('**/analysis/HPG*');p.wait_for_selector('#analysisQuote .instrument-price');assert p.locator('[data-tab="fundamental"]').get_attribute('aria-selected')=='true';assert len(calls)==before_calls;results['cases']['recent_and_sidebar_no_service_calls']=True
++   p.set_viewport_size({'width':390,'height':844});p.wait_for_timeout(250);assert p.evaluate('document.documentElement.scrollWidth<=innerWidth');p.screenshot(path=str(OUT/'qa-mobile.png'),full_page=True);p2.close();b.close()
++ finally:
++  tech_gate.set()
++  for gate in full_gates.values():gate.set()
++  stop_workers();server.shutdown()
++assert not errors,errors
++results.update(service_calls=calls,max_parallel_full_services=peak,network=network,js_errors=errors);(OUT/'qa-ui.json').write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding='utf8');print('PASS durable registration, leave before price, cached F5/tab/year, two tabs, queued ACB, 503 cache retention, retry, recent/sidebar, mobile; replay only')
+--- before/scripts/verify_analysis_job_regression.py
++++ after/scripts/verify_analysis_job_regression.py
+@@ -0,0 +1,28 @@
++"""Legacy stock APIs + Screener UI regression with captured HPG data, QA output only."""
++import copy,json,os,sys,tempfile,threading
++from pathlib import Path
++from unittest.mock import patch
++ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT));OUT=ROOT/'docs/verification/analysis-resume'
++fixture=json.loads((OUT/'HPG-first-result.json').read_text(encoding='utf8'))['result'];errors=[];network=[]
++with tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,{'STOCK_ANALYZE_DB':str(Path(tmp)/'qa.sqlite'),'NEWS_SCHEDULER_ENABLED':'false','AI_STOCK_MANAGED_RUN':'0'}):
++ from app import create_app
++ import services.screener_service as screener
++ from batch_collect import make_stock_row
++ from werkzeug.serving import make_server
++ from playwright.sync_api import sync_playwright
++ def collect(symbol,**kwargs):return make_stock_row(symbol,copy.deepcopy(fixture['technical']),copy.deepcopy(fixture['fundamental']))
++ with patch.object(screener,'BATCH_RESULTS_DIR',Path(tmp)),patch.object(screener,'CACHE_DIR',Path(tmp)/'cache'),patch.object(screener,'WEB_RESULT_PATH',Path(tmp)/'screener.json'),patch.object(screener,'collect_one_symbol',side_effect=collect),patch.object(screener,'_enrich_relative_strength',return_value={'version':'QA replay','benchmark':'VNINDEX','coverage_count':0,'errors':[]}),patch('services.analysis_service.get_analysis_bundle',return_value=copy.deepcopy(fixture)),patch('services.symbol_validation_service.validate_analysis_symbol',return_value={'valid':True,'symbol':'HPG','is_bank':False}),patch('services.analysis_snapshot_service.persist_analysis_bundle',return_value={'saved':True}):
++  app=create_app();client=app.test_client();legacy=client.get('/api/analysis-data/HPG?chart_days=90');assert legacy.status_code==200;assert legacy.json['scoring']['final_score']==fixture['scoring']['final_score']
++  server=make_server('127.0.0.1',0,app,threaded=True);threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}'
++  try:
++   with sync_playwright() as pw:
++    b=pw.chromium.launch(channel='msedge',headless=True);p=b.new_page(viewport={'width':1440,'height':900});p.on('pageerror',lambda e:errors.append(str(e)))
++    def response(r):
++     if '/api/screener/' in r.url:
++      try:network.append({'url':r.url,'status':r.status,'body':r.json()})
++      except Exception:pass
++    p.on('response',response);p.goto(base+'/screener',wait_until='networkidle');p.locator('#screenerSymbolInput').fill('HPG');p.locator('#screenerSymbolInput').press('Enter');p.locator('#runScreening').click();p.wait_for_selector('a[href="/analysis/HPG"]',timeout=20000);p.wait_for_timeout(200)
++    result=next(x['body'] for x in network if x['url'].endswith('/api/screener/run'));assert result['data'][0]['fundamental_score']==77;assert result['data'][0]['final_score']==65.12;p.screenshot(path=str(OUT/'regression-screener-replay.png'),full_page=True);b.close()
++  finally:server.shutdown()
++assert not errors,errors
++(OUT/'legacy-screener-regression.json').write_text(json.dumps({'mode':'captured HPG replay; real API route/ranking/scorer/UI, collect and RS source mocked; isolated output; no new FHSC','legacy_full_status':legacy.status_code,'legacy_full_score':legacy.json['scoring']['final_score'],'network':network,'js_errors':errors},ensure_ascii=False,indent=2),encoding='utf8');print('PASS legacy full API and Screener UI/scoring: HPG final65.12 fundamental77; replay, no live FHSC')
+--- before/scripts/verify_analysis_resume_release.py
++++ after/scripts/verify_analysis_resume_release.py
+@@ -0,0 +1,32 @@
++"""Final smoke on the user's run.ps1 / localhost:5000, real FHSC."""
++import json,time
++from pathlib import Path
++import requests
++from playwright.sync_api import sync_playwright
++OUT=Path(__file__).resolve().parents[1]/'docs/verification/analysis-resume'
++BASE='http://127.0.0.1:5000';LOG=Path.home()/'AppData/Local/Temp/analysis-resume-production.err.log'
++network=[];errors=[];start=time.perf_counter()
++with sync_playwright() as pw:
++ b=pw.chromium.launch(channel='msedge',headless=True);p=b.new_page(viewport={'width':1440,'height':900});p.on('pageerror',lambda e:errors.append(str(e)))
++ p.on('response',lambda r:network.append({'url':r.url,'status':r.status,'request_id':r.headers.get('x-request-id')}) if '/api/analysis-' in r.url else None)
++ p.goto(BASE+'/analysis',wait_until='networkidle');p.locator('#analysisSymbolInput').fill('HPG');start=time.perf_counter()
++ with p.expect_response(lambda r:r.request.method=='POST' and r.url.endswith('/api/analysis-jobs')) as ack:p.locator('#analysisSymbolForm button').click()
++ try:view=ack.value.json()
++ except Exception:view=requests.get(BASE+'/api/analysis-state/HPG',timeout=10).json()
++ job=view['job']['id'];registration=time.perf_counter()-start
++ p.goto(BASE+'/ai-reports',wait_until='networkidle')
++ deadline=time.monotonic()+240
++ while time.monotonic()<deadline:
++  view=requests.get(BASE+'/api/analysis-jobs/'+job,timeout=15).json()
++  if view['job']['state'] not in ['queued','running']:break
++  p.wait_for_timeout(800)
++ elapsed=time.perf_counter()-start
++ def source_count():return sum('HTTP Request:' in x and 'open-api.fhsc.com.vn/' in x for x in LOG.read_text(encoding='utf8').splitlines())
++ before=source_count();p.locator('a[href="/analysis"]').first.click();p.wait_for_url('**/analysis/HPG*');p.wait_for_selector('#analysisQuote .instrument-price');assert p.locator('#analysisStatus').get_attribute('data-job-id')==job
++ p.locator('[data-tab="fundamental"]').click();p.wait_for_selector('#valuationGroup');p.screenshot(path=str(OUT/'release-fundamental.png'),full_page=True)
++ p.reload(wait_until='networkidle');p.wait_for_selector('#valuationGroup');assert p.locator('[data-tab="fundamental"]').get_attribute('aria-selected')=='true'
++ p.locator('[data-tab="technical"]').click();p.screenshot(path=str(OUT/'release-chart.png'),full_page=True);extra=source_count()-before;b.close()
++s=LOG.read_text(encoding='utf8');seg=s[s.index('analysis_job start id='+job):s.index('analysis_job finish id='+job)]
++result={'mode':'real FHSC on user URL localhost:5000, run.ps1 after restart','runtime':requests.get(BASE+'/api/diagnostics/runtime').json(),'job':view['job'],'result':view['result'],'registration_seconds':registration,'elapsed_seconds':elapsed,'fhsc_job_requests':sum('HTTP Request:' in x and 'open-api.fhsc.com.vn/' in x for x in seg.splitlines()),'fhsc_return_and_f5':extra,'worker_starts':s.count('analysis_job start id='+job),'stock_history_requests':sum('HTTP Request:' in x and '/quotes/stocks/' in x and '/history' in x for x in seg.splitlines()),'network':network,'js_errors':errors}
++(OUT/'release-live.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8');(OUT/'release-source.txt').write_text('\n'.join(x for x in s.splitlines() if 'HTTP Request:' in x or 'analysis_job ' in x),encoding='utf8')
++print(json.dumps({k:v for k,v in result.items() if k not in ['result','network','runtime','job']},ensure_ascii=False));assert view['job']['state']=='complete',view['job']['errors'];assert extra==0;assert not errors,errors

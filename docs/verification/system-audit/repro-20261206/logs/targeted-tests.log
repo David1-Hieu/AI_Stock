@@ -1,0 +1,31 @@
+2026-12-06 16:47:48,888 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-06 16:47:48,911 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-06 16:47:48,974 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-06 16:47:49,030 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-06 16:47:49,068 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-06 16:47:49,119 | INFO | batch_collect | Dùng cache fundamental cho HPG
+2026-12-06 16:47:49,211 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-06 16:47:49,224 | INFO | app | stock_request id=d9c5b1f8c530 pid=33288 method=GET path=/api/analysis-data/HPG status=502 seconds=0.002
+2026-12-06 16:47:49,224 | INFO | app | stock_request id=8a60f146839e pid=33288 method=GET path=/api/analysis-data/HPG status=502 seconds=0.002
+2026-12-06 16:47:49,224 | INFO | app | stock_request id=20f86b40ad28 pid=33288 method=GET path=/api/analysis-data/HPG status=502 seconds=0.002
+2026-12-06 16:47:50,208 | WARNING | app | Stock runtime incompatible: {'vnstock': '4.0.7', 'vnstock-oapi': '0.1.2'}
+2026-12-06 16:47:50,356 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-06 16:47:50,367 | INFO | app | stock_request id=20bd44af28b1 pid=33288 method=GET path=/api/analysis-data/HPG status=503 seconds=0.000
+2026-12-06 16:47:50,367 | INFO | app | stock_request id=78370a3a5008 pid=33288 method=POST path=/api/screener/run status=503 seconds=0.000
+2026-12-06 16:47:50,374 | WARNING | services.fundamental_data_service | Fundamental unavailable id=None symbol=HPG table=ratio period=year error=RuntimeError upstream_status=503
+2026-12-06 16:47:50,531 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-06 16:47:50,553 | WARNING | services.market_data_service | Market data failed source=dnse symbol=HPG type=RuntimeError upstream_status=503
+2026-12-06 16:47:50,553 | INFO | app | stock_request id=dc488d5b5316 pid=33288 method=GET path=/api/analysis-data/HPG status=502 seconds=0.003
+2026-12-06 16:47:50,726 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-06 16:47:50,743 | INFO | app | stock_request id=be26fb77409c pid=33288 method=GET path=/api/raw-analysis/HPG status=502 seconds=0.001
+2026-12-06 16:47:50,909 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-06 16:47:50,923 | INFO | app | stock_request id=7c3097f7cb79 pid=33288 method=GET path=/api/raw-analysis/HPG status=200 seconds=0.001
+2026-12-06 16:47:50,929 | WARNING | services.symbol_validation_service | symbol_validation id=None symbol=HPG stage=reference/profile error=RuntimeError upstream_status=503
+2026-12-06 16:47:51,083 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-06 16:47:51,113 | WARNING | services.symbol_validation_service | symbol_validation id=f43ffa9c17b9 symbol=HPG stage=reference/profile error=RuntimeError upstream_status=503
+2026-12-06 16:47:51,113 | INFO | app | stock_request id=f43ffa9c17b9 pid=33288 method=GET path=/api/analysis-data/HPG status=503 seconds=0.005
+2026-12-06 16:47:51,272 | INFO | ai_routes | Đã đăng ký AI routes
+----------------------------------------------------------------------
+Ran 22 tests in 4.668s
+
+OK

@@ -1,0 +1,7 @@
+C:\Users\ASUS-PRO\.venv\Scripts\python.exe -m unittest discover -s tests -p test_*.py -v
+Ran 168 tests in 19.974s
+OK
+
+QA browser: 27 page/viewport states + 7 groups of interactions PASS
+Live run.ps1: 24 page/viewport states, no horizontal overflow or JS errors
+6 JavaScript financial display-format edge cases PASS

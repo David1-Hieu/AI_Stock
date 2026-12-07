@@ -1,0 +1,17 @@
+{
+  "available": true,
+  "cache_signature": "cbf4bc289ea854205d0f93b445251019fe39f1dcf9cbd42fe43a566aa87b59ec",
+  "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+  "device": "cpu",
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "loaded": true,
+  "missing_dependency": null,
+  "model_version": "c262071112214de779b1223c4f5d1131097e9e6ca999a2207a8cf96f744cb391",
+  "preprocessing": "clean_text_v1",
+  "reason": null,
+  "word_segmentation": false
+}

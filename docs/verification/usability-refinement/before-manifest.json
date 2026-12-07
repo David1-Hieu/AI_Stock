@@ -1,0 +1,627 @@
+{
+  "phase": "before",
+  "mode": "QA Flask; stock provider replay of reviewed HPG/PVD fixtures; isolated SQLite backup; no fresh FHSC claims",
+  "pages": [
+    {
+      "name": "dashboard",
+      "width": 1440,
+      "height": 900,
+      "document_height": 2519,
+      "overflow": false,
+      "js_errors": [],
+      "first_news": {
+        "x": 277,
+        "y": 2007.578125,
+        "width": 545,
+        "height": 43.1875
+      },
+      "chart": {
+        "x": 277,
+        "y": 343.203125,
+        "width": 720.65625,
+        "height": 291.640625
+      }
+    },
+    {
+      "name": "screener",
+      "width": 1440,
+      "height": 900,
+      "document_height": 900,
+      "overflow": false,
+      "js_errors": [],
+      "first_screener_row": {
+        "x": 276,
+        "y": 513.421875,
+        "width": 1105,
+        "height": 57
+      }
+    },
+    {
+      "name": "analysis-empty",
+      "width": 1440,
+      "height": 900,
+      "document_height": 900,
+      "overflow": false,
+      "js_errors": []
+    },
+    {
+      "name": "watchlist",
+      "width": 1440,
+      "height": 900,
+      "document_height": 900,
+      "overflow": false,
+      "js_errors": []
+    },
+    {
+      "name": "portfolio",
+      "width": 1440,
+      "height": 900,
+      "document_height": 2081,
+      "overflow": false,
+      "js_errors": [],
+      "first_news": {
+        "x": 277,
+        "y": 1570.234375,
+        "width": 545,
+        "height": 43.1875
+      }
+    },
+    {
+      "name": "reports",
+      "width": 1440,
+      "height": 900,
+      "document_height": 4040,
+      "overflow": false,
+      "js_errors": []
+    },
+    {
+      "name": "news",
+      "width": 1440,
+      "height": 900,
+      "document_height": 1201,
+      "overflow": false,
+      "js_errors": [],
+      "first_news": {
+        "x": 277,
+        "y": 690,
+        "width": 545,
+        "height": 43.1875
+      }
+    },
+    {
+      "name": "settings",
+      "width": 1440,
+      "height": 900,
+      "document_height": 900,
+      "overflow": false,
+      "js_errors": []
+    },
+    {
+      "name": "analysis-HPG",
+      "width": 1440,
+      "height": 900,
+      "document_height": 1163,
+      "overflow": false,
+      "js_errors": [],
+      "quarter_values": [
+        "6,29",
+        "1,16",
+        "3.251"
+      ],
+      "year_values": [
+        "13,11",
+        "1,57",
+        "2.013"
+      ]
+    },
+    {
+      "name": "dashboard",
+      "width": 1024,
+      "height": 900,
+      "document_height": 3179,
+      "overflow": false,
+      "js_errors": [],
+      "first_news": {
+        "x": 273,
+        "y": 2375.578125,
+        "width": 710,
+        "height": 21.59375
+      },
+      "chart": {
+        "x": 273,
+        "y": 385.015625,
+        "width": 399.59375,
+        "height": 291.640625
+      }
+    },
+    {
+      "name": "screener",
+      "width": 1024,
+      "height": 900,
+      "document_height": 900,
+      "overflow": false,
+      "js_errors": [],
+      "first_screener_row": {
+        "x": 272,
+        "y": 591.421875,
+        "width": 1000,
+        "height": 57
+      }
+    },
+    {
+      "name": "analysis-empty",
+      "width": 1024,
+      "height": 900,
+      "document_height": 900,
+      "overflow": false,
+      "js_errors": []
+    },
+    {
+      "name": "watchlist",
+      "width": 1024,
+      "height": 900,
+      "document_height": 900,
+      "overflow": false,
+      "js_errors": []
+    },
+    {
+      "name": "portfolio",
+      "width": 1024,
+      "height": 900,
+      "document_height": 2620,
+      "overflow": false,
+      "js_errors": [],
+      "first_news": {
+        "x": 273,
+        "y": 1817.09375,
+        "width": 710,
+        "height": 21.59375
+      }
+    },
+    {
+      "name": "reports",
+      "width": 1024,
+      "height": 900,
+      "document_height": 4040,
+      "overflow": false,
+      "js_errors": []
+    },
+    {
+      "name": "news",
+      "width": 1024,
+      "height": 900,
+      "document_height": 1493,
+      "overflow": false,
+      "js_errors": [],
+      "first_news": {
+        "x": 273,
+        "y": 690,
+        "width": 710,
+        "height": 21.59375
+      }
+    },
+    {
+      "name": "settings",
+      "width": 1024,
+      "height": 900,
+      "document_height": 1239,
+      "overflow": false,
+      "js_errors": []
+    },
+    {
+      "name": "analysis-HPG",
+      "width": 1024,
+      "height": 900,
+      "document_height": 1216,
+      "overflow": false,
+      "js_errors": [],
+      "quarter_values": [
+        "6,29",
+        "1,16",
+        "3.251"
+      ],
+      "year_values": [
+        "13,11",
+        "1,57",
+        "2.013"
+      ]
+    },
+    {
+      "name": "dashboard",
+      "width": 390,
+      "height": 844,
+      "document_height": 4421,
+      "overflow": false,
+      "js_errors": [],
+      "first_news": {
+        "x": 33,
+        "y": 3478.203125,
+        "width": 324,
+        "height": 43.1875
+      },
+      "chart": {
+        "x": 33,
+        "y": 410.84375,
+        "width": 324,
+        "height": 291.640625
+      }
+    },
+    {
+      "name": "screener",
+      "width": 390,
+      "height": 844,
+      "document_height": 1222,
+      "overflow": false,
+      "js_errors": [],
+      "first_screener_row": {
+        "x": 32,
+        "y": 820.890625,
+        "width": 1000,
+        "height": 57
+      }
+    },
+    {
+      "name": "analysis-empty",
+      "width": 390,
+      "height": 844,
+      "document_height": 844,
+      "overflow": false,
+      "js_errors": []
+    },
+    {
+      "name": "watchlist",
+      "width": 390,
+      "height": 844,
+      "document_height": 844,
+      "overflow": false,
+      "js_errors": []
+    },
+    {
+      "name": "portfolio",
+      "width": 390,
+      "height": 844,
+      "document_height": 3460,
+      "overflow": false,
+      "js_errors": [],
+      "first_news": {
+        "x": 33,
+        "y": 2524.71875,
+        "width": 324,
+        "height": 43.1875
+      }
+    },
+    {
+      "name": "reports",
+      "width": 390,
+      "height": 844,
+      "document_height": 4028,
+      "overflow": false,
+      "js_errors": []
+    },
+    {
+      "name": "news",
+      "width": 390,
+      "height": 844,
+      "document_height": 2027,
+      "overflow": false,
+      "js_errors": [],
+      "first_news": {
+        "x": 33,
+        "y": 1091.890625,
+        "width": 324,
+        "height": 43.1875
+      }
+    },
+    {
+      "name": "settings",
+      "width": 390,
+      "height": 844,
+      "document_height": 1318,
+      "overflow": false,
+      "js_errors": []
+    },
+    {
+      "name": "analysis-HPG",
+      "width": 390,
+      "height": 844,
+      "document_height": 1629,
+      "overflow": false,
+      "js_errors": [],
+      "quarter_values": [
+        "6,29",
+        "1,16",
+        "3.251"
+      ],
+      "year_values": [
+        "13,11",
+        "1,57",
+        "2.013"
+      ]
+    }
+  ],
+  "checks": [],
+  "events": [
+    {
+      "step": "finance",
+      "symbol": "HPG",
+      "at": 1795977562.5596318
+    },
+    {
+      "step": "finance",
+      "symbol": "HPG",
+      "at": 1795977589.2613747
+    },
+    {
+      "step": "finance",
+      "symbol": "HPG",
+      "at": 1795977615.614864
+    }
+  ],
+  "js_errors": [],
+  "network": [
+    {
+      "url": "http://127.0.0.1:52338/api/portfolio",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/monitor/VNINDEX/history?limit=30",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/dashboard/summary",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/watchlist",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/screener/latest",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/watchlist",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/portfolio",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/recommendations/latest",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/analysis-data/HPG?chart_days=90",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/monitor/VNINDEX/history?limit=30",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/portfolio",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/dashboard/summary",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/watchlist",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/screener/latest",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/watchlist",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/portfolio",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/recommendations/latest",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/analysis-data/HPG?chart_days=90",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/monitor/VNINDEX/history?limit=30",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/portfolio",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/dashboard/summary",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/watchlist",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/screener/latest",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/watchlist",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/portfolio",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/recommendations/latest",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/portfolio/news",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/analysis-data/HPG?chart_days=90&scope=technical",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/analysis-data/HPG?chart_days=90",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:52338/api/agent/status",
+      "status": 200
+    }
+  ]
+}

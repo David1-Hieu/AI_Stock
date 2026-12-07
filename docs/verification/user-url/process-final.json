@@ -1,0 +1,7 @@
+{
+  "pid": 46972,
+  "parent_pid": 34512,
+  "executable": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\\python3.12.exe",
+  "command_line": "\"C:\\Users\\ASUS-PRO\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\python.exe\" -m flask --app app run --host 127.0.0.1 --port 5000 --no-reload",
+  "python_file_version": "3.12.10"
+}

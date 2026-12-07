@@ -1,0 +1,120 @@
+{
+  "mode": "Same isolated SQLite baseline for QA visual comparisons; real run.ps1 checks recorded separately",
+  "tests": 168,
+  "test_seconds": 19.974,
+  "format_cases": 6,
+  "metrics": [
+    {
+      "page": "dashboard",
+      "width": 1440,
+      "before_height": 2519,
+      "after_height": 1708,
+      "reduction_px": 811
+    },
+    {
+      "page": "reports",
+      "width": 1440,
+      "before_height": 4040,
+      "after_height": 1355,
+      "reduction_px": 2685
+    },
+    {
+      "page": "news",
+      "width": 1440,
+      "before_height": 1201,
+      "after_height": 952,
+      "reduction_px": 249
+    },
+    {
+      "page": "dashboard",
+      "width": 1024,
+      "before_height": 3179,
+      "after_height": 2044,
+      "reduction_px": 1135
+    },
+    {
+      "page": "reports",
+      "width": 1024,
+      "before_height": 4040,
+      "after_height": 1696,
+      "reduction_px": 2344
+    },
+    {
+      "page": "news",
+      "width": 1024,
+      "before_height": 1493,
+      "after_height": 996,
+      "reduction_px": 497
+    },
+    {
+      "page": "dashboard",
+      "width": 390,
+      "before_height": 4421,
+      "after_height": 2733,
+      "reduction_px": 1688
+    },
+    {
+      "page": "reports",
+      "width": 390,
+      "before_height": 4028,
+      "after_height": 1897,
+      "reduction_px": 2131
+    },
+    {
+      "page": "news",
+      "width": 390,
+      "before_height": 2027,
+      "after_height": 1131,
+      "reduction_px": 896
+    }
+  ],
+  "news_mobile_first_title_before": {
+    "x": 33,
+    "y": 1091.890625,
+    "width": 324,
+    "height": 43.1875
+  },
+  "news_mobile_first_title_after": {
+    "x": 33,
+    "y": 375.5625,
+    "width": 324,
+    "height": 51
+  },
+  "qa_checks": [
+    "screener one/multiple symbols, partial source result, sorting and filter persistence",
+    "automatic price/full, early chart, loading states, no duplicate tab request, keyboard tabs, HPG/PVD quarter/year values",
+    "per-field N/A, finance failure keeps chart, retry, late response after symbol switch",
+    "private portfolio add/edit/delete, one/multiple/empty; watchlist add/delete",
+    "report evidence expansion, preserved history through show-more and correct analysis links",
+    "mobile first article visible, retained filters, news detail/Ask AI, sidebar navigation/Escape and header Chat AI without overlay",
+    "controlled RSS source error, busy update, long title, multi-symbol and unclassified news remain visible"
+  ],
+  "live_screener": {
+    "seconds": 1.701,
+    "ui_status": "Kết quả đã lưu · Phân tích lúc 01:56:17 30/11/2026 · Bộ lọc web · 1 mã · Đạt điều kiện 1 · RS 1/1 vs VNINDEX · 1,66s",
+    "table": "1\tHPG\t65,12\t77\t87,29\t24\t71\t+0.79%\t-0.25%\t+0.27%\tB\t+ Theo dõi"
+  },
+  "live_analysis": {
+    "seconds": 0.774,
+    "status": "Không thể tải phân tích HPG: FHSC thông báo đang bảo trì hoặc nâng cấp. Hãy thử lại trong khung giờ 06:00–23:59 theo thông báo nguồn.",
+    "quote": "N/A · Chưa tải được giá"
+  },
+  "live_runtime": {
+    "cwd": "D:\\Graduate project\\Graduate project",
+    "imported_vnstock": {
+      "file": null,
+      "version": null
+    },
+    "parent_pid": 22984,
+    "pid": 24284,
+    "prefix": "C:\\Users\\ASUS-PRO\\.venv",
+    "python": "C:\\Users\\ASUS-PRO\\.venv\\Scripts\\python.exe",
+    "repo": "D:\\Graduate project\\Graduate project",
+    "request_id": "f851094d452c",
+    "versions": {
+      "vnstock": "6.0.1",
+      "vnstock-oapi": "0.1.2"
+    }
+  },
+  "production_holdings_watchlist_unchanged": true
+}

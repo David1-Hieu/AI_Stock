@@ -1,0 +1,7 @@
+2026-12-02 15:52:45,314 | INFO | services.exchange_eod_scheduler | EOD leader pid=28564 db=D:\Graduate project\Graduate project\docs\verification\exchange-eod\qa-runps1.sqlite
+2026-12-02 15:52:45,346 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=28564 symbol=HPG session=2026-12-02 attempt=3
+2026-12-02 15:52:54,487 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/quotes/stocks/HPG/history?from=1660064400&to=1796230799&resolution=1D "HTTP/1.1 200 OK"
+2026-12-02 15:53:28,942 | INFO | services.exchange_eod_scheduler | EOD price_fetch pid=28564 symbol=HPG session=2026-12-01 attempt=1
+2026-12-02 15:53:30,888 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/quotes/stocks/HPG/history?from=1660064400&to=1796230799&resolution=1D "HTTP/1.1 200 OK"
+2026-12-02 15:53:41,299 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/quotes/indices/VNINDEX/history?from=1788368400&to=1796230799&resolution=1D "HTTP/1.1 200 OK"
+2026-12-02 15:53:41,817 | INFO | httpx | HTTP Request: GET https://open-api.fhsc.com.vn/market/quotes/indices/VN30/history?from=1788368400&to=1796230799&resolution=1D "HTTP/1.1 200 OK"

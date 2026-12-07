@@ -1,0 +1,88 @@
+{
+  "symbol": "MBB",
+  "period": "2025",
+  "ratio_origin": "FHSC source-computed",
+  "roe_input_unit": "percent",
+  "roe_output_unit": "percent",
+  "period_note": "Nguồn thiếu P/E và ROE quý 2026-Q3; hiển thị kỳ năm gần nhất, không tính thay thế.",
+  "available": true,
+  "pe": 7.610141,
+  "pb": 1.517152,
+  "eps": 3324.511397,
+  "roe": 21.1385,
+  "roa": 1.9954,
+  "nim": null,
+  "cir": null,
+  "ldr": null,
+  "nii_growth": null,
+  "profit_growth": null,
+  "provision_growth": null,
+  "credit_growth": null,
+  "deposit_growth": null,
+  "missing_reasons": {
+    "nim": "FHSC ratio không có chỉ tiêu này; dự án chưa định nghĩa công thức/phạm vi và kỳ so sánh để tự tính.",
+    "cir": "FHSC ratio không có chỉ tiêu này; dự án chưa định nghĩa công thức/phạm vi và kỳ so sánh để tự tính.",
+    "ldr": "FHSC ratio không có chỉ tiêu này; dự án chưa định nghĩa công thức/phạm vi và kỳ so sánh để tự tính.",
+    "nii_growth": "FHSC ratio không có chỉ tiêu này; dự án chưa định nghĩa công thức/phạm vi và kỳ so sánh để tự tính.",
+    "profit_growth": "FHSC ratio không có chỉ tiêu này; dự án chưa định nghĩa công thức/phạm vi và kỳ so sánh để tự tính.",
+    "provision_growth": "FHSC ratio không có chỉ tiêu này; dự án chưa định nghĩa công thức/phạm vi và kỳ so sánh để tự tính.",
+    "credit_growth": "FHSC ratio không có chỉ tiêu này; dự án chưa định nghĩa công thức/phạm vi và kỳ so sánh để tự tính.",
+    "deposit_growth": "FHSC ratio không có chỉ tiêu này; dự án chưa định nghĩa công thức/phạm vi và kỳ so sánh để tự tính."
+  },
+  "metric_requirements": {
+    "nim": {
+      "inputs": [
+        "IS_NET_INTEREST_INCOME",
+        "average interest-earning assets"
+      ],
+      "periods": "annualized quarter or TTM with matching average asset dates",
+      "decision_needed": "Define interest-earning asset scope and annualization/averaging convention."
+    },
+    "cir": {
+      "inputs": [
+        "IS_OPERATING_EXPENSES",
+        "IS_TOTAL_OPERATING_INCOME"
+      ],
+      "periods": "same quarter or same TTM",
+      "decision_needed": "Define expense sign convention and quarter versus TTM."
+    },
+    "ldr": {
+      "inputs": [
+        "BS_LOANS_TO_CUSTOMERS_GROSS",
+        "BS_CUSTOMER_DEPOSITS"
+      ],
+      "periods": "same balance date",
+      "decision_needed": "Confirm simple customer loan/deposit ratio versus regulatory LDR scope."
+    },
+    "nii_growth": {
+      "inputs": [
+        "IS_NET_INTEREST_INCOME at t and comparator"
+      ],
+      "periods": "t-1 quarter or t-4 quarters",
+      "decision_needed": "Define QoQ/YoY and nonpositive comparator policy."
+    },
+    "profit_growth": {
+      "inputs": [
+        "IS_PROFIT_AFTER_TAX_FOR_SHAREHOLDERS_OF_PARENT_COMPANY at t and comparator"
+      ],
+      "periods": "t-1 quarter or t-4 quarters",
+      "decision_needed": "Confirm parent PAT versus total PAT/PBT, QoQ/YoY and base policy."
+    },
+    "credit_growth": {
+      "inputs": [
+        "BS_LOANS_TO_CUSTOMERS_GROSS at t and comparator"
+      ],
+      "periods": "previous quarter, prior year-end or same quarter last year",
+      "decision_needed": "Choose comparison period and gross/net loan scope."
+    },
+    "deposit_growth": {
+      "inputs": [
+        "BS_CUSTOMER_DEPOSITS at t and comparator"
+      ],
+      "periods": "previous quarter, prior year-end or same quarter last year",
+      "decision_needed": "Choose comparison period and funding scope."
+    }
+  },
+  "partial_assessment": true,
+  "_cache_used": false
+}

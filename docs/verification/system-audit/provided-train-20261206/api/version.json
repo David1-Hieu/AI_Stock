@@ -1,0 +1,22 @@
+{
+  "head": "cd0f683ce7074e1d4b2401729d39cb8a8996c772",
+  "dirty": true,
+  "m04_f04_hash_checks": {
+    "static/js/common.js": true,
+    "static/js/dashboard_page.js": true,
+    "static/js/reports_page.js": true,
+    "static/js/analysis_page.js": true,
+    "tests/test_display_result_consistency.py": true,
+    "docs\\verification\\system-audit\\fixes-20261203\\images\\F04-after.png": true,
+    "docs\\verification\\system-audit\\fixes-20261203\\images\\F04-before.png": true,
+    "docs\\verification\\system-audit\\fixes-20261203\\images\\M04-after.png": true,
+    "docs\\verification\\system-audit\\fixes-20261203\\images\\M04-before.png": true
+  },
+  "source_hashes": {
+    "ai\\sentiment\\preprocessing.py": "581c39783f94b64bfde3fb8a030e18294ec9edc16d0cc03ea2321f0ed52fdc14",
+    "ai\\sentiment\\predictor.py": "49f5a2ef4f8b9d20e01b1503636b9e136a3073bec70eb036aa6ae67ae98772a0",
+    "ai\\sentiment\\phobert_metadata.json": "2a813ae6eb3fe26933e28e15e48264795ae1d286ae7c4ab0c8dcf170f27082d8"
+  },
+  "application_or_config_changed_this_task": false,
+  "no_full_unittest_or_39_user_cases_rerun": true
+}

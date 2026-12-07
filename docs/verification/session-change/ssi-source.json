@@ -1,0 +1,493 @@
+{
+  "source": "SSI MCP daily_stock_infor",
+  "unit": "VND",
+  "data": [
+    {
+      "symbol": "ACB",
+      "toDate": "27/11/2026",
+      "payload": {
+        "status": "ok",
+        "data": {
+          "stocks": [
+            {
+              "symbol": "ACB",
+              "open": "19500",
+              "high": "19650",
+              "low": "19450",
+              "close": "19550",
+              "volume": "5946700",
+              "trading_date": "27/11/2026",
+              "ceiling_price": "20850",
+              "floor_price": "18150",
+              "ref_price": "19500",
+              "avg_price": "19538",
+              "price_changed": "50",
+              "per_price_change": "0.26",
+              "close_price_adjusted": "19550",
+              "total_match_volume": "5946700",
+              "total_match_value": "116184790000",
+              "total_deal_value": "4483500000",
+              "total_deal_volume": "245000",
+              "foreign_buy_volume_total": "276200",
+              "foreign_current_room": "481933683",
+              "foreign_sell_volume_total": "476980",
+              "foreign_buy_value_total": "5398780000",
+              "foreign_sell_value_total": "9326884000",
+              "total_buy_trade": "2516",
+              "total_buy_trade_volume": "8750948",
+              "total_sell_trade": "2072",
+              "total_sell_trade_volume": "12804354",
+              "net_buy_sell_volume": "-200780",
+              "net_buy_sell_value": "-3928104000",
+              "foreign_buy_volume_matched": "276200",
+              "foreign_buy_volume_deal": "0",
+              "close_raw": "19550",
+              "open_raw": "19500",
+              "high_raw": "19650",
+              "low_raw": "19450"
+            },
+            {
+              "symbol": "ACB",
+              "open": "19650",
+              "high": "19700",
+              "low": "19350",
+              "close": "19500",
+              "volume": "9113000",
+              "trading_date": "26/11/2026",
+              "ceiling_price": "21200",
+              "floor_price": "18500",
+              "ref_price": "19850",
+              "avg_price": "19479",
+              "price_changed": "-350",
+              "per_price_change": "-1.76",
+              "close_price_adjusted": "19500",
+              "total_match_volume": "9113000",
+              "total_match_value": "177511680000",
+              "foreign_buy_volume_total": "1138200",
+              "foreign_current_room": "480500324",
+              "foreign_sell_volume_total": "1515906",
+              "foreign_buy_value_total": "22205150000",
+              "foreign_sell_value_total": "29527093350",
+              "total_buy_trade": "4629",
+              "total_buy_trade_volume": "14648990",
+              "total_sell_trade": "3224",
+              "total_sell_trade_volume": "12120959",
+              "net_buy_sell_volume": "-377706",
+              "net_buy_sell_value": "-7321943350",
+              "foreign_buy_volume_matched": "1138200",
+              "foreign_buy_volume_deal": "0",
+              "close_raw": "19500",
+              "open_raw": "19650",
+              "high_raw": "19700",
+              "low_raw": "19350"
+            }
+          ]
+        },
+        "error": null,
+        "meta": {
+          "asOfUtc": "2026-11-30T10:05:23.2669280+00:00",
+          "nextCursor": null,
+          "links": [
+            {
+              "label": "Xem bi\u1ec3u \u0111\u1ed3 k\u1ef9 thu\u1eadt ACB tr\u00ean n\u1ec1n t\u1ea3ng SSI",
+              "url": "https://iboard.ssi.com.vn/analysis/trading-view?utm_source=chatgpt&utm_medium=mcp&utm_campaign=ssi_mcp&utm_content=tech.view_chart"
+            },
+            {
+              "label": "Xem top c\u1ed5 phi\u1ebfu tr\u00ean iBoard c\u1ee7a SSI",
+              "url": "https://iboard.ssi.com.vn/analysis/top-stock?utm_source=chatgpt&utm_medium=mcp&utm_campaign=ssi_mcp&utm_content=mkt.top_stock"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "symbol": "ACB",
+      "toDate": "30/11/2026",
+      "payload": {
+        "status": "ok",
+        "data": {
+          "stocks": [
+            {
+              "symbol": "ACB",
+              "open": "19600",
+              "high": "19650",
+              "low": "19450",
+              "close": "19600",
+              "volume": "3157700",
+              "trading_date": "30/11/2026",
+              "ceiling_price": "20900",
+              "floor_price": "18200",
+              "ref_price": "19550",
+              "avg_price": "19524",
+              "price_changed": "50",
+              "per_price_change": "0.26",
+              "close_price_adjusted": "19600",
+              "total_match_volume": "3157700",
+              "total_match_value": "61650915000",
+              "total_deal_value": "77134500000",
+              "total_deal_volume": "4215000",
+              "foreign_buy_volume_total": "1149300",
+              "foreign_current_room": "483029823",
+              "foreign_sell_volume_total": "1058701",
+              "foreign_buy_value_total": "22461805000",
+              "foreign_sell_value_total": "20643514200",
+              "total_buy_trade": "0",
+              "total_buy_trade_volume": "0",
+              "total_sell_trade": "0",
+              "total_sell_trade_volume": "0",
+              "net_buy_sell_volume": "90599",
+              "net_buy_sell_value": "1818290800",
+              "foreign_buy_volume_matched": "1149300",
+              "foreign_buy_volume_deal": "0",
+              "close_raw": "19600",
+              "open_raw": "19600",
+              "high_raw": "19650",
+              "low_raw": "19450"
+            }
+          ]
+        },
+        "error": null,
+        "meta": {
+          "asOfUtc": "2026-11-30T10:05:32.7030437+00:00",
+          "nextCursor": null,
+          "links": [
+            {
+              "label": "Xem bi\u1ec3u \u0111\u1ed3 k\u1ef9 thu\u1eadt ACB tr\u00ean n\u1ec1n t\u1ea3ng SSI",
+              "url": "https://iboard.ssi.com.vn/analysis/trading-view?utm_source=chatgpt&utm_medium=mcp&utm_campaign=ssi_mcp&utm_content=tech.view_chart"
+            },
+            {
+              "label": "Xem top c\u1ed5 phi\u1ebfu tr\u00ean iBoard c\u1ee7a SSI",
+              "url": "https://iboard.ssi.com.vn/analysis/top-stock?utm_source=chatgpt&utm_medium=mcp&utm_campaign=ssi_mcp&utm_content=mkt.top_stock"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "symbol": "FPT",
+      "toDate": "27/11/2026",
+      "payload": {
+        "status": "ok",
+        "data": {
+          "stocks": [
+            {
+              "symbol": "FPT",
+              "open": "43800",
+              "high": "45300",
+              "low": "43750",
+              "close": "44600",
+              "volume": "12431700",
+              "trading_date": "27/11/2026",
+              "ceiling_price": "46500",
+              "floor_price": "40500",
+              "ref_price": "43500",
+              "avg_price": "44881",
+              "price_changed": "1100",
+              "per_price_change": "2.53",
+              "close_price_adjusted": "44600",
+              "total_match_volume": "12431700",
+              "total_match_value": "557946230000",
+              "total_deal_value": "112765000000",
+              "total_deal_volume": "2560000",
+              "foreign_buy_volume_total": "5977010",
+              "foreign_current_room": "455671330",
+              "foreign_sell_volume_total": "1929800",
+              "foreign_buy_value_total": "268400876200",
+              "foreign_sell_value_total": "86508778250",
+              "total_buy_trade": "13098",
+              "total_buy_trade_volume": "24035316",
+              "total_sell_trade": "13966",
+              "total_sell_trade_volume": "23110307",
+              "net_buy_sell_volume": "4047210",
+              "net_buy_sell_value": "181892097950",
+              "foreign_buy_volume_matched": "5977010",
+              "foreign_buy_volume_deal": "0",
+              "close_raw": "44600",
+              "open_raw": "43800",
+              "high_raw": "45300",
+              "low_raw": "43750"
+            },
+            {
+              "symbol": "FPT",
+              "open": "44574",
+              "high": "45404.875",
+              "low": "43498.75",
+              "close": "43498.75",
+              "volume": "13993100",
+              "trading_date": "26/11/2026",
+              "ceiling_price": "49250",
+              "floor_price": "42850",
+              "ref_price": "46050",
+              "avg_price": "44526.103",
+              "price_changed": "-1550",
+              "per_price_change": "-3.37",
+              "close_price_adjusted": "43498.75",
+              "total_match_volume": "13993100",
+              "total_match_value": "637401100000",
+              "total_deal_value": "2807250000",
+              "total_deal_volume": "57000",
+              "foreign_buy_volume_total": "3041259",
+              "foreign_current_room": "458803943",
+              "foreign_sell_volume_total": "2724576",
+              "foreign_buy_value_total": "138861174150",
+              "foreign_sell_value_total": "123058818250",
+              "total_buy_trade": "16427",
+              "total_buy_trade_volume": "19670889",
+              "total_sell_trade": "10531",
+              "total_sell_trade_volume": "21657160",
+              "net_buy_sell_volume": "316683",
+              "net_buy_sell_value": "15802355900",
+              "foreign_buy_volume_matched": "3041259",
+              "foreign_buy_volume_deal": "0",
+              "close_raw": "44500",
+              "open_raw": "45600",
+              "high_raw": "46450",
+              "low_raw": "44500"
+            }
+          ]
+        },
+        "error": null,
+        "meta": {
+          "asOfUtc": "2026-11-30T10:06:04.3625663+00:00",
+          "nextCursor": null,
+          "links": [
+            {
+              "label": "Xem bi\u1ec3u \u0111\u1ed3 k\u1ef9 thu\u1eadt FPT tr\u00ean n\u1ec1n t\u1ea3ng SSI",
+              "url": "https://iboard.ssi.com.vn/analysis/trading-view?utm_source=chatgpt&utm_medium=mcp&utm_campaign=ssi_mcp&utm_content=tech.view_chart"
+            },
+            {
+              "label": "Xem top c\u1ed5 phi\u1ebfu tr\u00ean iBoard c\u1ee7a SSI",
+              "url": "https://iboard.ssi.com.vn/analysis/top-stock?utm_source=chatgpt&utm_medium=mcp&utm_campaign=ssi_mcp&utm_content=mkt.top_stock"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "symbol": "FPT",
+      "toDate": "30/11/2026",
+      "payload": {
+        "status": "ok",
+        "data": {
+          "stocks": [
+            {
+              "symbol": "FPT",
+              "open": "44900",
+              "high": "47650",
+              "low": "44700",
+              "close": "46300",
+              "volume": "17323800",
+              "trading_date": "30/11/2026",
+              "ceiling_price": "47700",
+              "floor_price": "41500",
+              "ref_price": "44600",
+              "avg_price": "46230",
+              "price_changed": "1700",
+              "per_price_change": "3.81",
+              "close_price_adjusted": "46300",
+              "total_match_volume": "17323800",
+              "total_match_value": "800875935000",
+              "total_deal_value": "213153618000",
+              "total_deal_volume": "4666009",
+              "foreign_buy_volume_total": "3074229",
+              "foreign_current_room": "454243820",
+              "foreign_sell_volume_total": "1050070",
+              "foreign_buy_value_total": "140995091300",
+              "foreign_sell_value_total": "48236858800",
+              "total_buy_trade": "0",
+              "total_buy_trade_volume": "0",
+              "total_sell_trade": "0",
+              "total_sell_trade_volume": "0",
+              "net_buy_sell_volume": "2024159",
+              "net_buy_sell_value": "92758232500",
+              "foreign_buy_volume_matched": "3074229",
+              "foreign_buy_volume_deal": "0",
+              "close_raw": "46300",
+              "open_raw": "44900",
+              "high_raw": "47650",
+              "low_raw": "44700"
+            }
+          ]
+        },
+        "error": null,
+        "meta": {
+          "asOfUtc": "2026-11-30T10:05:26.7914866+00:00",
+          "nextCursor": null,
+          "links": [
+            {
+              "label": "Xem bi\u1ec3u \u0111\u1ed3 k\u1ef9 thu\u1eadt FPT tr\u00ean n\u1ec1n t\u1ea3ng SSI",
+              "url": "https://iboard.ssi.com.vn/analysis/trading-view?utm_source=chatgpt&utm_medium=mcp&utm_campaign=ssi_mcp&utm_content=tech.view_chart"
+            },
+            {
+              "label": "Xem top c\u1ed5 phi\u1ebfu tr\u00ean iBoard c\u1ee7a SSI",
+              "url": "https://iboard.ssi.com.vn/analysis/top-stock?utm_source=chatgpt&utm_medium=mcp&utm_campaign=ssi_mcp&utm_content=mkt.top_stock"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "symbol": "PVD",
+      "toDate": "27/11/2026",
+      "payload": {
+        "status": "ok",
+        "data": {
+          "stocks": [
+            {
+              "symbol": "PVD",
+              "open": "15700",
+              "high": "16550",
+              "low": "15650",
+              "close": "16550",
+              "volume": "7836700",
+              "trading_date": "27/11/2026",
+              "ceiling_price": "16550",
+              "floor_price": "14450",
+              "ref_price": "15500",
+              "avg_price": "16244",
+              "price_changed": "1050",
+              "per_price_change": "6.77",
+              "close_price_adjusted": "16550",
+              "total_match_volume": "7836700",
+              "total_match_value": "127298550000",
+              "total_deal_value": "70428900000",
+              "total_deal_volume": "4543800",
+              "foreign_buy_volume_total": "1952400",
+              "foreign_current_room": "391051243",
+              "foreign_sell_volume_total": "217702",
+              "foreign_buy_value_total": "31355905000",
+              "foreign_sell_value_total": "3455651600",
+              "total_buy_trade": "3241",
+              "total_buy_trade_volume": "27446844",
+              "total_sell_trade": "3449",
+              "total_sell_trade_volume": "14128369",
+              "net_buy_sell_volume": "1734698",
+              "net_buy_sell_value": "27900253400",
+              "foreign_buy_volume_matched": "1952400",
+              "foreign_buy_volume_deal": "0",
+              "close_raw": "16550",
+              "open_raw": "15700",
+              "high_raw": "16550",
+              "low_raw": "15650"
+            },
+            {
+              "symbol": "PVD",
+              "open": "15600",
+              "high": "16150",
+              "low": "15500",
+              "close": "15500",
+              "volume": "3283700",
+              "trading_date": "26/11/2026",
+              "ceiling_price": "17000",
+              "floor_price": "14800",
+              "ref_price": "15900",
+              "avg_price": "15751",
+              "price_changed": "-400",
+              "per_price_change": "-2.52",
+              "close_price_adjusted": "15500",
+              "total_match_volume": "3283700",
+              "total_match_value": "51721240000",
+              "total_deal_value": "166055720000",
+              "total_deal_volume": "10006000",
+              "foreign_buy_volume_total": "353100",
+              "foreign_current_room": "392490685",
+              "foreign_sell_volume_total": "174714",
+              "foreign_buy_value_total": "5570190000",
+              "foreign_sell_value_total": "2773905400",
+              "total_buy_trade": "3254",
+              "total_buy_trade_volume": "17619581",
+              "total_sell_trade": "2082",
+              "total_sell_trade_volume": "16024637",
+              "net_buy_sell_volume": "178386",
+              "net_buy_sell_value": "2796284600",
+              "foreign_buy_volume_matched": "353100",
+              "foreign_buy_volume_deal": "0",
+              "close_raw": "15500",
+              "open_raw": "15600",
+              "high_raw": "16150",
+              "low_raw": "15500"
+            }
+          ]
+        },
+        "error": null,
+        "meta": {
+          "asOfUtc": "2026-11-30T10:05:29.8935046+00:00",
+          "nextCursor": null,
+          "links": [
+            {
+              "label": "Xem bi\u1ec3u \u0111\u1ed3 k\u1ef9 thu\u1eadt PVD tr\u00ean n\u1ec1n t\u1ea3ng SSI",
+              "url": "https://iboard.ssi.com.vn/analysis/trading-view?utm_source=chatgpt&utm_medium=mcp&utm_campaign=ssi_mcp&utm_content=tech.view_chart"
+            },
+            {
+              "label": "Xem top c\u1ed5 phi\u1ebfu tr\u00ean iBoard c\u1ee7a SSI",
+              "url": "https://iboard.ssi.com.vn/analysis/top-stock?utm_source=chatgpt&utm_medium=mcp&utm_campaign=ssi_mcp&utm_content=mkt.top_stock"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "symbol": "PVD",
+      "toDate": "30/11/2026",
+      "payload": {
+        "status": "ok",
+        "data": {
+          "stocks": [
+            {
+              "symbol": "PVD",
+              "open": "16800",
+              "high": "17300",
+              "low": "16650",
+              "close": "17200",
+              "volume": "6460700",
+              "trading_date": "30/11/2026",
+              "ceiling_price": "17700",
+              "floor_price": "15400",
+              "ref_price": "16550",
+              "avg_price": "17009",
+              "price_changed": "650",
+              "per_price_change": "3.93",
+              "close_price_adjusted": "17200",
+              "total_match_volume": "6460700",
+              "total_match_value": "109891080000",
+              "total_deal_value": "82518600000",
+              "total_deal_volume": "5026000",
+              "foreign_buy_volume_total": "1053000",
+              "foreign_current_room": "390432691",
+              "foreign_sell_volume_total": "145004",
+              "foreign_buy_value_total": "17829370000",
+              "foreign_sell_value_total": "2459807800",
+              "total_buy_trade": "0",
+              "total_buy_trade_volume": "0",
+              "total_sell_trade": "0",
+              "total_sell_trade_volume": "0",
+              "net_buy_sell_volume": "907996",
+              "net_buy_sell_value": "15369562200",
+              "foreign_buy_volume_matched": "1053000",
+              "foreign_buy_volume_deal": "0",
+              "close_raw": "17200",
+              "open_raw": "16800",
+              "high_raw": "17300",
+              "low_raw": "16650"
+            }
+          ]
+        },
+        "error": null,
+        "meta": {
+          "asOfUtc": "2026-11-30T10:05:35.7011185+00:00",
+          "nextCursor": null,
+          "links": [
+            {
+              "label": "Xem bi\u1ec3u \u0111\u1ed3 k\u1ef9 thu\u1eadt PVD tr\u00ean n\u1ec1n t\u1ea3ng SSI",
+              "url": "https://iboard.ssi.com.vn/analysis/trading-view?utm_source=chatgpt&utm_medium=mcp&utm_campaign=ssi_mcp&utm_content=tech.view_chart"
+            },
+            {
+              "label": "Xem top c\u1ed5 phi\u1ebfu tr\u00ean iBoard c\u1ee7a SSI",
+              "url": "https://iboard.ssi.com.vn/analysis/top-stock?utm_source=chatgpt&utm_medium=mcp&utm_campaign=ssi_mcp&utm_content=mkt.top_stock"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

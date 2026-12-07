@@ -1,0 +1,1 @@
+{"kind": "live FHSC, QA copy, run.ps1", "job_id": "69f8e10aaec145a3a76ba1bf16d297c3", "ack_seconds": 0.41, "ack_status": 202, "state": "complete", "price_seconds": 9.381, "total_seconds": 94.848, "left_after_price": true, "js_errors": [], "restored_same_job": true, "two_tabs_same_job": true, "fhsc_http_observed": 53}

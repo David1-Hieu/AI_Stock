@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-26",
+  "before_runtime": {
+    "python": "D:\\Graduate project\\Graduate project\\venv\\Scripts\\python.exe",
+    "vnstock": "4.0.7",
+    "vnstock_oapi": null,
+    "observed_exceptions": [
+      "TypeError: Market() takes no arguments",
+      "TypeError: Reference() takes no arguments",
+      "TypeError: Fundamental() takes no arguments"
+    ]
+  },
+  "fixed_runtime": {
+    "python": "C:\\Users\\ASUS-PRO\\.venv\\Scripts\\python.exe",
+    "vnstock": "6.0.1",
+    "vnstock_oapi": "0.1.2",
+    "launcher": "./run.ps1"
+  },
+  "tests": {
+    "unittest": 135,
+    "stock_sdk_guard_and_import_isolation": true,
+    "browser_replay_both_stock_flows": true,
+    "real_loaded_phobert": true,
+    "simulated_failed_phobert": true,
+    "live_stock_data": "blocked by FHSC503",
+    "js_errors": []
+  },
+  "checkpoint_sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+  "files": {
+    "services/runtime_checks.py": 5,
+    "routes/features.py": 31,
+    "run.ps1": 5,
+    "batch_collect.py": 175,
+    "services/screener_service.py": 252,
+    "static/js/common.js": 8,
+    "static/js/analysis_page.js": 431,
+    "static/js/screener_page.js": 430
+  }
+}

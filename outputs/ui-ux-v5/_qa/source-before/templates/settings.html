@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-heading"><div><h1>Cài đặt & vận hành</h1><p>Kiểm tra dịch vụ và mở công cụ cần dùng.</p></div></section>
+<div class="settings-grid">
+<section class="panel setting-item"><h2>Phân tích cổ phiếu</h2><p>So sánh chất lượng doanh nghiệp, định giá và kỹ thuật.</p><a class="button secondary" href="/screener">Mở bộ lọc</a><details><summary>Lệnh chạy & cấu hình điểm</summary><pre class="code-block">python batch_collect.py --symbols FPT,VCB,VNM --delay 6
+python batch_collect.py --universe VN30 --delay 10</pre><p>Trọng số được cấu hình trong <code>config/scoring_config.json</code>.</p></details></section>
+<section class="panel setting-item"><h2>Dữ liệu cuối phiên</h2><p>Giá và trạng thái cập nhật theo sàn; lịch chạy được quản lý trên backend.</p><a class="button secondary" href="/">Mở Tổng quan</a><details><summary>Lệnh cập nhật & lịch chạy</summary><pre class="code-block">python -m monitoring.run_eod
+python -m monitoring.scheduler</pre></details></section>
+<section class="panel setting-item"><h2>Tin tức & cảm xúc</h2><p id="settingsNewsState" role="status">Đang đọc trạng thái thu thập…</p><a class="button secondary" href="/news">Mở tin danh mục</a><details><summary>Lịch RSS & mô hình</summary><p id="settingsNewsNext">Đang kiểm tra lịch…</p><p>Trạng thái từng nguồn và cập nhật thủ công ở trang Tin tức. PhoBERT chỉ nạp khi cần phân loại.</p></details></section>
+<section class="panel setting-item"><h2>Trợ lý Qwen · Ollama</h2><p data-ollama-summary role="status">Đang kiểm tra Ollama…</p><details class="setting-operations"><summary>Mô hình & cấu hình vận hành</summary><p id="llmEffectiveConfig">Cấu hình: config/llm.json</p><p data-ollama-status>Đang kiểm tra Ollama…</p></details><button id="settingsOpenChat" class="button secondary" type="button">Mở Chat AI</button><details><summary>Lệnh khởi động dịch vụ</summary><pre class="code-block">ollama serve
+ollama list</pre><p>Ollama diễn giải context; tín hiệu vẫn do quy tắc Python tính.</p></details></section>
+</div>
+<details class="panel storage-details"><summary>Lưu trữ & cấu hình backend</summary><p>Mặc định: <code>data/stock_analyze.db</code>. Đổi đường dẫn bằng biến <code>STOCK_ANALYZE_DB</code>.</p><p>Giá trị cấu hình được quản lý trên backend. Trang này cung cấp trạng thái và lối mở các chức năng hiện có.</p></details>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/settings_page.js') }}"></script>{% endblock %}

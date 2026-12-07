@@ -1,0 +1,458 @@
+{
+  "job": {
+    "id": "6102659202a041488b018a4a984c1783",
+    "symbol": "PVD",
+    "state": "complete",
+    "technical_state": "complete",
+    "financial_state": "complete",
+    "price_date": "2026-12-01",
+    "created_at": "2026-12-01T17:11:20.593+07:00",
+    "started_at": "2026-12-01T17:11:20.609+07:00",
+    "finished_at": "2026-12-01T17:12:50.862+07:00",
+    "owner": "15960:c28f4ecdd30549fbadc1054c684e126c",
+    "heartbeat": 1796119968.1048303,
+    "request_id": "f9d94f4a0b1b",
+    "revision": 5,
+    "params": {
+      "chart_days": 90,
+      "market_source": "fhsc",
+      "financial_source": "fhsc",
+      "analysis_version": "durable-v1",
+      "configuration_sha256": "cf943b485ef02e29f079599483517579c9b2167d774e19f5d9946fb0852c4459"
+    },
+    "errors": {},
+    "financial_periods": [
+      "2026-Q3",
+      "2026-Q2",
+      "2026-Q1",
+      "2025-Q4",
+      "2025-Q3",
+      "2025-Q2",
+      "2025-Q1",
+      "2025",
+      "2024-Q4",
+      "2024-Q3",
+      "2024-Q2",
+      "2024-Q1",
+      "2024",
+      "2023-Q4",
+      "2023-Q3",
+      "2023-Q2",
+      "2023-Q1",
+      "2023",
+      "2022-Q4",
+      "2022-Q3",
+      "2022-Q2",
+      "2022-Q1",
+      "2022",
+      "2021-Q4",
+      "2021-Q3",
+      "2021-Q2",
+      "2021-Q1",
+      "2021",
+      "2020-Q4",
+      "2020-Q3",
+      "2020-Q2",
+      "2020-Q1",
+      "2020",
+      "2019-Q4",
+      "2019-Q3",
+      "2019-Q2",
+      "2019-Q1",
+      "2019",
+      "2018-Q4",
+      "2018-Q3",
+      "2018-Q2",
+      "2018-Q1",
+      "2018",
+      "2017-Q4",
+      "2017-Q3",
+      "2017-Q2",
+      "2017-Q1",
+      "2017",
+      "2016-Q4",
+      "2016-Q3",
+      "2016-Q2",
+      "2016-Q1",
+      "2016",
+      "2015-Q4",
+      "2015-Q3",
+      "2015-Q2",
+      "2015-Q1",
+      "2015",
+      "2014-Q4",
+      "2014-Q3",
+      "2014-Q2",
+      "2014-Q1",
+      "2014",
+      "2013-Q4",
+      "2013-Q3",
+      "2013-Q2",
+      "2013-Q1",
+      "2013",
+      "2012",
+      "2011",
+      "2010",
+      "2009",
+      "2008",
+      "2007",
+      "2006",
+      "2005",
+      "2004"
+    ]
+  },
+  "chat_context_id": "aa3aebc84e2a9154e272a3872cdb4c65d236219862c359c52b8fa50ad206e205",
+  "results": [
+    {
+      "question": "RSI mã này bao nhiêu?",
+      "status": 200,
+      "response": {
+        "success": true,
+        "answer": "Theo bản phân tích phiên 2026-12-01 của PVD (khung 1D): RSI(14): 50,74 — vùng trung tính.",
+        "method": "lookup",
+        "model": null,
+        "explanation_unavailable": false,
+        "retryable": false,
+        "context_id": "aa3aebc84e2a9154e272a3872cdb4c65d236219862c359c52b8fa50ad206e205",
+        "context": {
+          "symbol": "PVD",
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "price_date": "2026-12-01",
+          "timeframe": "1D",
+          "mode": "quarter",
+          "period": null
+        },
+        "evidence": {
+          "symbol": "PVD",
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "analysis_date": "2026-12-01",
+          "timeframe": "1D",
+          "indicators": {
+            "rsi": {
+              "value": 50.74,
+              "date": "2026-12-01",
+              "field": "technical.indicators.rsi",
+              "timeframe": "1D",
+              "period": 14
+            }
+          }
+        },
+        "sources": [
+          {
+            "label": "Phân tích kỹ thuật",
+            "tab": "technical"
+          }
+        ]
+      }
+    },
+    {
+      "question": "RSI tăng hay giảm so với phiên trước?",
+      "status": 200,
+      "response": {
+        "success": true,
+        "answer": "Theo bản phân tích phiên 2026-12-01 của PVD (khung 1D): RSI(14): 50,74 — vùng trung tính; phiên 2026-11-30 là 53,42, giảm 2,68 điểm RSI.",
+        "method": "lookup",
+        "model": null,
+        "explanation_unavailable": false,
+        "retryable": false,
+        "context_id": "aa3aebc84e2a9154e272a3872cdb4c65d236219862c359c52b8fa50ad206e205",
+        "context": {
+          "symbol": "PVD",
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "price_date": "2026-12-01",
+          "timeframe": "1D",
+          "mode": "quarter",
+          "period": null
+        },
+        "evidence": {
+          "symbol": "PVD",
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "analysis_date": "2026-12-01",
+          "timeframe": "1D",
+          "indicators": {
+            "rsi": {
+              "value": 50.74,
+              "date": "2026-12-01",
+              "field": "technical.indicators.rsi",
+              "timeframe": "1D",
+              "period": 14,
+              "previous_value": 53.416179760438695,
+              "previous_date": "2026-11-30",
+              "change": -2.675961030829015,
+              "previous_field": "lookup_data.chart.rsi"
+            }
+          }
+        },
+        "sources": [
+          {
+            "label": "Phân tích kỹ thuật",
+            "tab": "technical"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Giá mã này thế nào?",
+      "status": 200,
+      "response": {
+        "success": true,
+        "answer": "Theo bản phân tích phiên 2026-12-01 của PVD (khung 1D): Giá đóng cửa 16,95 nghìn đồng/cp, phiên 2026-12-01; so với đóng cửa phiên 2026-11-30 (17,20 nghìn đồng/cp): -250 đồng/cp (-1,45%); mốc là giá đóng cửa, không phải giá tham chiếu.",
+        "method": "lookup",
+        "model": null,
+        "explanation_unavailable": false,
+        "retryable": false,
+        "context_id": "aa3aebc84e2a9154e272a3872cdb4c65d236219862c359c52b8fa50ad206e205",
+        "context": {
+          "symbol": "PVD",
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "price_date": "2026-12-01",
+          "timeframe": "1D",
+          "mode": "quarter",
+          "period": null
+        },
+        "evidence": {
+          "symbol": "PVD",
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "analysis_date": "2026-12-01",
+          "timeframe": "1D",
+          "price": {
+            "last_price": 16.95,
+            "date": "2026-12-01",
+            "price_unit": "thousand_vnd",
+            "change": {
+              "available": true,
+              "basis": "previous_session_close",
+              "symbol": "PVD",
+              "date": "2026-12-01",
+              "previous_date": "2026-11-30",
+              "close": 16.95,
+              "previous_close": 17.2,
+              "delta": -0.25,
+              "delta_pct": -1.4534883720930232,
+              "delta_vnd": -250.0,
+              "direction": "down",
+              "price_unit": "thousand_vnd",
+              "source": "vnstock6:fhsc",
+              "timezone": "Asia/Ho_Chi_Minh",
+              "bar_final": null,
+              "reason": null
+            },
+            "field": "technical.last_price / technical.session_change"
+          }
+        },
+        "sources": [
+          {
+            "label": "Giá và biến động phiên",
+            "tab": "technical"
+          }
+        ]
+      }
+    },
+    {
+      "question": "So với thứ Sáu tuần trước thì sao?",
+      "status": 200,
+      "response": {
+        "success": true,
+        "answer": "Theo bản phân tích phiên 2026-12-01 của PVD (khung 1D): Giá đóng cửa 16,95 nghìn đồng/cp, phiên 2026-12-01; so với đóng cửa phiên 2026-11-27 (16,55 nghìn đồng/cp): +400 đồng/cp (+2,42%); mốc là giá đóng cửa, không phải giá tham chiếu.",
+        "method": "lookup",
+        "model": null,
+        "explanation_unavailable": false,
+        "retryable": false,
+        "context_id": "aa3aebc84e2a9154e272a3872cdb4c65d236219862c359c52b8fa50ad206e205",
+        "context": {
+          "symbol": "PVD",
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "price_date": "2026-12-01",
+          "timeframe": "1D",
+          "mode": "quarter",
+          "period": null
+        },
+        "evidence": {
+          "symbol": "PVD",
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "analysis_date": "2026-12-01",
+          "timeframe": "1D",
+          "price": {
+            "last_price": 16.95,
+            "date": "2026-12-01",
+            "price_unit": "thousand_vnd",
+            "change": {
+              "available": true,
+              "basis": "previous_session_close",
+              "symbol": "PVD",
+              "date": "2026-12-01",
+              "previous_date": "2026-11-27",
+              "close": 16.95,
+              "previous_close": 16.55,
+              "delta": 0.4,
+              "delta_pct": 2.416918429003021,
+              "delta_vnd": 400.0,
+              "direction": "up",
+              "price_unit": "thousand_vnd",
+              "source": "vnstock6:fhsc",
+              "timezone": "Asia/Ho_Chi_Minh",
+              "bar_final": null,
+              "reason": null,
+              "requested_date": "2026-11-27"
+            },
+            "field": "lookup_data.chart via session_price_change"
+          }
+        },
+        "sources": [
+          {
+            "label": "Giá và biến động phiên",
+            "tab": "technical"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Trong 5 phiên, mã này mạnh hơn hay yếu hơn VNINDEX và VN30?",
+      "status": 200,
+      "response": {
+        "success": true,
+        "answer": "Theo bản phân tích phiên 2026-12-01 của PVD (khung 1D): Trong 5 phiên (2026-11-23 → 2026-12-01), PVD có lợi suất +3,99%; VNINDEX -1,24%, PVD vượt VNINDEX 5,23 điểm phần trăm; VN30 -0,32%, PVD vượt VN30 4,31 điểm phần trăm.",
+        "method": "lookup",
+        "model": null,
+        "explanation_unavailable": false,
+        "retryable": false,
+        "context_id": "aa3aebc84e2a9154e272a3872cdb4c65d236219862c359c52b8fa50ad206e205",
+        "context": {
+          "symbol": "PVD",
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "price_date": "2026-12-01",
+          "timeframe": "1D",
+          "mode": "quarter",
+          "period": null
+        },
+        "evidence": {
+          "symbol": "PVD",
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "analysis_date": "2026-12-01",
+          "timeframe": "1D",
+          "relative": {
+            "start_date": "2026-11-23",
+            "end_date": "2026-12-01",
+            "return_5d": 3.9877300613496924,
+            "vnindex_return_5d": -1.2415004065663537,
+            "vn30_return_5d": -0.31823663406136404,
+            "relative_strength_vnindex": 5.229230467916047,
+            "relative_strength_vn30": 4.3059666954110565,
+            "required_sessions": 5,
+            "definition": "stock_return_minus_benchmark_return; percentage_points",
+            "field": "monitor"
+          }
+        },
+        "sources": [
+          {
+            "label": "Theo dõi 5 phiên — mốc đối chiếu",
+            "tab": "monitor"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Còn so với VN30 thì sao?",
+      "status": 200,
+      "response": {
+        "success": true,
+        "answer": "Theo bản phân tích phiên 2026-12-01 của PVD (khung 1D): Trong 5 phiên (2026-11-23 → 2026-12-01), PVD có lợi suất +3,99%; VN30 -0,32%, PVD vượt VN30 4,31 điểm phần trăm.",
+        "method": "lookup",
+        "model": null,
+        "explanation_unavailable": false,
+        "retryable": false,
+        "context_id": "aa3aebc84e2a9154e272a3872cdb4c65d236219862c359c52b8fa50ad206e205",
+        "context": {
+          "symbol": "PVD",
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "price_date": "2026-12-01",
+          "timeframe": "1D",
+          "mode": "quarter",
+          "period": null
+        },
+        "evidence": {
+          "symbol": "PVD",
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "analysis_date": "2026-12-01",
+          "timeframe": "1D",
+          "relative": {
+            "start_date": "2026-11-23",
+            "end_date": "2026-12-01",
+            "return_5d": 3.9877300613496924,
+            "vnindex_return_5d": -1.2415004065663537,
+            "vn30_return_5d": -0.31823663406136404,
+            "relative_strength_vnindex": 5.229230467916047,
+            "relative_strength_vn30": 4.3059666954110565,
+            "required_sessions": 5,
+            "definition": "stock_return_minus_benchmark_return; percentage_points",
+            "field": "monitor"
+          }
+        },
+        "sources": [
+          {
+            "label": "Theo dõi 5 phiên — mốc đối chiếu",
+            "tab": "monitor"
+          }
+        ]
+      }
+    },
+    {
+      "question": "RSI của PVD bao nhiêu và năm phiên qua có vượt VN30 không?",
+      "status": 200,
+      "response": {
+        "success": true,
+        "answer": "Theo bản phân tích phiên 2026-12-01 của PVD (khung 1D): RSI(14): 50,74 — vùng trung tính. Trong 5 phiên (2026-11-23 → 2026-12-01), PVD có lợi suất +3,99%; VN30 -0,32%, PVD vượt VN30 4,31 điểm phần trăm.",
+        "method": "lookup",
+        "model": null,
+        "explanation_unavailable": false,
+        "retryable": false,
+        "context_id": "aa3aebc84e2a9154e272a3872cdb4c65d236219862c359c52b8fa50ad206e205",
+        "context": {
+          "symbol": "PVD",
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "price_date": "2026-12-01",
+          "timeframe": "1D",
+          "mode": "quarter",
+          "period": null
+        },
+        "evidence": {
+          "symbol": "PVD",
+          "job_id": "6102659202a041488b018a4a984c1783",
+          "analysis_date": "2026-12-01",
+          "timeframe": "1D",
+          "indicators": {
+            "rsi": {
+              "value": 50.74,
+              "date": "2026-12-01",
+              "field": "technical.indicators.rsi",
+              "timeframe": "1D",
+              "period": 14
+            }
+          },
+          "relative": {
+            "start_date": "2026-11-23",
+            "end_date": "2026-12-01",
+            "return_5d": 3.9877300613496924,
+            "vnindex_return_5d": -1.2415004065663537,
+            "vn30_return_5d": -0.31823663406136404,
+            "relative_strength_vnindex": 5.229230467916047,
+            "relative_strength_vn30": 4.3059666954110565,
+            "required_sessions": 5,
+            "definition": "stock_return_minus_benchmark_return; percentage_points",
+            "field": "monitor"
+          }
+        },
+        "sources": [
+          {
+            "label": "Phân tích kỹ thuật",
+            "tab": "technical"
+          },
+          {
+            "label": "Theo dõi 5 phiên — mốc đối chiếu",
+            "tab": "monitor"
+          }
+        ]
+      }
+    }
+  ]
+}

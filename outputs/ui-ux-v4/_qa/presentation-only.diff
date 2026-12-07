@@ -1,0 +1,567 @@
+--- before/templates\base.html
++++ after/templates\base.html
+@@ -12,6 +12,7 @@
+   {% block page_styles %}{% endblock %}
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/cyan_workspace.css', v='20261122-2') }}">
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/usability.css', v='20261130-1') }}">
++  <link rel="stylesheet" href="{{ url_for('static', filename='css/refinement_v4.css', v='20261207-1') }}">
+ </head>
+ <body data-page="{{ page or '' }}" data-symbol="{{ symbol or '' }}">
+   {% include 'components/sidebar.html' %}
+--- before/templates\screener.html
++++ after/templates\screener.html
+@@ -2,7 +2,8 @@
+ {% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/screener_page.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/research_workspace.css') }}">{% endblock %}
+ {% block content %}
+ <section class="page-heading screener-heading"><div><h1>Bộ lọc cổ phiếu</h1><p>So sánh cơ bản, định giá, kỹ thuật và an toàn</p></div></section>
+-<section class="panel screener-control-panel">
++<section class="panel screener-control-panel" aria-labelledby="screenerPendingTitle">
++ <h2 id="screenerPendingTitle" class="screener-input-title">Mã chuẩn bị chạy <span>Thêm vào bảng hiện có khi bấm Chạy bộ lọc</span></h2>
+  <div class="screener-command-row">
+   <div id="screenerChipField" class="screener-chip-field" role="group" aria-label="Thêm mã để phân tích hoặc so sánh">
+     <div id="screenerChips" class="screener-chips"></div>
+@@ -20,9 +21,9 @@
+   <button id="runScreening" type="button" class="button screener-run-btn">Chạy bộ lọc</button>
+  </div>
+  <div id="screenerInputError" class="screener-input-error" aria-live="polite"></div>
+- <div class="screener-control-footer"><p class="screener-helper">Thêm mã để ghép vào kết quả. Danh sách nhập sẽ trống sau khi chạy.</p><div class="screener-actions"><details class="screener-options">
+-        <summary>Tùy chọn dữ liệu</summary>
+-        <div class="screener-options-popover">
++ <div class="screener-control-footer"><div class="screener-actions"><details class="screener-options">
++        <summary aria-label="Tùy chọn dữ liệu nguồn">Tùy chọn</summary>
++        <div class="screener-options-popover"><p class="context-note">Thêm mã để ghép vào kết quả. Danh sách nhập sẽ trống sau khi chạy.</p>
+           <label class="screener-refresh-option">
+             <input type="checkbox" id="screenerForceRefresh">
+             <span class="screener-toggle" aria-hidden="true"></span>
+@@ -35,7 +36,7 @@
+       </details><button id="newScreeningSet" type="button" class="button secondary screener-new-set-btn">Danh sách mới</button><button id="reloadScreening" type="button" class="button secondary screener-secondary-btn">Kết quả gần nhất</button></div></div>
+ </section>
+ <section class="panel table-panel screener-results-panel">
+- <div class="screener-results-head"><div><h2>Kết quả so sánh</h2><p class="results-scope-note">Lọc và sắp xếp trên kết quả đã tải.</p><div id="screeningMeta" class="subtle">Đang tải kết quả gần nhất…</div></div></div>
++ <div class="screener-results-head"><div><h2>Kết quả so sánh</h2><p id="screenerResultScope" class="results-scope-note">Đang đọc kết quả đã lưu…</p><p id="screenerResultWarning" role="alert" hidden></p><details class="screener-run-details"><summary>Thông tin lượt phân tích</summary><div id="screeningMeta" class="subtle">Đang tải kết quả gần nhất…</div></details></div></div>
+  <div class="screener-filter-builder" id="screenerFilterBuilder"><div class="screener-results-toolbar">
+  <div class="screener-quick-select" aria-label="Quick Select presets">
+       <span class="screener-quick-label">Lọc nhanh</span>
+--- before/templates\settings.html
++++ after/templates\settings.html
+@@ -4,10 +4,10 @@
+ <div class="settings-grid">
+ <section class="panel setting-item"><h2>Phân tích cổ phiếu</h2><p>So sánh chất lượng doanh nghiệp, định giá và kỹ thuật.</p><a class="button secondary" href="/screener">Mở bộ lọc</a><details><summary>Lệnh chạy & cấu hình điểm</summary><pre class="code-block">python batch_collect.py --symbols FPT,VCB,VNM --delay 6
+ python batch_collect.py --universe VN30 --delay 10</pre><p>Trọng số được cấu hình trong <code>config/scoring_config.json</code>.</p></details></section>
+-<section class="panel setting-item"><h2>Dữ liệu cuối phiên</h2><p>Lịch EOD mặc định: thứ 2–thứ 6, 15:30 giờ Việt Nam.</p><a class="button secondary" href="/">Mở Tổng quan</a><details><summary>Lệnh cập nhật & lịch chạy</summary><pre class="code-block">python -m monitoring.run_eod
++<section class="panel setting-item"><h2>Dữ liệu cuối phiên</h2><p>Giá và trạng thái cập nhật theo sàn; lịch chạy được quản lý trên backend.</p><a class="button secondary" href="/">Mở Tổng quan</a><details><summary>Lệnh cập nhật & lịch chạy</summary><pre class="code-block">python -m monitoring.run_eod
+ python -m monitoring.scheduler</pre></details></section>
+ <section class="panel setting-item"><h2>Tin tức & cảm xúc</h2><p id="settingsNewsState" role="status">Đang đọc trạng thái thu thập…</p><a class="button secondary" href="/news">Mở tin danh mục</a><details><summary>Lịch RSS & mô hình</summary><p id="settingsNewsNext">Đang kiểm tra lịch…</p><p>Trạng thái từng nguồn và cập nhật thủ công ở trang Tin tức. PhoBERT chỉ nạp khi cần phân loại.</p></details></section>
+-<section class="panel setting-item"><h2>Trợ lý Qwen · Ollama</h2><p id="llmEffectiveConfig">Cấu hình: config/llm.json</p><p><span data-ollama-status>Đang kiểm tra Ollama…</span></p><button id="settingsOpenChat" class="button secondary" type="button">Mở Chat AI</button><details><summary>Lệnh khởi động dịch vụ</summary><pre class="code-block">ollama serve
++<section class="panel setting-item"><h2>Trợ lý Qwen · Ollama</h2><p data-ollama-summary role="status">Đang kiểm tra Ollama…</p><details class="setting-operations"><summary>Mô hình & cấu hình vận hành</summary><p id="llmEffectiveConfig">Cấu hình: config/llm.json</p><p data-ollama-status>Đang kiểm tra Ollama…</p></details><button id="settingsOpenChat" class="button secondary" type="button">Mở Chat AI</button><details><summary>Lệnh khởi động dịch vụ</summary><pre class="code-block">ollama serve
+ ollama list</pre><p>Ollama diễn giải context; tín hiệu vẫn do quy tắc Python tính.</p></details></section>
+ </div>
+ <details class="panel storage-details"><summary>Lưu trữ & cấu hình backend</summary><p>Mặc định: <code>data/stock_analyze.db</code>. Đổi đường dẫn bằng biến <code>STOCK_ANALYZE_DB</code>.</p><p>Giá trị cấu hình được quản lý trên backend. Trang này cung cấp trạng thái và lối mở các chức năng hiện có.</p></details>
+--- before/templates\stock_analysis.html
++++ after/templates\stock_analysis.html
+@@ -6,8 +6,9 @@
+  <form id="analysisSymbolForm" class="analysis-symbol-form"><label for="analysisSymbolInput">Mã cổ phiếu</label><div class="analysis-symbol-controls"><input id="analysisSymbolInput" value="{{ symbol or '' }}" placeholder="Ví dụ: ACB" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Mã cổ phiếu"><button class="button" type="submit">Phân tích</button></div></form></div>
+  {% if symbol %}<div class="analysis-utility-row"><a class="analysis-back-link" href="/watchlist">← Danh sách theo dõi</a><div class="button-row"><button id="addCurrentWatch" type="button" class="button secondary">Theo dõi</button><a class="button secondary" href="/portfolio?symbol={{ symbol|urlencode }}">Thêm vị thế</a><button id="refreshAnalysis" type="button" class="button secondary">Làm mới dữ liệu</button></div></div>{% endif %}
+ </section>
++<details class="analysis-context-details"><summary>Bản phân tích & mã gần đây</summary>
+ <p id="analysisJobMeta" class="context-note" aria-live="polite"></p>
+-<section class="analysis-recent" aria-label="Các mã đã phân tích"><h2>Đã phân tích gần đây</h2><div id="analysisRecentList" class="analysis-recent-list"></div></section>
++<section class="analysis-recent" aria-label="Các mã đã phân tích"><h2>Đã phân tích gần đây</h2><div id="analysisRecentList" class="analysis-recent-list"></div></section></details>
+ <div id="analysisStatus" class="analysis-status" hidden></div>
+   <div id="analysisLoading" class="analysis-loading" hidden>
+     <div class="loading-spinner"></div>
+@@ -16,7 +17,7 @@
+ <div id="scoreStrip" class="metric-grid analysis-score-strip" hidden></div>
+ 
+ <section class="panel analysis-main-panel" hidden>
+-  <div class="tabbar analysis-tabbar" role="tablist">
++  <div class="tabbar analysis-tabbar" role="tablist" aria-label="Các phần phân tích">
+     <button class="tab active" data-tab="overview" type="button">Tổng quan</button>
+     <button class="tab" data-tab="technical" type="button">Phân tích kỹ thuật</button>
+     <button class="tab" data-tab="fundamental" type="button">Phân tích cơ bản</button>
+--- before/templates\components\chatbot.html
++++ after/templates\components\chatbot.html
+@@ -7,7 +7,7 @@
+   <div id="chatMessages" class="chat-messages" role="log" aria-live="polite">
+     <p class="context-note">{% if symbol %}Bạn muốn tìm hiểu điều gì về {{symbol}}?{% else %}Bạn muốn xem nhanh mã nào hoặc kiểm tra danh mục của mình?{% endif %}</p>
+   </div>
+-  <div class="chat-quick" id="chatQuick" aria-label="Câu hỏi gợi ý"></div>
++  <details class="chat-suggestions" id="chatSuggestions" open><summary>Câu hỏi gợi ý</summary><div class="chat-quick" id="chatQuick" aria-label="Câu hỏi gợi ý"></div></details>
+   <form id="chatForm" class="chat-form">
+     <textarea id="chatInput" aria-label="Câu hỏi cho Trợ lý AI Stock" rows="2" placeholder="Nhập câu hỏi của bạn…"></textarea>
+     <button type="submit">Gửi</button>
+--- before/templates\components\sidebar.html
++++ after/templates\components\sidebar.html
+@@ -1,3 +1,3 @@
+ {% macro nav_svg(key) %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{% if key == 'dashboard' %}<path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/>{% elif key == 'screener' %}<path d="M3 3h18l-7 8v9l-4-2v-7z"/>{% elif key == 'analysis' %}<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 12V9m3 3V6m3 6V8"/>{% elif key == 'watchlist' %}<path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>{% elif key == 'portfolio' %}<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V3h8v4M3 12h18m-12 0v3h6v-3"/>{% elif key == 'ai_reports' %}<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 17v-5m5 5V7m5 10V10"/>{% elif key == 'news' %}<path d="M7 4h14v17H4a2 2 0 0 1-2-2V8h5m0-4v15M10 8h8m-8 4h8m-8 4h8"/>{% elif key == 'settings' %}<path d="m9 3-1 3-3 1-2 3 2 2-1 3 3 2 2-1 3 2 3-2 2 1 3-2-1-3 2-2-2-3-3-1-1-3z"/><circle cx="12" cy="11" r="3"/>{% endif %}</svg>{% endmacro %}
+ {% set nav_groups=[('Tổng quan',[('dashboard','/','Tổng quan','◫')]),('Nghiên cứu',[('screener','/screener','Bộ lọc cổ phiếu','≡'),('analysis','/analysis','Phân tích cổ phiếu','⌁')]),('Đầu tư',[('watchlist','/watchlist','Danh sách theo dõi','☆'),('portfolio','/portfolio','Danh mục đầu tư','▣')]),('Công cụ',[('ai_reports','/ai-reports','Báo cáo & tín hiệu','◇'),('news','/news','Tin tức & cảm xúc','▤'),('settings','/settings','Cài đặt','⚙')])] %}
+-<aside id="sidebar" class="sidebar" aria-label="Điều hướng chính"><a class="brand" href="/" aria-label="AI STOCK — Tổng quan"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-word">AI STOCK</span></a><nav>{% for group,links in nav_groups %}<div class="nav-group"><p>{{ group }}</p>{% for key,href,label,icon in links %}<a href="{{ href }}" title="{{ label }}" aria-label="{{ label }}" class="{{ 'active' if page==key else '' }}" {% if page==key %}aria-current="page"{% endif %}><span class="nav-icon" aria-hidden="true">{{ nav_svg(key) }}</span><span class="nav-label">{{ label }}</span></a>{% endfor %}</div>{% endfor %}</nav><footer><span data-ollama-status>Đang kiểm tra Ollama…</span><small>Không gian cá nhân · v3</small></footer></aside>+<aside id="sidebar" class="sidebar" aria-label="Điều hướng chính"><a class="brand" href="/" aria-label="AI STOCK — Tổng quan"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-word">AI STOCK</span></a><nav>{% for group,links in nav_groups %}<div class="nav-group"><p>{{ group }}</p>{% for key,href,label,icon in links %}<a href="{{ href }}" title="{{ label }}" aria-label="{{ label }}" class="{{ 'active' if page==key else '' }}" {% if page==key %}aria-current="page"{% endif %}><span class="nav-icon" aria-hidden="true">{{ nav_svg(key) }}</span><span class="nav-label">{{ label }}</span></a>{% endfor %}</div>{% endfor %}</nav><footer><span data-ollama-summary role="status">Đang kiểm tra Ollama…</span><small>Không gian cá nhân · v3</small></footer></aside>--- before/static\js\analysis_page.js
++++ after/static\js\analysis_page.js
+@@ -70,6 +70,8 @@
+     $(`tab-${t.dataset.tab}`)?.classList.add('active');
+     syncTabAccessibility();
+     const url=new URL(location.href);url.hash=t.dataset.tab;history.replaceState(history.state,'',url);
++    const bar=t.closest('.analysis-tabbar');if(bar){const left=t.offsetLeft-bar.offsetLeft;bar.scrollTo({left:Math.max(0,left-(bar.clientWidth-t.offsetWidth)/2),behavior:'auto'});}
++    if(t.dataset.tab==='technical')revealChartEnd();
+     remember();
+   }));
+ 
+@@ -106,10 +108,14 @@
+     }).join('')}</div>`;
+   }
+ 
++  // Display range only: retain all fetched OHLCV for local navigation; no provider request.
++  let chartRange=matchMedia('(max-width:600px)').matches?'30':'all';
+   function renderMiniChart(rows=[], meta={}){
+-    const clean=rows.filter(r=>['open','high','low','close','volume'].every(k=>r[k]!=null && Number.isFinite(Number(r[k]))));
++    const available=rows.filter(r=>['open','high','low','close','volume'].every(k=>r[k]!=null && Number.isFinite(Number(r[k]))));
++    const clean=chartRange==='all'?available:available.slice(-Number(chartRange));
+     if(!clean.length)return '<div class="empty-state">Nguồn chưa trả nến và khối lượng hợp lệ.</div>';
+-    const w=Math.max(600,Math.min(960,($('scoreStrip')?.clientWidth||1000)-40)),h=390,left=68,right=18,top=20,bottom=264,volumeTop=300,volumeBottom=362;
++    const frameWidth=Math.max(260,Math.min(960,($('scoreStrip')?.clientWidth||1000)-56));
++    const w=Math.max(frameWidth,clean.length*(chartRange==='30'?6:7)+72),h=390,left=56,right=16,top=20,bottom=264,volumeTop=300,volumeBottom=362;
+     const low=Math.min(...clean.map(r=>Number(r.low))),high=Math.max(...clean.map(r=>Number(r.high)));
+     const span=(high-low)||1,min=low-span*.05,max=high+span*.05;
+     const y=v=>bottom-(v-min)*(bottom-top)/(max-min),step=(w-left-right)/clean.length,bw=Math.max(1,step*.65);
+@@ -122,9 +128,11 @@
+       return `<g class="ohlcv-candle"><title>${title}</title><line x1="${x}" x2="${x}" y1="${y(r.high)}" y2="${y(r.low)}" stroke="${color}"/><rect x="${x-bw/2}" y="${bodyTop}" width="${bw}" height="${bodyHeight}" fill="${color}"/></g><rect class="ohlcv-volume" x="${x-bw/2}" y="${volumeBottom-vh}" width="${bw}" height="${vh}" fill="${color}" opacity=".65"><title>${title}</title></rect>`;
+     }).join('');
+     const ticks=[0,.25,.5,.75,1].map(t=>{const value=min+t*(max-min),py=y(value);return `<line x1="${left}" x2="${w-right}" y1="${py}" y2="${py}" stroke="#334155"/><text x="${left-8}" y="${py+4}" text-anchor="end" fill="#94a3b8" font-size="12">${num(value,2)}</text>`;}).join('');
+-    return `<div class="analysis-chart-wrap"><div class="chart-meta"><div><strong>${esc(symbol)} · Nến ngày và khối lượng</strong><small>${esc(meta.market_source?String(meta.market_source).replace(/^vnstock6:/,'').toUpperCase():'Nguồn chưa xác định')} · Giá: nghìn đồng · Khối lượng: cổ phiếu</small></div></div><div class="chart-scroll" tabindex="0" aria-label="Biểu đồ giá và khối lượng, cuộn ngang khi cần"><svg class="analysis-price-chart ohlcv-chart" style="height:auto;min-height:260px;width:100%" viewBox="0 0 ${w} ${h}" role="img" aria-label="Nến ngày và khối lượng ${esc(symbol)}">${ticks}${bars}<text x="${left}" y="${volumeTop-8}" fill="#94a3b8" font-size="12">Khối lượng · tối đa ${num(maxVolume,0)}</text><text x="${left}" y="385" fill="#94a3b8" font-size="12">${esc(clean[0].date)}</text><text x="${w-right}" y="385" text-anchor="end" fill="#94a3b8" font-size="12">${esc(clean[clean.length-1].date)}</text></svg></div></div>`;
+-  }
+-
++    return `<div class="analysis-chart-wrap"><div class="chart-meta"><div><strong>${esc(symbol)} · Nến ngày và khối lượng</strong><small>${esc(meta.market_source?String(meta.market_source).replace(/^vnstock6:/,'').toUpperCase():'Nguồn chưa xác định')} · Giá: nghìn đồng · Khối lượng: cổ phiếu</small></div><div class="chart-ranges" role="group" aria-label="Số phiên hiển thị từ dữ liệu đã tải">${['30','60','all'].map(n=>`<button type="button" data-chart-range="${n}" aria-pressed="${n===chartRange}">${n==='all'?'Tất cả':n+' phiên'}</button>`).join('')}</div></div><p class="chart-range-note">${esc(clean[0].date)} → ${esc(clean.at(-1).date)} · ${clean.length} phiên đã tải</p><div class="chart-scroll" tabindex="0" aria-label="Biểu đồ giá và khối lượng, cuộn ngang khi cần"><svg class="analysis-price-chart ohlcv-chart" style="height:auto;min-height:260px;width:100%;min-width:${w}px" viewBox="0 0 ${w} ${h}" role="img" aria-label="Nến ngày và khối lượng ${esc(symbol)}">${ticks}${bars}<text x="${left}" y="${volumeTop-8}" fill="#94a3b8" font-size="12">Khối lượng · tối đa ${num(maxVolume,0)}</text><text x="${left}" y="385" fill="#94a3b8" font-size="12">${esc(clean[0].date)}</text><text x="${w-right}" y="385" text-anchor="end" fill="#94a3b8" font-size="12">${esc(clean[clean.length-1].date)}</text></svg></div></div>`;
++  }
++
++  function revealChartEnd(){requestAnimationFrame(()=>{const el=document.querySelector('#tab-technical .chart-scroll');if(el)el.scrollLeft=el.scrollWidth;});}
++  $('tab-technical').addEventListener('click',e=>{const button=e.target.closest('[data-chart-range]');if(!button||!latestBundle)return;chartRange=button.dataset.chartRange;const root=document.querySelector('#tab-technical .analysis-chart-wrap');if(root){root.outerHTML=renderMiniChart(latestBundle.chart||[],latestBundle.technical||{});revealChartEnd();}});
+   function renderTechnical(t, chartRows){
+     const i=t.indicators||{};
+     return `
+@@ -365,12 +373,10 @@
+         </div>
+       </section>`:`
+       <section class="analysis-subpanel">
+-        <h3>Cấu trúc vốn & khả năng sinh lời</h3>
++        <h3>Cấu trúc vốn & thanh khoản</h3>
+         <div class="data-grid analysis-kpi-grid">
+           ${dataCell('Debt / Equity', num(f.debt_equity,2),'lần')}
+           ${dataCell('Current Ratio', num(f.current_ratio,2),'lần')}
+-          ${dataCell('Net Margin', pct(f.net_margin),'Biên lợi nhuận ròng')}
+-          ${dataCell('Gross Margin', pct(f.gross_margin),'Biên lợi nhuận gộp')}
+           </div></section>
+         <section class="analysis-subpanel"><h3>Tăng trưởng</h3><p class="context-note">Kỳ: ${esc(f.growth_period||'Chưa xác định')} · Doanh thu thuần và LNST toàn doanh nghiệp</p><div class="data-grid analysis-kpi-grid">
+           ${dataCell('Revenue QoQ', pct(f.revenue_qoq),'Tăng trưởng doanh thu so với quý trước')}
+@@ -395,16 +401,18 @@
+         <div>${pill(score.grade?`Hạng ${score.grade}`:score.score==null?'Chưa đủ dữ liệu':`${num(score.score,0)}/100`,scoreTone(score.score))}</div>
+       </div>
+ 
+-      <h3>Định giá & hiệu quả sinh lời</h3>
++      <h3>Định giá</h3>
+       <div id="valuationGroup">${renderValuation(f)}</div>
+-      <p class="context-note">ROE, ROA và điểm bên dưới giữ kỳ và dữ liệu phân tích hiện có.</p>
++      <section class="analysis-subpanel profitability-group"><h3>Hiệu quả sinh lời</h3><p class="context-note">Kỳ: ${esc(bank?.period||r.year||'Chưa xác định')} · ROE, ROA và điểm giữ dữ liệu phân tích hiện có</p>
+       <div class="data-grid analysis-kpi-grid">
+         ${dataCell('ROE', pct(displayRatio.roe), 'Khả năng sinh lời trên VCSH')}
+         ${dataCell('ROA', pct(displayRatio.roa), 'Khả năng sinh lời trên tài sản')}
++        ${!bank?dataCell('Net Margin',pct(f.net_margin),'Biên lợi nhuận ròng')+dataCell('Gross Margin',pct(f.gross_margin),'Biên lợi nhuận gộp'):''}
+         ${dataCell('Điểm cơ bản', (score.score==null?'N/A':`${num(score.score,0)}/100`), esc(score.grade||'N/A'))}
+-      </div>
++      </div></section>
+ 
+       ${metricBlock}
++      <h3 class="financial-statements-heading">Báo cáo tài chính</h3>
+ 
+       <section class="analysis-subpanel">
+         <h3>${bank?'Bảng cân đối ngân hàng':'Bảng cân đối kế toán'}</h3>
+@@ -444,8 +452,8 @@
+       <div class="analysis-section-head"><div><h2>Các chỉ số chính</h2></div></div>
+       <div class="data-grid overview-ratios">
+         ${dataCell('RSI',num(t.indicators?.rsi,2))}
+-        ${dataCell('P/E',pending?'Đang tải':num(overviewRatio.pe,2),'lần')}
+-        ${dataCell('ROE',pending?'Đang tải':pct(overviewRatio.roe))}
++        ${dataCell('P/E · '+(overviewRatio.period||r.year?'Kỳ '+esc(overviewRatio.period||r.year):'Kỳ chưa xác minh'),pending?'Đang tải':num(overviewRatio.pe,2),'lần · Tỷ số nguồn, khác nhóm định giá Quý tự tính')}
++        ${dataCell('ROE',pending?'Đang tải':pct(overviewRatio.roe),overviewRatio.period||r.year?'Kỳ '+esc(overviewRatio.period||r.year):'Kỳ chưa xác minh')}
+       </div>
+       <div class="analysis-two-col overview-lower">
+         <section class="analysis-summary-box"><h3>Đánh giá cơ bản</h3><p>${esc(pending?'Biểu đồ đã sẵn sàng. Báo cáo tài chính đang được tải nền để tính P/E, ROE và điểm tổng hợp.':assessment.summary)}</p>${pending?'<button type="button" class="button secondary" id="loadFinancialOverview">Xem tiến độ tài chính</button>':''}</section>
+@@ -463,9 +471,9 @@
+     const dateNote=m.scoring_trade_date?'Điểm phiên '+day(m.scoring_trade_date)+(m.end_date&&m.scoring_trade_date!==m.end_date?' (khác phiên giá)':''):'Chưa có bản ghi điểm cho phiên này';
+     return `<div class="analysis-section-head monitor-heading"><div><h2>Theo dõi 5 phiên giao dịch</h2><p class="subtle">${esc(day(m.start_date))} → ${esc(day(m.end_date))} · ${m.window_price_points==null?'Số giá chưa xác minh':num(m.window_price_points,0)+' giá đóng cửa'}</p></div></div>
+       <div class="monitor-groups">
+-       <section class="monitor-group"><h3>Giá trong 5 phiên</h3><div class="data-grid">${dataCell('Biến động 5 phiên',m.return_5d==null?'N/A':signed(m.return_5d)+'%', 'Đóng cửa cuối kỳ so với trước 5 phiên')}${dataCell('Giá đóng cửa TB 5 phiên',num(m.average_close_5d,2))}${dataCell('Biến động lợi suất',pct(m.volatility_5d,2))}${dataCell('Sụt giảm lớn nhất',pct(m.max_drawdown_5d,2))}</div></section>
+-       <section class="monitor-group"><h3>So với thị trường</h3><div class="data-grid">${dataCell('RS / VNINDEX',m.relative_strength_vnindex==null?'N/A':signed(m.relative_strength_vnindex)+' điểm %',missing.relative_strength_vnindex||'Lợi suất cổ phiếu trừ lợi suất VNINDEX')}${dataCell('RS / VN30',m.relative_strength_vn30==null?'N/A':signed(m.relative_strength_vn30)+' điểm %',missing.relative_strength_vn30||'Lợi suất cổ phiếu trừ lợi suất VN30')}</div></section>
+-       <section class="monitor-group monitor-record"><h3>Điểm và tín hiệu của phiên</h3><div class="data-grid">${dataCell('Thay đổi điểm kỹ thuật',m.technical_score_change==null?'Chưa đủ điểm':signed(m.technical_score_change,1)+' điểm',m.technical_score_change==null?scoreMissing:scoreDetail)}${dataCell('Tổng điểm của phiên',num(m.final_score,1),dateNote)}${dataCell('Tín hiệu của phiên',signal.action?pill(signal.label,'warn'):esc(signal.label),'Phiên '+day(m.end_date))}</div></section>
++       <section class="monitor-group"><h3>Biến động & rủi ro</h3><div class="data-grid">${dataCell('Biến động 5 phiên',m.return_5d==null?'N/A':signed(m.return_5d)+'%', 'Đóng cửa cuối kỳ so với trước 5 phiên')}${dataCell('Giá đóng cửa TB 5 phiên',num(m.average_close_5d,2))}${dataCell('Biến động lợi suất',pct(m.volatility_5d,2))}${dataCell('Sụt giảm lớn nhất',pct(m.max_drawdown_5d,2))}</div></section>
++       <section class="monitor-group"><h3>Hiệu suất so với thị trường</h3><div class="data-grid">${dataCell('RS / VNINDEX',m.relative_strength_vnindex==null?'N/A':signed(m.relative_strength_vnindex)+' điểm %',missing.relative_strength_vnindex||'Lợi suất cổ phiếu trừ lợi suất VNINDEX')}${dataCell('RS / VN30',m.relative_strength_vn30==null?'N/A':signed(m.relative_strength_vn30)+' điểm %',missing.relative_strength_vn30||'Lợi suất cổ phiếu trừ lợi suất VN30')}</div></section>
++       <section class="monitor-group monitor-record"><h3>Điểm kỹ thuật & tín hiệu</h3><div class="data-grid">${dataCell('Thay đổi điểm kỹ thuật',m.technical_score_change==null?'Chưa đủ điểm':signed(m.technical_score_change,1)+' điểm',m.technical_score_change==null?scoreMissing:scoreDetail)}${dataCell('Tổng điểm của phiên',num(m.final_score,1),dateNote)}${dataCell('Tín hiệu của phiên',signal.action?pill(signal.label,'warn'):esc(signal.label),'Phiên '+day(m.end_date))}</div></section>
+       </div>
+       <details class="monitor-evidence"><summary>Mốc so sánh và nguồn dữ liệu</summary><p>${esc(scoreDetail)}. Mức thay đổi = điểm cuối kỳ − điểm trước 5 phiên.</p><p>Mốc đầu: ${esc(origins[m.technical_score_origins?.start]||'Chưa xác minh nguồn điểm')}. Mốc cuối: ${esc(origins[m.technical_score_origins?.end]||'Chưa xác minh nguồn điểm')}. Có ${num(m.available_price_points,0)} giá trong lịch sử.</p>${Object.values(missing).map(x=>`<p>${esc(x)}</p>`).join('')}${signal.reason?'<p>'+esc(signal.reason)+'</p>':''}</details>
+       <button id="loadAnalysisHistory" class="button secondary">Xem lịch sử phân tích</button><div id="analysisHistory"></div>`;
+@@ -523,6 +531,8 @@
+       $('tab-monitor').innerHTML=renderMonitor(m);
+       $('loadAnalysisHistory')?.addEventListener('click',async()=>{const r=await StockApp.api(`/api/monitor/${encodeURIComponent(symbol)}/analysis-history`);const rows=r.data||[];$('analysisHistory').innerHTML=rows.length?'<div class="table-wrap"><table><thead><tr><th>Loại</th><th>Ngày dữ liệu</th><th>Thời điểm phân tích</th></tr></thead><tbody>'+rows.map(x=>`<tr><td>${esc(x.kind)}</td><td>${esc(x.trade_date)}</td><td>${esc(new Date(x.analyzed_at).toLocaleString('vi-VN'))}</td></tr>`).join('')+'</tbody></table></div>':'<p>Chưa có phân tích được lưu.</p>';});
+       renderAI();
++      revealChartEnd();
++      requestAnimationFrame(()=>{const active=document.querySelector('.analysis-tabbar .tab.active');const bar=active?.parentElement;if(bar)bar.scrollLeft=Math.max(0,active.offsetLeft-bar.offsetLeft-(bar.clientWidth-active.offsetWidth)/2);});
+ 
+     if(cachedFinance){document.querySelectorAll('#scoreStrip .metric-card small').forEach(el=>el.textContent='Kết quả đã lưu từ lần phân tích trước');}
+   }
+--- before/static\js\chatbot.js
++++ after/static\js\chatbot.js
+@@ -25,7 +25,7 @@
+   };parent.append(button);
+  }
+  function render(){
+-  if(!data)return;const nearBottom=messages.scrollHeight-messages.scrollTop-messages.clientHeight<70;const state=data.state||{};const viewing=window.analysisChatContext;label.textContent=state.topic==='comparison'?'So sánh '+(state.symbols||[]).join(' / '):state.topic==='portfolio'?'Danh mục đầu tư':state.topic==='watchlist'?'Danh sách theo dõi · 7 ngày':state.topic==='news'?'Tin đã lưu · '+(state.symbol||'danh mục'):state.topic==='article'?'Bài đã chọn · '+(state.article_title||''):state.symbol?`${state.symbol}${state.last_intent==='valuation'?' · '+(state.valuation_mode==='year'?'Năm':'Quý')+' '+(state.valuation_period||''):state.market_state?.period?.n?' · '+state.market_state.period.n+' phiên':''}${viewing?.symbol&&viewing.symbol!==state.symbol?' · Trang đang xem '+viewing.symbol:''}`:viewing?.symbol?`${viewing.symbol} · Phiên ${viewing.price_date?StockApp.formatDate(viewing.price_date):'chưa có giá'}`:'Hỏi về dữ liệu đã lưu của bạn';
++  if(!data)return;const hasTurns=Boolean(data.turns?.length),suggestions=document.getElementById('chatSuggestions');if(panel.classList.contains('has-conversation')!==hasTurns&&suggestions)suggestions.open=!hasTurns;panel.classList.toggle('has-conversation',hasTurns);const nearBottom=messages.scrollHeight-messages.scrollTop-messages.clientHeight<70;const state=data.state||{};const viewing=window.analysisChatContext;label.textContent=state.topic==='comparison'?'So sánh '+(state.symbols||[]).join(' / '):state.topic==='portfolio'?'Danh mục đầu tư':state.topic==='watchlist'?'Danh sách theo dõi · 7 ngày':state.topic==='news'?'Tin đã lưu · '+(state.symbol||'danh mục'):state.topic==='article'?'Bài đã chọn · '+(state.article_title||''):state.symbol?`${state.symbol}${state.last_intent==='valuation'?' · '+(state.valuation_mode==='year'?'Năm':'Quý')+' '+(state.valuation_period||''):state.market_state?.period?.n?' · '+state.market_state.period.n+' phiên':''}${viewing?.symbol&&viewing.symbol!==state.symbol?' · Trang đang xem '+viewing.symbol:''}`:viewing?.symbol?`${viewing.symbol} · Phiên ${viewing.price_date?StockApp.formatDate(viewing.price_date):'chưa có giá'}`:'Hỏi về dữ liệu đã lưu của bạn';
+   if(!data.turns.length){messages.replaceChildren();nodes.clear();const note=document.createElement('p');note.className='context-note';note.textContent=promptData?.opening||(view().symbol?`Bạn muốn tìm hiểu điều gì về ${view().symbol}?`:'Bạn muốn xem nhanh mã nào hoặc kiểm tra danh mục của mình?');messages.append(note);}
+   for(const turn of data.turns){
+    let record=nodes.get(turn.id);if(!record){if(!nodes.size)messages.replaceChildren();const user=document.createElement('div');user.className='chat-msg user';user.textContent=turn.user_text;const answer=document.createElement('div');answer.className='chat-msg assistant';answer.dataset.turnId=turn.id;messages.append(user,answer);record={answer,signature:null};nodes.set(turn.id,record);}
+--- before/static\js\news_components.js
++++ after/static\js\news_components.js
+@@ -8,7 +8,7 @@
+   const meta=document.createElement('p');meta.className='news-meta';meta.textContent=[(item.symbols||[item.symbol]).filter(Boolean).join(', '),item.source,item.published_at?new Date(item.published_at).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):''].filter(Boolean).join(' · ');
+   const sentiment=document.createElement('span');sentiment.className='status-pill '+({positive:'positive',negative:'negative'}[item.label||item.sentiment]||'');sentiment.textContent=({positive:'Tích cực',neutral:'Trung tính',negative:'Tiêu cực'})[item.label||item.sentiment]||'Chưa phân loại';meta.append(' ',sentiment);card.append(heading,meta);
+   if(compact)return card;
+-  if(item.summary){const summary=document.createElement('p');summary.className='news-summary';summary.textContent=item.summary;card.append(summary);}
++  if(item.summary){const summary=document.createElement('p');summary.className='news-summary';summary.textContent=item.summary;card.append(summary);if(item.summary.length>180){summary.classList.add('is-collapsed');const more=document.createElement('button');more.type='button';more.className='news-description-toggle';more.textContent='Đọc thêm mô tả';more.setAttribute('aria-expanded','false');more.onclick=()=>{const expanded=more.getAttribute('aria-expanded')!=='true';more.setAttribute('aria-expanded',String(expanded));summary.classList.toggle('is-collapsed',!expanded);more.textContent=expanded?'Thu gọn mô tả':'Đọc thêm mô tả';};card.append(more);}}
+   const actions=document.createElement('div');actions.className='news-actions';const a=link(item.original_url||item.url,'Đọc bài gốc');if(a)actions.append(a);
+   const articleId=item.news_id||item.id;
+   if(articleId)for(const [label,action] of [['Tóm tắt','summary'],['Hỏi về bài này','ask']]){const btn=document.createElement('button');btn.className='button secondary';btn.textContent=label;btn.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('stock:read-article',{detail:{article_id:Number(articleId),title:item.title,source:item.source,action}})));actions.append(btn);}card.append(actions);
+@@ -52,7 +52,7 @@
+   }catch(e){status.textContent='Không đọc được kho tin. Vui lòng thử lại.';status.classList.add('news-warning');}finally{loading=false;}
+  }
+  if(button)button.onclick=async()=>{if(refreshing)return;refreshing=true;button.disabled=true;const result=$('newsRefreshResult');result.hidden=false;result.textContent='Đang thu thập RSS và phân tích tin liên quan…';try{const r=await StockApp.api('/api/portfolio/news/refresh',{method:'POST',body:'{}'});result.textContent=r.busy?'Một lượt cập nhật đang chạy; không tạo lượt trùng.':!r.available?'Nguồn tin hiện lỗi; tin cũ được giữ lại.':`Đã tải ${r.fetched||0} mục · ${r.catalog_new||0} tin mới · ${r.url_duplicates||0} URL đã có · ${r.cross_source_duplicates||0} bài trùng giữa nguồn · ${r.matched||0} tin liên quan · ${r.analyzed||0} tiêu đề phân loại mới · ${r.elapsed_seconds??'—'} giây.`;}catch(e){result.textContent='Không cập nhật được tin. Bạn có thể thử lại.';}finally{refreshing=false;button.disabled=false;await load();}};
+- if($('newsFilters'))$('newsFilters').open=matchMedia('(min-width: 801px)').matches;
++ if($('newsFilters'))$('newsFilters').open=false;
+  $('resetNewsFilters')?.addEventListener('click',()=>{for(const [key,el] of Object.entries(filters))if(el)el.value=key==='days'?'all':'';render();});
+  Object.values(filters).forEach(x=>x?.addEventListener('change',render));document.addEventListener('stock:portfolio-changed',load);
+  const timer=setInterval(()=>{if(!document.hidden)load();},10000);addEventListener('pagehide',()=>clearInterval(timer));load();
+--- before/static\js\screener_page.js
++++ after/static\js\screener_page.js
+@@ -127,6 +127,8 @@
+ 
+   const startNewComparison=()=>{
+     latestPayload=null;
++    if(document.getElementById('screenerResultScope'))document.getElementById('screenerResultScope').textContent='Danh sách mới · Chưa chạy';
++    if(document.getElementById('screenerResultWarning'))document.getElementById('screenerResultWarning').hidden=true;
+     clearPendingSymbols();
+     clearFilterValues();
+     clearActivePreset();
+@@ -417,6 +419,9 @@
+   const render=(r)=>{
+     latestPayload=r||{};
+     const rows=latestPayload.data||[];
++    const scope=document.getElementById('screenerResultScope'),warning=document.getElementById('screenerResultWarning');
++    if(scope)scope.textContent=rows.length?`Kết quả đã tải: ${rows.map(x=>x.symbol).join(', ')}${r.generated_at?' · '+new Date(r.generated_at).toLocaleString('vi-VN'):''}`:'Chưa có kết quả đã tải';
++    if(warning){warning.hidden=!(r.data_status==='partial'||r.data_status==='unavailable'||r.data_warnings?.length||r.errors?.length);warning.textContent=[r.data_status==='unavailable'?'Nguồn chưa trả dữ liệu hợp lệ.':r.data_status==='partial'?'Kết quả một phần; xem thông tin lượt phân tích.':'',(r.data_warnings||[]).join(' · '),r.errors?.length?`${r.errors.length} mã gặp lỗi; chi tiết trong thông tin lượt phân tích.`:''].filter(Boolean).join(' ');}
+     const filtered=filterRows(rows);
+     const displayed=sortRows(filtered);
+     const elapsed=r.elapsed_seconds!=null?` · ${StockApp.num(r.elapsed_seconds)}s`:'';
+--- before/static\js\shell.js
++++ after/static\js\shell.js
+@@ -3,7 +3,7 @@
+ function close(){sidebar.classList.remove('is-open');backdrop.hidden=true;sidebar.inert=mobile.matches;toggle.setAttribute('aria-expanded','false');toggle.focus();}
+ toggle.addEventListener('click',()=>{if(mobile.matches){const open=!sidebar.classList.contains('is-open');sidebar.classList.toggle('is-open',open);sidebar.inert=!open;backdrop.hidden=!open;toggle.setAttribute('aria-expanded',String(open));if(open)sidebar.querySelector('a').focus();}else{compact=!compact;try{localStorage.setItem('ai-stock-compact',String(compact));}catch(_){}reset();}});backdrop.addEventListener('click',close);sidebar.querySelector('nav').addEventListener('click',e=>{if(mobile.matches&&e.target.closest('a'))close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!backdrop.hidden)close();if(e.key==='Tab'&&!backdrop.hidden){const links=[...sidebar.querySelectorAll('a')];if(e.shiftKey&&document.activeElement===links[0]){e.preventDefault();links.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===links.at(-1)){e.preventDefault();links[0].focus();}}});
+ document.getElementById('globalSearch').addEventListener('submit',e=>{e.preventDefault();const symbol=document.getElementById('globalSymbol').value.trim().toUpperCase();if(/^[A-Z]{3}$/.test(symbol))location.href='/analysis/'+encodeURIComponent(symbol);});
+-(async()=>{let label='Ollama · Chưa kết nối',ready=false;try{const r=await fetch('/api/agent/status');const d=await r.json();ready=Boolean(r.ok&&d.online&&d.configured_model_installed);if(r.ok&&d.online)label='Ollama · '+(d.active_config?.model||d.recommended_model||'Đã kết nối')+(ready?' · Sẵn sàng':' · Chưa tìm thấy mô hình đã chọn');}catch(e){console.debug(e);}document.querySelectorAll('[data-ollama-status]').forEach(el=>el.textContent=label);document.querySelectorAll('[data-chat-ai-status]').forEach(el=>el.textContent=ready?'Sẵn sàng hỗ trợ bạn':'Bạn vẫn có thể tra giá và chỉ số. Phần diễn giải AI hiện chưa sẵn sàng.');})();})();
++(async()=>{let label='Ollama · Chưa kết nối',short='Ollama · Chưa kết nối',ready=false;try{const r=await fetch('/api/agent/status');const d=await r.json();ready=Boolean(r.ok&&d.online&&d.configured_model_installed);if(r.ok&&d.online){short=d.configured_model_installed?'Ollama · Có mô hình':'Ollama · Chưa có mô hình';label='Ollama · '+(d.active_config?.model||d.recommended_model||'Đã kết nối')+(ready?' · Đã cài; trạng thái nạp chưa xác minh':' · Chưa tìm thấy mô hình đã chọn');}}catch(e){console.debug(e);}document.querySelectorAll('[data-ollama-summary]').forEach(el=>el.textContent=short);document.querySelectorAll('[data-ollama-status]').forEach(el=>el.textContent=label);document.querySelectorAll('[data-chat-ai-status]').forEach(el=>el.textContent=ready?'Sẵn sàng hỗ trợ bạn':'Bạn vẫn có thể tra giá và chỉ số. Phần diễn giải AI hiện chưa sẵn sàng.');})();})();
+ 
+ // Anchor navigation uses the existing portfolio route, with a distinct selected item.
+ (()=>{const sync=()=>{const news=location.pathname.replace(/\/$/,'')==='/portfolio'&&location.hash==='#newsMonitor';for(const a of document.querySelectorAll('.nav-group a')){const active=news?a.getAttribute('href')==='/news':a.getAttribute('href')===(location.pathname.replace(/\/$/,'')||'/')||(location.pathname.startsWith('/analysis/')&&a.getAttribute('href')==='/analysis');a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}};addEventListener('hashchange',sync);sync();})();
+--- before/static\css\refinement_v4.css
++++ after/static\css\refinement_v4.css
+@@ -0,0 +1,277 @@
++/* AI Stock UI/UX V4 — presentation only, 07/12/2026.
++   Craft audit: Unslop by Damir Sokolovsky, CC BY 4.0.
++   Retains source values, calculation methods, routes and background jobs. */
++:root,body,body:is([data-page="dashboard"],[data-page="screener"],[data-page="analysis"]){
++ --bg-primary:#0D141E;--bg-secondary:#141E2B;--panel:#141E2B;--panel2:#1B2838;--surface-input:#101A26;
++ --border:#2B394A;--line:var(--border);--text-primary:#E6EDF5;--text-secondary:#9DAEC2;--text:var(--text-primary);--muted:var(--text-secondary);
++ --accent:#4DD0E1;--action:var(--accent);--action-hover:#75DDE9;--focus:var(--accent);--selection:#163B45;
++ --positive:#34D399;--negative:#F87171;--warning:#FBBF24;--neutral:var(--warning);--good:var(--positive);--danger:var(--negative);--bad:var(--negative);--warn:var(--warning);
++ --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;
++ --radius-control:6px;--radius-panel:8px;--type-title:28px;--type-section:18px;--type-body:14px;--type-caption:12px;
++ --font-ui:"Segoe UI",Arial,sans-serif;--scrollbar-track:var(--bg-primary);--scrollbar-thumb:#52677B;--scrollbar-thumb-hover:#71899D;
++}
++body{font:400 var(--type-body)/1.55 var(--font-ui);font-variant-numeric:tabular-nums lining-nums}
++body .page-shell{min-width:0;margin-block:24px 32px}
++body .page-heading{margin-bottom:24px}body .page-heading h1{font-size:var(--type-title);line-height:1.3}
++body .page-heading p{font-size:14px;color:var(--text-secondary)}
++body .panel{border-radius:var(--radius-panel);padding:24px;margin-bottom:24px}
++body .panel h2{font-size:var(--type-section)}body .panel h3{font-size:16px}
++body .button,body .page-shell .button{border-radius:var(--radius-control);min-height:40px;line-height:1.45}
++body :is(input,select,textarea){border-radius:var(--radius-control);line-height:1.5}
++body .context-note,body .section-meta{font-size:var(--type-caption);color:var(--text-secondary)}
++body :is(.table-wrap,.analysis-table-wrap){--scrollbar-track:var(--panel);overscroll-behavior-inline:contain}
++body :is(.table-wrap,.analysis-table-wrap):focus-visible{outline-offset:-3px}
++/* Quiet navigation; operational model details live in Settings and Chat details. */
++body .sidebar{padding:24px 12px 16px;overflow-y:auto;overflow-x:clip}
++body .sidebar .brand{padding:0 12px 24px}
++body .nav-group{padding:12px 0;border-color:var(--border)}
++body .nav-group p{font-size:12px;line-height:1.5;font-weight:600;text-transform:none;letter-spacing:0;margin:0 12px 8px}
++body .nav-group a{min-height:44px;height:auto;gap:12px;padding:10px 12px;margin:4px 0;font-weight:400}
++body .nav-group a.active{background:var(--selection);box-shadow:inset 3px 0 var(--accent);font-weight:600}
++body .nav-group a.active .nav-icon{color:var(--accent)}
++body .sidebar .nav-group+.nav-group{border-color:var(--border)}
++body .nav-icon,body .nav-icon svg{width:20px;height:20px;flex-basis:20px}
++body .sidebar footer{padding:16px 12px 0;font-size:12px;line-height:1.5}
++body .sidebar footer small{font-size:11px;margin-top:4px}
++body .workspace-header{padding:8px 24px;gap:16px;align-items:center;border-bottom:1px solid var(--border)}
++body .workspace-header .breadcrumb strong{font-size:14px;color:var(--text-primary)}
++body .workspace-header :is(#navToggle,.chat-bubble),body .workspace-header .global-search input{height:44px;min-height:44px}
++body .workspace-header #navToggle{width:44px}
++/* Market and portfolio lead, compact research rows below. */
++body[data-page="dashboard"] #vnindexValue{font-size:36px;letter-spacing:-.5px}
++body[data-page="dashboard"] .market-secondary-quote strong{font-size:24px}
++body[data-page="dashboard"] .market-quote-head{gap:24px;margin-bottom:16px}
++body[data-page="dashboard"] .dashboard-lead>.panel{padding:24px}
++body[data-page="dashboard"] .portfolio-primary .panel-head{padding-bottom:12px}
++body[data-page="dashboard"] #portfolioSummary .metric-card:first-child strong{font-size:32px}
++body[data-page="dashboard"] #portfolioSummary .metric-card strong{font-size:24px}
++body[data-page="dashboard"] .dashboard-research>.panel,body[data-page="dashboard"] .dashboard-watch{padding:16px 24px}
++body[data-page="dashboard"] .dashboard-research h2{font-size:18px}
++body[data-page="dashboard"] .chart-source{font-size:12px}
++/* Input scope and saved result scope are deliberately separate. */
++body[data-page="screener"] .screener-control-panel{padding:16px 24px}
++body[data-page="screener"] .screener-input-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:0 0 12px}
++.screener-input-title span{font-size:12px;color:var(--text-secondary);font-weight:400}
++body[data-page="screener"] .screener-command-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px}
++body[data-page="screener"] .screener-chip-field{min-width:0;padding:4px 8px;gap:4px;border-radius:6px}
++body[data-page="screener"] .screener-symbol-input{min-width:88px;width:100px;padding:4px 8px}
++body[data-page="screener"] .screener-control-footer{justify-content:flex-end;margin-top:8px}
++body[data-page="screener"] .screener-actions{gap:8px;flex-wrap:wrap}
++body[data-page="screener"] .screener-actions .button{background:transparent!important;border-color:transparent!important;color:var(--text-secondary)!important}
++body[data-page="screener"] .screener-results-panel{padding:16px 24px!important}
++body[data-page="screener"] .results-scope-note{margin:4px 0;color:var(--text-secondary);font-size:13px;overflow-wrap:anywhere}
++.screener-run-details{font-size:12px;margin:4px 0 8px}
++.screener-run-details>summary{font-size:12px;min-height:32px;padding:4px 0;color:var(--text-secondary);font-weight:400}
++body[data-page="screener"] #screeningMeta{padding:8px 0;max-width:100ch}
++#screenerResultWarning{color:var(--warning);font-size:13px;margin:8px 0}
++body[data-page="screener"] .screener-results-toolbar{gap:8px 12px;margin-block:8px}
++body[data-page="screener"] .screener-quick-select{gap:4px}
++body[data-page="screener"] .screener-preset-btn{padding:6px 8px;font-size:12px}
++body[data-page="screener"] .screener-filter-actions{gap:8px;margin:0}
++body[data-page="screener"] :is(th,td):nth-child(2){text-align:left}
++body[data-page="screener"] :is(th,td):is(:first-child,:nth-child(11)){text-align:center}
++/* Saved analysis: price first, compact provenance disclosure, then scores. */
++body[data-page="analysis"] .analysis-workbench-head{padding:16px 24px}
++body[data-page="analysis"] .analysis-instrument-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,280px);align-items:center;gap:24px}
++body[data-page="analysis"] .analysis-identity{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:start;gap:16px;min-width:0}
++body[data-page="analysis"] .analysis-identity h1{margin:0;line-height:1.3}
++body[data-page="analysis"] .analysis-title-label{font-size:12px;display:block;line-height:1.4;margin-bottom:4px}
++body[data-page="analysis"] .analysis-symbol-title{font-size:32px;line-height:1.2}
++body[data-page="analysis"] .analysis-quote .instrument-price{font-size:32px}
++body[data-page="analysis"] .analysis-symbol-form{width:100%;min-width:0}
++body[data-page="analysis"] .analysis-symbol-controls input{max-width:none;width:100%;min-width:0}
++body[data-page="analysis"] .analysis-utility-row{margin-top:12px;padding-top:12px;gap:8px;align-items:center;flex-wrap:wrap}
++body[data-page="analysis"] .analysis-back-link{font-size:13px;line-height:1.5;min-height:32px;display:inline-flex;align-items:center}
++body[data-page="analysis"] .analysis-utility-row .button-row{flex-wrap:wrap;gap:8px}
++.analysis-context-details{margin:8px 0;font-size:12px;min-width:0;color:var(--text-secondary)}
++.analysis-context-details>summary{font-size:12px;font-weight:400;min-height:36px;padding:8px 0}
++body[data-page="analysis"] .analysis-context-details #analysisJobMeta{margin:8px 0;font-size:12px}
++body[data-page="analysis"] .analysis-context-details .analysis-recent{margin:8px 0 16px;gap:12px}
++body[data-page="analysis"] .analysis-recent-link{min-height:40px;font-size:13px;background:var(--panel);padding:8px 12px}
++body[data-page="analysis"] .analysis-status{margin:0 0 12px}
++body[data-page="analysis"] .analysis-status.success{padding:0;color:var(--text-secondary);font-size:12px}
++body[data-page="analysis"] .analysis-score-strip{margin-bottom:16px;border:1px solid var(--border);border-radius:8px}
++body[data-page="analysis"] .analysis-score-strip .metric-card{padding:12px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
++body[data-page="analysis"] .analysis-score-strip .metric-card strong{font-size:24px;margin:0;line-height:1.3}
++body[data-page="analysis"] .analysis-score-strip .metric-card:first-child strong{font-size:32px}
++body[data-page="analysis"] .analysis-score-strip .metric-card span{font-size:13px}
++body[data-page="analysis"] .analysis-score-strip .metric-card small{font-size:12px;line-height:1.5}
++body[data-page="analysis"] .analysis-tabbar{gap:0;overflow-y:hidden;overscroll-behavior-inline:contain;scrollbar-color:var(--scrollbar-thumb) var(--panel)}
++body[data-page="analysis"] .analysis-tabbar .tab{padding:12px 16px;flex-shrink:0;min-height:44px}
++body[data-page="analysis"] .analysis-tabbar .tab.active{color:var(--accent);border-color:var(--accent);background:var(--surface-input)}
++body[data-page="analysis"] .data-cell{border-bottom:0;padding:12px 16px 12px 0}
++body[data-page="analysis"] .analysis-section-head{margin-bottom:16px}
++body[data-page="analysis"] .analysis-kpi-grid{gap:8px 16px}
++body[data-page="analysis"] .analysis-subpanel{padding-top:16px;margin-top:24px;border-top:1px solid var(--border)}
++body[data-page="analysis"] .analysis-subpanel h3{margin:0 0 12px;font-size:16px}
++body[data-page="analysis"] .financial-statements-heading{margin:32px 0 0;font-size:18px}
++body[data-page="analysis"] .valuation-controls{background:var(--surface-input);margin-bottom:12px;gap:8px 16px;padding:8px 16px}
++body[data-page="analysis"] .valuation-controls label{min-height:40px}
++body[data-page="analysis"] .valuation-context{font-size:12px;gap:4px 16px;margin:4px 0}
++body[data-page="analysis"] .valuation-values{gap:0;margin:8px 0}
++body[data-page="analysis"] .valuation-values .data-cell{padding:16px 16px 16px 0}
++body[data-page="analysis"] .valuation-values .data-cell strong{font-size:28px;line-height:1.25}
++body[data-page="analysis"] .valuation-method{padding-bottom:0;margin-bottom:16px;border:0}
++body[data-page="analysis"] .profitability-group{margin-top:24px}
++/* The existing SVG chart uses locally loaded ranges, with the most recent 30 sessions on phones. */
++body[data-page="analysis"] .chart-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
++.chart-ranges{display:flex;gap:4px;flex-wrap:wrap}
++.chart-ranges button{border:1px solid var(--border);border-radius:6px;padding:6px 12px;min-height:40px;font:400 12px var(--font-ui);color:var(--text-secondary);background:transparent;cursor:pointer}
++.chart-ranges button[aria-pressed="true"]{background:var(--selection);color:var(--text-primary);border-color:var(--accent)}
++body[data-page="analysis"] .chart-range-note{font-size:12px;color:var(--text-secondary);margin:8px 0}
++body[data-page="analysis"] .ohlcv-chart{display:block;min-width:0;margin:0}
++body[data-page="analysis"] .chart-scroll{scrollbar-gutter:auto;overflow:auto;min-width:0;max-width:100%;margin-top:8px}
++body[data-page="analysis"] .analysis-chart-wrap{background:var(--surface-input);padding:16px;border-radius:6px}
++body[data-page="analysis"] .monitor-groups{gap:24px}
++body[data-page="analysis"] .monitor-group{min-width:0}
++body[data-page="analysis"] .monitor-group h3{font-size:15px;margin:0 0 12px}
++body[data-page="analysis"] .monitor-group .data-cell{border:0;gap:4px;padding:8px 0 12px}
++body[data-page="analysis"] .monitor-group .data-cell strong{font-size:22px}
++body[data-page="analysis"] .monitor-group .data-cell small{line-height:1.6}
++/* Preserve a code anchor when reading wide comparison tables. */
++body[data-page="watchlist"] .watchlist-panel{padding:0;isolation:isolate}
++body[data-page="watchlist"] .watch-table{border-collapse:separate;border-spacing:0}
++body[data-page="watchlist"] .watch-table tr:not(.watch-detail-row)>:first-child{position:sticky;inset-inline-start:0;z-index:3;background:var(--panel);box-shadow:1px 0 var(--border)}
++body[data-page="watchlist"] .watch-table thead th:first-child{z-index:4;background:var(--panel2)}
++body[data-page="watchlist"] .watch-table tbody tr:hover>td:first-child{background:var(--panel2)}
++body[data-page="watchlist"] .watch-table .stale-label{color:var(--text-secondary)}
++body[data-page="watchlist"] .watch-table .watch-signal.signal-stale{color:var(--text-secondary)}
++body[data-page="watchlist"] .watchlist-panel .table-wrap{scrollbar-gutter:auto;position:relative}
++body[data-page="watchlist"] .watch-table .numeric{font-size:14px}
++body[data-page="watchlist"] .watch-table .watch-symbol-cell .section-meta{font-size:12px}
++/* Portfolio and saved signals remain comparison rows, not nested card grids. */
++body[data-page="portfolio"] .portfolio-overview{gap:24px;margin-bottom:24px}
++body[data-page="portfolio"] #portfolioSummary{border:0;gap:16px}
++body[data-page="portfolio"] #portfolioSummary .metric-card{border:0;padding:8px 0}
++body[data-page="portfolio"] #portfolioSummary .metric-card strong{font-size:28px}
++body[data-page="ai_reports"] .report-row{padding:16px 0}
++body[data-page="ai_reports"] .report-summary{gap:12px 16px;align-items:baseline}
++body[data-page="ai_reports"] .report-detail{margin-top:0}
++body[data-page="ai_reports"] .report-summary time{font-size:12px}
++/* News reading: title leads, optional long descriptions expand in place. */
++#newsMonitor .news-card .news-summary.is-collapsed{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
++.news-description-toggle{font:400 12px var(--font-ui);padding:4px 0;min-height:32px;cursor:pointer;background:none;border:0;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
++#newsMonitor .news-card h3{font-size:18px;line-height:1.5}
++#newsMonitor .news-actions{gap:8px 16px;flex-wrap:wrap}
++#newsMonitor .news-actions button{background:transparent!important;border-color:var(--border)!important;color:var(--text-primary)!important}
++#newsMonitor .news-filters{grid-template-columns:repeat(4,minmax(0,1fr))}
++#newsMonitor .news-filter-disclosure{border-top:0;margin:8px 0}
++#newsMonitor .news-warning{border-left:2px solid var(--warning);color:var(--warning)}
++body[data-page="settings"] .setting-item>p{min-height:0}
++body[data-page="settings"] .setting-item>details{margin-top:16px}
++.setting-operations{padding:0;border:0}
++/* Conversations take precedence after the first answer; suggestions remain accessible. */
++body #chatPanel{width:min(460px,calc(100vw - 48px));border-radius:8px;border-color:var(--border);box-shadow:0 16px 40px #0004}
++#chatPanel .chat-head{padding:16px;background:var(--panel2);gap:12px;flex-shrink:0}
++#chatPanel .chat-head strong{font-size:16px}
++#chatPanel .chat-head small{font-size:12px}
++#chatPanel .chat-messages{padding:16px;gap:16px;background:var(--panel)}
++#chatPanel .chat-msg{font-size:14px;line-height:1.65;border-radius:8px;padding:12px 16px}
++#chatPanel .chat-msg.assistant{border:0;background:var(--panel2)}
++#chatPanel .chat-msg.user{background:var(--selection);border:0}
++#chatPanel .chat-source{min-height:36px;padding:8px 0;font-size:13px}
++#chatPanel .chat-suggestions{flex-shrink:0;border-top:1px solid var(--border);padding:0 16px}
++#chatPanel .chat-suggestions>summary{font-size:12px;font-weight:400;min-height:36px;color:var(--text-secondary)}
++#chatPanel:not(.has-conversation) .chat-suggestions>summary{display:none}
++#chatPanel:not(.has-conversation) .chat-messages{flex:1;justify-content:center;min-height:80px;max-height:150px}
++#chatPanel:not(.has-conversation) .chat-suggestions{flex:1;overflow-y:auto}
++#chatPanel .chat-quick{padding:8px 0 12px;gap:8px;max-height:none}
++#chatPanel .chat-quick button{padding:8px 12px;min-height:44px;font-size:13px;background:var(--surface-input)}
++#chatPanel .chat-form{background:var(--panel);padding:12px 16px;flex-shrink:0}
++#chatPanel .chat-evidence{font-size:12px}
++#chatPanel .chat-status-details{font-size:12px}#chatPanel .chat-status-details summary{font-size:12px}
++@media(min-width:801px){body[data-page="analysis"] .monitor-group+.monitor-group{border-left:1px solid var(--border);padding-left:24px}}
++@media(max-width:1200px){body[data-page="analysis"] .analysis-identity{grid-template-columns:80px minmax(0,1fr);gap:12px}body[data-page="portfolio"] #portfolioSummary{grid-template-columns:repeat(2,minmax(0,1fr))}}
++@media(max-width:800px){
++ body .page-shell{margin:16px 16px 32px}body .panel{padding:16px;margin-bottom:16px}body .table-panel{padding:0}
++ body .page-heading{margin-bottom:16px}body .page-heading h1{font-size:26px}body .page-heading p{font-size:13px}
++ body .workspace-header{padding:8px 16px;gap:8px;flex-wrap:nowrap}body .workspace-header .breadcrumb{display:none}
++ body .workspace-header .global-search{flex:1;min-width:0;max-width:none;width:auto;margin:0}
++ body .workspace-header .global-search input{width:100%;font-size:14px}body .workspace-header .chat-bubble{min-width:44px;padding:8px}
++ body[data-page="dashboard"] .dashboard-lead>.panel{padding:16px}body[data-page="dashboard"] #vnindexValue{font-size:36px}
++ body[data-page="dashboard"] .market-secondary-quote{padding:0}body[data-page="dashboard"] .market-secondary-quote strong{font-size:22px}
++ body[data-page="dashboard"] .dashboard-research>.panel,body[data-page="dashboard"] .dashboard-watch{padding:16px}
++ body[data-page="screener"] .screener-control-panel,body[data-page="screener"] .screener-results-panel{padding:16px!important}
++ body[data-page="screener"] .screener-input-title{margin-bottom:8px;gap:4px}body[data-page="screener"] .screener-input-title span{width:100%;font-size:12px}
++ body[data-page="screener"] .screener-command-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}
++ body[data-page="screener"] .screener-chip-field{grid-column:1/-1;max-height:none}
++ body[data-page="screener"] .screener-control-footer{margin-top:4px}body[data-page="screener"] .screener-actions{gap:4px;width:100%;justify-content:space-between}
++ body[data-page="screener"] .screener-actions .button{font-size:12px;padding:8px 4px}
++ body[data-page="screener"] .screener-results-toolbar{gap:8px}body[data-page="screener"] .screener-sort-controls{gap:8px}
++ body[data-page="analysis"] .analysis-workbench-head{padding:16px}
++ body[data-page="analysis"] .analysis-instrument-line{grid-template-columns:1fr;gap:12px}
++ body[data-page="analysis"] .analysis-identity{grid-template-columns:68px minmax(0,1fr);gap:12px}
++ body[data-page="analysis"] .analysis-title-label{display:none}
++ body[data-page="analysis"] .analysis-symbol-title{font-size:28px}
++ body[data-page="analysis"] .instrument-price{font-size:30px}
++ body[data-page="analysis"] .analysis-symbol-form{width:100%;min-width:0;display:flex;align-items:center;gap:12px}
++ body[data-page="analysis"] .analysis-symbol-form>label{margin:0;flex:0 0 68px;font-size:12px}
++ body[data-page="analysis"] .analysis-symbol-controls{min-width:0;flex:1;gap:8px}
++ body[data-page="analysis"] .analysis-symbol-controls input{width:0;min-width:0;font-size:16px;padding:8px}
++ body[data-page="analysis"] .analysis-utility-row{margin-top:12px;padding-top:8px;gap:4px}
++ body[data-page="analysis"] .analysis-utility-row .button-row{width:100%;gap:8px}
++ body[data-page="analysis"] .analysis-utility-row .button{font-size:12px;flex:1;padding:8px}
++ body[data-page="analysis"] .analysis-score-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
++ body[data-page="analysis"] .analysis-score-strip .metric-card{padding:8px 12px;gap:2px;min-width:0}
++ body[data-page="analysis"] .analysis-score-strip .metric-card strong{font-size:24px}
++ body[data-page="analysis"] .analysis-score-strip .metric-card:first-child{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px}
++ body[data-page="analysis"] .analysis-score-strip .metric-card:first-child strong{grid-row:1/3;grid-column:2;font-size:32px}
++ body[data-page="analysis"] .analysis-score-strip .metric-card:first-child small{grid-column:1;width:auto}
++ body[data-page="analysis"] .analysis-score-strip .metric-card small{font-size:11px;line-height:1.4}
++ body[data-page="analysis"] .analysis-tabbar{padding-inline:4px}.analysis-tabbar .tab{font-size:13px!important}
++ body[data-page="analysis"] .analysis-main-panel{padding:0 16px 16px}
++ body[data-page="analysis"] .valuation-controls{padding:8px 12px;gap:4px 12px}.valuation-controls label:last-child{flex:1}
++ body[data-page="analysis"] .valuation-controls label{min-height:44px}.valuation-controls select{min-width:0}
++ body[data-page="analysis"] .valuation-values .data-cell{padding:12px 8px 12px 0}
++ body[data-page="analysis"] .valuation-values .data-cell strong{font-size:24px}
++ body[data-page="analysis"] .valuation-values .data-cell span{font-size:12px;min-height:36px}
++ body[data-page="analysis"] .analysis-kpi-grid{gap:0 12px}
++ body[data-page="analysis"] .analysis-chart-wrap{padding:12px}
++ body[data-page="analysis"] .chart-meta{gap:8px}.chart-ranges button{font-size:12px;padding:6px 10px;min-height:44px}
++ body[data-page="analysis"] .monitor-groups{gap:24px}body[data-page="analysis"] .monitor-group{border:0;padding:0}
++ body[data-page="watchlist"] .watchlist-panel{padding:0}
++ body[data-page="watchlist"] .watch-col-symbol{width:88px}body[data-page="watchlist"] .watch-table :is(th,td){padding:12px 8px}
++ body[data-page="watchlist"] .watch-actions .button,body[data-page="watchlist"] .watch-more{min-height:44px;min-width:44px}
++ body[data-page="portfolio"] .portfolio-overview{gap:16px;margin-bottom:16px}
++ body[data-page="portfolio"] #portfolioSummary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
++ body[data-page="portfolio"] #portfolioSummary .metric-card strong{font-size:26px}
++ #newsMonitor .news-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
++ #newsMonitor .news-actions>*{min-height:44px;display:inline-flex;align-items:center}
++ #newsMonitor .news-card h3{font-size:17px}.news-description-toggle{min-height:44px}
++ body .page-shell :is(.button,summary,.screener-preset-btn,.screener-options>summary),body .page-shell select{min-height:44px}
++ body #chatPanel{left:8px;right:8px;top:calc(var(--chat-top,0px) + 8px);width:auto;height:calc(var(--chat-vh,100dvh) - 16px);max-height:none}
++ #chatPanel .chat-head{padding:12px}#chatPanel .chat-messages{padding:12px}
++ #chatPanel .chat-suggestions{padding-inline:12px}#chatPanel .chat-form{padding:12px 12px max(12px,env(safe-area-inset-bottom))}
++ #chatPanel .chat-source,#chatPanel .chat-suggestions>summary,#chatClose{min-height:44px}
++ #chatPanel.chat-compact .chat-suggestions{display:none}
++}
++@media(forced-colors:active){body .nav-group a.active{outline:1px solid Highlight}body[data-page="watchlist"] .watch-table tr:not(.watch-detail-row)>:first-child{background:Canvas}.chart-ranges button[aria-pressed="true"]{outline:2px solid Highlight}}
++/* Controls retain a single line while the symbol input takes the remaining room. */
++body[data-page="analysis"] .analysis-symbol-controls input{flex:1;width:0;min-width:0}
++body[data-page="analysis"] .analysis-symbol-controls button{flex:0 0 auto;min-width:88px;white-space:nowrap}
++body .button{white-space:nowrap}
++/* Existing chart metadata stacks its div children; range controls are one row. */
++body[data-page="analysis"] .chart-meta .chart-ranges{display:flex;flex-direction:row;gap:4px;width:auto}
++@media(max-width:800px){
++ body[data-page="analysis"] .analysis-utility-row .button{min-height:44px}
++ body[data-page="screener"] .remove-screener-chip{min-height:44px;min-width:44px}
++}
++@media(max-width:800px){
++ body[data-page="screener"] .screener-input-title span{display:none}
++ body[data-page="screener"] .screener-results-head{margin-bottom:4px}
++ body[data-page="screener"] .screener-run-details{margin:0}
++ body[data-page="screener"] .screener-results-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
++ body[data-page="screener"] .screener-quick-select{grid-column:1/-1;grid-row:1;min-width:0}
++ body[data-page="screener"] .advanced-filters{grid-column:1;grid-row:2;min-width:0}
++ body[data-page="screener"] .advanced-filters[open]{grid-column:1/-1}
++ body[data-page="screener"] .screener-sort-controls{grid-column:1/-1;grid-row:3;width:100%;margin:0}
++ body[data-page="screener"] .screener-filter-actions{grid-column:2;grid-row:2;margin:0;display:flex;align-items:center}
++ body[data-page="screener"] .screener-results-toolbar:has(.advanced-filters[open]) .screener-filter-actions{grid-column:1/-1;grid-row:4;justify-content:flex-end}
++ body[data-page="screener"] .screener-filter-reset{padding:8px}
++}
++body[data-page="analysis"][data-symbol=""] .analysis-title-label{display:block;font-size:26px}
++body[data-page="analysis"][data-symbol=""] .analysis-identity{display:block}
++body[data-page="analysis"][data-symbol=""] .analysis-instrument-line{grid-template-columns:1fr}
++
++body .workspace-header .global-search button{width:44px;height:44px;min-height:44px;display:grid;place-items:center;padding:0}
++body .workspace-header .global-search input{padding-right:48px}
+--- before/tests\test_analysis_entry_ux_v1.py
++++ after/tests\test_analysis_entry_ux_v1.py
+@@ -28,7 +28,11 @@
+ assert '@pages_bp.get("/analysis/<symbol>")' in pages
+ assert "/api/analysis-jobs" in js
+ assert "/api/analysis-state/" in js
+-assert "requestAnimationFrame" not in js
++# Frame callbacks may position the chart/tabbar. Registration of both analysis
++# stages must remain a direct backend POST, independent of a rendering callback.
++assert "requestAnimationFrame(()=>startJob" not in js
++assert "return StockApp.api('/api/analysis-jobs',{method:'POST',keepalive:true" in js
++assert "async function registerFor(code,refresh=false)" in js
+ assert "/api/analysis-data/" not in js
+ assert "/api/analysis-data/" in (ROOT/"routes/features.py").read_text(encoding="utf-8")
+ 

@@ -1,0 +1,371 @@
+{
+  "checkpoint_files": [
+    {
+      "path": "D:\\phobert_finetuned.pth",
+      "sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+      "bytes": 540087683
+    },
+    {
+      "path": "D:\\Graduate project\\Graduate project\\ai\\sentiment\\models\\phobert_finetuned\\phobert_finetuned.pth",
+      "sha256": "1b867443f226a014273c1fc46b5dffa2edaa2f6cc1d8fc8b9c3f84f3cd7f9da9",
+      "bytes": 540087683
+    }
+  ],
+  "export_zip": {
+    "path": "D:\\Graduate project\\phobert_model.zip",
+    "sha256": "70c20b2e1f29179359004def37280ed8bdc22268d44638ed1173c662abef6ee8",
+    "entries": [
+      {
+        "name": "phobert_finetuned/",
+        "bytes": 0
+      },
+      {
+        "name": "phobert_finetuned/tokenizer_config.json",
+        "bytes": 1203
+      },
+      {
+        "name": "phobert_finetuned/config.json",
+        "bytes": 928
+      },
+      {
+        "name": "phobert_finetuned/model.safetensors",
+        "bytes": 540026460
+      },
+      {
+        "name": "phobert_finetuned/special_tokens_map.json",
+        "bytes": 167
+      },
+      {
+        "name": "phobert_finetuned/vocab.txt",
+        "bytes": 895321
+      },
+      {
+        "name": "phobert_finetuned/bpe.codes",
+        "bytes": 1135173
+      },
+      {
+        "name": "phobert_finetuned/added_tokens.json",
+        "bytes": 22
+      }
+    ],
+    "json_contents": {
+      "phobert_finetuned/tokenizer_config.json": {
+        "added_tokens_decoder": {
+          "0": {
+            "content": "<s>",
+            "lstrip": false,
+            "normalized": false,
+            "rstrip": false,
+            "single_word": false,
+            "special": true
+          },
+          "1": {
+            "content": "<pad>",
+            "lstrip": false,
+            "normalized": false,
+            "rstrip": false,
+            "single_word": false,
+            "special": true
+          },
+          "2": {
+            "content": "</s>",
+            "lstrip": false,
+            "normalized": false,
+            "rstrip": false,
+            "single_word": false,
+            "special": true
+          },
+          "3": {
+            "content": "<unk>",
+            "lstrip": false,
+            "normalized": false,
+            "rstrip": false,
+            "single_word": false,
+            "special": true
+          },
+          "64000": {
+            "content": "<mask>",
+            "lstrip": false,
+            "normalized": false,
+            "rstrip": false,
+            "single_word": false,
+            "special": true
+          }
+        },
+        "bos_token": "<s>",
+        "clean_up_tokenization_spaces": false,
+        "cls_token": "<s>",
+        "eos_token": "</s>",
+        "extra_special_tokens": {},
+        "mask_token": "<mask>",
+        "model_max_length": 1000000000000000019884624838656,
+        "pad_token": "<pad>",
+        "sep_token": "</s>",
+        "tokenizer_class": "PhobertTokenizer",
+        "unk_token": "<unk>"
+      },
+      "phobert_finetuned/config.json": {
+        "architectures": [
+          "RobertaForSequenceClassification"
+        ],
+        "attention_probs_dropout_prob": 0.1,
+        "bos_token_id": 0,
+        "classifier_dropout": null,
+        "dtype": "float32",
+        "eos_token_id": 2,
+        "gradient_checkpointing": false,
+        "hidden_act": "gelu",
+        "hidden_dropout_prob": 0.1,
+        "hidden_size": 768,
+        "id2label": {
+          "0": "negative",
+          "1": "neutral",
+          "2": "positive"
+        },
+        "initializer_range": 0.02,
+        "intermediate_size": 3072,
+        "label2id": {
+          "negative": 0,
+          "neutral": 1,
+          "positive": 2
+        },
+        "layer_norm_eps": 1e-05,
+        "max_position_embeddings": 258,
+        "model_type": "roberta",
+        "num_attention_heads": 12,
+        "num_hidden_layers": 12,
+        "pad_token_id": 1,
+        "position_embedding_type": "absolute",
+        "problem_type": "single_label_classification",
+        "tokenizer_class": "PhobertTokenizer",
+        "transformers_version": "4.57.1",
+        "type_vocab_size": 1,
+        "use_cache": true,
+        "vocab_size": 64001
+      },
+      "phobert_finetuned/special_tokens_map.json": {
+        "bos_token": "<s>",
+        "cls_token": "<s>",
+        "eos_token": "</s>",
+        "mask_token": "<mask>",
+        "pad_token": "<pad>",
+        "sep_token": "</s>",
+        "unk_token": "<unk>"
+      }
+    },
+    "safetensors_sha256": "64c6567d051954a1c3a033dbe5ab29a0e430e177910928d15987df0561aa1db4",
+    "local_safetensors_sha256": "64c6567d051954a1c3a033dbe5ab29a0e430e177910928d15987df0561aa1db4"
+  },
+  "notebooks": [
+    {
+      "path": "D:/2_0_model_prototyping_ipynb.ipynb",
+      "sha256": "d00c155aa5f2ae854e6690a157d6dda51d62dda4cfbde5406f35912b117e74fe",
+      "cells": [
+        {
+          "index": 17,
+          "source": "#TrainingArguments\ntraining_args = TrainingArguments(\n    output_dir=\"./phobert_finetuned\", #Lưu lại mô\n    eval_strategy=\"epoch\",\n    save_strategy=\"epoch\", # Changed save_strategy to match eval_strategy\n    learning_rate=hyperparams[\"learning_rate\"],\n    per_device_train_batch_size=hyperparams[\"batch_size\"], #\n    per_device_eval_batch_size=hyperparams[\"batch_size\"], #\n    num_train_epochs=hyperparams[\"num_train_epochs\"],#\n    load_best_model_at_end=True,\n    report_to=\"none\" # Disable wandb logging\n)\n#Trainer\ntrainer = Trainer(\n    model=model,\n    args=training_args,\n    train_dataset=train_dataset,\n    eval_dataset=test_dataset,\n    processing_class=tokenizer,\n    data_collator=data_collator\n)\n# Train\ntrainer.train()",
+          "outputs": [
+            {
+              "output_type": "display_data",
+              "data": {
+                "text/plain": [
+                  "<IPython.core.display.HTML object>"
+                ],
+                "text/html": [
+                  "\n",
+                  "    <div>\n",
+                  "      \n",
+                  "      <progress value='2973' max='2973' style='width:300px; height:20px; vertical-align: middle;'></progress>\n",
+                  "      [2973/2973 04:52, Epoch 3/3]\n",
+                  "    </div>\n",
+                  "    <table border=\"1\" class=\"dataframe\">\n",
+                  "  <thead>\n",
+                  " <tr style=\"text-align: left;\">\n",
+                  "      <th>Epoch</th>\n",
+                  "      <th>Training Loss</th>\n",
+                  "      <th>Validation Loss</th>\n",
+                  "    </tr>\n",
+                  "  </thead>\n",
+                  "  <tbody>\n",
+                  "    <tr>\n",
+                  "      <td>1</td>\n",
+                  "      <td>0.475300</td>\n",
+                  "      <td>0.173369</td>\n",
+                  "    </tr>\n",
+                  "    <tr>\n",
+                  "      <td>2</td>\n",
+                  "      <td>0.108600</td>\n",
+                  "      <td>0.182531</td>\n",
+                  "    </tr>\n",
+                  "    <tr>\n",
+                  "      <td>3</td>\n",
+                  "      <td>0.045800</td>\n",
+                  "      <td>0.127592</td>\n",
+                  "    </tr>\n",
+                  "  </tbody>\n",
+                  "</table><p>"
+                ]
+              },
+              "metadata": {}
+            },
+            {
+              "output_type": "execute_result",
+              "data": {
+                "text/plain": [
+                  "TrainOutput(global_step=2973, training_loss=0.16353325341792768, metrics={'train_runtime': 295.5301, 'train_samples_per_second': 80.418, 'train_steps_per_second': 10.06, 'total_flos': 240827916803796.0, 'train_loss': 0.16353325341792768, 'epoch': 3.0})"
+                ]
+              },
+              "metadata": {},
+              "execution_count": 17
+            }
+          ]
+        },
+        {
+          "index": 20,
+          "source": "MODEL_DIR = DATA_PATH.parent / \"phobert_finetuned\"\nMODEL_DIR.mkdir(parents=True, exist_ok=True)\n# Lưu trọng số .pth và cấu hình/tokenizer để có thể nạp lại mô hình.\ntorch.save(trainer.model.state_dict(), MODEL_DIR / \"phobert_finetuned.pth\")\ntrainer.save_model(str(MODEL_DIR))\ntokenizer.save_pretrained(str(MODEL_DIR))\nprint(\"Đã lưu mô hình:\", MODEL_DIR.resolve())\nprint(\"Trong Colab, tải file từ bảng Files hoặc sao chép thư mục này vào Google Drive.\")\n",
+          "outputs": [
+            {
+              "output_type": "stream",
+              "name": "stdout",
+              "text": [
+                "Đã lưu mô hình: /content/phobert_finetuned\n",
+                "Trong Colab, tải file từ bảng Files hoặc sao chép thư mục này vào Google Drive.\n"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:/2_0_model_prototyping_ipynb (1).ipynb",
+      "sha256": "7794cc827e5c301b6144389ad1e76a11f685a79a516b605136de436051335f69",
+      "cells": [
+        {
+          "index": 17,
+          "source": "#TrainingArguments\ntraining_args = TrainingArguments(\n    output_dir=\"./phobert_finetuned\", #Lưu lại mô\n    eval_strategy=\"epoch\",\n    save_strategy=\"epoch\", # Changed save_strategy to match eval_strategy\n    learning_rate=hyperparams[\"learning_rate\"],\n    per_device_train_batch_size=hyperparams[\"batch_size\"], #\n    per_device_eval_batch_size=hyperparams[\"batch_size\"], #\n    num_train_epochs=hyperparams[\"num_train_epochs\"],#\n    load_best_model_at_end=True,\n    report_to=\"none\" # Disable wandb logging\n)\n#Trainer\ntrainer = Trainer(\n    model=model,\n    args=training_args,\n    train_dataset=train_dataset,\n    eval_dataset=test_dataset,\n    processing_class=tokenizer,\n    data_collator=data_collator\n)\n# Train\ntrainer.train()",
+          "outputs": [
+            {
+              "output_type": "display_data",
+              "data": {
+                "text/plain": [
+                  "<IPython.core.display.HTML object>"
+                ],
+                "text/html": [
+                  "\n",
+                  "    <div>\n",
+                  "      \n",
+                  "      <progress value='2973' max='2973' style='width:300px; height:20px; vertical-align: middle;'></progress>\n",
+                  "      [2973/2973 04:52, Epoch 3/3]\n",
+                  "    </div>\n",
+                  "    <table border=\"1\" class=\"dataframe\">\n",
+                  "  <thead>\n",
+                  " <tr style=\"text-align: left;\">\n",
+                  "      <th>Epoch</th>\n",
+                  "      <th>Training Loss</th>\n",
+                  "      <th>Validation Loss</th>\n",
+                  "    </tr>\n",
+                  "  </thead>\n",
+                  "  <tbody>\n",
+                  "    <tr>\n",
+                  "      <td>1</td>\n",
+                  "      <td>0.475300</td>\n",
+                  "      <td>0.173369</td>\n",
+                  "    </tr>\n",
+                  "    <tr>\n",
+                  "      <td>2</td>\n",
+                  "      <td>0.108600</td>\n",
+                  "      <td>0.182531</td>\n",
+                  "    </tr>\n",
+                  "    <tr>\n",
+                  "      <td>3</td>\n",
+                  "      <td>0.045800</td>\n",
+                  "      <td>0.127592</td>\n",
+                  "    </tr>\n",
+                  "  </tbody>\n",
+                  "</table><p>"
+                ]
+              },
+              "metadata": {}
+            },
+            {
+              "output_type": "execute_result",
+              "data": {
+                "text/plain": [
+                  "TrainOutput(global_step=2973, training_loss=0.16353325341792768, metrics={'train_runtime': 295.5301, 'train_samples_per_second': 80.418, 'train_steps_per_second': 10.06, 'total_flos': 240827916803796.0, 'train_loss': 0.16353325341792768, 'epoch': 3.0})"
+                ]
+              },
+              "metadata": {},
+              "execution_count": 17
+            }
+          ]
+        },
+        {
+          "index": 20,
+          "source": "MODEL_DIR = DATA_PATH.parent / \"phobert_finetuned\"\nMODEL_DIR.mkdir(parents=True, exist_ok=True)\n# Lưu trọng số .pth và cấu hình/tokenizer để có thể nạp lại mô hình.\ntorch.save(trainer.model.state_dict(), MODEL_DIR / \"phobert_finetuned.pth\")\ntrainer.save_model(str(MODEL_DIR))\ntokenizer.save_pretrained(str(MODEL_DIR))\nprint(\"Đã lưu mô hình:\", MODEL_DIR.resolve())\nprint(\"Trong Colab, tải file từ bảng Files hoặc sao chép thư mục này vào Google Drive.\")\n",
+          "outputs": [
+            {
+              "output_type": "stream",
+              "name": "stdout",
+              "text": [
+                "Đã lưu mô hình: /content/phobert_finetuned\n",
+                "Trong Colab, tải file từ bảng Files hoặc sao chép thư mục này vào Google Drive.\n"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "export_asset_comparisons": [
+    {
+      "name": "phobert_finetuned/tokenizer_config.json",
+      "export_hash": "1ab8f3d8190e83c58f68a33888cb62e8e535e99c33383f4c4e0e8531abb08051",
+      "local_hash": "1ab8f3d8190e83c58f68a33888cb62e8e535e99c33383f4c4e0e8531abb08051",
+      "equal": true
+    },
+    {
+      "name": "phobert_finetuned/config.json",
+      "export_hash": "19277b263a2eb4afbd24fd1a5141f9442e6591a605d2bc4f715d67867b557208",
+      "local_hash": "19277b263a2eb4afbd24fd1a5141f9442e6591a605d2bc4f715d67867b557208",
+      "equal": true
+    },
+    {
+      "name": "phobert_finetuned/special_tokens_map.json",
+      "export_hash": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+      "local_hash": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+      "equal": true
+    },
+    {
+      "name": "phobert_finetuned/vocab.txt",
+      "export_hash": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777",
+      "local_hash": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777",
+      "equal": true
+    },
+    {
+      "name": "phobert_finetuned/bpe.codes",
+      "export_hash": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8",
+      "local_hash": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8",
+      "equal": true
+    },
+    {
+      "name": "phobert_finetuned/added_tokens.json",
+      "export_hash": "956163bbe8b0625fcc779207447308285eab218ffe0551d3e0deeae5538da326",
+      "local_hash": "956163bbe8b0625fcc779207447308285eab218ffe0551d3e0deeae5538da326",
+      "equal": true
+    }
+  ],
+  "full_checkpoint_byte_identity": true,
+  "checkpoint_to_training_run_cryptographically_verified": false,
+  "metadata_search_scope": [
+    "D:/ root provided files",
+    "D:/Graduate project/phobert_model.zip",
+    "D:/Sentiment VietNam",
+    "project model_prepare and ai/sentiment",
+    "D:/Sentiment Analysis and Copy (trainer_state found belongs finbert, not used)"
+  ],
+  "missing": [
+    "trainer_state.json for this PhoBERT run / best_model_checkpoint binding",
+    "original pip freeze / Underthesea version",
+    "training-time dataset hash / split IDs"
+  ]
+}

@@ -1,0 +1,7 @@
+2026-12-03 15:26:24,712 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-03 15:26:24,743 | INFO | ai_routes | Đã đăng ký AI routes
+2026-12-03 15:26:24,776 | INFO | services.analysis_jobs | analysis_job registered id=779d3edc2de74e0ba9f106835236d99c symbol=PVD request_id=ec05a2c197a5
+----------------------------------------------------------------------
+Ran 24 tests in 10.576s
+
+OK
